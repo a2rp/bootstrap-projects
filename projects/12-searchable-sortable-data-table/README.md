@@ -6,6 +6,21 @@
 
 A compact Bootstrap and React example for browsing a small project register. Search the records, filter them by category or status, sort useful columns, and page through the results.
 
+## Project and learner goals
+
+This project is for people learning how Bootstrap can make a real data view responsive without replacing React. The sample registry contains project names, owners, teams, categories, statuses, and updated dates. It demonstrates a common work task: quickly find a record, narrow the list, compare a column, and move through the results.
+
+The page stays deliberately focused. It has one Records section and one short About section, no backend, sign-in flow, or separate routes.
+
+## How the technologies are used
+
+- **Bootstrap 5:** `src/main.jsx` imports Bootstrap's stylesheet. The table component uses `row` and `col` for its toolbar, `input-group` and `form-control` for search, `form-select` for category and page size, `table-responsive` and `table-hover` for the table, `badge` for status and category, and `pagination` for page controls. Try narrowing the browser to see the responsive table keep its own horizontal scroll.
+- **React:** `src/components/data-table/index.jsx` keeps the search text, selected filters, sort direction, current page, and page size in component state. `useMemo` derives the matching, ordered rows. For example, entering `Operations` narrows the list, and changing the status filter narrows that result again.
+- **CSS Modules:** `styles.module.css` files style each component without placing its class names in the global namespace. `src/index.css` holds shared reset styles and the palette variables such as `--accent`, `--paper`, and `--line`.
+- **Accessibility:** the search input has a visible label for assistive technology, status filters expose their pressed state, sortable table headers expose `aria-sort`, and previous or next buttons are disabled at the ends of pagination. The table has a clear empty state when no records match.
+- **React Icons:** `react-icons` supplies the search, filter, sort, and page direction icons. Each icon is decorative next to text or has an accessible name on its control.
+- **Vite:** Vite runs the local development server and produces the production build. `vite.config.js` targets ES2019 and disables source maps.
+
 ## What you can try
 
 - Search by project name, owner, team, or record ID.
