@@ -11,18 +11,7 @@
     gap: 1.25rem;
 }
 
-.brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    color: var(--color-ink);
-    font-family: var(--font-editorial);
-    font-size: 1.2rem;
-    font-weight: 700;
-}
-
-.brand svg { width: 1rem; height: 1rem; color: var(--color-oxblood); }
-.inner p { font-size: 0.78rem; }
+.copyright { color: var(--color-muted); font-size: 0.75rem; }
 .credit { color: var(--color-muted); font-size: 0.75rem; }
 .credit a { color: var(--color-ink); font-weight: 700; }
 .credit a:hover { color: var(--color-oxblood); }
