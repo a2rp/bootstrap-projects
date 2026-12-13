@@ -2,6 +2,10 @@
 
 A responsive, single-page developer profile built with React, Bootstrap, and Vite. It introduces Ashish Ranjan, shows a compact profile card, and provides direct links to his work and social profiles. Bootstrap supplies the navbar, containers, card, button, and badge building blocks; CSS Modules provide the visual theme and responsive details.
 
+## Home page preview
+
+![Screenshot of the developer profile card home page](screenshots/home.png)
+
 This project has **one page and no routes**. Home and About are sections on that same page, connected with smooth anchor links. It is a small front-end project, not a full-stack application.
 
 ## Live site
