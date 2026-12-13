@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { FiArrowRight, FiEye, FiEyeOff, FiLock, FiMail, FiUser } from "react-icons/fi";
+import { FiArrowRight, FiCheck, FiEye, FiEyeOff, FiLock, FiMail, FiUser } from "react-icons/fi";
 import styles from "./styles.module.css";
 
 const Home = () => {
@@ -10,6 +10,7 @@ const Home = () => {
   const [resetNotice, setResetNotice] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [submitted, setSubmitted] = useState(null);
   const isRegister = mode === "register";
   const passwordChecks = [
     values.password.length >= 8,
@@ -21,6 +22,7 @@ const Home = () => {
   const strengthLabel = passwordScore < 2 ? "Needs more variety" : passwordScore < 4 ? "Getting stronger" : "Good mix";
   const switchMode = (nextMode) => {
     setMode(nextMode);
+    setSubmitted(null);
     setErrors({});
     setFeedback("");
     setResetNotice(false);
@@ -55,7 +57,8 @@ const Home = () => {
       return;
     }
 
-    setFeedback("Your details look complete. This learning demo does not create an account or send data.");
+    setValues((current) => ({ ...current, password: "", confirmPassword: "" }));
+    setSubmitted({ mode, name: values.name.trim(), email: values.email.trim() });
   };
 
   const fieldError = (name) => errors[name] && (
@@ -82,6 +85,14 @@ const Home = () => {
 
         <div className="col-lg-6">
           <div className={styles.card}>
+            {submitted ? <div className={styles.successPanel} role="status" aria-live="polite">
+              <span className={styles.successIcon}><FiCheck aria-hidden="true" /></span>
+              <span className={styles.kicker}>{submitted.mode === "register" ? "FORM COMPLETE" : "CHECK COMPLETE"}</span>
+              <h2>{submitted.mode === "register" ? `Thanks, ${submitted.name}.` : "You're ready to continue."}</h2>
+              <p>{submitted.mode === "register" ? "Your registration details passed the browser checks." : "Your sign-in details passed the browser checks."}</p>
+              <p className={styles.successDisclosure}>This is a frontend demo. No account or session was created, and no data was sent or saved.</p>
+              <button className={styles.submit} type="button" onClick={() => setSubmitted(null)}>Review the form</button>
+            </div> : <>
             <div className={styles.modeSwitch} role="group" aria-label="Choose account form">
               <button type="button" aria-pressed={!isRegister} onClick={() => switchMode("login")}>Sign in</button>
               <button type="button" aria-pressed={isRegister} onClick={() => switchMode("register")}>Create account</button>
@@ -156,6 +167,7 @@ const Home = () => {
             </form>
             <p className={styles.switchPrompt}>{isRegister ? "Already have an account?" : "New to Luma?"} <button type="button" className={styles.textButton} onClick={() => switchMode(isRegister ? "login" : "register")}>{isRegister ? "Sign in" : "Create an account"}</button></p>
             <p className={styles.demoNote}>Demo only. No account or session is created.</p>
+            </>}
           </div>
         </div>
       </div>
