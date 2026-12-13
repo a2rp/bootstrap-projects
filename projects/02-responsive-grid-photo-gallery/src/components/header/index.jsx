@@ -1,4 +1,4 @@
-import { LuImages, LuInfo } from "react-icons/lu";
+import { LuHouse, LuInfo } from "react-icons/lu";
 import styles from "./styles.module.css";
 
 const Header = () => {
@@ -10,9 +10,9 @@ const Header = () => {
             </a>
 
             <nav className={styles.navigation} aria-label="Main navigation">
-                <a href="#gallery">
-                    <LuImages aria-hidden="true" />
-                    <span>Gallery</span>
+                <a href="#home">
+                    <LuHouse aria-hidden="true" />
+                    <span>Home</span>
                 </a>
                 <a href="#about">
                     <LuInfo aria-hidden="true" />
