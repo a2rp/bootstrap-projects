@@ -10,6 +10,14 @@ const Home = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const isRegister = mode === "register";
+  const passwordChecks = [
+    values.password.length >= 8,
+    /[A-Z]/.test(values.password) && /[a-z]/.test(values.password),
+    /\d/.test(values.password),
+    /[^A-Za-z0-9]/.test(values.password),
+  ];
+  const passwordScore = passwordChecks.filter(Boolean).length;
+  const strengthLabel = passwordScore < 2 ? "Needs more variety" : passwordScore < 4 ? "Getting stronger" : "Good mix";
   const switchMode = (nextMode) => {
     setMode(nextMode);
     setErrors({});
@@ -108,7 +116,21 @@ const Home = () => {
                 </button>
               </div>
               {fieldError("password")}
-              {isRegister && <span className={styles.fieldHint} id="password-hint">Choose at least 8 characters.</span>}
+              {isRegister && <div className={styles.passwordGuide} id="password-hint">
+                <div className={styles.strengthHeading}>
+                  <span>Password check</span>
+                  <span>{values.password ? strengthLabel : "At least 8 characters"}</span>
+                </div>
+                <div className={styles.strengthTrack} role="progressbar" aria-label="Password checklist progress" aria-valuemin="0" aria-valuemax="4" aria-valuenow={passwordScore}>
+                  {passwordChecks.map((passed, index) => <span className={passed ? styles.strengthPassed : ""} key={index} />)}
+                </div>
+                <ul className={styles.passwordChecklist}>
+                  <li className={values.password.length >= 8 ? styles.checkPassed : ""}>8 or more characters</li>
+                  <li className={passwordChecks[1] ? styles.checkPassed : ""}>Uppercase and lowercase letters</li>
+                  <li className={passwordChecks[2] ? styles.checkPassed : ""}>At least one number</li>
+                  <li className={passwordChecks[3] ? styles.checkPassed : ""}>At least one symbol</li>
+                </ul>
+              </div>}
               {isRegister && <>
                 <label htmlFor="confirm-password">Confirm password</label>
                 <div className={styles.inputWrap}>
