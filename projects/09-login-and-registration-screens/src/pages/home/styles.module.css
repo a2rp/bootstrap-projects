@@ -265,6 +265,28 @@
   }
 }
 
+.revealButton {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 0;
+  border-radius: 0.45rem;
+  color: #716d83;
+  background: transparent;
+
+  &:hover {
+    color: #493c9a;
+    background: #f0eef7;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #6b5cc5;
+    outline-offset: 2px;
+  }
+}
+
 .fieldError,
 .fieldHint {
   display: block;
