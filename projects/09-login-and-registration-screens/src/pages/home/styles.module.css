@@ -1,0 +1,26 @@
+.section {
+  display: grid;
+  height: 100vh;
+  place-items: center;
+  padding: 4rem 1.5rem;
+  background: var(--color-night);
+
+  @media (max-width: 700px) {
+    height: auto;
+    min-height: 100vh;
+    padding: 3rem 1rem;
+  }
+}
+
+.content {
+  width: min(100%, 760px);
+  text-align: center;
+
+  h1 {
+    margin-bottom: 1rem;
+  }
+
+  p {
+    color: var(--color-muted-light);
+  }
+}
