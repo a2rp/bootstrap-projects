@@ -1,5 +1,7 @@
 {
   "name": "06-blog-and-article-layout",
+  "description": "A responsive editorial blog and article layout built with React and Bootstrap.",
+  "author": "Ashish Ranjan",
   "private": true,
   "version": "0.0.0",
   "type": "module",
