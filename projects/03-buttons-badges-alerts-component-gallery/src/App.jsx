@@ -5,6 +5,7 @@ import About from "./pages/about/index.jsx";
 import Home from "./pages/home/index.jsx";
 import Buttons from "./pages/buttons/index.jsx";
 import Badges from "./pages/badges/index.jsx";
+import Alerts from "./pages/alerts/index.jsx";
 import "./App.styled.css";
 
 const App = () => {
@@ -15,6 +16,7 @@ const App = () => {
                 <Home />
                 <Buttons />
                 <Badges />
+                <Alerts />
                 <About />
             </main>
             <Footer />
