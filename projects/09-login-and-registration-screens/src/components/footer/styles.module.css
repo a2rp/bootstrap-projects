@@ -1,0 +1,28 @@
+.footer {
+  display: flex;
+  width: min(100% - 4rem, 1320px);
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 auto;
+  padding: 1.4rem 0 1.8rem;
+  border-top: 1px solid rgb(255 255 255 / 9%);
+  color: var(--color-muted-light);
+  font-size: 0.78rem;
+
+  a {
+    color: #fff;
+    font-weight: 700;
+    text-decoration-color: var(--color-violet);
+    transition: color 160ms ease;
+
+    &:hover {
+      color: var(--color-cyan);
+    }
+  }
+
+  @media (max-width: 650px) {
+    width: min(100% - 2rem, 1320px);
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+}
