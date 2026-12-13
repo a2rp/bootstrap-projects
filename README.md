@@ -1,6 +1,6 @@
 ﻿# Bootstrap Projects
 
-A progressive collection of small, practical **frontend-only** projects for learning **Bootstrap with React**. The roadmap starts with simple profile cards and responsive layouts, then grows into forms, dashboards, data-driven interfaces, accessibility, reusable components, and larger UI capstones. Full-stack and MERN applications belong in separate repositories.
+A progressive collection of small, practical **frontend-only** projects for learning **Bootstrap with React**. The roadmap starts with simple profile cards and responsive layouts, then grows into forms, dashboards, data-driven interfaces, accessibility, reusable components, and larger UI capstones.
 
 React builds the application and manages its state. Bootstrap provides responsive layout, utility classes, and ready-made visual patterns. The aim is to understand how the two work together by building real interfaces one project at a time.
 
@@ -19,7 +19,7 @@ You do not need to know every Bootstrap class before starting. Each project is i
 - **Vite** as the development server and build tool for the standalone apps.
 - **JavaScript or TypeScript**, depending on the individual project.
 
-This repository focuses on the browser interface: components, styling, client-side state, and frontend integration with APIs. It does not build backend services, databases, or full-stack/MERN applications. API examples consume an existing public or mock API where needed; their server-side implementation is outside this repository.
+This repository focuses on the browser interface: components, styling, client-side state, and frontend integration with APIs. API examples consume an existing public or mock API where needed; their server-side implementation is outside this repository.
 
 Projects will primarily use Bootstrap's CSS classes in React. A project may use React-Bootstrap when a component benefits from a React-native API; it is an optional library, not a requirement for using Bootstrap.
 
@@ -83,7 +83,7 @@ The project directories are being prepared in the local workspace and will be ad
 31. **Project management dashboard UI** — combine dashboard, boards, tasks, filters, and API-ready frontend screens.
 32. **Advanced product-platform capstone** — combine reusable components, navigation, forms, data views, theming, and accessibility.
 
-API and account examples are for learning. Any project that uses a mock flow or browser storage will say so clearly; it should not be treated as production authentication or secure data storage. Backend services and full-stack/MERN projects are intentionally kept in their own repositories.
+API and account examples are for learning. Any project that uses a mock flow or browser storage will say so clearly; it should not be treated as production authentication or secure data storage.
 
 ## Running a project
 
