@@ -8,9 +8,13 @@ const Header = () => (
       <img src="/logo.png" alt="" />
       <span>Common Ground</span>
     </a>
-    <a className={styles.contactLink} href="#contact">
-      Start a conversation <FiArrowUpRight aria-hidden="true" />
-    </a>
+    <nav className={styles.nav} aria-label="Main navigation">
+      <a href="#contact">Contact</a>
+      <a href="#about">About</a>
+      <a className={styles.contactLink} href="#contact">
+        Start a conversation <FiArrowUpRight aria-hidden="true" />
+      </a>
+    </nav>
   </header>
 );
 
