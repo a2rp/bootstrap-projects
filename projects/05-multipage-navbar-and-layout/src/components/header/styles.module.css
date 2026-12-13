@@ -23,16 +23,13 @@
     font-weight: 750;
 }
 
-.brandMark {
-    display: grid;
-    width: 34px;
-    height: 34px;
-    place-items: center;
-    border-radius: 50%;
-    color: var(--color-header);
-    background: var(--color-coral);
-    font-family: var(--font-display);
-    font-size: 1.15rem;
+.logo {
+    display: block;
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    object-fit: contain;
+    object-position: center;
 }
 
 .nav {
@@ -56,6 +53,24 @@
 .navLink:hover,
 .navAction:hover {
     color: var(--color-coral);
+}
+
+.active {
+    color: var(--color-coral);
+}
+
+.active::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    background: var(--color-coral);
+    content: "";
+}
+
+.navLink {
+    position: relative;
 }
 
 .navAction {
@@ -115,5 +130,16 @@
     @media (max-width: 767.98px) {
         width: 100%;
         justify-content: space-between;
+    }
+}
+
+.active::after {
+    @media (max-width: 767.98px) {
+        right: auto;
+        width: 2px;
+        height: 1.2rem;
+        top: 50%;
+        bottom: auto;
+        transform: translateY(-50%);
     }
 }
