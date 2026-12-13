@@ -1,5 +1,7 @@
 {
   "name": "login-and-registration-screens",
+  "description": "A responsive single-page login and registration UI with accessible client-side form validation.",
+  "author": "Ashish Ranjan",
   "private": true,
   "version": "1.0.0",
   "type": "module",
