@@ -1,5 +1,7 @@
 .section {
     display: grid;
+    height: 100vh;
+    place-items: center;
     padding: clamp(3rem, 8vw, 7rem);
     border-top: 1px solid var(--gallery-line);
     background: var(--gallery-surface);
@@ -13,7 +15,7 @@
 .layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.8fr);
-    align-items: start;
+    align-items: center;
     gap: clamp(2rem, 9vw, 9rem);
 }
 

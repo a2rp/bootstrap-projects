@@ -1,5 +1,7 @@
 .section {
     display: grid;
+    height: 100vh;
+    place-items: center;
     padding: clamp(3rem, 8vw, 7rem);
     background: var(--gallery-paper);
 }
@@ -7,6 +9,7 @@
 .content {
     width: min(100%, 76rem);
     margin-inline: auto;
+    text-align: center;
 }
 
 .eyebrow {
