@@ -1,4 +1,4 @@
-﻿# Bootstrap Projects
+# Bootstrap Projects
 
 A progressive collection of small, practical **frontend-only** projects for learning **Bootstrap with React**. The roadmap starts with simple profile cards and responsive layouts, then grows into forms, dashboards, data-driven interfaces, accessibility, reusable components, and larger UI capstones.
 
@@ -35,10 +35,11 @@ bootstrap-projects/
 └── projects/
     ├── 01-bootstrap-starter-and-profile-card/
     ├── 02-responsive-grid-photo-gallery/
+    ├── 03-buttons-badges-alerts-component-gallery/
     └── ...
 ```
 
-Project 01 is implemented and ready to run. Its single-page profile card demonstrates the first roadmap topics. [Project 02, the responsive grid photo gallery](projects/02-responsive-grid-photo-gallery/README.md), is also complete and live at [responsive-grid-photo-gallery.vercel.app](https://responsive-grid-photo-gallery.vercel.app). The remaining roadmap entries are planned projects.
+Project 01 is implemented and ready to run. Its single-page profile card demonstrates the first roadmap topics. [Project 02, the responsive grid photo gallery](projects/02-responsive-grid-photo-gallery/README.md), is complete and live at [responsive-grid-photo-gallery.vercel.app](https://responsive-grid-photo-gallery.vercel.app). [Project 03, the buttons, badges, and alerts gallery](projects/03-buttons-badges-alerts-component-gallery/README.md), is complete and ready to run locally. Later roadmap entries are planned projects.
 
 ## Project home page previews
 
@@ -54,48 +55,54 @@ Project 01 is implemented and ready to run. Its single-page profile card demonst
 
 [Open the project README](projects/02-responsive-grid-photo-gallery/README.md)
 
+### 03 - Buttons, badges, alerts, and component gallery
+
+![Home page screenshot of the buttons, badges, and alerts component gallery](projects/03-buttons-badges-alerts-component-gallery/screenshots/home.png)
+
+[Open the project README](projects/03-buttons-badges-alerts-component-gallery/README.md)
+
 ## Learning roadmap
 
 ### Beginner: layout and core components
 
-1. **[Bootstrap starter and profile card](projects/01-bootstrap-starter-and-profile-card/README.md)** — project structure, containers, buttons, cards, and spacing utilities. **Complete.**
-2. **[Responsive grid photo gallery](projects/02-responsive-grid-photo-gallery/README.md)** — rows, columns, breakpoints, gutters, responsive images, category filters, and an accessible photo viewer. [Open the live demo](https://responsive-grid-photo-gallery.vercel.app). **Complete and live.**
-3. **Buttons, badges, alerts, and component gallery** — common Bootstrap components and consistent variants.
-4. **Responsive portfolio landing page** — sections, typography, navigation links, and a mobile-first layout.
-5. **Multipage navbar and layout** — reusable React layout components and active navigation states.
-6. **Blog and article layout** — readable content width, cards, article structure, and responsive sidebars.
-7. **Pricing, FAQ, and testimonials** — comparison cards, accordions, badges, and responsive content sections.
-8. **Contact form with validation** — labels, input groups, validation feedback, and controlled React inputs.
+1. **[Bootstrap starter and profile card](projects/01-bootstrap-starter-and-profile-card/README.md)** - project structure, containers, buttons, cards, and spacing utilities. **Complete.**
+2. **[Responsive grid photo gallery](projects/02-responsive-grid-photo-gallery/README.md)** - rows, columns, breakpoints, gutters, responsive images, category filters, and an accessible photo viewer. [Open the live demo](https://responsive-grid-photo-gallery.vercel.app). **Complete and live.**
+3. **[Buttons, badges, alerts, and component gallery](projects/03-buttons-badges-alerts-component-gallery/README.md)** - Bootstrap button variants, badge patterns, dismissible alerts, React state, and accessibility. **Complete.**
+4. **Responsive portfolio landing page** - sections, typography, navigation links, and a mobile-first layout.
+5. **Multipage navbar and layout** - reusable React layout components and active navigation states.
+6. **Blog and article layout** - readable content width, cards, article structure, and responsive sidebars.
+7. **Pricing, FAQ, and testimonials** - comparison cards, accordions, badges, and responsive content sections.
+8. **Contact form with validation** - labels, input groups, validation feedback, and controlled React inputs.
 
 ### Intermediate: application screens and state
 
-9. **Login and registration screens** — form layout, password visibility, and client-side validation states.
-10. **Responsive dashboard cards** — dashboard grids, summaries, icons, and responsive card layouts.
-11. **Admin dashboard with sidebar** — navigation shell, sidebar behavior, tables, and mobile navigation.
-12. **Searchable and sortable data table** — filtering, sorting, pagination, and empty states.
-13. **Product catalog with filters** — product cards, category filters, sorting, and responsive grids.
-14. **Shopping cart and checkout** — cart state, quantity controls, totals, and checkout form structure.
-15. **Complete ecommerce storefront** — combine product browsing, details, cart, and reusable page sections.
-16. **Event registration and ticket form** — multi-section forms, selection controls, and confirmation states.
-17. **Travel booking interface** — search panels, result cards, filters, and booking summaries.
-18. **Recipe search API app** — loading, success, empty, and error states while displaying remote data.
+9. **Login and registration screens** - form layout, password visibility, and client-side validation states.
+10. **Responsive dashboard cards** - dashboard grids, summaries, icons, and responsive card layouts.
+11. **Admin dashboard with sidebar** - navigation shell, sidebar behavior, tables, and mobile navigation.
+12. **Searchable and sortable data table** - filtering, sorting, pagination, and empty states.
+13. **Product catalog with filters** - product cards, category filters, sorting, and responsive grids.
+14. **Shopping cart and checkout** - cart state, quantity controls, totals, and checkout form structure.
+15. **Complete ecommerce storefront** - combine product browsing, details, cart, and reusable page sections.
+16. **Event registration and ticket form** - multi-section forms, selection controls, and confirmation states.
+17. **Travel booking interface** - search panels, result cards, filters, and booking summaries.
+18. **Recipe search API app** - loading, success, empty, and error states while displaying remote data.
 
 ### Advanced: reusable systems and larger interfaces
 
-19. **Weather dashboard API app** — API data, loading states, responsive summaries, and forecast cards.
-20. **Task manager with local storage** — create, update, complete, filter, and persist tasks in the browser.
-21. **Kanban project board** — columns, task cards, status changes, and board-level state.
-22. **Responsive chat interface** — conversation lists, message history, composer layout, and small-screen behavior.
-23. **Invoice and expense tracker** — structured forms, totals, status labels, and summary tables.
-24. **Analytics dashboard with charts** — data summaries, chart layouts, filters, and readable visual hierarchy.
-25. **Light and dark theme switcher** — theme tokens, CSS variables, persistence, and contrast checks.
-26. **Reusable Bootstrap React components** — shared buttons, cards, fields, alerts, and component variants.
-27. **Accessible component patterns** — keyboard interaction, focus visibility, semantic markup, and accessible form feedback.
-28. **Custom Bootstrap theme and design system** — customize theme colors, spacing, typography, and reusable design rules.
-29. **Responsive performance and image gallery** — image sizing, responsive layouts, lazy loading, and performance-minded UI.
-30. **SaaS dashboard UI with simulated account states** — demonstrate signed-in and signed-out screens with a clearly labeled client-side demo flow.
-31. **Project management dashboard UI** — combine dashboard, boards, tasks, filters, and API-ready frontend screens.
-32. **Advanced product-platform capstone** — combine reusable components, navigation, forms, data views, theming, and accessibility.
+19. **Weather dashboard API app** - API data, loading states, responsive summaries, and forecast cards.
+20. **Task manager with local storage** - create, update, complete, filter, and persist tasks in the browser.
+21. **Kanban project board** - columns, task cards, status changes, and board-level state.
+22. **Responsive chat interface** - conversation lists, message history, composer layout, and small-screen behavior.
+23. **Invoice and expense tracker** - structured forms, totals, status labels, and summary tables.
+24. **Analytics dashboard with charts** - data summaries, chart layouts, filters, and readable visual hierarchy.
+25. **Light and dark theme switcher** - theme tokens, CSS variables, persistence, and contrast checks.
+26. **Reusable Bootstrap React components** - shared buttons, cards, fields, alerts, and component variants.
+27. **Accessible component patterns** - keyboard interaction, focus visibility, semantic markup, and accessible form feedback.
+28. **Custom Bootstrap theme and design system** - customize theme colors, spacing, typography, and reusable design rules.
+29. **Responsive performance and image gallery** - image sizing, responsive layouts, lazy loading, and performance-minded UI.
+30. **SaaS dashboard UI with simulated account states** - demonstrate signed-in and signed-out screens with a clearly labeled client-side demo flow.
+31. **Project management dashboard UI** - combine dashboard, boards, tasks, filters, and API-ready frontend screens.
+32. **Advanced product-platform capstone** - combine reusable components, navigation, forms, data views, theming, and accessibility.
 
 API and account examples are for learning. Any project that uses a mock flow or browser storage will say so clearly; it should not be treated as production authentication or secure data storage.
 
