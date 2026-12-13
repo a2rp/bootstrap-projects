@@ -1,0 +1,116 @@
+.header {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    min-height: 5rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 0.75rem clamp(1.1rem, 6vw, 6rem);
+    border-bottom: 1px solid var(--color-border);
+    background: rgb(17 17 17 / 92%);
+    backdrop-filter: blur(14px);
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    color: var(--color-heading);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+
+    img {
+        width: 2.25rem;
+        height: 2.25rem;
+        border: 1px solid var(--color-border);
+        border-radius: 50%;
+        background: #050505;
+        object-fit: contain;
+    }
+
+    &:focus-visible {
+        border-radius: 0.2rem;
+        outline: 3px solid var(--color-focus);
+        outline-offset: 4px;
+    }
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 3vw, 2.5rem);
+
+    a {
+        position: relative;
+        padding-block: 0.6rem;
+        color: var(--color-muted);
+        font-size: 0.84rem;
+        font-weight: 650;
+        text-decoration: none;
+        transition: color 160ms ease;
+
+        &::after {
+            position: absolute;
+            right: 0;
+            bottom: 0.2rem;
+            left: 0;
+            height: 2px;
+            background: var(--color-primary);
+            content: "";
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 160ms ease;
+        }
+
+        &:hover,
+        &:focus-visible {
+            color: var(--color-heading);
+        }
+
+        &:hover::after,
+        &:focus-visible::after {
+            transform: scaleX(1);
+        }
+
+        &:focus-visible {
+            border-radius: 0.2rem;
+            outline: 3px solid var(--color-focus);
+            outline-offset: 4px;
+        }
+    }
+}
+
+@media (max-width: 520px) {
+    .header {
+        min-height: 4.5rem;
+        gap: 0.75rem;
+    }
+
+    .brand {
+        gap: 0.45rem;
+        font-size: 0.84rem;
+
+        img {
+            width: 1.9rem;
+            height: 1.9rem;
+        }
+    }
+
+    .navigation {
+        gap: 0.75rem;
+
+        a {
+            font-size: 0.78rem;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .navigation a,
+    .navigation a::after {
+        transition: none;
+    }
+}
