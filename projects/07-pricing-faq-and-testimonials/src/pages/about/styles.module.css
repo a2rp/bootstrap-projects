@@ -1,34 +1,134 @@
 .about {
   display: flex;
   min-height: 100vh;
-  align-items: center;
   justify-content: center;
   flex-direction: column;
-  gap: 1.25rem;
-  padding: 6rem 1.5rem;
-  text-align: center;
+  gap: 3rem;
+  padding: 6rem clamp(1.25rem, 8vw, 9rem);
+  background: #edf1e8;
 }
 
-.about h2 {
-  max-width: 850px;
+.aboutTop {
+  display: flex;
+  max-width: 1250px;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 3rem;
+  margin-inline: auto;
 }
 
-.about > p:last-child {
-  max-width: 760px;
-  font-size: 1.1rem;
+.aboutTop h2 {
+  max-width: 680px;
 }
 
 .eyebrow {
+  margin-bottom: 1rem;
   color: var(--color-forest);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 800;
   letter-spacing: 0.13em;
   text-transform: uppercase;
 }
 
-@media (max-width: 600px) {
+.aboutIntro {
+  max-width: 410px;
+  padding-bottom: 0.35rem;
+  font-size: 1.02rem;
+}
+
+.principles {
+  display: grid;
+  width: min(100%, 1250px);
+  gap: 1rem;
+  margin-inline: auto;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.principle {
+  position: relative;
+  min-height: 230px;
+  padding: 1.5rem;
+  border: 1px solid rgb(24 54 46 / 12%);
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 68%);
+}
+
+.principleIndex {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  color: #8a9b8d;
+  font-size: 0.75rem;
+  font-weight: 750;
+}
+
+.principleIcon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 1.5rem;
+  place-items: center;
+  border-radius: 13px;
+  background: var(--color-citron);
+  color: var(--color-forest);
+  font-size: 1.25rem;
+}
+
+.principle h3 {
+  margin-bottom: 0.55rem;
+  font-size: 1.2rem;
+  letter-spacing: -0.025em;
+}
+
+.principle p {
+  max-width: 330px;
+  font-size: 0.9rem;
+}
+
+.compareLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  align-self: center;
+  padding: 0.75rem 1rem;
+  border-radius: 999px;
+  background: var(--color-forest);
+  color: white;
+  font-size: 0.86rem;
+  font-weight: 750;
+}
+
+.compareLink:hover,
+.compareLink:focus-visible {
+  background: var(--color-blue);
+  color: white;
+}
+
+@media (max-width: 850px) {
+  .about {
+    min-height: 100vh;
+  }
+
+  .aboutTop {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 700px) {
   .about {
     min-height: 100svh;
-    padding-inline: 1.2rem;
+    height: auto;
+    gap: 2rem;
+    padding: 4.5rem 1.15rem;
+  }
+
+  .principles {
+    grid-template-columns: 1fr;
+  }
+
+  .principle {
+    min-height: 0;
   }
 }
