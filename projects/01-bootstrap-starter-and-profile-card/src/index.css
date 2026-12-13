@@ -47,7 +47,9 @@ html {
 body {
     min-width: 320px;
     min-height: 100vh;
-    margin: 0;
+    color: var(--color-text);
+    font-size: 1rem;
+    line-height: 1.6;
     background:
         radial-gradient(
             ellipse at 78% 12%,
@@ -57,6 +59,51 @@ body {
         var(--color-background);
 }
 
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: var(--color-heading);
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+h1 {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+}
+
+h3 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+h4 {
+    font-size: 1.25rem;
+}
+
+h5 {
+    font-size: 1.125rem;
+}
+
+h6 {
+    font-size: 1rem;
+}
+
+p {
+    color: var(--color-text);
+    line-height: 1.7;
+}
+
+ul,
+ol {
+    padding-left: 1.25rem;
+}
+
 ::selection {
     background: rgb(255 91 46 / 35%);
     color: var(--color-heading);
@@ -64,20 +111,37 @@ body {
 
 a {
     color: inherit;
+    text-underline-offset: 0.2em;
 }
 
 button {
     font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
+input,
+textarea,
+select {
+    font: inherit;
 }
 
 img,
+picture,
+video,
+canvas,
 svg {
     display: block;
     max-width: 100%;
 }
 
-img {
+img,
+video {
     height: auto;
+}
+
+table {
+    border-collapse: collapse;
 }
 
 :focus-visible {
