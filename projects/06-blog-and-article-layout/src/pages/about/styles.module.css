@@ -1,4 +1,31 @@
 .about { width: 100%; background: var(--color-paper-light); }
-.content { display: grid; justify-items: start; gap: 1rem; }
-.eyebrow { color: var(--color-olive); font-size: 0.75rem; font-weight: 800; letter-spacing: 0.15em; text-transform: uppercase; }
-.content h2 { max-width: 14ch; }
+.content { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(250px, 0.55fr); align-items: center; gap: clamp(2rem, 8vw, 7rem); }
+.copy { max-width: 760px; }
+.eyebrow { margin-bottom: 1.2rem; color: var(--color-olive); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; }
+.copy h2 { max-width: 14ch; margin-bottom: 1.2rem; }
+.copy > p:not(.eyebrow) { max-width: 68ch; margin-top: 0.9rem; }
+.intro { color: var(--color-ink); font-family: var(--font-editorial); font-size: 1.25rem; line-height: 1.5; }
+.principles { display: grid; gap: 0.75rem; margin-top: 1.7rem; padding: 0; list-style: none; }
+.principles li { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--color-line); }
+.principles strong { color: var(--color-oxblood); font-family: var(--font-editorial); font-size: 1.05rem; font-weight: 600; }
+.principles span { color: var(--color-muted); font-size: 0.88rem; }
+.author { display: grid; justify-items: start; padding: 1.5rem; border: 1px solid var(--color-line); background: var(--color-paper); }
+.author img { width: 92px; height: 92px; margin-bottom: 1.1rem; border: 1px solid var(--color-line); border-radius: 50%; object-fit: cover; }
+.authorLabel { color: var(--color-oxblood); font-size: 0.65rem; font-weight: 800; letter-spacing: 0.13em; text-transform: uppercase; }
+.author h3 { margin-top: 0.35rem; font-size: 1.55rem; }
+.author > p:last-of-type { margin-top: 0.45rem; font-size: 0.85rem; }
+.author a { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 1rem; color: var(--color-oxblood); font-size: 0.82rem; font-weight: 750; }
+.author a:hover { color: var(--color-olive); }
+.author a svg { width: 0.9rem; height: 0.9rem; }
+
+.content {
+    @media (max-width: 767.98px) { grid-template-columns: 1fr; gap: 2rem; }
+}
+
+.principles li {
+    @media (max-width: 575.98px) { grid-template-columns: 90px minmax(0, 1fr); }
+}
+
+.author {
+    @media (max-width: 767.98px) { max-width: 420px; }
+}
