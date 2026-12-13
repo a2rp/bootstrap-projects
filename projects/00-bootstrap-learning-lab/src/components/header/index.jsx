@@ -85,7 +85,10 @@ const Header = () => {
                     tabIndex={isMenuOpen ? 0 : -1}
                 >
                     <FiHome aria-hidden="true" />
-                    Home
+                    <span className={styles.linkText}>
+                        <strong>Home</strong>
+                        <small>/</small>
+                    </span>
                 </NavLink>
                 <a
                     className={styles.link}
@@ -96,7 +99,10 @@ const Header = () => {
                     tabIndex={isMenuOpen ? 0 : -1}
                 >
                     <FiGithub aria-hidden="true" />
-                    Repository
+                    <span className={styles.linkText}>
+                        <strong>Repository</strong>
+                        <small>github.com/a2rp/bootstrap-projects</small>
+                    </span>
                     <FiArrowUpRight aria-hidden="true" />
                 </a>
             </nav>
