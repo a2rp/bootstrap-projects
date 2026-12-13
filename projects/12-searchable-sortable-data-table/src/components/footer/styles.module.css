@@ -1,0 +1,16 @@
+.footer {
+  display: flex;
+  min-height: 58px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 clamp(20px, 5vw, 72px);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+}
+.footer a { color: var(--ink); font-weight: 700; }
+.footer a:hover { color: var(--accent); }
+
+@media (max-width: 520px) {
+  .footer { align-items: flex-start; flex-direction: column; justify-content: center; gap: 5px; padding: 12px 18px; }
+}
