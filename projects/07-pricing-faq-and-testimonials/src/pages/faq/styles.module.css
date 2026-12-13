@@ -1,6 +1,7 @@
 .faq {
   display: grid;
   min-height: 100vh;
+  height: 100vh;
   align-items: center;
   gap: clamp(3rem, 8vw, 8rem);
   grid-template-columns: minmax(250px, 0.8fr) minmax(0, 1.2fr);
@@ -9,6 +10,7 @@
 
   @media (max-width: 800px) {
     min-height: 100vh;
+    height: auto;
     gap: 2.5rem;
     grid-template-columns: 1fr;
   }
