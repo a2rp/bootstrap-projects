@@ -10,6 +10,15 @@
   font-size: 0.8rem;
 }
 
+.footer a {
+  color: var(--color-ink);
+  font-weight: 700;
+}
+
+.footer a:hover {
+  color: var(--color-coral);
+}
+
 @media (max-width: 600px) {
   .footer {
     width: min(100% - 2rem, 1280px);

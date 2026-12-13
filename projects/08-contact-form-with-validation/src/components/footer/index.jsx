@@ -4,7 +4,9 @@ import styles from "./styles.module.css";
 const Footer = () => (
   <footer className={styles.footer}>
     <span>© {new Date().getFullYear()} All rights reserved.</span>
-    <span>Contact form demonstration</span>
+    <span>
+      Developed by <a href="https://www.ashishranjan.net/" target="_blank" rel="noreferrer">Ashish Ranjan</a>
+    </span>
   </footer>
 );
 
