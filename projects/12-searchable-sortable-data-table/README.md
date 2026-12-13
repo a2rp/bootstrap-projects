@@ -112,4 +112,4 @@ These images are captures of the deployed demo. On mobile, the table keeps its o
 ![About section and learning cards on a mobile viewport](screenshots/about-mobile.jpg)
 ## License
 
-This project is part of the [Bootstrap Projects collection](../../README.md) and is covered by the repository [MIT License](../../LICENSE).
+This example is part of the [Bootstrap Learning Lab](../../README.md) and is covered by the repository [MIT License](../../LICENSE).
