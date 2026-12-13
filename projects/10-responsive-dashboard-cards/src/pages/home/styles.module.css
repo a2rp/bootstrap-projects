@@ -1,4 +1,4 @@
-.home { height: max(100vh, 1440px); display: grid; place-items: center; padding: 3rem clamp(1rem, 5vw, 5rem); @media (max-width: 700px) { height: max(100vh, 1660px); padding: 2.5rem 1rem; } }
+.home { height: max(100vh, 1720px); display: grid; place-items: center; padding: 3rem clamp(1rem, 5vw, 5rem); @media (max-width: 700px) { height: max(100vh, 2200px); padding: 2.5rem 1rem; } }
 .content { width: min(100%, 1360px); }
 .headingRow, .sectionHeading { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; }
 .headingRow { @media (max-width: 700px) { align-items: flex-start; flex-direction: column; gap: 1rem; } }
