@@ -1,6 +1,6 @@
 {
-  "name": "00-bootstrap-projects-lab",
-  "description": "A React and Vite workspace for building focused Bootstrap learning demos.",
+  "name": "bootstrap-learning-lab",
+  "description": "A React and Vite learning site for Bootstrap lessons and responsive interface examples.",
   "author": "Ashish Ranjan",
   "license": "MIT",
   "keywords": [
