@@ -98,4 +98,4 @@ These images were captured from the public production site with a headless CLI b
 
 ## License
 
-This project is part of the Bootstrap Projects collection and is released under the repository's MIT License. See the [LICENSE](../../LICENSE).
+This example is part of the Bootstrap Learning Lab repository and is released under its MIT License. See the [LICENSE](../../LICENSE).
