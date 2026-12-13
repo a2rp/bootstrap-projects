@@ -16,6 +16,10 @@ Studio Workbench is a responsive, single-page studio dashboard built to demonstr
 
 The project and schedule information is illustrative sample content. It is not connected to a live project-management service, and the summary values are not calculated from a database.
 
+## Who this project is for
+
+This project is for learners who know basic HTML and CSS and want to practice arranging a polished React interface with Bootstrap. It is useful if you want to see how one navigation shell can move between several content areas without adding separate routes. By exploring it, you can practice responsive grids, component boundaries, active navigation, a mobile menu, semantic sections, and project-specific styling.
+
 ## Technology and what it demonstrates
 
 - **React** composes the interface from reusable header, footer, navigation, and page-section components. The mobile menu and active-section state use React hooks.
