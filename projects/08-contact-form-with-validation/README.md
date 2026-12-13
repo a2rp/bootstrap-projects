@@ -70,4 +70,20 @@ This is a single-page project. The header links scroll to sections on the same p
 
 ## Screenshots
 
-Production screenshots will be added here after the public deployment is verified.
+These screenshots were captured from the public production site with headless Chromium.
+
+### Contact form
+
+![Common Ground Studio contact form on desktop](screenshots/home-desktop.png)
+
+![Common Ground Studio contact form on a mobile screen](screenshots/home-mobile.png)
+
+![Validation errors shown beside the fields that need attention](screenshots/validation-errors.png)
+
+![Successful local-only form confirmation](screenshots/success-confirmation.png)
+
+### About and page controls
+
+![About section with the scroll-to-top button visible](screenshots/about-desktop.png)
+
+![Floating scroll-to-top button after moving down the page](screenshots/scroll-to-top-visible.png)
