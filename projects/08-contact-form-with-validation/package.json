@@ -1,5 +1,7 @@
 {
   "name": "contact-form-with-validation",
+  "description": "A responsive contact form demonstrating accessible client-side validation with React and Bootstrap.",
+  "author": "Ashish Ranjan",
   "private": true,
   "version": "1.0.0",
   "type": "module",
