@@ -1,0 +1,27 @@
+.appShell {
+    position: relative;
+    min-height: 100vh;
+    overflow-x: clip;
+    background: var(--color-background);
+}
+
+.appMain {
+    width: 100%;
+    min-height: 100vh;
+}
+
+.skipLink {
+    position: fixed;
+    z-index: 50;
+    top: 0.75rem;
+    left: 0.75rem;
+    padding: 0.65rem 0.9rem;
+    border-radius: 0.35rem;
+    color: var(--color-background);
+    background: var(--color-sage);
+    transform: translateY(-160%);
+}
+
+.skipLink:focus {
+    transform: translateY(0);
+}
