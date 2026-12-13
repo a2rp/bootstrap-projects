@@ -33,6 +33,30 @@
     }
 }
 
+.facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+
+    div {
+        padding-top: 0.75rem;
+        border-top: 1px solid var(--gallery-line);
+    }
+
+    dt {
+        color: var(--gallery-muted);
+        font-size: 0.72rem;
+    }
+
+    dd {
+        margin-top: 0.2rem;
+        color: var(--gallery-ink);
+        font-size: 1.4rem;
+        font-weight: 750;
+    }
+}
+
 .galleryLink {
     display: inline-flex;
     min-height: 2.75rem;
@@ -66,6 +90,9 @@
 
 .section {
     @media (max-width: 760px) {
+        height: auto;
+        min-height: 100vh;
+
         .layout {
             grid-template-columns: 1fr;
             gap: 1.75rem;
@@ -74,5 +101,9 @@
         .layout h2 {
             max-width: 15ch;
         }
+    }
+
+    @media (max-width: 480px) {
+        padding: 2.5rem 0;
     }
 }
