@@ -8,6 +8,11 @@
     color: var(--color-subtle);
     font-size: 0.9rem;
 
+    @media (max-width: 600px) {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
     p {
         margin: 0;
     }
@@ -21,12 +26,5 @@
         &:focus-visible {
             text-decoration: underline;
         }
-    }
-}
-
-@media (max-width: 600px) {
-    .footer {
-        align-items: flex-start;
-        flex-direction: column;
     }
 }
