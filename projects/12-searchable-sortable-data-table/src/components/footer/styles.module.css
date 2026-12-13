@@ -7,10 +7,7 @@
   border-top: 1px solid var(--line);
   color: var(--muted);
   font-size: 12px;
-}
-.footer a { color: var(--ink); font-weight: 700; }
-.footer a:hover { color: var(--accent); }
-
-@media (max-width: 520px) {
-  .footer { align-items: flex-start; flex-direction: column; justify-content: center; gap: 5px; padding: 12px 18px; }
+  background: var(--paper);
+  a { color: var(--ink); font-weight: 700; &:hover { color: var(--accent); } }
+  @media (max-width: 520px) { align-items: flex-start; flex-direction: column; justify-content: center; gap: 5px; padding: 12px 18px; }
 }

@@ -1,5 +1,5 @@
 .header {
-  position: sticky;
+  position: fixed;
   z-index: 20;
   top: 0;
   display: flex;
@@ -11,55 +11,19 @@
   border-bottom: 1px solid var(--line);
   background: rgb(244 246 241 / 94%);
   backdrop-filter: blur(16px);
+  @media (max-width: 640px) {
+    min-height: 64px;
+    padding: 0 16px;
+    .workspace { display: none; }
+    .nav { gap: 15px; a { font-size: 12px; } }
+  }
 }
-
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--ink);
-  font-family: "Manrope", sans-serif;
-  font-size: 19px;
-  font-weight: 800;
-  letter-spacing: -0.07em;
-}
-
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-family: "Manrope", sans-serif; font-size: 19px; font-weight: 800; letter-spacing: -0.07em; }
 .brand:hover { color: var(--ink); }
-.brand img {
-  display: block;
-  width: 34px;
-  height: 34px;
-  object-fit: contain;
-}
+.brand img { display: block; width: 34px; height: 34px; object-fit: contain; }
 .brandDot { color: var(--coral); }
-.workspace {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-left: 12px;
-  padding-left: 16px;
-  border-left: 1px solid var(--line-strong);
-  color: var(--muted);
-  font-family: "DM Sans", sans-serif;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0;
-}
+.workspace { display: inline-flex; align-items: center; gap: 6px; margin-left: 12px; padding-left: 16px; border-left: 1px solid var(--line-strong); color: var(--muted); font-family: "DM Sans", sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0; }
 .workspace svg { color: var(--accent); }
 .nav { display: flex; align-items: center; gap: 26px; }
-.nav a {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  color: var(--muted-dark);
-  font-size: 13px;
-  font-weight: 600;
-}
+.nav a { display: inline-flex; align-items: center; gap: 5px; color: var(--muted-dark); font-size: 13px; font-weight: 600; }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--accent); }
-
-@media (max-width: 640px) {
-  .header { min-height: 64px; padding: 0 16px; }
-  .workspace { display: none; }
-  .nav { gap: 15px; }
-  .nav a { font-size: 12px; }
-}

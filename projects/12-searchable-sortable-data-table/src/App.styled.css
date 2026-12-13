@@ -1,14 +1,2 @@
-﻿.appShell {
-  min-height: 100vh;
-  overflow: clip;
-  background: var(--paper);
-}
-
-.pageSections {
-  display: block;
-  width: 100%;`r`n  min-height: 100vh;
-}
-
-@media (max-width: 640px) {
-  .appShell { overflow: clip; }
-}
+.appShell { min-height: 100vh; overflow: clip; background: var(--paper); }
+.pageSections { display: block; width: 100%; min-height: 100vh; }
