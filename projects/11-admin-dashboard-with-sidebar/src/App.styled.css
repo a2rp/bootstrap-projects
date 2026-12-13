@@ -2,5 +2,7 @@
   min-height: 100vh;
   background: var(--page);
   color: var(--text);
-  .appMain { min-height: 100vh; }
+  .appLayout { min-height: 100vh; display: flex; }
+  .appMain { min-width: 0; min-height: 100vh; flex: 1; }
+  @media (max-width: 760px) { .appLayout { display: block; } }
 }

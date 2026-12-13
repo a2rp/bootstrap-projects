@@ -1,18 +1,25 @@
-import React from "react";
+import React, { useState } from "react";
 import Header from "./components/header/index.jsx";
 import Footer from "./components/footer/index.jsx";
 import GoToTop from "./components/go-to-top/index.jsx";
 import Home from "./pages/home/index.jsx";
 import About from "./pages/about/index.jsx";
+import Sidebar from "./components/sidebar/index.jsx";
 import "./App.styled.css";
 
-const App = () => (
-  <div className="appShell">
-    <Header />
-    <main className="appMain"><Home /><About /></main>
-    <Footer />
-    <GoToTop />
-  </div>
-);
+const App = () => {
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  return (
+    <div className="appShell">
+      <Header onMenuClick={() => setSidebarOpen(true)} />
+      <div className="appLayout">
+        <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
+        <main className="appMain"><Home /><About /></main>
+      </div>
+      <Footer />
+      <GoToTop />
+    </div>
+  );
+};
 
 export default App;
