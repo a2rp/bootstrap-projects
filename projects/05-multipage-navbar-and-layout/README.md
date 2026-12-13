@@ -2,6 +2,8 @@
 
 Studio Workbench is a responsive, single-page studio dashboard built to demonstrate a multi-section layout with page-like navigation. The interface brings project status, current priorities, a daily agenda, a four-stage workflow, and contact links into one place. Although the project name describes the layout pattern, this implementation has no separate routes: each navigation item scrolls to a section on the same page.
 
+**Live demo:** [05-multipage-navbar-and-layout.vercel.app](https://05-multipage-navbar-and-layout.vercel.app)
+
 ## What you can explore
 
 - A workspace overview with summary metrics, project priorities, progress indicators, and a sample daily agenda.

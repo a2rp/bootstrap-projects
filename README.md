@@ -70,6 +70,12 @@ bootstrap-projects/
 
 [Open the project README](projects/04-responsive-portfolio-landing-page/README.md) | [Browse the project directory](projects/04-responsive-portfolio-landing-page/) | [Live demo](https://04-responsive-portfolio-landing-pag.vercel.app)
 
+### 05 - Multipage navbar and layout
+
+![Studio Workbench project home page showing the overview dashboard](projects/05-multipage-navbar-and-layout/screenshots/home-desktop.png)
+
+[Open the project README](projects/05-multipage-navbar-and-layout/README.md) | [Browse the project directory](projects/05-multipage-navbar-and-layout/) | [Live demo](https://05-multipage-navbar-and-layout.vercel.app)
+
 ## Learning roadmap
 
 ### Beginner: layout and core components
@@ -78,7 +84,7 @@ bootstrap-projects/
 2. **[Responsive grid photo gallery](projects/02-responsive-grid-photo-gallery/README.md)** - rows, columns, breakpoints, gutters, responsive images, category filters, and an accessible photo viewer. [Open the live demo](https://responsive-grid-photo-gallery.vercel.app). **Complete and live.**
 3. **[Buttons, badges, alerts, and component gallery](projects/03-buttons-badges-alerts-component-gallery/README.md)** - Bootstrap button variants, badge patterns, dismissible alerts, React state, and accessibility. [Live demo](https://03-buttons-badges-alerts-component.vercel.app). **Complete.**
 4. **[Responsive portfolio landing page](projects/04-responsive-portfolio-landing-page/README.md)** - React components, Bootstrap responsive columns and utilities, mobile navigation, accessible same-page links, and scoped CSS Modules. [Browse project files](projects/04-responsive-portfolio-landing-page/). [Live demo](https://04-responsive-portfolio-landing-pag.vercel.app). **Complete and live.**
-5. **Multipage navbar and layout** - reusable React layout components and active navigation states.
+5. **[Multipage navbar and layout](projects/05-multipage-navbar-and-layout/README.md)** - responsive React and Bootstrap dashboard with same-page section navigation, mobile menu, active section states, and accessible layout. [Browse project files](projects/05-multipage-navbar-and-layout/). [Live demo](https://05-multipage-navbar-and-layout.vercel.app). **Complete and live.**
 6. **Blog and article layout** - readable content width, cards, article structure, and responsive sidebars.
 7. **Pricing, FAQ, and testimonials** - comparison cards, accordions, badges, and responsive content sections.
 8. **Contact form with validation** - labels, input groups, validation feedback, and controlled React inputs.
