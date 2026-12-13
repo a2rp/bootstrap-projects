@@ -83,6 +83,33 @@ The Records and About areas are sections on one page. The header links scroll to
 4. Add a record to the sample array and confirm that search, filters, and sorting include it.
 5. Try the controls at a narrow viewport and check that keyboard focus remains visible.
 
+## Screenshots
+
+These images are captures of the deployed demo. On mobile, the table keeps its own horizontal scroll area so all columns remain available without widening the page.
+
+### Records table - desktop
+
+![Searchable data table on desktop](screenshots/home-desktop.jpg)
+
+### Status filter - desktop
+
+![Data table filtered to in-progress records](screenshots/filtered-table-desktop.jpg)
+
+### Empty search results - desktop
+
+![Empty state after a search with no matching records](screenshots/empty-state-desktop.jpg)
+
+### About section - desktop
+
+![About section describing the data table demo](screenshots/about-desktop.jpg)
+
+### Records table - mobile
+
+![Responsive data table on a narrow mobile viewport](screenshots/table-mobile.jpg)
+
+### About section - mobile
+
+![About section and learning cards on a mobile viewport](screenshots/about-mobile.jpg)
 ## License
 
 This project is part of the [Bootstrap Projects collection](../../README.md) and is covered by the repository [MIT License](../../LICENSE).
