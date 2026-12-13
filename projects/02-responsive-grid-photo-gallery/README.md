@@ -4,6 +4,18 @@ A responsive, single-page photo gallery built with React, Bootstrap's grid syste
 
 **Live demo:** [responsive-grid-photo-gallery.vercel.app](https://responsive-grid-photo-gallery.vercel.app)
 
+## What this project is
+
+This is a single-page frontend photo gallery. Visitors can browse a sample collection, filter it by subject, and open each image in a larger viewer. The project is designed to demonstrate how Bootstrap's responsive layout tools and React components work together to build an interactive interface. It has no backend and no route-based navigation.
+
+## What it demonstrates
+
+- How to arrange photo cards with Bootstrap rows, columns, gutters, and responsive breakpoints.
+- How React state updates the visible photos when a category filter is selected.
+- How to compose a page from reusable Header, Footer, About, Gallery, and photo-viewer components.
+- How CSS Modules keep component styles scoped while nested CSS organizes related rules and media queries.
+- How to build accessible interactions with a native dialog, keyboard controls, focus indicators, and reduced-motion preferences.
+
 ## Features
 
 - Responsive Bootstrap columns for the photo collection, with custom image-card styling.
@@ -65,7 +77,9 @@ Photo cards are keyboard-focusable buttons with descriptive accessible names. Th
 
 ## Technology
 
-- React
-- Bootstrap 5
-- CSS Modules and modern nested CSS
-- Vite
+- **React** - builds the page from reusable components and manages the selected category and open photo.
+- **Bootstrap 5** - supplies the responsive row and column layout, gutters, and breakpoint behavior for the gallery cards.
+- **CSS Modules** - style each page section and component without leaking class names into other parts of the app.
+- **Modern nested CSS** - groups responsive and interactive rules inside the component selectors they affect.
+- **React Icons** - provides consistent icons for navigation, viewer controls, and actions.
+- **Vite** - runs the local development server and creates the optimized production build.
