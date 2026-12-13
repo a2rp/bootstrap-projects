@@ -1,5 +1,7 @@
 {
     "name": "responsive-grid-photo-gallery",
+    "description": "Responsive photo gallery built with React, Bootstrap, and Vite.",
+    "author": "Ashish Ranjan",
     "version": "0.0.0",
     "private": true,
     "type": "module",
