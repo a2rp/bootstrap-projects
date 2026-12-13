@@ -8,6 +8,8 @@ This project has **one page and no routes**. Home and About are sections on that
 
 [Open the production deployment](https://01-bootstrap-starter-and-profile-ca.vercel.app/)
 
+Next step: review the Vercel Deployment Protection setting and enable public visitor access. The production URL currently requires Vercel sign-in.
+
 ## Features
 
 - Responsive hero and profile card
