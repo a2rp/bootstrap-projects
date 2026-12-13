@@ -40,6 +40,24 @@
   transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
 }
 
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+}
+
+.nav > a:not(.contactLink) {
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.nav > a:not(.contactLink):hover {
+  color: var(--color-forest);
+}
+
 .contactLink:hover {
   border-color: var(--color-forest);
   color: var(--color-white);
@@ -73,6 +91,14 @@
 
   .contactLink {
     padding: 0.6rem 0.75rem;
+    font-size: 0.74rem;
+  }
+
+  .nav {
+    gap: 0.65rem;
+  }
+
+  .nav > a:not(.contactLink) {
     font-size: 0.74rem;
   }
 }
