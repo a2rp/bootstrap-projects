@@ -1,7 +1,16 @@
 {
   "name": "00-bootstrap-projects-lab",
+  "description": "A React and Vite workspace for building focused Bootstrap learning demos.",
+  "author": "Ashish Ranjan",
+  "license": "MIT",
+  "keywords": [
+    "bootstrap",
+    "react",
+    "vite",
+    "ui-examples"
+  ],
   "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -11,7 +20,8 @@
   },
   "dependencies": {
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
