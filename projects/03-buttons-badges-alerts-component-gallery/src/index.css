@@ -127,6 +127,46 @@ button {
     color: inherit;
 }
 
+.btn-primary {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: var(--color-accent);
+    --bs-btn-border-color: var(--color-accent);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--color-accent-strong);
+    --bs-btn-hover-border-color: var(--color-accent-strong);
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: var(--color-accent-strong);
+    --bs-btn-active-border-color: var(--color-accent-strong);
+    --bs-btn-disabled-color: #fff;
+    --bs-btn-disabled-bg: var(--color-accent);
+    --bs-btn-disabled-border-color: var(--color-accent);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--color-accent-strong);
+    --bs-btn-border-color: var(--color-accent);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--color-accent);
+    --bs-btn-hover-border-color: var(--color-accent);
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: var(--color-accent-strong);
+    --bs-btn-active-border-color: var(--color-accent-strong);
+}
+
+.btn-info {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: #2871a8;
+    --bs-btn-border-color: #2871a8;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #1e5b8b;
+    --bs-btn-hover-border-color: #1e5b8b;
+}
+
+.btn-warning {
+    --bs-btn-color: #172a2a;
+    --bs-btn-hover-color: #172a2a;
+}
+
 button:focus-visible,
 input:focus-visible,
 select:focus-visible,
