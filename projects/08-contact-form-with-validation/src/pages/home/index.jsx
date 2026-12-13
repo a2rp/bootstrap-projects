@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { FiArrowUpRight, FiClock, FiMail, FiMapPin } from "react-icons/fi";
+import { FiArrowUpRight, FiCheckCircle, FiClock, FiMail, FiMapPin, FiRotateCcw } from "react-icons/fi";
 import styles from "./styles.module.css";
 
 const initialValues = { name: "", email: "", topic: "", message: "" };
@@ -45,6 +45,12 @@ const Home = () => {
     const nextErrors = validate(values);
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length === 0) setSubmitted(true);
+  };
+
+  const handleReset = () => {
+    setValues(initialValues);
+    setErrors({});
+    setSubmitted(false);
   };
 
   const fieldState = (name) => ({
@@ -94,6 +100,19 @@ const Home = () => {
               <div><p className={styles.formEyebrow}>PROJECT ENQUIRY</p><h2>Let’s talk details.</h2></div>
               <span className={styles.stepMark}>01 <i /> 04</span>
             </div>
+            {submitted ? (
+              <div className={styles.successPanel} role="status" aria-live="polite">
+                <span className={styles.successIcon}><FiCheckCircle aria-hidden="true" /></span>
+                <p className={styles.formEyebrow}>CHECK COMPLETE</p>
+                <h3>Thanks, {values.name.trim()}.</h3>
+                <p>Your enquiry about <strong>{values.topic}</strong> is ready in this demo.</p>
+                <p className={styles.successNote}>Nothing was sent to a server or saved. Your entries only stayed in this browser session.</p>
+                <button className={styles.resetButton} type="button" onClick={handleReset}>
+                  <FiRotateCcw aria-hidden="true" /> Edit or start again
+                </button>
+              </div>
+            ) : (
+            <>
             <p className={styles.formIntro}>A few quick details help us give you a useful reply.</p>
             <form className={styles.form} onSubmit={handleSubmit} noValidate>
               {Object.values(errors).some(Boolean) && (
@@ -137,6 +156,8 @@ const Home = () => {
                 </div>
               </div>
             </form>
+            </>
+            )}
           </div>
         </div>
       </div>

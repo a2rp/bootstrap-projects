@@ -279,6 +279,70 @@
   font-size: 0.72rem;
 }
 
+.successPanel {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+  padding: 2rem 0 0.5rem;
+}
+
+.successIcon {
+  display: grid;
+  width: 3.2rem;
+  height: 3.2rem;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--color-success);
+  background: #e5f1e8;
+  font-size: 1.55rem;
+}
+
+.successPanel h3 {
+  margin: 0;
+  font-size: 1.7rem;
+}
+
+.successPanel > p:not(.formEyebrow) {
+  margin: 0;
+  font-size: 0.93rem;
+}
+
+.successPanel strong {
+  color: var(--color-ink);
+}
+
+.successNote {
+  max-width: 34rem;
+  padding: 0.8rem 1rem;
+  border-left: 3px solid var(--color-forest);
+  background: #edf2eb;
+  font-size: 0.82rem !important;
+}
+
+.resetButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+  padding: 0.7rem 0.95rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.65rem;
+  color: var(--color-ink);
+  background: transparent;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.resetButton:hover {
+  border-color: var(--color-forest);
+  color: var(--color-forest);
+}
+
+.resetButton:focus-visible {
+  outline: 3px solid var(--color-coral);
+  outline-offset: 3px;
+}
+
 @media (max-width: 700px) {
   .section {
     height: auto;
