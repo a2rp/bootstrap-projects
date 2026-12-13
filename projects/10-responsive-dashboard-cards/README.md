@@ -109,4 +109,4 @@ Each page and component has its own `index.jsx` and `styles.module.css`. `App.js
 
 ## License
 
-This project is part of the Bootstrap Projects collection and is released under the repository's MIT License.
+This example is part of the Bootstrap Learning Lab repository and is released under its MIT License.
