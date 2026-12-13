@@ -3,6 +3,7 @@ import Footer from "./components/footer/index.jsx";
 import GoToTop from "./components/go-to-top/index.jsx";
 import About from "./pages/about/index.jsx";
 import Home from "./pages/home/index.jsx";
+import Buttons from "./pages/buttons/index.jsx";
 import "./App.styled.css";
 
 const App = () => {
@@ -11,6 +12,7 @@ const App = () => {
             <Header />
             <main className="app__main">
                 <Home />
+                <Buttons />
                 <About />
             </main>
             <Footer />
