@@ -130,6 +130,10 @@
     }
 }
 
+:global(.btn).secondaryAction:hover {
+    color: var(--color-heading);
+}
+
 .skills {
     display: flex;
     flex-wrap: wrap;
