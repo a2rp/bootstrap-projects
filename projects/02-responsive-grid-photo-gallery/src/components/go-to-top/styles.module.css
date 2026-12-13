@@ -1,0 +1,15 @@
+.button {
+    position: fixed;
+    right: clamp(1rem, 3vw, 2rem);
+    bottom: clamp(1rem, 3vw, 2rem);
+    z-index: 10;
+    display: grid;
+    width: 3rem;
+    height: 3rem;
+    place-items: center;
+    border: 1px solid var(--gallery-line);
+    border-radius: 50%;
+    background: var(--gallery-lime);
+    box-shadow: var(--gallery-shadow);
+    color: var(--gallery-ink);
+}
