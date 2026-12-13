@@ -1,6 +1,6 @@
-.home {
+﻿.home {
   display: grid;
-  min-height: 100vh;
+  height: 100vh;`r`n  min-height: 100vh;
   place-items: center;
   padding: 32px;
   background: var(--paper);
