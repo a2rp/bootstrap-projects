@@ -1,4 +1,4 @@
-import { FiGrid, FiInfo, FiSquare } from "react-icons/fi";
+import { FiCircle, FiGrid, FiInfo, FiSquare } from "react-icons/fi";
 import styles from "./styles.module.css";
 
 const Header = () => (
@@ -10,6 +10,7 @@ const Header = () => (
         <nav className={styles.navigation} aria-label="Main navigation">
             <a href="#home"><FiGrid aria-hidden="true" /> Home</a>
             <a href="#buttons"><FiSquare aria-hidden="true" /> Buttons</a>
+            <a href="#badges"><FiCircle aria-hidden="true" /> Badges</a>
             <a href="#about"><FiInfo aria-hidden="true" /> About</a>
         </nav>
     </header>
