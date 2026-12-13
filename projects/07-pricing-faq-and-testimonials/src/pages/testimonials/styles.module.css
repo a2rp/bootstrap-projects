@@ -7,6 +7,45 @@
   padding: 6rem clamp(1.25rem, 8vw, 9rem);
   background: var(--color-forest);
   color: white;
+
+  @media (max-width: 800px) {
+    min-height: 100vh;
+    padding-block: 5rem;
+
+    .storyLayout {
+      gap: 2rem;
+      grid-template-columns: 1fr;
+    }
+
+    .sectionCopy h2 {
+      max-width: 700px;
+    }
+
+    .storyControls {
+      margin-top: 1.4rem;
+    }
+  }
+
+  @media (max-width: 600px) {
+    min-height: 100svh;
+    height: auto;
+    padding: 4.5rem 1.15rem;
+
+    .quoteCard {
+      min-height: 0;
+      padding: 1.5rem;
+    }
+
+    .quoteCard blockquote {
+      min-height: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .storyControls button {
+      transition: none;
+    }
+  }
 }
 
 .storyLayout {
@@ -172,47 +211,4 @@
 .storyDots button.activeDot {
   width: 26px;
   background: var(--color-citron);
-}
-
-@media (max-width: 800px) {
-  .stories {
-    min-height: 100vh;
-    padding-block: 5rem;
-  }
-
-  .storyLayout {
-    gap: 2rem;
-    grid-template-columns: 1fr;
-  }
-
-  .sectionCopy h2 {
-    max-width: 700px;
-  }
-
-  .storyControls {
-    margin-top: 1.4rem;
-  }
-}
-
-@media (max-width: 600px) {
-  .stories {
-    min-height: 100svh;
-    height: auto;
-    padding: 4.5rem 1.15rem;
-  }
-
-  .quoteCard {
-    min-height: 0;
-    padding: 1.5rem;
-  }
-
-  .quoteCard blockquote {
-    min-height: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .storyControls button {
-    transition: none;
-  }
 }

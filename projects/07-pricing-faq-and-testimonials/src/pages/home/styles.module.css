@@ -6,6 +6,41 @@
   background:
     radial-gradient(ellipse at 8% 12%, rgb(216 243 106 / 17%), transparent 32%),
     var(--color-paper);
+
+  @media (max-width: 920px) {
+    padding-top: 6rem;
+    padding-bottom: 4rem;
+
+    .headingRow {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+
+    .billingBlock {
+      align-items: flex-start;
+    }
+  }
+
+  @media (max-width: 767px) {
+    min-height: 100svh;
+    height: auto;
+    padding: 4rem 1rem;
+
+    .headingRow h1 {
+      font-size: clamp(2.7rem, 11vw, 4rem);
+    }
+
+    .planCard {
+      min-height: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .planAction {
+      transition: none;
+    }
+  }
 }
 
 .pricingContainer {
@@ -265,44 +300,4 @@
   margin-top: 1.1rem;
   font-size: 0.78rem;
   text-align: center;
-}
-
-@media (max-width: 920px) {
-  .home {
-    min-height: 100vh;
-    padding-top: 6rem;
-    padding-bottom: 4rem;
-  }
-
-  .headingRow {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 1.4rem;
-  }
-
-  .billingBlock {
-    align-items: flex-start;
-  }
-}
-
-@media (max-width: 767px) {
-  .home {
-    min-height: 100svh;
-    height: auto;
-    padding: 4rem 1rem;
-  }
-
-  .headingRow h1 {
-    font-size: clamp(2.7rem, 11vw, 4rem);
-  }
-
-  .planCard {
-    min-height: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .planAction {
-    transition: none;
-  }
 }

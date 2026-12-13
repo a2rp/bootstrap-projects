@@ -7,6 +7,13 @@
   padding: 1.5rem clamp(1rem, 5vw, 5.5rem);
   border-top: 1px solid var(--color-line);
   font-size: 0.85rem;
+
+  @media (max-width: 560px) {
+    align-items: flex-start;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: 1.5rem;
+  }
 }
 
 .footer p {
@@ -29,13 +36,4 @@
 .footer svg {
   width: 1rem;
   height: 1rem;
-}
-
-@media (max-width: 560px) {
-  .footer {
-    align-items: flex-start;
-    flex-direction: column;
-    justify-content: center;
-    padding-block: 1.5rem;
-  }
 }
