@@ -1,5 +1,7 @@
 {
   "name": "07-pricing-faq-and-testimonials",
+  "description": "A responsive Bootstrap pricing, FAQ, and customer testimonials experience built with React.",
+  "author": "Ashish Ranjan",
   "private": true,
   "version": "0.0.0",
   "type": "module",
