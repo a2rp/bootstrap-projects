@@ -1,0 +1,9 @@
+.app {
+  min-height: 100vh;
+  overflow: clip;
+  background: var(--color-paper);
+
+  .main {
+    min-height: 100vh;
+  }
+}
