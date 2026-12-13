@@ -38,13 +38,13 @@ bootstrap-projects/
     └── ...
 ```
 
-The project directories are being prepared in the local workspace and will be added to this repository as each app is ready. The roadmap below describes the planned learning sequence.
+Project 01 is implemented and ready to run. Its single-page profile card demonstrates the first roadmap topics. The remaining roadmap entries are planned projects.
 
 ## Learning roadmap
 
 ### Beginner: layout and core components
 
-1. **Bootstrap starter and profile card** — project structure, containers, buttons, cards, and spacing utilities.
+1. **[Bootstrap starter and profile card](projects/01-bootstrap-starter-and-profile-card/README.md)** — project structure, containers, buttons, cards, and spacing utilities. **Complete.**
 2. **Responsive grid photo gallery** — rows, columns, breakpoints, gutters, and responsive images.
 3. **Buttons, badges, alerts, and component gallery** — common Bootstrap components and consistent variants.
 4. **Responsive portfolio landing page** — sections, typography, navigation links, and a mobile-first layout.
