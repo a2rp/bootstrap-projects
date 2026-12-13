@@ -211,6 +211,42 @@
   box-shadow: 0 0 0 0.22rem rgb(40 91 72 / 14%);
 }
 
+.form :global(.form-control[aria-invalid="true"]),
+.form :global(.form-select[aria-invalid="true"]) {
+  border-color: var(--color-error);
+}
+
+.errorSummary {
+  margin-bottom: 1rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid rgb(169 62 54 / 30%);
+  border-radius: 0.6rem;
+  color: var(--color-error);
+  background: #fff2ef;
+  font-size: 0.83rem;
+  font-weight: 700;
+}
+
+.fieldError {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--color-error);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.messageMeta {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.messageMeta > span:last-child {
+  margin-top: 0.35rem;
+  color: var(--color-muted);
+  font-size: 0.7rem;
+}
+
 .submit {
   display: flex;
   width: 100%;
