@@ -12,7 +12,7 @@
         color: inherit;
     }
 
-    a {
+    p > a {
         display: inline-flex;
         align-items: center;
         gap: 0.4rem;
@@ -26,7 +26,8 @@
             color: var(--gallery-lime-dark);
         }
 
-        &:hover {
+        &:hover,
+        &:focus-visible {
             color: var(--gallery-lime-dark);
         }
     }
