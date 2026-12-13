@@ -1,5 +1,6 @@
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { LuImages } from "react-icons/lu";
+import PhotoViewer from "../../components/photo-viewer";
 import photos from "../../data/photos";
 import styles from "./styles.module.css";
 
@@ -7,12 +8,22 @@ const categories = ["All photos", "Landscapes", "Architecture", "Details"];
 
 const Gallery = () => {
     const [activeCategory, setActiveCategory] = useState(categories[0]);
+    const [selectedPhoto, setSelectedPhoto] = useState(null);
     const visiblePhotos = useMemo(
         () => activeCategory === "All photos"
             ? photos
             : photos.filter((photo) => photo.category === activeCategory),
         [activeCategory],
     );
+    const closeViewer = useCallback(() => setSelectedPhoto(null), []);
+    const movePhoto = useCallback((offset) => {
+        setSelectedPhoto((current) => {
+            if (!current || visiblePhotos.length < 2) return current;
+            const currentIndex = visiblePhotos.findIndex((photo) => photo.id === current.id);
+            const nextIndex = (currentIndex + offset + visiblePhotos.length) % visiblePhotos.length;
+            return visiblePhotos[nextIndex];
+        });
+    }, [visiblePhotos]);
 
     return (
         <section className={styles.section} id="gallery" aria-labelledby="gallery-title">
@@ -51,7 +62,13 @@ const Gallery = () => {
                             key={photo.id}
                             style={{ "--photo-order": index }}
                         >
-                            <img className={styles.image} src={photo.image} alt={photo.alt} loading="lazy" />
+                            <img className={styles.image} src={photo.image} alt="" loading="lazy" />
+                            <button
+                                className={styles.openPhoto}
+                                type="button"
+                                aria-label={`Open ${photo.title}, ${photo.location}`}
+                                onClick={() => setSelectedPhoto(photo)}
+                            />
                             <div className={styles.caption}>
                                 <div>
                                     <h3>{photo.title}</h3>
@@ -63,6 +80,14 @@ const Gallery = () => {
                     ))}
                 </div>
             </div>
+            {selectedPhoto && (
+                <PhotoViewer
+                    photo={selectedPhoto}
+                    onClose={closeViewer}
+                    onPrevious={() => movePhoto(-1)}
+                    onNext={() => movePhoto(1)}
+                />
+            )}
         </section>
     );
 };
