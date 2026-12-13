@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { FiArrowRight, FiLock, FiMail, FiUser } from "react-icons/fi";
+import { FiArrowRight, FiEye, FiEyeOff, FiLock, FiMail, FiUser } from "react-icons/fi";
 import styles from "./styles.module.css";
 
 const Home = () => {
@@ -7,11 +7,15 @@ const Home = () => {
   const [values, setValues] = useState({ name: "", email: "", password: "", confirmPassword: "", remember: false });
   const [errors, setErrors] = useState({});
   const [feedback, setFeedback] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const isRegister = mode === "register";
   const switchMode = (nextMode) => {
     setMode(nextMode);
     setErrors({});
     setFeedback("");
+    setShowPassword(false);
+    setShowConfirmPassword(false);
     setValues((current) => ({ ...current, password: "", confirmPassword: "" }));
   };
 
@@ -98,7 +102,10 @@ const Home = () => {
               </div>
               <div className={styles.inputWrap}>
                 <FiLock aria-hidden="true" />
-                <input id="login-password" name="password" type="password" autoComplete={isRegister ? "new-password" : "current-password"} placeholder={isRegister ? "Create a password" : "Enter your password"} value={values.password} onChange={handleChange} aria-invalid={Boolean(errors.password)} aria-describedby={errors.password ? "password-error" : isRegister ? "password-hint" : undefined} />
+                <input id="login-password" name="password" type={showPassword ? "text" : "password"} autoComplete={isRegister ? "new-password" : "current-password"} placeholder={isRegister ? "Create a password" : "Enter your password"} value={values.password} onChange={handleChange} aria-invalid={Boolean(errors.password)} aria-describedby={errors.password ? "password-error" : isRegister ? "password-hint" : undefined} />
+                <button className={styles.revealButton} type="button" onClick={() => setShowPassword((shown) => !shown)} aria-label={showPassword ? "Hide password" : "Show password"} aria-pressed={showPassword}>
+                  {showPassword ? <FiEyeOff aria-hidden="true" /> : <FiEye aria-hidden="true" />}
+                </button>
               </div>
               {fieldError("password")}
               {isRegister && <span className={styles.fieldHint} id="password-hint">Choose at least 8 characters.</span>}
@@ -106,7 +113,10 @@ const Home = () => {
                 <label htmlFor="confirm-password">Confirm password</label>
                 <div className={styles.inputWrap}>
                   <FiLock aria-hidden="true" />
-                  <input id="confirm-password" name="confirmPassword" type="password" autoComplete="new-password" placeholder="Enter the same password again" value={values.confirmPassword} onChange={handleChange} aria-invalid={Boolean(errors.confirmPassword)} aria-describedby={errors.confirmPassword ? "confirmPassword-error" : undefined} />
+                  <input id="confirm-password" name="confirmPassword" type={showConfirmPassword ? "text" : "password"} autoComplete="new-password" placeholder="Enter the same password again" value={values.confirmPassword} onChange={handleChange} aria-invalid={Boolean(errors.confirmPassword)} aria-describedby={errors.confirmPassword ? "confirmPassword-error" : undefined} />
+                  <button className={styles.revealButton} type="button" onClick={() => setShowConfirmPassword((shown) => !shown)} aria-label={showConfirmPassword ? "Hide confirmation password" : "Show confirmation password"} aria-pressed={showConfirmPassword}>
+                    {showConfirmPassword ? <FiEyeOff aria-hidden="true" /> : <FiEye aria-hidden="true" />}
+                  </button>
                 </div>
                 {fieldError("confirmPassword")}
               </>}
