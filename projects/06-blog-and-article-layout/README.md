@@ -1,16 +1,29 @@
-# React + Vite
+# Blog and Article Layout - The Margin
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+An editorial-style, responsive single-page journal for reading short essays about ideas, design, technology, and culture.
 
-Currently, two official plugins are available:
+## Live demo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+[Open The Margin](https://06-blog-and-article-layout.vercel.app/)
 
-## React Compiler
+## What is included
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- A featured essay and a searchable story archive with category filters.
+- An accessible in-page article reader that can be closed with Escape.
+- About and publisher information, plus a clearly labeled newsletter form demo.
+- Responsive navigation, same-page section links, and a scroll-to-top control.
 
-## Expanding the Oxlint configuration
+## Run locally
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```bash
+npm install
+npm run dev
+```
+
+For a production build, run `npm run build` and `npm run preview`.
+
+## Home page
+
+![The Margin home page at desktop width](screenshots/home-desktop.jpg)
+
+This project is part of the [Bootstrap Projects collection](../../README.md). Browse the [project directory](./).

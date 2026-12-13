@@ -76,6 +76,12 @@ Project 01 is implemented and ready to run. Its single-page profile card demonst
 
 [Open the project README](projects/05-multipage-navbar-and-layout/README.md) | [Browse the project directory](projects/05-multipage-navbar-and-layout/) | [Live demo](https://05-multipage-navbar-and-layout.vercel.app)
 
+### 06 - Blog and article layout
+
+![The Margin blog home page](projects/06-blog-and-article-layout/screenshots/home-desktop.jpg)
+
+[Open the project README](projects/06-blog-and-article-layout/README.md) | [Browse the project directory](projects/06-blog-and-article-layout/) | [Live demo](https://06-blog-and-article-layout.vercel.app)
+
 ## Learning roadmap
 
 ### Beginner: layout and core components
@@ -85,7 +91,7 @@ Project 01 is implemented and ready to run. Its single-page profile card demonst
 3. **[Buttons, badges, alerts, and component gallery](projects/03-buttons-badges-alerts-component-gallery/README.md)** - Bootstrap button variants, badge patterns, dismissible alerts, React state, and accessibility. [Live demo](https://03-buttons-badges-alerts-component.vercel.app) (Vercel sign-in required). **Complete.**
 4. **[Responsive portfolio landing page](projects/04-responsive-portfolio-landing-page/README.md)** - React components, Bootstrap responsive columns and utilities, mobile navigation, accessible same-page links, and scoped CSS Modules. [Browse project files](projects/04-responsive-portfolio-landing-page/). [Live demo](https://04-responsive-portfolio-landing-pag.vercel.app). **Complete and live.**
 5. **[Multipage navbar and layout](projects/05-multipage-navbar-and-layout/README.md)** - responsive React and Bootstrap dashboard with same-page section navigation, mobile menu, active section states, and accessible layout. [Browse project files](projects/05-multipage-navbar-and-layout/). [Live demo](https://05-multipage-navbar-and-layout.vercel.app). **Complete and live.**
-6. **Blog and article layout** - readable content width, cards, article structure, and responsive sidebars.
+6. **[Blog and article layout](projects/06-blog-and-article-layout/README.md)** - an editorial journal with a featured essay, searchable and filterable story archive, in-page article reader, and newsletter form demo. [Browse project files](projects/06-blog-and-article-layout/). [Live demo](https://06-blog-and-article-layout.vercel.app). **Complete and live.**
 7. **Pricing, FAQ, and testimonials** - comparison cards, accordions, badges, and responsive content sections.
 8. **Contact form with validation** - labels, input groups, validation feedback, and controlled React inputs.
 
