@@ -55,6 +55,42 @@ src/
 
 Each page and reusable component keeps its JSX and CSS Module together. `src/App.jsx` composes the single page, and `src/index.css` defines the shared reset and Orbit color palette.
 
+## Screenshots
+
+These images were captured from the public production site.
+
+### Desktop overview
+
+![Orbit overview with sidebar, metric cards, growth chart, and recent activity](screenshots/home-desktop.jpg)
+
+### Desktop project activity
+
+![Project table with ownership, status, progress, and due dates](screenshots/activity-desktop.jpg)
+
+### Status filter
+
+![Project table filtered to show at-risk work](screenshots/status-filter-desktop.jpg)
+
+### About section
+
+![About Orbit content on desktop](screenshots/about-desktop.jpg)
+
+### Mobile overview
+
+![Orbit dashboard overview in a mobile viewport](screenshots/home-mobile.jpg)
+
+### Mobile sidebar
+
+![Expanded navigation sidebar on a mobile viewport](screenshots/sidebar-mobile-open.jpg)
+
+### Mobile activity table
+
+![Scrollable project activity table on mobile](screenshots/activity-mobile.jpg)
+
+### New project form
+
+![Accessible new project form on a mobile viewport](screenshots/project-form-mobile.jpg)
+
 ## Technologies
 
 - React and JavaScript for the interface and local interactions.
