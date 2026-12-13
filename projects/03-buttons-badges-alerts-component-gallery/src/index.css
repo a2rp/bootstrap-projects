@@ -24,6 +24,22 @@
     --shadow-card: 0 1rem 2.5rem rgb(23 42 42 / 8%);
     --radius-card: 1.25rem;
     --radius-pill: 999px;
+    --bs-primary: #c8462d;
+    --bs-primary-rgb: 200, 70, 45;
+    --bs-secondary: #657473;
+    --bs-secondary-rgb: 101, 116, 115;
+    --bs-success: #24734c;
+    --bs-success-rgb: 36, 115, 76;
+    --bs-info: #2871a8;
+    --bs-info-rgb: 40, 113, 168;
+    --bs-warning: #d39418;
+    --bs-warning-rgb: 211, 148, 24;
+    --bs-danger: #b5392d;
+    --bs-danger-rgb: 181, 57, 45;
+    --bs-light: #fffefb;
+    --bs-light-rgb: 255, 254, 251;
+    --bs-dark: #172a2a;
+    --bs-dark-rgb: 23, 42, 42;
 }
 
 *,
