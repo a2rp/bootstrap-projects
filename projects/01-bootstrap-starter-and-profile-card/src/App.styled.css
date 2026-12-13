@@ -1,0 +1,11 @@
+.app-shell {
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+
+    .site-main {
+        width: 100%;
+        min-height: 100vh;
+        flex: 1;
+    }
+}
