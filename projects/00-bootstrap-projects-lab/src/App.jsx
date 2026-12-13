@@ -1,5 +1,7 @@
 import { OverlayScrollbarsComponent } from "overlayscrollbars-react";
 import { useCallback, useRef, useState } from "react";
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import AppRoutes from "./AppRoutes";
 import Footer from "./components/footer";
 import GoToTop from "./components/goToTop";
@@ -9,6 +11,14 @@ import styles from "./App.module.css";
 const App = () => {
     const scrollbarsRef = useRef(null);
     const [showGoToTop, setShowGoToTop] = useState(false);
+    const { pathname } = useLocation();
+
+    useEffect(() => {
+        scrollbarsRef.current
+            ?.osInstance()
+            ?.elements()
+            .viewport.scrollTo({ top: 0, behavior: "smooth" });
+    }, [pathname]);
 
     const handleScroll = useCallback((instance) => {
         setShowGoToTop(instance.elements().viewport.scrollTop > 240);
