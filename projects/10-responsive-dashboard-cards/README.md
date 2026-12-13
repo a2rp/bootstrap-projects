@@ -36,6 +36,34 @@ The Week and Month buttons in `src/pages/home/index.jsx` share one React state v
 
 The overview uses Bootstrap's `row`, `g-3`, `col-6`, and `col-xl-3` classes to change the metric grid from two columns on narrow screens to four on wide screens. Component CSS Modules add the dashboard's custom cards, SVG chart, colors, and nested breakpoint rules. The chart and progress ring are simple SVG elements, which keeps the example self-contained and makes their accessible text labels easy to inspect. Navigation uses section anchors only, so the app has no router or separate routes.
 
+## Screenshots
+
+These screenshots were captured from the publicly accessible production site with a headless browser CLI.
+
+### Dashboard overview
+
+![Fieldnote dashboard on a desktop screen, showing overview metrics, weekly progress, the goal card, and recent activity](screenshots/home-desktop.jpg)
+
+### Mobile dashboard
+
+![Fieldnote dashboard cards rearranged into a narrow mobile layout](screenshots/home-mobile.jpg)
+
+### Month summary
+
+![Month selected, with monthly metric totals and the corresponding trend chart](screenshots/month-summary.jpg)
+
+### Weekly goal details
+
+![Expanded weekly goal explanation beside the momentum chart](screenshots/weekly-goal-details.jpg)
+
+### Filtered activity on mobile
+
+![The activity feed filtered to task updates on a mobile screen](screenshots/activity-filter-mobile.jpg)
+
+### About section
+
+![The Fieldnote About section explaining the dashboard's design goals](screenshots/about-desktop.jpg)
+
 ## Run locally
 
 Use a current Node.js LTS release and npm.
