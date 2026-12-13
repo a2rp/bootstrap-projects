@@ -1,5 +1,7 @@
 {
   "name": "11-admin-dashboard-with-sidebar",
+  "description": "A responsive admin dashboard with sidebar navigation, team metrics, and searchable activity.",
+  "author": "Ashish Ranjan",
   "version": "1.0.0",
   "private": true,
   "type": "module",
