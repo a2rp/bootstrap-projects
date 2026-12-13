@@ -40,6 +40,20 @@ bootstrap-projects/
 
 Project 01 is implemented and ready to run. Its single-page profile card demonstrates the first roadmap topics. [Project 02, the responsive grid photo gallery](projects/02-responsive-grid-photo-gallery/README.md), is also complete and live at [responsive-grid-photo-gallery.vercel.app](https://responsive-grid-photo-gallery.vercel.app). The remaining roadmap entries are planned projects.
 
+## Project home page previews
+
+### 01 - Bootstrap starter and profile card
+
+![Home page screenshot of the developer profile card](projects/01-bootstrap-starter-and-profile-card/screenshots/home.png)
+
+[Open the project README](projects/01-bootstrap-starter-and-profile-card/README.md)
+
+### 02 - Responsive grid photo gallery
+
+![Home page screenshot of the responsive grid photo gallery](projects/02-responsive-grid-photo-gallery/screenshots/home.png)
+
+[Open the project README](projects/02-responsive-grid-photo-gallery/README.md)
+
 ## Learning roadmap
 
 ### Beginner: layout and core components
