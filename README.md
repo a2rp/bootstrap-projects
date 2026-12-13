@@ -1,0 +1,116 @@
+﻿# Bootstrap Projects
+
+A progressive collection of small, practical projects for learning **Bootstrap with React**. The roadmap starts with simple profile cards and responsive layouts, then grows into forms, dashboards, data-driven interfaces, accessibility, reusable components, and larger capstone applications.
+
+React builds the application and manages its state. Bootstrap provides responsive layout, utility classes, and ready-made visual patterns. The aim is to understand how the two work together by building real interfaces one project at a time.
+
+## Who this repository is for
+
+- Beginners who know a little HTML and CSS and want to build their first React interfaces.
+- React learners who want to make layouts responsive and style them with Bootstrap.
+- Developers who want practical examples of forms, tables, dashboards, API-driven screens, and reusable UI patterns.
+
+You do not need to know every Bootstrap class before starting. Each project is intended to introduce a small set of ideas and reuse them in later projects.
+
+## Technology
+
+- **React** for components, props, and interactive application state.
+- **Bootstrap** for responsive layout, spacing, typography, and common UI patterns.
+- **Vite** as the development server and build tool for the standalone apps.
+- **JavaScript or TypeScript**, depending on the individual project.
+
+Projects will primarily use Bootstrap's CSS classes in React. A project may use React-Bootstrap when a component benefits from a React-native API; it is an optional library, not a requirement for using Bootstrap.
+
+## Project structure
+
+Each app is intended to live in its own directory under `projects/` and to have its own `package.json` and dependencies.
+
+```text
+bootstrap-projects/
+├── .gitignore
+├── LICENSE
+├── README.md
+└── projects/
+    ├── 01-bootstrap-starter-and-profile-card/
+    ├── 02-responsive-grid-photo-gallery/
+    └── ...
+```
+
+The project directories are being prepared in the local workspace and will be added to this repository as each app is ready. The roadmap below describes the planned learning sequence.
+
+## Learning roadmap
+
+### Beginner: layout and core components
+
+1. **Bootstrap starter and profile card** — project structure, containers, buttons, cards, and spacing utilities.
+2. **Responsive grid photo gallery** — rows, columns, breakpoints, gutters, and responsive images.
+3. **Buttons, badges, alerts, and component gallery** — common Bootstrap components and consistent variants.
+4. **Responsive portfolio landing page** — sections, typography, navigation links, and a mobile-first layout.
+5. **Multipage navbar and layout** — reusable React layout components and active navigation states.
+6. **Blog and article layout** — readable content width, cards, article structure, and responsive sidebars.
+7. **Pricing, FAQ, and testimonials** — comparison cards, accordions, badges, and responsive content sections.
+8. **Contact form with validation** — labels, input groups, validation feedback, and controlled React inputs.
+
+### Intermediate: application screens and state
+
+9. **Login and registration screens** — form layout, password visibility, and client-side validation states.
+10. **Responsive dashboard cards** — dashboard grids, summaries, icons, and responsive card layouts.
+11. **Admin dashboard with sidebar** — navigation shell, sidebar behavior, tables, and mobile navigation.
+12. **Searchable and sortable data table** — filtering, sorting, pagination, and empty states.
+13. **Product catalog with filters** — product cards, category filters, sorting, and responsive grids.
+14. **Shopping cart and checkout** — cart state, quantity controls, totals, and checkout form structure.
+15. **Complete ecommerce storefront** — combine product browsing, details, cart, and reusable page sections.
+16. **Event registration and ticket form** — multi-section forms, selection controls, and confirmation states.
+17. **Travel booking interface** — search panels, result cards, filters, and booking summaries.
+18. **Recipe search API app** — loading, success, empty, and error states while displaying remote data.
+
+### Advanced: reusable systems and larger interfaces
+
+19. **Weather dashboard API app** — API data, loading states, responsive summaries, and forecast cards.
+20. **Task manager with local storage** — create, update, complete, filter, and persist tasks in the browser.
+21. **Kanban project board** — columns, task cards, status changes, and board-level state.
+22. **Responsive chat interface** — conversation lists, message history, composer layout, and small-screen behavior.
+23. **Invoice and expense tracker** — structured forms, totals, status labels, and summary tables.
+24. **Analytics dashboard with charts** — data summaries, chart layouts, filters, and readable visual hierarchy.
+25. **Light and dark theme switcher** — theme tokens, CSS variables, persistence, and contrast checks.
+26. **Reusable Bootstrap React components** — shared buttons, cards, fields, alerts, and component variants.
+27. **Accessible component patterns** — keyboard interaction, focus visibility, semantic markup, and accessible form feedback.
+28. **Custom Bootstrap theme and design system** — customize theme colors, spacing, typography, and reusable design rules.
+29. **Responsive performance and image gallery** — image sizing, responsive layouts, lazy loading, and performance-minded UI.
+30. **Authenticated SaaS dashboard interface** — protected-screen patterns and account states using a demo client-side flow.
+31. **Full-stack project management app** — connect dashboard, boards, tasks, filters, and API-ready screens.
+32. **Advanced product-platform capstone** — combine reusable components, navigation, forms, data views, theming, and accessibility.
+
+API and account examples are for learning. Any project that uses a mock flow or browser storage will say so clearly; it should not be treated as production authentication or secure data storage.
+
+## Running a project
+
+Open a terminal in the project directory you want to run. Each app is independent, so install its dependencies from that directory.
+
+```bash
+cd projects/01-bootstrap-starter-and-profile-card
+npm install
+npm run dev
+```
+
+Vite prints a local development URL. Open it in a browser, edit the app, and the page will refresh as you work. When a project is ready for a production build, run:
+
+```bash
+npm run build
+npm run preview
+```
+
+Requirements: a current Node.js LTS release, npm, and a modern web browser. Check a project's own README for any extra setup, environment variables, or API requirements.
+
+## Suggested way to learn
+
+1. Work through the roadmap in order, especially if you are new to responsive design or React state.
+2. Run each project locally before changing it.
+3. Resize the browser and test both narrow and wide screens.
+4. Change a color, spacing value, or content item to see which Bootstrap class controls it.
+5. Complete the exercises or extensions included with a project before moving on.
+6. Keep API keys out of source control. Use a local environment file only when a project requires one, and follow its README.
+
+## License
+
+This repository is released under the MIT License. See [LICENSE](LICENSE) for the full terms.
