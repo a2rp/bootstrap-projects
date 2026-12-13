@@ -1,0 +1,14 @@
+.about {
+    display: grid;
+    min-height: 100vh;
+    align-content: center;
+    justify-items: center;
+    gap: 1rem;
+    padding: clamp(2rem, 8vw, 7rem);
+    text-align: center;
+
+    h2,
+    p {
+        max-width: 42rem;
+    }
+}

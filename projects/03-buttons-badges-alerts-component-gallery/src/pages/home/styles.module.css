@@ -1,0 +1,38 @@
+.home {
+    display: grid;
+    min-height: 100vh;
+    align-content: center;
+    justify-items: start;
+    gap: 1.25rem;
+    padding: clamp(2rem, 8vw, 7rem);
+
+    h1 {
+        max-width: 13ch;
+    }
+
+    p:not(.eyebrow) {
+        max-width: 42rem;
+        font-size: clamp(1rem, 2vw, 1.3rem);
+    }
+}
+
+.eyebrow {
+    color: var(--color-accent-strong);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding: 0.7rem 1.25rem;
+    border-radius: var(--radius-pill);
+    color: #fff;
+    background: var(--color-accent);
+    font-weight: 750;
+    text-decoration: none;
+}
