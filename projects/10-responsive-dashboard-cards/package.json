@@ -1,5 +1,7 @@
 ﻿{
   "name": "responsive-dashboard-cards",
+  "description": "A responsive Bootstrap and React dashboard with interactive summary cards, filters, and activity views.",
+  "author": "Ashish Ranjan",
   "private": true,
   "version": "1.0.0",
   "type": "module",
