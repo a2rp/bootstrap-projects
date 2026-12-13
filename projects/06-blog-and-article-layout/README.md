@@ -129,6 +129,6 @@ These optimized JPEG captures were taken from the running production build at de
 
 ## Related links
 
-- [Bootstrap Projects collection](../../README.md)
+- [Bootstrap Learning Lab](../../README.md)
 - [Project directory](./)
 - [MIT License](../../LICENSE)
