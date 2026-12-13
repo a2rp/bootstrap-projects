@@ -55,28 +55,29 @@ const Gallery = () => {
                     </p>
                 </div>
 
-                <div className={styles.grid}>
+                <div className={`row g-3 ${styles.grid}`}>
                     {visiblePhotos.map((photo, index) => (
-                        <article
-                            className={`${styles.card} ${styles[photo.shape]}`}
+                        <div
+                            className={`col-12 col-sm-6 ${photo.shape === "wide" ? "col-lg-6" : "col-lg-3"}`}
                             key={photo.id}
-                            style={{ "--photo-order": index }}
                         >
-                            <img className={styles.image} src={photo.image} alt="" loading="lazy" />
-                            <button
-                                className={styles.openPhoto}
-                                type="button"
-                                aria-label={`Open ${photo.title}, ${photo.location}`}
-                                onClick={() => setSelectedPhoto(photo)}
-                            />
-                            <div className={styles.caption}>
-                                <div>
-                                    <h3>{photo.title}</h3>
-                                    <p>{photo.location}</p>
+                            <article className={`${styles.card} ${photo.shape === "tall" ? styles.tall : ""}`}>
+                                <img className={styles.image} src={photo.image} alt="" loading="lazy" />
+                                <button
+                                    className={styles.openPhoto}
+                                    type="button"
+                                    aria-label={`Open ${photo.title}, ${photo.location}`}
+                                    onClick={() => setSelectedPhoto(photo)}
+                                />
+                                <div className={styles.caption}>
+                                    <div>
+                                        <h3>{photo.title}</h3>
+                                        <p>{photo.location}</p>
+                                    </div>
+                                    <span>{photo.category}</span>
                                 </div>
-                                <span>{photo.category}</span>
-                            </div>
-                        </article>
+                            </article>
+                        </div>
                     ))}
                 </div>
             </div>
