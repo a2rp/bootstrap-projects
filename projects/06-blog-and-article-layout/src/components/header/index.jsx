@@ -4,6 +4,7 @@ import styles from "./styles.module.css";
 
 const links = [
     { label: "Home", href: "#home" },
+    { label: "Stories", href: "#articles" },
     { label: "About", href: "#about" },
 ];
 
