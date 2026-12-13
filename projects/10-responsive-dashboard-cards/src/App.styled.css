@@ -6,8 +6,5 @@
 
 .main {
   min-height: 100vh;
-}
-
-@media (max-width: 640px) {
-  .main { min-height: 100vh; }
+  @media (max-width: 640px) { min-height: 100vh; }
 }
