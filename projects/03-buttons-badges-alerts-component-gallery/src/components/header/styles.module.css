@@ -28,8 +28,8 @@
     img {
         width: 2.35rem;
         height: 2.35rem;
-        border-radius: 50%;
-        object-fit: cover;
+        border-radius: 0.5rem;
+        object-fit: contain;
     }
 }
 
