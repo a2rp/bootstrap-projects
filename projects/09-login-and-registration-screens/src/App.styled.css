@@ -1,0 +1,11 @@
+.app-shell {
+  min-height: 100vh;
+  overflow: clip;
+  background:
+    radial-gradient(ellipse at 15% 12%, rgb(154 135 255 / 10%), transparent 34rem),
+    var(--color-night);
+}
+
+.app-main {
+  min-height: 100vh;
+}
