@@ -4,6 +4,12 @@ Luma Access is a responsive, single-page account-form interface built as a front
 
 **Live demo:** [https://09-login-and-registration-screens.vercel.app](https://09-login-and-registration-screens.vercel.app/)
 
+## Who this project is for
+
+This project is for learners who already recognize basic HTML forms and want to practice building a polished account interface with React. It is useful for seeing how input state, validation feedback, password controls, and responsive layout fit together before connecting a real authentication service.
+
+You can switch between sign-in and registration, intentionally submit missing or malformed values, correct each field, reveal passwords, compare the registration password checklist, and inspect the completion message. Every interaction is local to the page and clearly labeled as a demo.
+
 ## What the project demonstrates
 
 - A single React page with sign-in and create-account modes. The mode switch changes the visible form without navigating to another route.
@@ -53,11 +59,11 @@ Each page or component lives in its own folder with `index.jsx` and `styles.modu
 
 ## Technology notes
 
-- **React** holds the selected form mode, input values, validation messages, and demo feedback in component state.
-- **Bootstrap** supplies the responsive grid foundation. The project-specific layout and visual design are written in CSS Modules.
-- **CSS Modules** keep styles scoped to the page or component. `src/index.css` defines the reset and Luma's color tokens.
-- **React Icons** provides the email, password, visibility, navigation, and status icons.
-- **Vite** serves the development app and creates the production bundle targeting ES2019.
+- **React** holds the selected form mode, input values, validation messages, password visibility, and completion feedback in component state. Submitting valid values updates the demo screen without contacting a server.
+- **Bootstrap** supplies the responsive `.container`, `.row`, and `.col-lg-6` grid. Luma's card, controls, colors, and spacing are custom project styles rather than a copied Bootstrap theme.
+- **CSS Modules** scope the page and component styles. `src/index.css` contains the shared reset and Luma's distinct color tokens, while nested media queries tune the layout at smaller widths.
+- **React Icons** provides recognizable email, password, visibility, arrow, and confirmation symbols. Icon-only controls have accessible names.
+- **Vite** serves the development app and creates a production bundle targeting ES2019 with source maps disabled.
 
 ## Suggested learning exercises
 
