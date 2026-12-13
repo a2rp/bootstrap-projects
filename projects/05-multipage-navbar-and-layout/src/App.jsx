@@ -5,6 +5,7 @@ import GoToTop from "./components/go-to-top";
 import Header from "./components/header";
 import About from "./pages/about";
 import Home from "./pages/home";
+import Work from "./pages/work";
 
 const App = () => (
     <div className="appShell">
@@ -12,6 +13,7 @@ const App = () => (
         <a className="skipLink" href="#main-content">Skip to content</a>
         <main className="appMain" id="main-content">
             <Home />
+            <Work />
             <About />
         </main>
         <Footer />
