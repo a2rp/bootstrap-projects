@@ -6,6 +6,26 @@
     var(--color-night);
 }
 
+.skip-link {
+  position: fixed;
+  z-index: 10;
+  top: 0.75rem;
+  left: 0.75rem;
+  transform: translateY(-180%);
+  padding: 0.75rem 1rem;
+  border-radius: 0.65rem;
+  color: var(--color-night);
+  background: var(--color-cyan);
+  font-weight: 700;
+  text-decoration: none;
+
+  &:focus {
+    transform: translateY(0);
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+  }
+}
+
 .app-main {
   min-height: 100vh;
 }
