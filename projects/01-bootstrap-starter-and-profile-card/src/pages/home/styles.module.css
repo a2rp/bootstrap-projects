@@ -313,84 +313,82 @@
     }
 }
 
-@media (max-width: 850px) {
-    .section {
+ .section {
+    @media (max-width: 850px) {
         height: auto;
         min-height: 100vh;
         padding-top: 7rem;
+
+        .layout {
+            grid-template-columns: 1fr;
+            gap: 2.5rem;
+        }
+
+        .profileCard {
+            width: min(100%, 32rem);
+            justify-self: start;
+        }
+
+        .intro h1 {
+            max-width: 15ch;
+            font-size: clamp(2.8rem, 9vw, 5rem);
+        }
     }
 
-    .layout {
-        grid-template-columns: 1fr;
-        gap: 2.5rem;
-    }
-
-    .profileCard {
-        width: min(100%, 32rem);
-        justify-self: start;
-    }
-
-    .intro h1 {
-        max-width: 15ch;
-        font-size: clamp(2.8rem, 9vw, 5rem);
-    }
-}
-
-@media (max-width: 600px) {
-    .section {
+    @media (max-width: 600px) {
         height: auto;
         min-height: 100vh;
         padding: 6.5rem 1.1rem 4.5rem;
         place-items: start center;
+
+        .layout {
+            gap: 2rem;
+        }
+
+        .eyebrow {
+            font-size: 0.64rem;
+            letter-spacing: 0.08em;
+        }
+
+        .intro h1 {
+            margin-block: 1rem;
+            font-size: clamp(2.5rem, 12vw, 4rem);
+        }
+
+        .summary {
+            font-size: 0.98rem;
+        }
+
+        .actions {
+            margin-top: 1.5rem;
+        }
+
+        .skills {
+            margin-top: 1.4rem;
+        }
+
+        .profileCard {
+            padding: 1.1rem;
+        }
+
+        .avatarFrame {
+            width: 4rem;
+            height: 4rem;
+            border-radius: 0.8rem;
+        }
+
+        .identity h2 {
+            font-size: 1.15rem;
+        }
+
+        .scrollCue {
+            display: none;
+        }
     }
 
-    .layout {
-        gap: 2rem;
-    }
-
-    .eyebrow {
-        font-size: 0.64rem;
-        letter-spacing: 0.08em;
-    }
-
-    .intro h1 {
-        margin-block: 1rem;
-        font-size: clamp(2.5rem, 12vw, 4rem);
-    }
-
-    .summary {
-        font-size: 0.98rem;
-    }
-
-    .actions {
-        margin-top: 1.5rem;
-    }
-
-    .skills {
-        margin-top: 1.4rem;
-    }
-
-    .profileCard {
-        padding: 1.1rem;
-    }
-
-    .avatarFrame {
-        width: 4rem;
-        height: 4rem;
-        border-radius: 0.8rem;
-    }
-
-    .identity h2 {
-        font-size: 1.15rem;
-    }
-
-    .scrollCue {
-        display: none;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .actions a {
-        transition: none;
+    @media (prefers-reduced-motion: reduce) {
+        .actions a {
+            transition: none;
+        }
     }
 }
