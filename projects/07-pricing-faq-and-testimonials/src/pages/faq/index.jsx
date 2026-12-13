@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { FiMinus, FiPlus } from "react-icons/fi";
+import { FiArrowUpRight, FiMinus, FiPlus } from "react-icons/fi";
 import styles from "./styles.module.css";
 
 const questions = [
@@ -38,7 +38,7 @@ const FAQ = () => {
                 <p className={styles.eyebrow}>The useful details</p>
                 <h2 id="faq-title">A few things you might be wondering.</h2>
                 <p>Quick answers to help you compare the plans with confidence.</p>
-                <a href="#pricing">Back to plan comparison <span aria-hidden="true">↗</span></a>
+                <a href="#pricing">Back to plan comparison <FiArrowUpRight aria-hidden="true" /></a>
             </div>
             <div className={styles.questionList}>
                 {questions.map((item, index) => {
