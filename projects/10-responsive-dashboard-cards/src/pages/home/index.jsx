@@ -28,8 +28,8 @@ const Home = () => {
       <div className={styles.content}>
         <div className={styles.headingRow}>
           <div>
-            <p className={styles.eyebrow}>MONDAY, OCTOBER 19, 2026 <span aria-hidden="true">/</span> YOUR WORKSPACE</p>
-            <h1 id="home-title">Good morning, Ashish <FiSun aria-hidden="true" /></h1>
+            <p className={styles.eyebrow}>WEEKLY SNAPSHOT <span aria-hidden="true">/</span> YOUR WORKSPACE</p>
+            <h1 id="home-title">Good morning, Ashish <FiSun className={styles.greetingIcon} aria-hidden="true" /></h1>
             <p className={styles.subtitle}>Here is what is moving across your team today.</p>
           </div>
           <button className={styles.exportButton} type="button" onClick={() => window.print()}>
