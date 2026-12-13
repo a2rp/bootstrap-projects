@@ -68,6 +68,46 @@ src/
 
 Each component and section lives in its own folder with `index.jsx` and `styles.module.css`. `App.jsx` assembles the single page and its shared components.
 
+## Screenshots
+
+These captures come from the built app served with Vite Preview. They show the five same-page sections and useful responsive interaction states.
+
+### Desktop sections
+
+**Overview**
+
+![Desktop overview dashboard](screenshots/home-desktop.png)
+
+**Projects**
+
+![Desktop project cards and progress](screenshots/projects-desktop.png)
+
+**Workflow**
+
+![Desktop four-stage workflow](screenshots/workflow-desktop.png)
+
+**Studio layout notes**
+
+![Desktop layout principles section](screenshots/studio-desktop.png)
+
+**Contact**
+
+![Desktop contact section](screenshots/contact-desktop.png)
+
+### Mobile and interaction states
+
+**Expanded mobile navigation**
+
+![Mobile navigation menu expanded](screenshots/mobile-navigation-open.png)
+
+**Contact section on a phone-width viewport**
+
+![Mobile contact section](screenshots/contact-mobile.png)
+
+**Footer and scroll-to-top control**
+
+![Mobile footer with scroll-to-top control visible](screenshots/mobile-footer-and-back-to-top.png)
+
 ## Practice ideas
 
 1. Replace the sample projects with your own data and render the cards from an array.

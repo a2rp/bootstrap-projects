@@ -18,7 +18,7 @@ const Contact = () => (
                 <div className={styles.location}><FiMapPin aria-hidden="true" /> Bengaluru, India</div>
             </div>
             <aside className={styles.contactCard} aria-labelledby="contact-card-title">
-                <div className={styles.cardTop}><span>Open channel</span><span className={styles.online}><i /> Available</span></div>
+                <div className={styles.cardTop}><span>Open channel</span><span className={styles.online}><i aria-hidden="true" /> Available</span></div>
                 <h3 id="contact-card-title">Pick a place to say hello.</h3>
                 <p>For project questions, collaboration, or a useful exchange of ideas.</p>
                 <nav className={styles.links} aria-label="Contact and social links">
