@@ -12,7 +12,7 @@ const App = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   return (
     <div className="appShell">
-      <Header onMenuClick={() => setSidebarOpen(true)} />
+      <Header onMenuClick={() => setSidebarOpen(true)} menuOpen={sidebarOpen} />
       <div className="appLayout">
         <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
         <main className="appMain"><Home /><Activity /><About /></main>

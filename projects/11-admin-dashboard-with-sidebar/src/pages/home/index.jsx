@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from "react";
-import { FiArrowDownRight, FiArrowRight, FiArrowUpRight, FiBriefcase, FiCheckCircle, FiClock, FiMoreHorizontal, FiUsers } from "react-icons/fi";
+import { FiArrowDownRight, FiArrowRight, FiArrowUpRight, FiBriefcase, FiCheckCircle, FiClock, FiUsers } from "react-icons/fi";
 import styles from "./styles.module.css";
 
 const metricData = [
@@ -37,7 +37,7 @@ const Home = () => {
       <div className={`row g-3 ${styles.insights}`}>
         <div className="col-12 col-xl-8">
           <article id="reports" className={styles.chartCard}>
-            <div className={styles.panelHeading}><div><p className={styles.eyebrow}>PERFORMANCE</p><h2>Workspace growth</h2></div><button className={styles.moreButton} type="button" aria-label="More chart options"><FiMoreHorizontal /></button></div>
+            <div className={styles.panelHeading}><div><p className={styles.eyebrow}>PERFORMANCE</p><h2>Workspace growth</h2></div><span className={styles.chartPeriod}>Last 7 days</span></div>
             <div className={styles.chartSummary}><strong>{total}</strong><span><FiArrowUpRight /> 12.8% <small>compared to last period</small></span></div>
             <div className={styles.chart} role="img" aria-label="Line chart showing workspace growth rising through the week">
               <div className={styles.yLabels}><span>$50k</span><span>$35k</span><span>$20k</span><span>$5k</span></div>

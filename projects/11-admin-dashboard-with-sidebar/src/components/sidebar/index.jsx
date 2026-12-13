@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { FiActivity, FiBarChart2, FiBriefcase, FiHelpCircle, FiHome, FiSettings, FiUsers, FiX } from "react-icons/fi";
 import styles from "./styles.module.css";
 
@@ -13,10 +13,24 @@ const links = [
 
 const Sidebar = ({ open, onClose }) => {
   const [active, setActive] = useState("Overview");
+  const [mobile, setMobile] = useState(false);
+  useEffect(() => {
+    const query = window.matchMedia("(max-width: 760px)");
+    const update = () => setMobile(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+  useEffect(() => {
+    if (!open) return undefined;
+    const closeOnEscape = (event) => { if (event.key === "Escape") onClose(); };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [open, onClose]);
   return (
     <>
       <button className={`${styles.scrim} ${open ? styles.scrimVisible : ""}`} type="button" aria-label="Close navigation" onClick={onClose} />
-      <aside className={`${styles.sidebar} ${open ? styles.open : ""}`} aria-label="Main navigation">
+      <aside id="main-sidebar" className={`${styles.sidebar} ${open ? styles.open : ""}`} aria-label="Main navigation" aria-hidden={mobile && !open}>
         <div className={styles.mobileHead}><b>Workspace</b><button type="button" onClick={onClose} aria-label="Close menu"><FiX /></button></div>
         <p className={styles.sectionLabel}>WORKSPACE</p>
         <nav className={styles.nav}>

@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from "react";
-import { FiArrowDown, FiArrowUpRight, FiDownload, FiFilter, FiPlus, FiSearch, FiX } from "react-icons/fi";
+import { FiArrowDown, FiDownload, FiFilter, FiPlus, FiSearch, FiX } from "react-icons/fi";
 import styles from "./styles.module.css";
 
 const rows = [
@@ -25,7 +25,7 @@ const Activity = () => {
     return text.includes(query.toLowerCase()) && (status === "All projects" || row.status === status) && (teamFilter === "All teams" || row.team === teamFilter);
   }).sort((first, second) => (sortNewest ? 1 : -1) * (Date.parse(first.due) - Date.parse(second.due))), [query, status, sortNewest, teamFilter, projects]);
   const exportCsv = () => {
-    const csv = ["Project,Code,Owner,Team,Status,Progress,Due date", ...filtered.map((row) => [row.name, row.code, row.lead, row.team, row.status, `${row.progress}%`, row.due].map((cell) => `"${String(cell).replaceAll('"', '""')}"`).join(","))].join("\n");
+    const csv = ["Project,Code,Owner,Team,Status,Progress,Due date", ...filtered.map((row) => [row.name, row.code, row.lead, row.team, row.status, `${row.progress}%`, row.due].map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(","))].join("\n");
     const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
     const link = document.createElement("a"); link.href = url; link.download = "orbit-projects.csv"; link.click(); URL.revokeObjectURL(url);
   };
@@ -53,7 +53,7 @@ const Activity = () => {
         <div className={styles.tabs} role="group" aria-label="Filter projects by status">{filters.map((item) => <button key={item} type="button" onClick={() => setStatus(item)} aria-pressed={status === item} className={status === item ? styles.selectedTab : ""}>{item}<span>{item === "All projects" ? projects.length : projects.filter((row) => row.status === item).length}</span></button>)}</div>
         <div className="table-responsive">
           <table id="team" className={`table ${styles.table}`}>
-            <thead><tr><th scope="col">Project</th><th scope="col">Owner</th><th scope="col">Team</th><th scope="col">Status</th><th scope="col">Progress</th><th scope="col"><button type="button" className={styles.sortButton} onClick={() => setSortNewest((value) => !value)} aria-label="Toggle due date sorting">Due date <FiArrowDown /></button></th><th scope="col"><span className="visually-hidden">Open project</span></th></tr></thead>
+            <thead><tr><th scope="col">Project</th><th scope="col">Owner</th><th scope="col">Team</th><th scope="col">Status</th><th scope="col">Progress</th><th scope="col"><button type="button" className={styles.sortButton} onClick={() => setSortNewest((value) => !value)} aria-label="Toggle due date sorting">Due date <FiArrowDown /></button></th></tr></thead>
             <tbody>{filtered.map((row) => <tr key={row.code}>
               <td><div className={styles.projectName}>{row.name}<small>{row.code}</small></div></td>
               <td><div className={styles.owner}><span className={`${styles.ownerAvatar} ${styles[row.tone]}`}>{row.initials}</span>{row.lead}</div></td>
@@ -61,7 +61,6 @@ const Activity = () => {
               <td><span className={`${styles.status} ${styles[row.status.toLowerCase().replace(" ", "")]}`}>{row.status}</span></td>
               <td><div className={styles.progressWrap}><div className={styles.progressTrack}><i style={{ width: `${row.progress}%` }} /></div><small>{row.progress}%</small></div></td>
               <td>{row.due}</td>
-              <td><a href="#reports" className={styles.openLink} aria-label={`View ${row.name}`}><FiArrowUpRight /></a></td>
             </tr>)}</tbody>
           </table>
           {filtered.length === 0 && <p className={styles.emptyState}>No projects match those filters. Try another name, team, or status.</p>}

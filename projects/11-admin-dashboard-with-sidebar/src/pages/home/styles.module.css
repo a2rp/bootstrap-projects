@@ -32,7 +32,7 @@
   .panelHeading { display: flex; align-items: center; justify-content: space-between; }
   .panelHeading h2 { margin: 0; font-size: 1rem; }
   .panelHeading a { color: var(--accent); font-size: 0.72rem; }
-  .moreButton { width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 8px; background: transparent; }
+  .chartPeriod { color: var(--dim); font-size: 0.66rem; }
   .chartSummary { display: flex; align-items: baseline; gap: 0.8rem; margin: 0.75rem 0 0.35rem; }
   .chartSummary strong { font: 700 1.4rem "Manrope", sans-serif; }
   .chartSummary span { display: inline-flex; align-items: center; color: var(--green); font-size: 0.67rem; font-weight: 600; }
