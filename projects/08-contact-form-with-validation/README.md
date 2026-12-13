@@ -4,9 +4,9 @@ A responsive contact form for a fictional independent studio. It helps a visitor
 
 ## Live demo
 
-[Open the live contact form](https://08-contact-form-with-validation.vercel.app/)
+[Live demo: open the contact form](https://08-contact-form-with-validation.vercel.app/)
 
-The form is a front-end demonstration. Validation runs in the browser. A successful check does not send or store the entered information.
+The production URL was checked without signing in. The form is a front-end demonstration: validation runs in the browser, and a successful check does not send or store the entered information.
 
 ## Who this project is for
 
