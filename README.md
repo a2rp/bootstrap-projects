@@ -39,7 +39,7 @@ bootstrap-projects/
     └── ...
 ```
 
-Project 01 is implemented and ready to run. Its single-page profile card demonstrates the first roadmap topics. [Project 02, the responsive grid photo gallery](projects/02-responsive-grid-photo-gallery/README.md), is complete and live at [responsive-grid-photo-gallery.vercel.app](https://responsive-grid-photo-gallery.vercel.app). [Project 03, the buttons, badges, and alerts gallery](projects/03-buttons-badges-alerts-component-gallery/README.md), is complete and ready to run locally. Later roadmap entries are planned projects.
+Project 01 is implemented and ready to run. Its single-page profile card demonstrates the first roadmap topics. [Project 02, the responsive grid photo gallery](projects/02-responsive-grid-photo-gallery/README.md), is complete and live at [responsive-grid-photo-gallery.vercel.app](https://responsive-grid-photo-gallery.vercel.app). [Project 03, the buttons, badges, and alerts gallery](projects/03-buttons-badges-alerts-component-gallery/README.md), is complete and deployed at [03-buttons-badges-alerts-component.vercel.app](https://03-buttons-badges-alerts-component.vercel.app). Its production deployment currently requires Vercel authentication. Later roadmap entries are planned projects.
 
 ## Project home page previews
 
@@ -61,13 +61,15 @@ Project 01 is implemented and ready to run. Its single-page profile card demonst
 
 [Open the project README](projects/03-buttons-badges-alerts-component-gallery/README.md)
 
+[Browse the project directory](projects/03-buttons-badges-alerts-component-gallery/)
+
 ## Learning roadmap
 
 ### Beginner: layout and core components
 
 1. **[Bootstrap starter and profile card](projects/01-bootstrap-starter-and-profile-card/README.md)** - project structure, containers, buttons, cards, and spacing utilities. **Complete.**
 2. **[Responsive grid photo gallery](projects/02-responsive-grid-photo-gallery/README.md)** - rows, columns, breakpoints, gutters, responsive images, category filters, and an accessible photo viewer. [Open the live demo](https://responsive-grid-photo-gallery.vercel.app). **Complete and live.**
-3. **[Buttons, badges, alerts, and component gallery](projects/03-buttons-badges-alerts-component-gallery/README.md)** - Bootstrap button variants, badge patterns, dismissible alerts, React state, and accessibility. **Complete.**
+3. **[Buttons, badges, alerts, and component gallery](projects/03-buttons-badges-alerts-component-gallery/README.md)** - Bootstrap button variants, badge patterns, dismissible alerts, React state, and accessibility. [Live demo](https://03-buttons-badges-alerts-component.vercel.app) (Vercel sign-in required). **Complete.**
 4. **Responsive portfolio landing page** - sections, typography, navigation links, and a mobile-first layout.
 5. **Multipage navbar and layout** - reusable React layout components and active navigation states.
 6. **Blog and article layout** - readable content width, cards, article structure, and responsive sidebars.
