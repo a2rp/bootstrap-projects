@@ -35,7 +35,7 @@ const Home = () => (
                 <a className={styles.newBrief} href="#contact"><FiPlus aria-hidden="true" /> New brief</a>
             </div>
 
-            <div className={`row g-3 ${styles.metrics}`} aria-label="Studio summary">
+            <div className={`row g-3 ${styles.metrics}`} role="group" aria-label="Studio summary">
                 {metrics.map(({ label, value, detail, Icon, tone }) => (
                     <div className="col-md-4" key={label}>
                         <article className={`${styles.metricCard} ${styles[tone]}`}>

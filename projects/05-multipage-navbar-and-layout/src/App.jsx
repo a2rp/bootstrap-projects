@@ -11,9 +11,9 @@ import Work from "./pages/work";
 
 const App = () => (
     <div className="appShell">
-        <Header />
         <a className="skipLink" href="#main-content">Skip to content</a>
-        <main className="appMain" id="main-content">
+        <Header />
+        <main className="appMain" id="main-content" tabIndex="-1">
             <Home />
             <Work />
             <Process />
