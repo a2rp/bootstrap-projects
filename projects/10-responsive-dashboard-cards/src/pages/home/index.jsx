@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { FiDownload, FiArrowUpRight, FiCheck, FiClock, FiSun, FiUsers, FiZap } from "react-icons/fi";
 import StatCard from "../../components/stat-card/index.jsx";
+import TrendChart from "../../components/trend-chart/index.jsx";
 import styles from "./styles.module.css";
 
 const ranges = {
@@ -41,6 +42,9 @@ const Home = () => {
         </div>
         <div className={`${styles.metricGrid} row g-3`}>
           {ranges[range].map((card) => <div className="col-6 col-xl-3" key={card.label}><StatCard {...card} /></div>)}
+        </div>
+        <div className={styles.insightGrid}>
+          <TrendChart range={range} />
         </div>
         <a className={styles.aboutLink} href="#about">How this dashboard works <FiArrowUpRight aria-hidden="true" /></a>
       </div>
