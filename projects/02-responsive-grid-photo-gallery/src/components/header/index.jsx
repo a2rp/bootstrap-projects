@@ -1,4 +1,4 @@
-import { LuHouse, LuInfo } from "react-icons/lu";
+import { LuHouse, LuImages, LuInfo } from "react-icons/lu";
 import styles from "./styles.module.css";
 
 const Header = () => {
@@ -13,6 +13,10 @@ const Header = () => {
                 <a href="#home">
                     <LuHouse aria-hidden="true" />
                     <span>Home</span>
+                </a>
+                <a href="#gallery">
+                    <LuImages aria-hidden="true" />
+                    <span>Gallery</span>
                 </a>
                 <a href="#about">
                     <LuInfo aria-hidden="true" />
