@@ -4,7 +4,49 @@ import styles from "./styles.module.css";
 
 const Home = () => {
   const [mode, setMode] = useState("login");
+  const [values, setValues] = useState({ name: "", email: "", password: "", confirmPassword: "", remember: false });
+  const [errors, setErrors] = useState({});
+  const [feedback, setFeedback] = useState("");
   const isRegister = mode === "register";
+  const switchMode = (nextMode) => {
+    setMode(nextMode);
+    setErrors({});
+    setFeedback("");
+    setValues((current) => ({ ...current, password: "", confirmPassword: "" }));
+  };
+
+  const handleChange = (event) => {
+    const { name, value, checked, type } = event.target;
+    setValues((current) => ({ ...current, [name]: type === "checkbox" ? checked : value }));
+    setErrors((current) => ({ ...current, [name]: "" }));
+    setFeedback("");
+  };
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    const nextErrors = {};
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (isRegister && values.name.trim().length < 2) nextErrors.name = "Enter your name (at least 2 characters).";
+    if (!emailPattern.test(values.email.trim())) nextErrors.email = "Enter a valid email address, such as you@example.com.";
+    if (values.password.length < 8) nextErrors.password = "Use at least 8 characters for your password.";
+    if (isRegister && values.confirmPassword !== values.password) nextErrors.confirmPassword = "The passwords do not match.";
+
+    setErrors(nextErrors);
+    if (Object.keys(nextErrors).length > 0) {
+      setFeedback("Please review the highlighted fields.");
+      const firstInvalid = Object.keys(nextErrors)[0];
+      const fieldId = firstInvalid === "name" ? "register-name" : firstInvalid === "confirmPassword" ? "confirm-password" : `login-${firstInvalid}`;
+      window.requestAnimationFrame(() => document.getElementById(fieldId)?.focus());
+      return;
+    }
+
+    setFeedback("Your details look complete. This learning demo does not create an account or send data.");
+  };
+
+  const fieldError = (name) => errors[name] && (
+    <span className={styles.fieldError} id={`${name}-error`}>{errors[name]}</span>
+  );
 
   return (
   <section className={styles.section} id="home" aria-labelledby="home-title">
@@ -27,51 +69,57 @@ const Home = () => {
         <div className="col-lg-6">
           <div className={styles.card}>
             <div className={styles.modeSwitch} role="group" aria-label="Choose account form">
-              <button type="button" aria-pressed={!isRegister} onClick={() => setMode("login")}>Sign in</button>
-              <button type="button" aria-pressed={isRegister} onClick={() => setMode("register")}>Create account</button>
+              <button type="button" aria-pressed={!isRegister} onClick={() => switchMode("login")}>Sign in</button>
+              <button type="button" aria-pressed={isRegister} onClick={() => switchMode("register")}>Create account</button>
             </div>
             <div className={styles.cardHeading}>
               <span className={styles.kicker}>{isRegister ? "GET STARTED" : "WELCOME BACK"}</span>
               <h2>{isRegister ? "Create your account" : "Sign in to Luma"}</h2>
               <p>{isRegister ? "A few details are all you need to begin." : "Use your email and password to continue."}</p>
             </div>
-            <form className={styles.form} id="account-form" onSubmit={(event) => event.preventDefault()}>
+            <form className={styles.form} id="account-form" noValidate onSubmit={handleSubmit}>
               {isRegister && <>
                 <label htmlFor="register-name">Your name</label>
                 <div className={styles.inputWrap}>
                   <FiUser aria-hidden="true" />
-                  <input id="register-name" name="name" type="text" autoComplete="name" placeholder="How should we address you?" />
+                  <input id="register-name" name="name" type="text" autoComplete="name" placeholder="How should we address you?" value={values.name} onChange={handleChange} aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? "name-error" : undefined} />
                 </div>
+                {fieldError("name")}
               </>}
               <label htmlFor="login-email">Email address</label>
               <div className={styles.inputWrap}>
                 <FiMail aria-hidden="true" />
-                <input id="login-email" name="email" type="email" autoComplete="email" placeholder="you@example.com" />
+                <input id="login-email" name="email" type="email" autoComplete="email" placeholder="you@example.com" value={values.email} onChange={handleChange} aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? "email-error" : undefined} />
               </div>
+              {fieldError("email")}
               <div className={styles.passwordLabel}>
                 <label htmlFor="login-password">Password</label>
                 {!isRegister && <button type="button" className={styles.textButton}>Forgot password?</button>}
               </div>
               <div className={styles.inputWrap}>
                 <FiLock aria-hidden="true" />
-                <input id="login-password" name="password" type="password" autoComplete={isRegister ? "new-password" : "current-password"} placeholder={isRegister ? "Create a password" : "Enter your password"} />
+                <input id="login-password" name="password" type="password" autoComplete={isRegister ? "new-password" : "current-password"} placeholder={isRegister ? "Create a password" : "Enter your password"} value={values.password} onChange={handleChange} aria-invalid={Boolean(errors.password)} aria-describedby={errors.password ? "password-error" : isRegister ? "password-hint" : undefined} />
               </div>
+              {fieldError("password")}
+              {isRegister && <span className={styles.fieldHint} id="password-hint">Choose at least 8 characters.</span>}
               {isRegister && <>
                 <label htmlFor="confirm-password">Confirm password</label>
                 <div className={styles.inputWrap}>
                   <FiLock aria-hidden="true" />
-                  <input id="confirm-password" name="confirmPassword" type="password" autoComplete="new-password" placeholder="Enter the same password again" />
+                  <input id="confirm-password" name="confirmPassword" type="password" autoComplete="new-password" placeholder="Enter the same password again" value={values.confirmPassword} onChange={handleChange} aria-invalid={Boolean(errors.confirmPassword)} aria-describedby={errors.confirmPassword ? "confirmPassword-error" : undefined} />
                 </div>
+                {fieldError("confirmPassword")}
               </>}
               {!isRegister && <label className={styles.remember}>
-                <input type="checkbox" name="remember" />
+                <input type="checkbox" name="remember" checked={values.remember} onChange={handleChange} />
                 <span>Keep me signed in</span>
               </label>}
+              {feedback && <p className={Object.values(errors).some(Boolean) ? styles.formError : styles.formFeedback} role="status" aria-live="polite">{feedback}</p>}
               <button className={styles.submit} type="submit">
                 {isRegister ? "Create account" : "Continue"} <FiArrowRight aria-hidden="true" />
               </button>
             </form>
-            <p className={styles.switchPrompt}>{isRegister ? "Already have an account?" : "New to Luma?"} <button type="button" className={styles.textButton} onClick={() => setMode(isRegister ? "login" : "register")}>{isRegister ? "Sign in" : "Create an account"}</button></p>
+            <p className={styles.switchPrompt}>{isRegister ? "Already have an account?" : "New to Luma?"} <button type="button" className={styles.textButton} onClick={() => switchMode(isRegister ? "login" : "register")}>{isRegister ? "Sign in" : "Create an account"}</button></p>
             <p className={styles.demoNote}>Demo only. No account or session is created.</p>
           </div>
         </div>

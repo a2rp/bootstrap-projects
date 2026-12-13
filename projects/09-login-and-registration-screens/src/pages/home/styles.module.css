@@ -254,7 +254,50 @@
     &::placeholder {
       color: #a7a4b5;
     }
+
+    &[aria-invalid="true"] {
+      color: var(--color-ink);
+    }
   }
+
+  &:has(input[aria-invalid="true"]) {
+    border-color: #c34d66;
+  }
+}
+
+.fieldError,
+.fieldHint {
+  display: block;
+  margin-top: -0.35rem;
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+.fieldError {
+  color: #a9324e;
+}
+
+.fieldHint {
+  margin-top: -0.35rem;
+  color: #777387;
+}
+
+.formError,
+.formFeedback {
+  margin: 0.2rem 0 0;
+  padding: 0.75rem 0.85rem;
+  border-radius: 0.65rem;
+  font-size: 0.8rem;
+}
+
+.formError {
+  color: #8d2843;
+  background: #fff0f3;
+}
+
+.formFeedback {
+  color: #176052;
+  background: #e9f8f4;
 }
 
 .passwordLabel {
