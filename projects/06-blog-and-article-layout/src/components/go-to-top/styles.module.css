@@ -1,0 +1,23 @@
+.button {
+    position: fixed;
+    z-index: 25;
+    right: 1.4rem;
+    bottom: 1.4rem;
+    display: grid;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+    border: 1px solid var(--color-oxblood);
+    border-radius: 50%;
+    color: var(--color-paper-light);
+    background: var(--color-oxblood);
+    box-shadow: 0 8px 24px rgb(36 37 31 / 16%);
+    transition: color 160ms ease, background 160ms ease, transform 160ms ease;
+}
+
+.button:hover { color: var(--color-oxblood); background: var(--color-paper-light); transform: translateY(-2px); }
+.button svg { width: 1.1rem; height: 1.1rem; }
+
+.button {
+    @media (max-width: 575.98px) { right: 1rem; bottom: 1rem; }
+}
