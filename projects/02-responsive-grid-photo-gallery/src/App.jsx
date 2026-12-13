@@ -1,7 +1,7 @@
-import "./App.css";
+import React from "react";
 
 const App = () => {
-    return <main>Responsive Grid Photo Gallery</main>;
+    return <div>App</div>;
 };
 
 export default App;
