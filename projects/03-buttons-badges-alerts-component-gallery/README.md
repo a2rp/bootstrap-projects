@@ -2,6 +2,8 @@
 
 A responsive, single-page React gallery for learning how Bootstrap buttons, badges, and alerts help people understand and use an interface. The examples show common variants and states, and the controls let you try a few small interactions in the browser.
 
+**Live demo:** [Buttons, Badges, and Alerts Component Gallery](https://03-buttons-badges-alerts-component.vercel.app)
+
 ## What you can explore
 
 - Compare primary, secondary, success, danger, warning, information, and outline button variants.
