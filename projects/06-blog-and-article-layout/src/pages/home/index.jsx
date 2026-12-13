@@ -3,7 +3,7 @@ import { FiArrowUpRight, FiClock } from "react-icons/fi";
 import { featuredStory } from "../../data/articles";
 import styles from "./styles.module.css";
 
-const Home = () => (
+const Home = ({ onRead }) => (
     <section className={styles.home} id="home" aria-labelledby="home-title">
         <div className={`container ${styles.content}`}>
             <div className={styles.issueLine}>
@@ -20,7 +20,7 @@ const Home = () => (
                             <span>Words by <strong>{featuredStory.author}</strong></span>
                             <span><FiClock aria-hidden="true" /> {featuredStory.readTime}</span>
                         </div>
-                        <a className={styles.readLink} href="#articles">Read the story <FiArrowUpRight aria-hidden="true" /></a>
+                        <button className={styles.readLink} type="button" onClick={() => onRead(featuredStory)}>Read the story <FiArrowUpRight aria-hidden="true" /></button>
                     </div>
                 </div>
                 <div className="col-lg-5">
