@@ -141,8 +141,9 @@
 
         & .link {
             display: flex;
-            min-height: 3rem;
+            min-height: 4rem;
             align-items: center;
+            gap: 0.65rem;
             padding-inline: 0.85rem;
             border-radius: var(--radius-small);
             color: var(--color-text-muted);
@@ -155,6 +156,31 @@
                 width: 1.1rem;
                 height: 1.1rem;
                 flex: none;
+            }
+
+            & .linkText {
+                display: grid;
+                min-width: 0;
+                gap: 0.15rem;
+
+                & strong {
+                    color: inherit;
+                    font-size: 0.95rem;
+                    font-weight: 600;
+                }
+
+                & small {
+                    overflow: hidden;
+                    color: var(--color-text-muted);
+                    font-size: 0.72rem;
+                    font-weight: 400;
+                    text-overflow: ellipsis;
+                    white-space: nowrap;
+                }
+            }
+
+            & > svg:last-child {
+                margin-left: auto;
             }
 
             &:hover,
