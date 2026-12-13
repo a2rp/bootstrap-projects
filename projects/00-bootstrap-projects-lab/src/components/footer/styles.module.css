@@ -33,10 +33,6 @@
                     text-underline-offset: 0.2em;
                 }
             }
-
-            & .topLink {
-                margin-left: 0.75rem;
-            }
         }
     }
 

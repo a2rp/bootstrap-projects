@@ -12,9 +12,6 @@ const Footer = () => {
                     <a href="https://www.ashishranjan.net/" target="_blank" rel="noreferrer">
                         Ashish Ranjan
                     </a>
-                    <a className={styles.topLink} href="#top">
-                        Back to top
-                    </a>
                 </p>
             </div>
         </footer>

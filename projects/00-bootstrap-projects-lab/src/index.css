@@ -40,6 +40,18 @@ html {
     scroll-behavior: smooth;
 }
 
+.os-theme-light {
+    --os-size: 0.7rem;
+    --os-padding-perpendicular: 0.1rem;
+    --os-track-bg: transparent;
+    --os-track-bg-hover: transparent;
+    --os-track-border-radius: 999px;
+    --os-handle-bg: var(--color-border);
+    --os-handle-bg-hover: var(--color-primary);
+    --os-handle-bg-active: var(--color-primary-hover);
+    --os-handle-border-radius: 999px;
+}
+
 body {
     min-width: 20rem;
     min-height: 100vh;
