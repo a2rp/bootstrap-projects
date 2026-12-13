@@ -1,0 +1,4 @@
+.about { width: 100%; background: var(--color-paper-light); }
+.content { display: grid; justify-items: start; gap: 1rem; }
+.eyebrow { color: var(--color-olive); font-size: 0.75rem; font-weight: 800; letter-spacing: 0.15em; text-transform: uppercase; }
+.content h2 { max-width: 14ch; }
