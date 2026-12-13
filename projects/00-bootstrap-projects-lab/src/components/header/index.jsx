@@ -27,10 +27,10 @@ const Header = () => {
     return (
         <header className={styles.header} id="top">
             <div className={styles.inner}>
-                <NavLink className={styles.brand} to="/" aria-label="Bootstrap Projects Lab home">
+                <NavLink className={styles.brand} to="/" aria-label="Bootstrap Learning Lab home">
                     <img src="/logo.png" width="65" height="46" alt="" />
                     <span>
-                        Bootstrap Projects
+                        Bootstrap Learning
                         <strong>Lab</strong>
                     </span>
                 </NavLink>
