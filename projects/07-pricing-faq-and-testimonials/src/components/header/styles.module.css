@@ -1,0 +1,125 @@
+.header {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  display: flex;
+  width: 100%;
+  min-height: 76px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 clamp(1rem, 5vw, 5.5rem);
+  border-bottom: 1px solid rgb(24 54 46 / 9%);
+  background: rgb(246 248 243 / 94%);
+  backdrop-filter: blur(16px);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -0.06em;
+}
+
+.brandMark {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 50% 50% 50% 12px;
+  background: var(--color-citron);
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.navigation {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2.5vw, 2.25rem);
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.navigation a {
+  transition: color 180ms ease;
+}
+
+.navigation a:hover,
+.navigation a:focus-visible {
+  color: var(--color-blue);
+}
+
+.navigation .navCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1rem;
+  border-radius: 999px;
+  background: var(--color-forest);
+  color: white;
+}
+
+.navigation .navCta:hover,
+.navigation .navCta:focus-visible {
+  background: var(--color-blue);
+  color: white;
+}
+
+.navCta svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.menuToggle {
+  display: none;
+  border: 0;
+  background: transparent;
+  font-size: 1.5rem;
+}
+
+@media (max-width: 760px) {
+  .header {
+    min-height: 68px;
+  }
+
+  .menuToggle {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+  }
+
+  .navigation {
+    position: absolute;
+    top: calc(100% + 1px);
+    right: 0;
+    left: 0;
+    display: none;
+    align-items: stretch;
+    padding: 1rem 1.25rem 1.25rem;
+    border-bottom: 1px solid var(--color-line);
+    background: var(--color-paper);
+  }
+
+  .navigationOpen {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .navigation a {
+    padding: 0.35rem 0;
+  }
+
+  .navigation .navCta {
+    justify-content: center;
+    padding: 0.8rem 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navigation a {
+    transition: none;
+  }
+}
