@@ -1,4 +1,4 @@
-﻿# Bootstrap Projects
+# Bootstrap Projects
 
 A progressive collection of small, practical **frontend-only** projects for learning **Bootstrap with React**. The roadmap starts with simple profile cards and responsive layouts, then grows into forms, dashboards, data-driven interfaces, accessibility, reusable components, and larger UI capstones.
 
@@ -35,10 +35,11 @@ bootstrap-projects/
 └── projects/
     ├── 01-bootstrap-starter-and-profile-card/
     ├── 02-responsive-grid-photo-gallery/
+    ├── 03-buttons-badges-alerts-component-gallery/
     └── ...
 ```
 
-Project 01 is implemented and ready to run. Its single-page profile card demonstrates the first roadmap topics. [Project 02, the responsive grid photo gallery](projects/02-responsive-grid-photo-gallery/README.md), is also complete and live at [responsive-grid-photo-gallery.vercel.app](https://responsive-grid-photo-gallery.vercel.app). The remaining roadmap entries are planned projects.
+Project 01 is implemented and ready to run. Its single-page profile card demonstrates the first roadmap topics. [Project 02, the responsive grid photo gallery](projects/02-responsive-grid-photo-gallery/README.md), is complete and live at [responsive-grid-photo-gallery.vercel.app](https://responsive-grid-photo-gallery.vercel.app). [Project 03, the buttons, badges, and alerts gallery](projects/03-buttons-badges-alerts-component-gallery/README.md), is complete and ready to run locally. Later roadmap entries are planned projects.
 
 ## Project home page previews
 
@@ -54,13 +55,19 @@ Project 01 is implemented and ready to run. Its single-page profile card demonst
 
 [Open the project README](projects/02-responsive-grid-photo-gallery/README.md)
 
+### 03 - Buttons, badges, alerts, and component gallery
+
+![Home page screenshot of the buttons, badges, and alerts component gallery](projects/03-buttons-badges-alerts-component-gallery/screenshots/home.png)
+
+[Open the project README](projects/03-buttons-badges-alerts-component-gallery/README.md)
+
 ## Learning roadmap
 
 ### Beginner: layout and core components
 
 1. **[Bootstrap starter and profile card](projects/01-bootstrap-starter-and-profile-card/README.md)** - project structure, containers, buttons, cards, and spacing utilities. **Complete.**
 2. **[Responsive grid photo gallery](projects/02-responsive-grid-photo-gallery/README.md)** - rows, columns, breakpoints, gutters, responsive images, category filters, and an accessible photo viewer. [Open the live demo](https://responsive-grid-photo-gallery.vercel.app). **Complete and live.**
-3. **Buttons, badges, alerts, and component gallery** - common Bootstrap components and consistent variants.
+3. **[Buttons, badges, alerts, and component gallery](projects/03-buttons-badges-alerts-component-gallery/README.md)** - Bootstrap button variants, badge patterns, dismissible alerts, React state, and accessibility. **Complete.**
 4. **Responsive portfolio landing page** - sections, typography, navigation links, and a mobile-first layout.
 5. **Multipage navbar and layout** - reusable React layout components and active navigation states.
 6. **Blog and article layout** - readable content width, cards, article structure, and responsive sidebars.

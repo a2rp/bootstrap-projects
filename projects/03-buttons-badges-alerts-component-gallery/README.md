@@ -54,6 +54,36 @@ npm run preview
 - Visible keyboard focus styles are provided for interactive controls.
 - The layout adapts to narrow screens, including a wrapped header navigation.
 
+## Screenshots
+
+Captured from the production build using a command-line browser workflow.
+
+### Home
+
+![Desktop home section](screenshots/home.png)
+
+![Home section at a mobile viewport](screenshots/home-mobile.png)
+
+### Buttons
+
+![Buttons section with variants, sizes, and common patterns](screenshots/buttons.png)
+
+### Badges
+
+![Badges section with status labels and the full work list](screenshots/badges.png)
+
+![Badges section after selecting the Warning filter](screenshots/badges-warning-filter.png)
+
+### Alerts
+
+![Alerts section with all example messages](screenshots/alerts.png)
+
+![Alerts section after dismissing one message](screenshots/alerts-one-dismissed.png)
+
+### About
+
+![About section describing the component gallery](screenshots/about.png)
+
 ## Project structure
 
 ```text
