@@ -43,7 +43,7 @@ const Articles = ({ onRead }) => {
                 </div>
                 <div className="row g-4">
                     {visibleArticles.map((article, index) => (
-                        <div className="col-md-6 col-xl-4" key={article.id}>
+                        <div className="col-md-6 col-xl-3" key={article.id}>
                             <article className={styles.card}>
                                 <div className={`${styles.cover} ${styles[article.cover]}`} aria-hidden="true">
                                     <span>{article.category}</span><strong>{String(index + 1).padStart(2, "0")}</strong><i />
