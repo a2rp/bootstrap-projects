@@ -100,7 +100,7 @@ bootstrap-projects/
 9. **[Login and registration screens](projects/09-login-and-registration-screens/README.md)** - responsive React and Bootstrap account forms, accessible client-side validation, password visibility and guidance, and frontend-only completion feedback. [Project directory](projects/09-login-and-registration-screens/). [Live demo](https://09-login-and-registration-screens.vercel.app/). **Complete and live.**
 10. **[Responsive dashboard cards](projects/10-responsive-dashboard-cards/README.md)** - a responsive team overview with period-aware metrics, an SVG momentum chart, a weekly goal card, and filterable activity. [Project directory](projects/10-responsive-dashboard-cards/). [Live demo](https://10-responsive-dashboard-cards.vercel.app/). **Complete and live.**
 11. **[Admin dashboard with sidebar](projects/11-admin-dashboard-with-sidebar/README.md)** - a responsive operations workspace with a collapsible sidebar, interactive metrics, recent activity, searchable project management, team filters, local project creation, and CSV export. [Project directory](projects/11-admin-dashboard-with-sidebar/). [Live demo](https://11-admin-dashboard-with-sidebar.vercel.app/). **Complete and live.**
-12. **Searchable and sortable data table** - filtering, sorting, pagination, and empty states.
+12. **[Searchable and sortable data table](projects/12-searchable-sortable-data-table/README.md)** - Bootstrap responsive tables, search, status and category filters, sortable columns, and pagination. [Project directory](projects/12-searchable-sortable-data-table/). [Live demo](https://12-searchable-sortable-data-table.vercel.app/). **Complete and live.**
 13. **Product catalog with filters** - product cards, category filters, sorting, and responsive grids.
 14. **Shopping cart and checkout** - cart state, quantity controls, totals, and checkout form structure.
 15. **Complete ecommerce storefront** - combine product browsing, details, cart, and reusable page sections.
@@ -154,6 +154,12 @@ bootstrap-projects/
 ![Orbit admin dashboard showing its responsive sidebar, KPI cards, growth chart, and recent activity](projects/11-admin-dashboard-with-sidebar/screenshots/home-desktop.jpg)
 
 [Project README](projects/11-admin-dashboard-with-sidebar/README.md) | [Project directory](projects/11-admin-dashboard-with-sidebar/) | [Live demo](https://11-admin-dashboard-with-sidebar.vercel.app/)
+
+### Project 12 - Index Searchable Data Table
+
+![Index searchable data table on desktop](projects/12-searchable-sortable-data-table/screenshots/home-desktop.jpg)
+
+[Project README](projects/12-searchable-sortable-data-table/README.md) | [Project directory](projects/12-searchable-sortable-data-table/) | [Live demo](https://12-searchable-sortable-data-table.vercel.app/)
 
 API and account examples are for learning. Any project that uses a mock flow or browser storage will say so clearly; it should not be treated as production authentication or secure data storage.
 

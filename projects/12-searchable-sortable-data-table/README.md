@@ -1,5 +1,9 @@
 # Searchable and Sortable Data Table
 
+## Live demo
+
+[Open the public demo](https://12-searchable-sortable-data-table.vercel.app/)
+
 A compact Bootstrap and React example for browsing a small project register. Search the records, filter them by category or status, sort useful columns, and page through the results.
 
 ## What you can try
