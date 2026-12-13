@@ -1,6 +1,6 @@
 ﻿# Bootstrap Projects
 
-A progressive collection of small, practical projects for learning **Bootstrap with React**. The roadmap starts with simple profile cards and responsive layouts, then grows into forms, dashboards, data-driven interfaces, accessibility, reusable components, and larger capstone applications.
+A progressive collection of small, practical **frontend-only** projects for learning **Bootstrap with React**. The roadmap starts with simple profile cards and responsive layouts, then grows into forms, dashboards, data-driven interfaces, accessibility, reusable components, and larger UI capstones. Full-stack and MERN applications belong in separate repositories.
 
 React builds the application and manages its state. Bootstrap provides responsive layout, utility classes, and ready-made visual patterns. The aim is to understand how the two work together by building real interfaces one project at a time.
 
@@ -8,7 +8,7 @@ React builds the application and manages its state. Bootstrap provides responsiv
 
 - Beginners who know a little HTML and CSS and want to build their first React interfaces.
 - React learners who want to make layouts responsive and style them with Bootstrap.
-- Developers who want practical examples of forms, tables, dashboards, API-driven screens, and reusable UI patterns.
+- Developers who want practical examples of forms, tables, dashboards, API-consuming screens, and reusable UI patterns.
 
 You do not need to know every Bootstrap class before starting. Each project is intended to introduce a small set of ideas and reuse them in later projects.
 
@@ -18,6 +18,8 @@ You do not need to know every Bootstrap class before starting. Each project is i
 - **Bootstrap** for responsive layout, spacing, typography, and common UI patterns.
 - **Vite** as the development server and build tool for the standalone apps.
 - **JavaScript or TypeScript**, depending on the individual project.
+
+This repository focuses on the browser interface: components, styling, client-side state, and frontend integration with APIs. It does not build backend services, databases, or full-stack/MERN applications. API examples consume an existing public or mock API where needed; their server-side implementation is outside this repository.
 
 Projects will primarily use Bootstrap's CSS classes in React. A project may use React-Bootstrap when a component benefits from a React-native API; it is an optional library, not a requirement for using Bootstrap.
 
@@ -77,11 +79,11 @@ The project directories are being prepared in the local workspace and will be ad
 27. **Accessible component patterns** — keyboard interaction, focus visibility, semantic markup, and accessible form feedback.
 28. **Custom Bootstrap theme and design system** — customize theme colors, spacing, typography, and reusable design rules.
 29. **Responsive performance and image gallery** — image sizing, responsive layouts, lazy loading, and performance-minded UI.
-30. **Authenticated SaaS dashboard interface** — protected-screen patterns and account states using a demo client-side flow.
-31. **Full-stack project management app** — connect dashboard, boards, tasks, filters, and API-ready screens.
+30. **SaaS dashboard UI with simulated account states** — demonstrate signed-in and signed-out screens with a clearly labeled client-side demo flow.
+31. **Project management dashboard UI** — combine dashboard, boards, tasks, filters, and API-ready frontend screens.
 32. **Advanced product-platform capstone** — combine reusable components, navigation, forms, data views, theming, and accessibility.
 
-API and account examples are for learning. Any project that uses a mock flow or browser storage will say so clearly; it should not be treated as production authentication or secure data storage.
+API and account examples are for learning. Any project that uses a mock flow or browser storage will say so clearly; it should not be treated as production authentication or secure data storage. Backend services and full-stack/MERN projects are intentionally kept in their own repositories.
 
 ## Running a project
 
