@@ -30,6 +30,12 @@ The figures and activity are sample content. This interface does not connect to 
 - **Inline SVG** draws the lightweight trend line and circular goal indicator from the example data.
 - **Vite** runs the local development server and creates an ES2019 production build with source maps disabled.
 
+## How the implementation demonstrates them
+
+The Week and Month buttons in `src/pages/home/index.jsx` share one React state value. That value selects both the four metric objects and the matching chart series, so the numbers and graph stay in sync. `ActivityFeed` keeps its own selected category and filters the visible activity rows without reloading the page. `FocusCard` uses a disclosure button with `aria-expanded` to show or hide its goal explanation.
+
+The overview uses Bootstrap's `row`, `g-3`, `col-6`, and `col-xl-3` classes to change the metric grid from two columns on narrow screens to four on wide screens. Component CSS Modules add the dashboard's custom cards, SVG chart, colors, and nested breakpoint rules. The chart and progress ring are simple SVG elements, which keeps the example self-contained and makes their accessible text labels easy to inspect. Navigation uses section anchors only, so the app has no router or separate routes.
+
 ## Run locally
 
 Use a current Node.js LTS release and npm.
