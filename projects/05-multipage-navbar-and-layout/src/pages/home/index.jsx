@@ -25,7 +25,7 @@ const Home = () => (
         <div className={`container ${styles.content}`}>
             <div className={styles.heading}>
                 <div>
-                    <p className={styles.eyebrow}>Workspace / Sunday, 13 December 2026</p>
+                    <p className={styles.eyebrow}>Workspace / <time dateTime={new Date().toISOString().slice(0, 10)}>{new Intl.DateTimeFormat("en-IN", { weekday: "long", day: "numeric", month: "long" }).format(new Date())}</time></p>
                     <h1 id="home-title">Studio overview</h1>
                     <p className={styles.intro}>Your projects, reviews, and next steps in one place.</p>
                 </div>
