@@ -1,3 +1,27 @@
-.home { height: max(100vh, 920px); display: grid; place-items: center; padding: 4rem 1.5rem; }
-.content { width: min(100%, 1200px); }
-.content p { color: var(--color-forest); font-weight: 700; }
+.home { height: max(100vh, 920px); display: grid; place-items: center; padding: 3rem clamp(1rem, 5vw, 5rem); }
+.content { width: min(100%, 1360px); }
+.headingRow, .sectionHeading { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; }
+.eyebrow { margin-bottom: 0.75rem; color: var(--color-forest); font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; }
+.eyebrow span { margin: 0 0.35rem; color: #a3b0a6; }
+.headingRow h1 { font-size: clamp(2rem, 3.6vw, 3.2rem); }
+.headingRow h1 span { color: #78a836; }
+.subtitle { margin-top: 0.65rem; }
+.exportButton { display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.75rem 1rem; border: 1px solid var(--color-line); border-radius: 12px; color: var(--color-ink); background: white; font-size: 0.85rem; font-weight: 700; white-space: nowrap; @media print { display: none; } }
+.exportButton:hover { border-color: var(--color-forest); color: var(--color-forest); }
+.sectionHeading { align-items: center; margin: 2.5rem 0 1rem; }
+.sectionHeading h2 { font-size: 1.25rem; letter-spacing: -0.02em; }
+.sectionHeading p { margin-top: 0.25rem; font-size: 0.88rem; }
+.rangeSwitch { display: flex; gap: 0.25rem; padding: 0.25rem; border: 1px solid var(--color-line); border-radius: 11px; background: #e9eee8; @media print { display: none; } }
+.rangeSwitch button { padding: 0.45rem 0.75rem; border: 0; border-radius: 8px; color: var(--color-muted); background: transparent; font-size: 0.8rem; font-weight: 700; }
+.rangeSwitch button:hover { color: var(--color-forest); }
+.rangeSwitch .selected { color: white; background: var(--color-forest); }
+.metricGrid { margin-top: 0.25rem; }
+.aboutLink { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 1.35rem; color: var(--color-forest); font-size: 0.84rem; font-weight: 750; @media print { display: none; } }
+.aboutLink:hover { color: #8b501e; }
+
+@media (max-width: 700px) {
+  .home { height: max(100vh, 1040px); padding: 2.5rem 1rem; }
+  .headingRow { align-items: flex-start; flex-direction: column; gap: 1rem; }
+  .sectionHeading { align-items: flex-start; flex-direction: column; margin-top: 2rem; }
+  .exportButton { padding: 0.6rem 0.8rem; }
+}
