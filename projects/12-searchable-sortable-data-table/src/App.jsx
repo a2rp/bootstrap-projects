@@ -1,4 +1,4 @@
-﻿import React from "react";
+import React from "react";
 import Header from "./components/header/index.jsx";
 import Footer from "./components/footer/index.jsx";
 import GoToTop from "./components/go-to-top/index.jsx";

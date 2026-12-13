@@ -14,10 +14,7 @@
   box-shadow: var(--shadow);
   cursor: pointer;
   transition: background 160ms ease, transform 160ms ease;
-}
-.button:hover { transform: translateY(-2px); background: var(--accent-deep); }
-.button svg { width: 19px; height: 19px; }
-
-@media (max-width: 640px) {
-  .button { right: 15px; bottom: 15px; width: 42px; height: 42px; }
+  &:hover { transform: translateY(-2px); background: var(--accent-deep); }
+  svg { width: 19px; height: 19px; }
+  @media (max-width: 640px) { right: 15px; bottom: 15px; width: 42px; height: 42px; }
 }
