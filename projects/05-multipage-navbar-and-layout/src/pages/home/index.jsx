@@ -20,6 +20,9 @@ const agenda = [
     { time: "15:15", title: "Studio check-in", note: "Team sync" },
 ];
 
+const today = new Date();
+const todayLabel = new Intl.DateTimeFormat("en-IN", { weekday: "long", day: "numeric", month: "short" }).format(today);
+
 const Home = () => (
     <section className={styles.home} id="home" aria-labelledby="home-title">
         <div className={`container ${styles.content}`}>
@@ -68,7 +71,7 @@ const Home = () => (
                 <div className="col-lg-4">
                     <aside className={styles.focusPanel} aria-labelledby="focus-title">
                         <div className={styles.panelHeading}>
-                            <div><p className={styles.panelEyebrow}>Sunday / 13 Dec</p><h2 id="focus-title">Today&apos;s focus</h2></div>
+                            <div><p className={styles.panelEyebrow}><time dateTime={today.toISOString().slice(0, 10)}>{todayLabel}</time></p><h2 id="focus-title">Today&apos;s focus</h2></div>
                             <FiArrowDownRight aria-hidden="true" />
                         </div>
                         <ol className={styles.agenda}>
