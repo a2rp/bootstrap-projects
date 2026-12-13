@@ -282,6 +282,7 @@
         &:hover {
             border-color: var(--color-primary);
             background: rgb(255 91 46 / 8%);
+            color: var(--color-heading) !important;
         }
 
         &:focus-visible {

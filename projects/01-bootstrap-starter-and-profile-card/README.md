@@ -4,6 +4,10 @@ A responsive, single-page developer profile built with React, Bootstrap, and Vit
 
 This project has **one page and no routes**. Home and About are sections on that same page, connected with smooth anchor links. It is a small front-end project, not a full-stack application.
 
+## Live site
+
+[Open the production deployment](https://01-bootstrap-starter-and-profile-ca.vercel.app/)
+
 ## Features
 
 - Responsive hero and profile card
