@@ -23,6 +23,11 @@
     }
 }
 
+.appMain > section#articles {
+    height: auto;
+    padding-block: clamp(1rem, 2vh, 1.4rem);
+}
+
 .skipLink {
     position: fixed;
     z-index: 40;
