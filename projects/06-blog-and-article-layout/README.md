@@ -84,9 +84,51 @@ npm run build
 npm run preview
 ```
 
-## Home page
+## Deployment
+
+The production site is published through the Vercel CLI. Vercel returned an internal error while connecting the GitHub repository, so Git pushes do not trigger automatic deployments yet. To publish a later version, run `npx vercel deploy --prod` from this project folder.
+
+## Screenshots
+
+These optimized JPEG captures were taken from the running production build at desktop and mobile viewport sizes.
+
+### Home page
 
 ![The Margin home page at desktop width](screenshots/home-desktop.jpg)
+
+![The Margin home page at mobile width](screenshots/home-mobile.jpg)
+
+### Story archive and search
+
+![The complete story archive at desktop width](screenshots/archive-desktop.jpg)
+
+![A search result in the story archive](screenshots/search-result-desktop.jpg)
+
+![The story archive filtered to one category on mobile](screenshots/archive-mobile.jpg)
+
+### Article reader
+
+![The in-page story reader on desktop](screenshots/story-reader-desktop.jpg)
+
+![The in-page story reader on mobile](screenshots/story-reader-mobile.jpg)
+
+### About and newsletter
+
+![About the journal at desktop width](screenshots/about-desktop.jpg)
+
+![About the journal at mobile width](screenshots/about-mobile.jpg)
+
+![The newsletter demo on desktop](screenshots/newsletter-desktop.jpg)
+
+![The newsletter demo on mobile](screenshots/newsletter-mobile.jpg)
+
+![The newsletter demo confirmation state](screenshots/newsletter-confirmed.jpg)
+
+![The page footer and scroll-to-top control](screenshots/footer-desktop.jpg)
+
+### Mobile navigation
+
+![The expanded mobile navigation menu](screenshots/navigation-mobile.jpg)
 
 ## Related links
 
