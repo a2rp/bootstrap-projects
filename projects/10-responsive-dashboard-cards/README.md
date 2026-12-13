@@ -2,6 +2,8 @@
 
 Fieldnote is a single-page team dashboard that turns a few useful signals into an easy-to-scan daily overview. It brings project counts, team activity, work trends, and a weekly goal together in a layout that rearranges for smaller screens.
 
+**Live demo:** [Open Fieldnote](https://10-responsive-dashboard-cards.vercel.app/)
+
 ## Who this project is for
 
 This project is for people learning how dashboard interfaces are structured with React and Bootstrap. It is also useful to anyone practicing responsive card grids, small data visualizations, and accessible controls. No account or server is needed to explore it.
