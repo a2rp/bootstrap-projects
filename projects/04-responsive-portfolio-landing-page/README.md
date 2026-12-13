@@ -84,4 +84,4 @@ src/
 
 - [Live demo](https://04-responsive-portfolio-landing-pag.vercel.app)
 - [Open this project on GitHub](https://github.com/a2rp/bootstrap-projects/tree/main/projects/04-responsive-portfolio-landing-page)
-- [Browse the Bootstrap Projects collection](../../README.md)
+- [Browse the Bootstrap Learning Lab](../../README.md)
