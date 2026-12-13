@@ -59,3 +59,7 @@
 .contentNote span:last-child {
     @media (max-width: 575.98px) { display: none; }
 }
+
+.featureGrid {
+    @media (max-width: 575.98px) { --bs-gutter-x: 1rem; }
+}
