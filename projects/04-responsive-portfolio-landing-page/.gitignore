@@ -2,3 +2,6 @@
 dist/
 .vercel/
 *.local
+.env
+.env.*
+!.env.example

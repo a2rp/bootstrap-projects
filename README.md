@@ -68,7 +68,7 @@ bootstrap-projects/
 
 ![Home page screenshot of the responsive portfolio landing page](projects/04-responsive-portfolio-landing-page/screenshots/home-desktop.png)
 
-[Open the project README](projects/04-responsive-portfolio-landing-page/README.md) | [Browse the project directory](projects/04-responsive-portfolio-landing-page/)
+[Open the project README](projects/04-responsive-portfolio-landing-page/README.md) | [Browse the project directory](projects/04-responsive-portfolio-landing-page/) | [Live demo](https://04-responsive-portfolio-landing-pag.vercel.app)
 
 ## Learning roadmap
 
@@ -77,7 +77,7 @@ bootstrap-projects/
 1. **[Bootstrap starter and profile card](projects/01-bootstrap-starter-and-profile-card/README.md)** - project structure, containers, buttons, cards, and spacing utilities. **Complete.**
 2. **[Responsive grid photo gallery](projects/02-responsive-grid-photo-gallery/README.md)** - rows, columns, breakpoints, gutters, responsive images, category filters, and an accessible photo viewer. [Open the live demo](https://responsive-grid-photo-gallery.vercel.app). **Complete and live.**
 3. **[Buttons, badges, alerts, and component gallery](projects/03-buttons-badges-alerts-component-gallery/README.md)** - Bootstrap button variants, badge patterns, dismissible alerts, React state, and accessibility. [Live demo](https://03-buttons-badges-alerts-component.vercel.app). **Complete.**
-4. **[Responsive portfolio landing page](projects/04-responsive-portfolio-landing-page/README.md)** - React components, Bootstrap responsive columns and utilities, mobile navigation, accessible same-page links, and scoped CSS Modules. [Browse project files](projects/04-responsive-portfolio-landing-page/). **Complete.**
+4. **[Responsive portfolio landing page](projects/04-responsive-portfolio-landing-page/README.md)** - React components, Bootstrap responsive columns and utilities, mobile navigation, accessible same-page links, and scoped CSS Modules. [Browse project files](projects/04-responsive-portfolio-landing-page/). [Live demo](https://04-responsive-portfolio-landing-pag.vercel.app). **Complete and live.**
 5. **Multipage navbar and layout** - reusable React layout components and active navigation states.
 6. **Blog and article layout** - readable content width, cards, article structure, and responsive sidebars.
 7. **Pricing, FAQ, and testimonials** - comparison cards, accordions, badges, and responsive content sections.
