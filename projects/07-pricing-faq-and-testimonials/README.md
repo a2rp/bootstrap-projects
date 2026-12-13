@@ -4,6 +4,12 @@ A single-page pricing experience for a fictional team workspace. It brings three
 
 This is a frontend learning project. It demonstrates the interface and its interactions; it does not create accounts, charge a card, or submit a real subscription.
 
+## Live demo
+
+[Open Tandem Plans](https://07-pricing-faq-and-testimonials.vercel.app/)
+
+The production page is publicly accessible without signing in.
+
 ## What you can explore
 
 - Compare Starter, Growth, and Scale features in a responsive three-column plan layout.

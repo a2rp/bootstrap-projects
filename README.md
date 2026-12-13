@@ -92,7 +92,7 @@ bootstrap-projects/
 4. **[Responsive portfolio landing page](projects/04-responsive-portfolio-landing-page/README.md)** - React components, Bootstrap responsive columns and utilities, mobile navigation, accessible same-page links, and scoped CSS Modules. [Browse project files](projects/04-responsive-portfolio-landing-page/). [Live demo](https://04-responsive-portfolio-landing-pag.vercel.app). **Complete and live.**
 5. **[Multipage navbar and layout](projects/05-multipage-navbar-and-layout/README.md)** - responsive React and Bootstrap dashboard with same-page section navigation, mobile menu, active section states, and accessible layout. [Browse project files](projects/05-multipage-navbar-and-layout/). [Live demo](https://05-multipage-navbar-and-layout.vercel.app). **Complete and live.**
 6. **[Blog and article layout](projects/06-blog-and-article-layout/README.md)** - an editorial journal with a featured essay, searchable and filterable story archive, in-page article reader, and newsletter form demo. [Browse project files](projects/06-blog-and-article-layout/). [Live demo](https://06-blog-and-article-layout.vercel.app). **Complete and live.**
-7. **Pricing, FAQ, and testimonials** - comparison cards, accordions, badges, and responsive content sections.
+7. **[Pricing, FAQ, and testimonials](projects/07-pricing-faq-and-testimonials/README.md)** - responsive plan comparison, monthly and yearly billing toggle, illustrative customer stories, and an accessible FAQ accordion. [Browse project files](projects/07-pricing-faq-and-testimonials/). [Live demo](https://07-pricing-faq-and-testimonials.vercel.app/). **Complete and live.**
 8. **Contact form with validation** - labels, input groups, validation feedback, and controlled React inputs.
 
 ### Intermediate: application screens and state
@@ -124,6 +124,12 @@ bootstrap-projects/
 30. **SaaS dashboard UI with simulated account states** - demonstrate signed-in and signed-out screens with a clearly labeled client-side demo flow.
 31. **Project management dashboard UI** - combine dashboard, boards, tasks, filters, and API-ready frontend screens.
 32. **Advanced product-platform capstone** - combine reusable components, navigation, forms, data views, theming, and accessibility.
+
+## Project 07 preview
+
+![Tandem Plans pricing comparison on desktop](projects/07-pricing-faq-and-testimonials/screenshots/desktop-pricing.png)
+
+[Project README](projects/07-pricing-faq-and-testimonials/README.md) | [Project directory](projects/07-pricing-faq-and-testimonials/) | [Live demo](https://07-pricing-faq-and-testimonials.vercel.app/)
 
 API and account examples are for learning. Any project that uses a mock flow or browser storage will say so clearly; it should not be treated as production authentication or secure data storage.
 
