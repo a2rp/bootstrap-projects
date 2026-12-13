@@ -1,0 +1,20 @@
+.appShell {
+    width: 100%;
+    overflow-x: clip;
+    background: var(--color-paper);
+}
+
+.appMain { width: 100%; }
+
+.skipLink {
+    position: fixed;
+    z-index: 40;
+    top: 0.75rem;
+    left: 0.75rem;
+    padding: 0.7rem 1rem;
+    transform: translateY(-160%);
+    color: var(--color-paper-light);
+    background: var(--color-oxblood);
+}
+
+.skipLink:focus { transform: translateY(0); }
