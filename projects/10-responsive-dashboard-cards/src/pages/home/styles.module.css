@@ -1,4 +1,4 @@
-.home { height: max(100vh, 920px); display: grid; place-items: center; padding: 3rem clamp(1rem, 5vw, 5rem); }
+.home { height: max(100vh, 1440px); display: grid; place-items: center; padding: 3rem clamp(1rem, 5vw, 5rem); }
 .content { width: min(100%, 1360px); }
 .headingRow, .sectionHeading { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; }
 .eyebrow { margin-bottom: 0.75rem; color: var(--color-forest); font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; }
@@ -17,11 +17,12 @@
 .rangeSwitch .selected { color: white; background: var(--color-forest); }
 .metricGrid { margin-top: 0.25rem; }
 .insightGrid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(220px, 1fr); gap: 1rem; margin-top: 1.15rem; }
+.activityRow { margin-top: 1rem; }
 .aboutLink { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 1.35rem; color: var(--color-forest); font-size: 0.84rem; font-weight: 750; @media print { display: none; } }
 .aboutLink:hover { color: #8b501e; }
 
 @media (max-width: 700px) {
-  .home { height: max(100vh, 1040px); padding: 2.5rem 1rem; }
+  .home { height: max(100vh, 1660px); padding: 2.5rem 1rem; }
   .headingRow { align-items: flex-start; flex-direction: column; gap: 1rem; }
   .sectionHeading { align-items: flex-start; flex-direction: column; margin-top: 2rem; }
   .exportButton { padding: 0.6rem 0.8rem; }

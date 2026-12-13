@@ -3,6 +3,7 @@ import { FiDownload, FiArrowUpRight, FiCheck, FiClock, FiSun, FiUsers, FiZap } f
 import StatCard from "../../components/stat-card/index.jsx";
 import TrendChart from "../../components/trend-chart/index.jsx";
 import FocusCard from "../../components/focus-card/index.jsx";
+import ActivityFeed from "../../components/activity-feed/index.jsx";
 import styles from "./styles.module.css";
 
 const ranges = {
@@ -48,6 +49,7 @@ const Home = () => {
           <TrendChart range={range} />
           <FocusCard />
         </div>
+        <div className={styles.activityRow}><ActivityFeed /></div>
         <a className={styles.aboutLink} href="#about">How this dashboard works <FiArrowUpRight aria-hidden="true" /></a>
       </div>
     </section>
