@@ -1,6 +1,7 @@
 .home {
   display: grid;
   min-height: 100vh;
+  height: 100vh;
   place-items: center;
   padding: 5.25rem clamp(1rem, 5vw, 5.5rem) 4rem;
   background:
@@ -8,6 +9,7 @@
     var(--color-paper);
 
   @media (max-width: 920px) {
+    height: auto;
     padding-top: 6rem;
     padding-bottom: 4rem;
 
