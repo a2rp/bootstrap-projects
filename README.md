@@ -97,7 +97,7 @@ Project 01 is implemented and ready to run. Its single-page profile card demonst
 
 ### Intermediate: application screens and state
 
-9. **Login and registration screens** - form layout, password visibility, and client-side validation states.
+9. **[Login and registration screens](projects/09-login-and-registration-screens/README.md)** - responsive React and Bootstrap account forms, accessible client-side validation, password visibility and guidance, and frontend-only completion feedback. [Project directory](projects/09-login-and-registration-screens/). [Live demo](https://09-login-and-registration-screens.vercel.app/). **Complete and live.**
 10. **Responsive dashboard cards** - dashboard grids, summaries, icons, and responsive card layouts.
 11. **Admin dashboard with sidebar** - navigation shell, sidebar behavior, tables, and mobile navigation.
 12. **Searchable and sortable data table** - filtering, sorting, pagination, and empty states.
@@ -136,6 +136,12 @@ Project 01 is implemented and ready to run. Its single-page profile card demonst
 ![Common Ground Studio contact form home page](projects/08-contact-form-with-validation/screenshots/home-desktop.png)
 
 [Project README](projects/08-contact-form-with-validation/README.md) | [Project directory](projects/08-contact-form-with-validation/) | [Live demo](https://08-contact-form-with-validation.vercel.app/)
+
+### Project 09 - Luma Access Login and Registration
+
+![Luma Access sign-in screen on desktop](projects/09-login-and-registration-screens/screenshots/home-desktop.png)
+
+[Project README](projects/09-login-and-registration-screens/README.md) | [Project directory](projects/09-login-and-registration-screens/) | [Live demo](https://09-login-and-registration-screens.vercel.app/)
 
 API and account examples are for learning. Any project that uses a mock flow or browser storage will say so clearly; it should not be treated as production authentication or secure data storage.
 
