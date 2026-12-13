@@ -9,6 +9,7 @@ import "./App.styled.css";
 const App = () => {
     return (
         <div className="app">
+            <a className="skip-link" href="#contact">Skip to the contact form</a>
             <Header />
             <main className="main">
                 <Home />

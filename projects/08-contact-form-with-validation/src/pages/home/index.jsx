@@ -21,12 +21,14 @@ const Home = () => {
   const [values, setValues] = useState(initialValues);
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
+  const [focusErrors, setFocusErrors] = useState(false);
 
   useEffect(() => {
-    if (Object.keys(errors).length > 0) {
+    if (focusErrors && Object.keys(errors).length > 0) {
       document.querySelector('[aria-invalid="true"]')?.focus();
+      setFocusErrors(false);
     }
-  }, [errors]);
+  }, [errors, focusErrors]);
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -44,6 +46,7 @@ const Home = () => {
     event.preventDefault();
     const nextErrors = validate(values);
     setErrors(nextErrors);
+    setFocusErrors(Object.keys(nextErrors).length > 0);
     if (Object.keys(nextErrors).length === 0) setSubmitted(true);
   };
 
@@ -63,7 +66,7 @@ const Home = () => {
 
   return (
   <section className={styles.section} id="home" aria-labelledby="home-title">
-    <div className={`container-fluid ${styles.container}`} id="contact">
+    <div className={`container-fluid ${styles.container}`}>
       <div className="row align-items-center g-5">
         <div className={`col-lg-6 ${styles.intro}`}>
           <p className={styles.eyebrow}>A good place to begin</p>
@@ -95,10 +98,10 @@ const Home = () => {
         </div>
 
         <div className="col-lg-6">
-          <div className={styles.formCard}>
+          <div className={styles.formCard} id="contact" tabIndex="-1">
             <div className={styles.formHeading}>
               <div><p className={styles.formEyebrow}>PROJECT ENQUIRY</p><h2>Let’s talk details.</h2></div>
-              <span className={styles.stepMark}>01 <i /> 04</span>
+              <span className={styles.stepMark}>2 MIN</span>
             </div>
             {submitted ? (
               <div className={styles.successPanel} role="status" aria-live="polite">
