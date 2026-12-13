@@ -2,6 +2,8 @@
 
 A responsive, single-page photo gallery built with React, Bootstrap's grid system, CSS Modules, and Vite. Browse a small editorial collection, filter it by category, and open photos in an accessible viewer.
 
+**Live demo:** [responsive-grid-photo-gallery.vercel.app](https://responsive-grid-photo-gallery.vercel.app)
+
 ## Features
 
 - Responsive Bootstrap columns for the photo collection, with custom image-card styling.

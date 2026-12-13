@@ -38,14 +38,14 @@ bootstrap-projects/
     └── ...
 ```
 
-Project 01 is implemented and ready to run. Its single-page profile card demonstrates the first roadmap topics. The remaining roadmap entries are planned projects.
+Project 01 is implemented and ready to run. Its single-page profile card demonstrates the first roadmap topics. [Project 02, the responsive grid photo gallery](projects/02-responsive-grid-photo-gallery/README.md), is also complete and live at [responsive-grid-photo-gallery.vercel.app](https://responsive-grid-photo-gallery.vercel.app). The remaining roadmap entries are planned projects.
 
 ## Learning roadmap
 
 ### Beginner: layout and core components
 
 1. **[Bootstrap starter and profile card](projects/01-bootstrap-starter-and-profile-card/README.md)** - project structure, containers, buttons, cards, and spacing utilities. **Complete.**
-2. **Responsive grid photo gallery** - rows, columns, breakpoints, gutters, and responsive images.
+2. **[Responsive grid photo gallery](projects/02-responsive-grid-photo-gallery/README.md)** - rows, columns, breakpoints, gutters, responsive images, category filters, and an accessible photo viewer. [Open the live demo](https://responsive-grid-photo-gallery.vercel.app). **Complete and live.**
 3. **Buttons, badges, alerts, and component gallery** - common Bootstrap components and consistent variants.
 4. **Responsive portfolio landing page** - sections, typography, navigation links, and a mobile-first layout.
 5. **Multipage navbar and layout** - reusable React layout components and active navigation states.
