@@ -5,7 +5,7 @@ const Footer = () => {
         <footer className={styles.footer}>
             <div className={styles.inner}>
                 <p className={styles.copyright}>
-                    © {new Date().getFullYear()} Bootstrap Projects Lab. All rights reserved.
+                    © {new Date().getFullYear()} Bootstrap Learning Lab. All rights reserved.
                 </p>
                 <p className={styles.credit}>
                     Built by{" "}
