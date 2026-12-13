@@ -1,7 +1,29 @@
-import { NavLink } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { NavLink, useLocation } from "react-router-dom";
 import styles from "./styles.module.css";
 
 const Header = () => {
+    const [openPath, setOpenPath] = useState(null);
+    const { pathname } = useLocation();
+    const isMenuOpen = openPath === pathname;
+
+    useEffect(() => {
+        if (!isMenuOpen) {
+            return undefined;
+        }
+
+        const handleKeyDown = (event) => {
+            if (event.key === "Escape") {
+                setOpenPath(null);
+            }
+        };
+
+        document.addEventListener("keydown", handleKeyDown);
+        return () => document.removeEventListener("keydown", handleKeyDown);
+    }, [isMenuOpen]);
+
+    const closeMenu = () => setOpenPath(null);
+
     return (
         <header className={styles.header} id="top">
             <div className={styles.inner}>
@@ -13,26 +35,67 @@ const Header = () => {
                     </span>
                 </NavLink>
 
-                <nav className={styles.navigation} aria-label="Main navigation">
-                    <NavLink
-                        className={({ isActive }) =>
-                            `${styles.link} ${isActive ? styles.active : ""}`
-                        }
-                        to="/"
-                        end
-                    >
-                        Home
-                    </NavLink>
-                    <a
-                        className={styles.link}
-                        href="https://github.com/a2rp/bootstrap-projects"
-                        target="_blank"
-                        rel="noreferrer"
-                    >
-                        Repository
-                    </a>
-                </nav>
+                <button
+                    aria-controls="site-menu"
+                    aria-expanded={isMenuOpen}
+                    aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+                    className={`${styles.menuButton} ${isMenuOpen ? styles.menuButtonOpen : ""}`}
+                    onClick={() => setOpenPath(isMenuOpen ? null : pathname)}
+                    type="button"
+                >
+                    <span className={styles.menuIcon} aria-hidden="true" />
+                </button>
             </div>
+
+            <button
+                aria-hidden={!isMenuOpen}
+                aria-label="Close navigation menu"
+                className={`${styles.backdrop} ${isMenuOpen ? styles.backdropOpen : ""}`}
+                onClick={closeMenu}
+                tabIndex={isMenuOpen ? 0 : -1}
+                type="button"
+            />
+
+            <nav
+                aria-hidden={!isMenuOpen}
+                aria-label="Main navigation"
+                className={`${styles.menu} ${isMenuOpen ? styles.menuOpen : ""}`}
+                id="site-menu"
+            >
+                <div className={styles.menuHeader}>
+                    <span>Menu</span>
+                    <button
+                        aria-label="Close navigation menu"
+                        className={styles.closeButton}
+                        onClick={closeMenu}
+                        tabIndex={isMenuOpen ? 0 : -1}
+                        type="button"
+                    >
+                        <span aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <NavLink
+                    className={({ isActive }) =>
+                        `${styles.link} ${isActive ? styles.active : ""}`
+                    }
+                    onClick={closeMenu}
+                    to="/"
+                    end
+                    tabIndex={isMenuOpen ? 0 : -1}
+                >
+                    Home
+                </NavLink>
+                <a
+                    className={styles.link}
+                    href="https://github.com/a2rp/bootstrap-projects"
+                    onClick={closeMenu}
+                    target="_blank"
+                    rel="noreferrer"
+                    tabIndex={isMenuOpen ? 0 : -1}
+                >
+                    Repository
+                </a>
+            </nav>
         </header>
     );
 };

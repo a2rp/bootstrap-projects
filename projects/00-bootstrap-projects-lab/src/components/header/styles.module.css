@@ -1,6 +1,6 @@
 .header {
     position: relative;
-    z-index: 2;
+    z-index: 10;
     border-bottom: 1px solid var(--color-border);
     background: var(--color-surface);
 
@@ -40,31 +40,157 @@
             }
         }
 
-        & .navigation {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
+        & .menuButton {
+            display: grid;
+            width: 2.75rem;
+            aspect-ratio: 1;
+            place-items: center;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-small);
+            background: var(--color-surface);
+            transition:
+                background-color 160ms ease,
+                border-color 160ms ease;
 
-            & .link {
-                display: inline-flex;
-                min-height: 2.75rem;
-                align-items: center;
-                justify-content: center;
-                gap: 0.4rem;
-                padding: 0.55rem 0.85rem;
-                border-radius: var(--radius-small);
-                color: var(--color-text-muted);
-                font-size: 0.9rem;
-                font-weight: 600;
-                transition:
-                    background-color 160ms ease,
-                    color 160ms ease;
+            &:hover {
+                border-color: var(--color-primary);
+                background: var(--color-surface-soft);
+            }
 
-                &:hover,
-                &.active {
-                    background: var(--color-surface-soft);
-                    color: var(--color-primary-hover);
+            & .menuIcon {
+                position: relative;
+                width: 1.1rem;
+                height: 2px;
+                border-radius: 999px;
+                background: var(--color-text);
+                transition: background-color 160ms ease;
+
+                &::before,
+                &::after {
+                    position: absolute;
+                    left: 0;
+                    width: 100%;
+                    height: 2px;
+                    border-radius: inherit;
+                    background: var(--color-text);
+                    content: "";
+                    transition:
+                        top 160ms ease,
+                        transform 160ms ease;
                 }
+
+                &::before {
+                    top: -0.35rem;
+                }
+
+                &::after {
+                    top: 0.35rem;
+                }
+            }
+
+            &.menuButtonOpen .menuIcon {
+                background: transparent;
+
+                &::before {
+                    top: 0;
+                    transform: rotate(45deg);
+                }
+
+                &::after {
+                    top: 0;
+                    transform: rotate(-45deg);
+                }
+            }
+        }
+    }
+
+    & .backdrop {
+        position: fixed;
+        z-index: 1;
+        inset: 0;
+        border: 0;
+        background: rgb(33 29 26 / 38%);
+        opacity: 0;
+        transition:
+            opacity 220ms ease,
+            visibility 220ms ease;
+        visibility: hidden;
+
+        &.backdropOpen {
+            opacity: 1;
+            visibility: visible;
+        }
+    }
+
+    & .menu {
+        position: fixed;
+        z-index: 2;
+        inset-block: 0;
+        right: 0;
+        display: flex;
+        width: min(22rem, 88vw);
+        flex-direction: column;
+        gap: 0.5rem;
+        padding: 1.25rem;
+        border-left: 1px solid var(--color-border);
+        background: var(--color-surface);
+        box-shadow: var(--shadow-soft);
+        transform: translateX(100%);
+        transition:
+            transform 240ms ease,
+            visibility 240ms ease;
+        visibility: hidden;
+
+        &.menuOpen {
+            transform: translateX(0);
+            visibility: visible;
+        }
+
+        & .menuHeader {
+            display: flex;
+            min-height: 3rem;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.75rem;
+            color: var(--color-text);
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        & .closeButton {
+            display: grid;
+            width: 2.5rem;
+            aspect-ratio: 1;
+            place-items: center;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-small);
+            background: var(--color-surface);
+            color: var(--color-text);
+            font-size: 1.5rem;
+            line-height: 1;
+
+            &:hover {
+                border-color: var(--color-primary);
+                color: var(--color-primary-hover);
+            }
+        }
+
+        & .link {
+            display: flex;
+            min-height: 3rem;
+            align-items: center;
+            padding-inline: 0.85rem;
+            border-radius: var(--radius-small);
+            color: var(--color-text-muted);
+            font-weight: 600;
+            transition:
+                background-color 160ms ease,
+                color 160ms ease;
+
+            &:hover,
+            &.active {
+                background: var(--color-surface-soft);
+                color: var(--color-primary-hover);
             }
         }
     }
@@ -84,21 +210,17 @@
                     height: 2rem;
                 }
             }
-
-            & .navigation {
-                gap: 0.15rem;
-
-                & .link {
-                    min-height: 2.5rem;
-                    padding-inline: 0.55rem;
-                    font-size: 0.8rem;
-                }
-            }
         }
     }
 
     @media (prefers-reduced-motion: reduce) {
-        & .inner .navigation .link {
+        & .inner .menuButton,
+        & .inner .menuButton .menuIcon,
+        & .inner .menuButton .menuIcon::before,
+        & .inner .menuButton .menuIcon::after,
+        & .backdrop,
+        & .menu,
+        & .menu .link {
             transition: none;
         }
     }
