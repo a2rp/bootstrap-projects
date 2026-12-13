@@ -3,6 +3,7 @@ import { useState } from "react";
 import "./App.styled.css";
 import About from "./pages/about";
 import Articles from "./pages/articles";
+import Contact from "./pages/contact";
 import Home from "./pages/home";
 import Footer from "./components/footer";
 import GoToTop from "./components/go-to-top";
@@ -20,6 +21,7 @@ const App = () => {
                 <Home onRead={setSelectedStory} />
                 <Articles onRead={setSelectedStory} />
                 <About />
+                <Contact />
             </main>
             <Footer />
             <GoToTop />
