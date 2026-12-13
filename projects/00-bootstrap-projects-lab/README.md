@@ -1,17 +1,18 @@
-# Bootstrap Projects Lab
+# Bootstrap Learning Lab
 
-A React workspace for learning Bootstrap through small, focused interface examples. The lab is intended to keep related UI experiments together so they can be explored from one place as they are added.
+Bootstrap Learning Lab is planned as one learning website for understanding Bootstrap: what it provides, how its classes and components work, and how to use them to build responsive interfaces. Lessons and examples will live together in this site instead of becoming separate full-sized applications.
 
 ## Current status
 
-This folder currently contains the React and Vite starter app. Its starter screen demonstrates the development setup and links to the React and Vite documentation. Bootstrap is not installed yet, and the Bootstrap examples have not been added. This README describes the foundation that is in place without presenting planned work as completed.
+The React and Vite application shell is in place. It has a sliding navigation menu, route handling, an OverlayScrollbars viewport, a footer, and a floating go-to-top button. The Home and Not Found routes are still placeholders. Bootstrap itself and the Bootstrap lessons have not been added yet.
 
 ## Technology
 
-- **React** renders the interface and provides the component foundation for future examples.
-- **Vite** runs the local development server and creates the production build.
-- **ESLint** checks the JavaScript and React source files.
-- **Bootstrap** is the subject of this lab, but it has not yet been added as a dependency.
+- **React** provides the component and application structure.
+- **Vite** runs the development server and creates production builds.
+- **React Router** provides client-side route handling.
+- **OverlayScrollbars** provides the custom overlay scrollbar.
+- **Bootstrap** is the subject of the learning site and will be added with the lessons.
 
 The production build targets ES2017 and source maps are disabled in `vite.config.js`.
 
@@ -24,36 +25,29 @@ npm install
 npm run dev
 ```
 
-Vite prints the local URL in the terminal. Open it in a browser to view the starter page. Changes to files in `src/` are reflected during development.
+Vite prints a local URL in the terminal. Open it in a browser to view the site. Changes to files in `src/` appear during development.
 
 ## Checks and production preview
-
-Run the linter and create a production build:
 
 ```bash
 npm run lint
 npm run build
-```
-
-To serve the built output locally:
-
-```bash
 npm run preview
 ```
 
 ## Project structure
 
 ```text
-public/       Static files copied to the production output
-src/          React entry point, starter screen, styles, and image assets
-index.html    Browser document and page metadata
+public/        Static files copied to the production output
+src/           React app, routes, shared components, and styles
+index.html     Browser document and social-sharing metadata
 vite.config.js Vite plugins and production build settings
 ```
 
-## Next development direction
+## Learning-site direction
 
-Add Bootstrap to this workspace when building the lab interface, then create small examples that each demonstrate a specific Bootstrap pattern. Keep examples easy to browse, responsive, and understandable on their own. Update this README as working examples are implemented.
+The site will explain Bootstrap from beginner to advanced topics, with practical examples that show which classes and components are used and why. Planned areas include setup, containers and the grid, responsive breakpoints, utilities, typography, buttons, forms, navigation, cards, feedback components, accessibility, and customization. Each lesson should make the Bootstrap behavior easy to see and practice.
 
 ## License
 
-This workspace is part of the [Bootstrap Projects collection](../../README.md) and uses the repository's [MIT License](../../LICENSE).
+This workspace is part of the [Bootstrap Learning Lab repository](../../README.md) and uses the repository's [MIT License](../../LICENSE).
