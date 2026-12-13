@@ -4,7 +4,10 @@
     background: var(--color-paper);
 }
 
-.appMain { width: 100%; }
+.appMain {
+    width: 100%;
+    min-height: 100vh;
+}
 
 .skipLink {
     position: fixed;
