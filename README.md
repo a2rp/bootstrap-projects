@@ -93,7 +93,7 @@ Project 01 is implemented and ready to run. Its single-page profile card demonst
 5. **[Multipage navbar and layout](projects/05-multipage-navbar-and-layout/README.md)** - responsive React and Bootstrap dashboard with same-page section navigation, mobile menu, active section states, and accessible layout. [Browse project files](projects/05-multipage-navbar-and-layout/). [Live demo](https://05-multipage-navbar-and-layout.vercel.app). **Complete and live.**
 6. **[Blog and article layout](projects/06-blog-and-article-layout/README.md)** - an editorial journal with a featured essay, searchable and filterable story archive, in-page article reader, and newsletter form demo. [Browse project files](projects/06-blog-and-article-layout/). [Live demo](https://06-blog-and-article-layout.vercel.app). **Complete and live.**
 7. **[Pricing, FAQ, and testimonials](projects/07-pricing-faq-and-testimonials/README.md)** - responsive plan comparison, monthly and yearly billing toggle, illustrative customer stories, and an accessible FAQ accordion. [Browse project files](projects/07-pricing-faq-and-testimonials/). [Live demo](https://07-pricing-faq-and-testimonials.vercel.app/). **Complete and live.**
-8. **Contact form with validation** - labels, input groups, validation feedback, and controlled React inputs.
+8. **[Contact form with validation](projects/08-contact-form-with-validation/README.md)** - controlled React inputs, clear client-side validation, accessible field errors, and a responsive Bootstrap layout. [Browse project files](projects/08-contact-form-with-validation/). [Live demo](https://08-contact-form-with-validation.vercel.app/). **Complete and live.**
 
 ### Intermediate: application screens and state
 
@@ -130,6 +130,12 @@ Project 01 is implemented and ready to run. Its single-page profile card demonst
 ![Tandem Plans pricing comparison on desktop](projects/07-pricing-faq-and-testimonials/screenshots/desktop-pricing.png)
 
 [Project README](projects/07-pricing-faq-and-testimonials/README.md) | [Project directory](projects/07-pricing-faq-and-testimonials/) | [Live demo](https://07-pricing-faq-and-testimonials.vercel.app/)
+
+### Project 08 - Common Ground Studio Contact Form
+
+![Common Ground Studio contact form home page](projects/08-contact-form-with-validation/screenshots/home-desktop.png)
+
+[Project README](projects/08-contact-form-with-validation/README.md) | [Project directory](projects/08-contact-form-with-validation/) | [Live demo](https://08-contact-form-with-validation.vercel.app/)
 
 API and account examples are for learning. Any project that uses a mock flow or browser storage will say so clearly; it should not be treated as production authentication or secure data storage.
 
