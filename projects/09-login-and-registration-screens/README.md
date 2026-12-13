@@ -2,6 +2,8 @@
 
 Luma Access is a responsive, single-page account-form interface built as a frontend learning project. It demonstrates how a sign-in and registration screen can guide people through form entry, explain validation problems, and show a clear completion state.
 
+**Live demo:** [https://09-login-and-registration-screens.vercel.app](https://09-login-and-registration-screens.vercel.app/)
+
 ## What the project demonstrates
 
 - A single React page with sign-in and create-account modes. The mode switch changes the visible form without navigating to another route.
@@ -64,9 +66,9 @@ Each page or component lives in its own folder with `index.jsx` and `styles.modu
 3. Adjust the password checklist, then keep its visible guidance and validation rule in agreement.
 4. Resize the viewport and verify that the fields, buttons, and About section remain usable without horizontal scrolling.
 
-## Screenshots
+## Home page preview
 
-Screenshots will be added after the public production deployment is verified.
+![Luma Access sign-in screen on desktop](screenshots/home-desktop.png)
 
 ## License
 
