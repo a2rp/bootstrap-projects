@@ -72,9 +72,29 @@ Each page or component lives in its own folder with `index.jsx` and `styles.modu
 3. Adjust the password checklist, then keep its visible guidance and validation rule in agreement.
 4. Resize the viewport and verify that the fields, buttons, and About section remain usable without horizontal scrolling.
 
-## Home page preview
+## Screenshots
+
+These images were captured from the public production site with a headless CLI browser. The form examples use fictional values for demonstration.
+
+### Home page
 
 ![Luma Access sign-in screen on desktop](screenshots/home-desktop.png)
+
+![Luma Access home page at a mobile width](screenshots/home-mobile.png)
+
+### Registration and validation
+
+![Luma Access registration form on desktop](screenshots/registration-desktop.png)
+
+![Registration form showing accessible validation messages](screenshots/registration-validation.png)
+
+![Registration password visibility and checklist example](screenshots/password-visible.png)
+
+![Registration completion feedback explaining this is a frontend demo](screenshots/registration-complete.png)
+
+### About section
+
+![Luma Access About section with the back-to-top control](screenshots/about-desktop.png)
 
 ## License
 
