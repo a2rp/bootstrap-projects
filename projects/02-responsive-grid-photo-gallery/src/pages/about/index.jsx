@@ -12,15 +12,20 @@ const About = () => {
                     </div>
                     <div className={styles.description}>
                         <p>
-                            Visual Archive is a small collection of landscapes,
-                            architecture, and everyday details. The grid gives every
-                            image room to stand out while adapting to the screen you use.
+                            Visual Archive is a little space for photographs that reward
+                            a second look. Landscapes, architecture, and everyday details
+                            sit together in a flexible grid that gives each image room.
                         </p>
                         <p>
-                            Choose a category to narrow the collection. Select a photo to
-                            open it larger, then use the arrow keys or the on-screen
-                            controls to browse. Press Escape to close the viewer.
+                            Choose a category to narrow the collection. Open any photo
+                            for a larger view, then browse with the arrow keys or the
+                            on-screen controls. Press Escape to close the viewer.
                         </p>
+                        <dl className={styles.facts}>
+                            <div><dt>Photos</dt><dd>08</dd></div>
+                            <div><dt>Collections</dt><dd>03</dd></div>
+                            <div><dt>Pages</dt><dd>01</dd></div>
+                        </dl>
                         <a className={styles.galleryLink} href="#gallery">
                             Explore the collection
                             <LuArrowDownRight aria-hidden="true" />
