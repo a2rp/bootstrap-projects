@@ -6,6 +6,7 @@ const links = [
     { label: "Home", href: "#home" },
     { label: "Stories", href: "#articles" },
     { label: "About", href: "#about" },
+    { label: "Subscribe", href: "#contact" },
 ];
 
 const Header = () => {
