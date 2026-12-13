@@ -82,7 +82,8 @@ src/
 
 ## Project links
 
+- [Live demo](https://04-responsive-portfolio-landing-pag.vercel.app)
 - [Open this project on GitHub](https://github.com/a2rp/bootstrap-projects/tree/main/projects/04-responsive-portfolio-landing-page)
 - [Browse the Bootstrap Projects collection](../../README.md)
 
-This project has not been deployed, so there is no live demo link yet.
+The production site is deployed with the Vercel CLI. GitHub automatic deployments are not configured.
