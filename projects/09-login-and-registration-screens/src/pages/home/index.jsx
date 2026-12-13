@@ -7,6 +7,7 @@ const Home = () => {
   const [values, setValues] = useState({ name: "", email: "", password: "", confirmPassword: "", remember: false });
   const [errors, setErrors] = useState({});
   const [feedback, setFeedback] = useState("");
+  const [resetNotice, setResetNotice] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const isRegister = mode === "register";
@@ -22,6 +23,7 @@ const Home = () => {
     setMode(nextMode);
     setErrors({});
     setFeedback("");
+    setResetNotice(false);
     setShowPassword(false);
     setShowConfirmPassword(false);
     setValues((current) => ({ ...current, password: "", confirmPassword: "" }));
@@ -106,7 +108,7 @@ const Home = () => {
               {fieldError("email")}
               <div className={styles.passwordLabel}>
                 <label htmlFor="login-password">Password</label>
-                {!isRegister && <button type="button" className={styles.textButton}>Forgot password?</button>}
+                {!isRegister && <button type="button" className={styles.textButton} onClick={() => setResetNotice(true)}>Forgot password?</button>}
               </div>
               <div className={styles.inputWrap}>
                 <FiLock aria-hidden="true" />
@@ -116,6 +118,7 @@ const Home = () => {
                 </button>
               </div>
               {fieldError("password")}
+              {resetNotice && <p className={styles.formFeedback} role="status">Password reset is a demo only. No email will be sent.</p>}
               {isRegister && <div className={styles.passwordGuide} id="password-hint">
                 <div className={styles.strengthHeading}>
                   <span>Password check</span>
