@@ -1,6 +1,6 @@
 .section {
   display: grid;
-  min-height: 100vh;
+  height: 100vh;
   place-content: center;
   gap: 1rem;
   padding: 5rem 1.5rem;
@@ -8,6 +8,7 @@
 
 @media (max-width: 700px) {
   .section {
-    min-height: auto;
+    height: auto;
+    min-height: 100vh;
   }
 }
