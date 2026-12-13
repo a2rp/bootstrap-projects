@@ -1,5 +1,7 @@
 # Orbit - Admin Dashboard with Sidebar
 
+**Live demo:** [Open Orbit](https://11-admin-dashboard-with-sidebar.vercel.app/)
+
 Orbit is a single-page admin dashboard for reviewing a team's projects, progress, and recent activity. Its persistent desktop sidebar and collapsible mobile navigation make the same workspace usable on wide and narrow screens.
 
 ## What you can explore
