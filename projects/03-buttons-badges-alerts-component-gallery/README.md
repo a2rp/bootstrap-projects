@@ -112,4 +112,4 @@ The Home, Buttons, Badges, Alerts, and About sections are all rendered on one pa
 
 ## License
 
-This project is part of the [Bootstrap Projects](../../README.md) learning repository and is distributed under its MIT License.
+This example is part of the [Bootstrap Learning Lab](../../README.md) repository and is distributed under its MIT License.
