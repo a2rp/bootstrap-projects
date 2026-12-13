@@ -1,8 +1,61 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { FiArrowUpRight, FiClock, FiMail, FiMapPin } from "react-icons/fi";
 import styles from "./styles.module.css";
 
-const Home = () => (
+const initialValues = { name: "", email: "", topic: "", message: "" };
+
+const validate = (values) => {
+  const errors = {};
+  if (!values.name.trim()) errors.name = "Please enter your name.";
+  if (!values.email.trim()) errors.email = "Please enter your email address.";
+  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) {
+    errors.email = "Enter an email address in the format name@example.com.";
+  }
+  if (!values.topic) errors.topic = "Choose the topic that best fits your enquiry.";
+  if (!values.message.trim()) errors.message = "Tell us a little about your idea.";
+  else if (values.message.trim().length < 20) errors.message = "Add a little more detail (at least 20 characters).";
+  return errors;
+};
+
+const Home = () => {
+  const [values, setValues] = useState(initialValues);
+  const [errors, setErrors] = useState({});
+  const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    if (Object.keys(errors).length > 0) {
+      document.querySelector('[aria-invalid="true"]')?.focus();
+    }
+  }, [errors]);
+
+  const handleChange = (event) => {
+    const { name, value } = event.target;
+    setValues((current) => ({ ...current, [name]: value }));
+    if (errors[name]) setErrors((current) => ({ ...current, [name]: "" }));
+  };
+
+  const handleBlur = (event) => {
+    const { name } = event.target;
+    const nextErrors = validate(values);
+    setErrors((current) => ({ ...current, [name]: nextErrors[name] || "" }));
+  };
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    const nextErrors = validate(values);
+    setErrors(nextErrors);
+    if (Object.keys(nextErrors).length === 0) setSubmitted(true);
+  };
+
+  const fieldState = (name) => ({
+    "aria-invalid": Boolean(errors[name]),
+    "aria-describedby": errors[name] ? `${name}-error` : undefined,
+    onChange: handleChange,
+    onBlur: handleBlur,
+    value: values[name],
+  });
+
+  return (
   <section className={styles.section} id="home" aria-labelledby="home-title">
     <div className={`container-fluid ${styles.container}`} id="contact">
       <div className="row align-items-center g-5">
@@ -42,32 +95,44 @@ const Home = () => (
               <span className={styles.stepMark}>01 <i /> 04</span>
             </div>
             <p className={styles.formIntro}>A few quick details help us give you a useful reply.</p>
-            <form className={styles.form}>
+            <form className={styles.form} onSubmit={handleSubmit} noValidate>
+              {Object.values(errors).some(Boolean) && (
+                <div className={styles.errorSummary} role="alert">
+                  Please review the highlighted fields and try again.
+                </div>
+              )}
               <div className="row g-3">
                 <div className="col-md-6">
                   <label className="form-label" htmlFor="name">Your name <span aria-hidden="true">*</span></label>
-                  <input className="form-control" id="name" name="name" type="text" autoComplete="name" placeholder="e.g. Alex Morgan" required />
+                  <input className={`form-control ${errors.name ? styles.invalid : ""}`} id="name" name="name" type="text" autoComplete="name" placeholder="e.g. Alex Morgan" required {...fieldState("name")} />
+                  {errors.name && <span className={styles.fieldError} id="name-error">{errors.name}</span>}
                 </div>
                 <div className="col-md-6">
                   <label className="form-label" htmlFor="email">Email address <span aria-hidden="true">*</span></label>
-                  <input className="form-control" id="email" name="email" type="email" autoComplete="email" placeholder="you@example.com" required />
+                  <input className={`form-control ${errors.email ? styles.invalid : ""}`} id="email" name="email" type="email" autoComplete="email" placeholder="you@example.com" required {...fieldState("email")} />
+                  {errors.email && <span className={styles.fieldError} id="email-error">{errors.email}</span>}
                 </div>
                 <div className="col-12">
                   <label className="form-label" htmlFor="topic">What would you like to discuss? <span aria-hidden="true">*</span></label>
-                  <select className="form-select" id="topic" name="topic" defaultValue="" required>
+                  <select className={`form-select ${errors.topic ? styles.invalid : ""}`} id="topic" name="topic" required {...fieldState("topic")}>
                     <option value="" disabled>Choose a project type</option>
                     <option>Website design and development</option>
                     <option>Frontend development</option>
                     <option>Improve an existing product</option>
                     <option>Something else</option>
                   </select>
+                  {errors.topic && <span className={styles.fieldError} id="topic-error">{errors.topic}</span>}
                 </div>
                 <div className="col-12">
                   <label className="form-label" htmlFor="message">A little about your idea <span aria-hidden="true">*</span></label>
-                  <textarea className="form-control" id="message" name="message" rows="4" placeholder="What are you hoping to make or improve?" required />
+                  <textarea className={`form-control ${errors.message ? styles.invalid : ""}`} id="message" name="message" rows="4" placeholder="What are you hoping to make or improve?" required {...fieldState("message")} />
+                  <div className={styles.messageMeta}>
+                    {errors.message && <span className={styles.fieldError} id="message-error">{errors.message}</span>}
+                    <span>{values.message.length} / 20 minimum characters</span>
+                  </div>
                 </div>
                 <div className="col-12">
-                  <button className={styles.submit} type="submit">Send your enquiry <FiArrowUpRight aria-hidden="true" /></button>
+                  <button className={styles.submit} type="submit">{submitted ? "Enquiry checked" : "Send your enquiry"} <FiArrowUpRight aria-hidden="true" /></button>
                   <p className={styles.privacy}>Your details stay in this demo. Nothing is sent to a server.</p>
                 </div>
               </div>
@@ -77,6 +142,7 @@ const Home = () => (
       </div>
     </div>
   </section>
-);
+  );
+};
 
 export default Home;
