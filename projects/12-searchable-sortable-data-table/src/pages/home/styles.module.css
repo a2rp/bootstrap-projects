@@ -1,0 +1,18 @@
+.home {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 32px;
+  background: var(--paper);
+}
+.content { max-width: 720px; text-align: center; }
+.eyebrow {
+  margin-bottom: 12px;
+  color: var(--accent);
+  font-family: "DM Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.content h1 { margin-bottom: 12px; }
+.content p:last-child { margin-bottom: 0; }
