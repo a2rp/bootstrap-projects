@@ -1,4 +1,4 @@
-﻿import React from "react";
+import React from "react";
 import { FiArrowUpRight } from "react-icons/fi";
 import styles from "./styles.module.css";
 
@@ -8,7 +8,7 @@ const About = () => (
     <section className={styles.about} id="about" aria-labelledby="about-title">
         <div className={`container ${styles.content}`}>
             <div className={styles.photoWrap}>
-                <img className={styles.photo} src="/profile.png" alt="Ashish Ranjan" loading="lazy" />
+                <img className={styles.photo} src="/portrait.jpg" alt="Ashish Ranjan" loading="lazy" />
                 <span className={styles.photoLabel}>Developer profile</span>
             </div>
             <div className={styles.copy}>

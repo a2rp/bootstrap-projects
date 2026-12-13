@@ -48,6 +48,7 @@
 
 .intro {
     max-width: 58ch;
+    width: 100%;
     margin: 0;
     font-size: clamp(1.05rem, 1.6vw, 1.22rem);
 }
@@ -266,9 +267,44 @@
     }
 }
 
+.intro {
+    @media (max-width: 767.98px) {
+        font-size: 1rem;
+    }
+}
+
 .visualColumn {
     @media (max-width: 767.98px) {
-        min-height: 340px;
+        min-height: 260px;
+    }
+}
+
+.profileCard {
+    @media (max-width: 767.98px) {
+        max-width: 340px;
+        padding: 0.9rem;
+        transform: none;
+    }
+}
+
+.identity {
+    @media (max-width: 767.98px) {
+        gap: 0.75rem;
+        padding: 0.7rem 0;
+    }
+}
+
+.avatar {
+    @media (max-width: 767.98px) {
+        width: 58px;
+        height: 58px;
+    }
+}
+
+.cardText {
+    @media (max-width: 767.98px) {
+        padding: 0.6rem 0;
+        font-size: 0.86rem;
     }
 }
 
@@ -283,5 +319,11 @@
     @media (max-width: 575.98px) {
         padding-top: 1.5rem;
         padding-bottom: 1.5rem;
+    }
+}
+
+.container {
+    @media (max-width: 767.98px) {
+        transform: translateY(-1.5rem);
     }
 }

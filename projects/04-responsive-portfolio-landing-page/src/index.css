@@ -141,3 +141,9 @@ table {
     color: var(--color-ink);
     background: var(--color-lime);
 }
+
+html {
+    @media (prefers-reduced-motion: reduce) {
+        scroll-behavior: auto;
+    }
+}
