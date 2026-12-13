@@ -9,6 +9,7 @@
 }
 
 .app-main {
+    min-height: 100vh;
     width: min(100% - 2rem, 90rem);
     margin-inline: auto;
 
