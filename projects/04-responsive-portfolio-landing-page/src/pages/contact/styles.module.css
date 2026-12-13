@@ -1,0 +1,117 @@
+.contact {
+    width: 100%;
+    color: white;
+    background: var(--color-ink);
+}
+
+.content {
+    display: grid;
+    justify-items: start;
+    gap: clamp(1rem, 2.6vh, 1.6rem);
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+}
+
+.eyebrow {
+    margin: 0;
+    color: var(--color-lime);
+    font-size: 0.74rem;
+    font-weight: 850;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.content h2 {
+    max-width: 13ch;
+    margin: 0;
+    color: white;
+    font-size: clamp(3rem, 7vw, 7rem);
+}
+
+.content h2 span {
+    color: var(--color-lime);
+}
+
+.intro {
+    max-width: 54ch;
+    margin: 0;
+    color: rgb(255 255 255 / 72%);
+    font-size: clamp(1rem, 1.5vw, 1.15rem);
+}
+
+.emailButton {
+    display: inline-flex;
+    min-height: 56px;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.75rem 1.2rem;
+    border: 1px solid var(--color-lime);
+    border-radius: 999px;
+    color: var(--color-ink);
+    background: var(--color-lime);
+    font-size: 0.95rem;
+    font-weight: 800;
+    transition: color 160ms ease, background 160ms ease, transform 160ms ease;
+}
+
+.emailButton:hover {
+    transform: translateY(-2px);
+    color: white;
+    background: transparent;
+}
+
+.bottomRow {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: clamp(1rem, 4vh, 3rem);
+    padding-top: 1rem;
+    border-top: 1px solid rgb(255 255 255 / 20%);
+}
+
+.location {
+    color: rgb(255 255 255 / 70%);
+    font-size: 0.82rem;
+}
+
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: white;
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.links a:hover {
+    color: var(--color-lime);
+}
+
+.content h2 {
+    @media (max-width: 575.98px) {
+        font-size: clamp(2.8rem, 13vw, 4rem);
+    }
+}
+
+.bottomRow {
+    @media (max-width: 767.98px) {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+.emailButton {
+    @media (max-width: 420px) {
+        gap: 0.45rem;
+        padding: 0.7rem 0.8rem;
+        font-size: 0.8rem;
+    }
+}
