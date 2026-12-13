@@ -10,7 +10,7 @@ const App = () => (
   <div className="app-shell">
     <a className="skip-link" href="#main-content">Skip to main content</a>
     <Header />
-    <main className="app-main" id="main-content">
+    <main className="app-main" id="main-content" tabIndex="-1">
       <Home />
       <About />
     </main>
