@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { FiArrowUpRight, FiGithub, FiHome, FiMenu, FiX } from "react-icons/fi";
 import { NavLink, useLocation } from "react-router-dom";
 import styles from "./styles.module.css";
 
@@ -39,11 +40,11 @@ const Header = () => {
                     aria-controls="site-menu"
                     aria-expanded={isMenuOpen}
                     aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-                    className={`${styles.menuButton} ${isMenuOpen ? styles.menuButtonOpen : ""}`}
+                    className={styles.menuButton}
                     onClick={() => setOpenPath(isMenuOpen ? null : pathname)}
                     type="button"
                 >
-                    <span className={styles.menuIcon} aria-hidden="true" />
+                    {isMenuOpen ? <FiX aria-hidden="true" /> : <FiMenu aria-hidden="true" />}
                 </button>
             </div>
 
@@ -71,7 +72,7 @@ const Header = () => {
                         tabIndex={isMenuOpen ? 0 : -1}
                         type="button"
                     >
-                        <span aria-hidden="true">×</span>
+                        <FiX aria-hidden="true" />
                     </button>
                 </div>
                 <NavLink
@@ -83,6 +84,7 @@ const Header = () => {
                     end
                     tabIndex={isMenuOpen ? 0 : -1}
                 >
+                    <FiHome aria-hidden="true" />
                     Home
                 </NavLink>
                 <a
@@ -93,7 +95,9 @@ const Header = () => {
                     rel="noreferrer"
                     tabIndex={isMenuOpen ? 0 : -1}
                 >
+                    <FiGithub aria-hidden="true" />
                     Repository
+                    <FiArrowUpRight aria-hidden="true" />
                 </a>
             </nav>
         </header>

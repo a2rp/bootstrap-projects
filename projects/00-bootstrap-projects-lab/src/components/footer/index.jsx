@@ -1,3 +1,4 @@
+import { FiArrowUpRight } from "react-icons/fi";
 import styles from "./styles.module.css";
 
 const Footer = () => {
@@ -11,6 +12,7 @@ const Footer = () => {
                     Built by{" "}
                     <a href="https://www.ashishranjan.net/" target="_blank" rel="noreferrer">
                         Ashish Ranjan
+                        <FiArrowUpRight aria-hidden="true" />
                     </a>
                 </p>
             </div>
