@@ -51,6 +51,26 @@ npm run build
 npm run preview
 ```
 
+## Screenshots
+
+These screenshots were captured from the public production build with headless Chromium.
+
+### Pricing
+
+![Desktop monthly pricing comparison](screenshots/desktop-pricing.png)
+
+![Desktop yearly pricing after changing the billing period](screenshots/desktop-yearly-pricing.png)
+
+![Mobile pricing page](screenshots/mobile-pricing.png)
+
+![Mobile navigation menu open](screenshots/mobile-navigation-open.png)
+
+### Stories and FAQ
+
+![Customer story section](screenshots/desktop-stories.png)
+
+![FAQ section with a question expanded](screenshots/desktop-faq-open.png)
+
 ## Project structure
 
 ```text
