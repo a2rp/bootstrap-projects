@@ -1,0 +1,33 @@
+.footer {
+    padding-block: 2rem;
+    border-top: 1px solid var(--color-line);
+    background: var(--color-paper-light);
+}
+
+.inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--color-ink);
+    font-family: var(--font-editorial);
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.brand svg { width: 1rem; height: 1rem; color: var(--color-oxblood); }
+.inner p { font-size: 0.78rem; }
+.credit { color: var(--color-muted); font-size: 0.75rem; }
+.credit a { color: var(--color-ink); font-weight: 700; }
+.credit a:hover { color: var(--color-oxblood); }
+.credit svg { display: inline; width: 0.8rem; height: 0.8rem; vertical-align: middle; }
+
+.inner {
+    @media (max-width: 767.98px) { align-items: flex-start; flex-direction: column; }
+}
