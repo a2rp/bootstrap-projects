@@ -1,0 +1,26 @@
+.container {
+    display: grid;
+    min-block-size: 50vh;
+    place-items: center;
+}
+
+.spinner {
+    inline-size: 2.5rem;
+    aspect-ratio: 1;
+    border: 0.25rem solid currentColor;
+    border-inline-end-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .spinner {
+        animation: none;
+    }
+}
