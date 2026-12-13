@@ -1,3 +1,4 @@
+import { FiArrowUp } from "react-icons/fi";
 import styles from "./styles.module.css";
 
 const GoToTop = ({ isVisible, onClick }) => {
@@ -10,7 +11,7 @@ const GoToTop = ({ isVisible, onClick }) => {
             tabIndex={isVisible ? 0 : -1}
             type="button"
         >
-            <span aria-hidden="true">↑</span>
+            <FiArrowUp aria-hidden="true" />
         </button>
     );
 };
