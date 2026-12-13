@@ -41,7 +41,7 @@ const Work = () => (
             <div className={styles.heading}>
                 <p className={styles.eyebrow}>Selected learning builds</p>
                 <h2 id="work-title">Small projects. <span>Useful lessons.</span></h2>
-                <p className={styles.intro}>Each build focuses on a practical interface pattern and the Bootstrap ideas behind it.</p>
+                <p className={styles.intro}>Build practical Bootstrap skills through small frontend projects and clear examples.</p>
             </div>
             <div className="row g-3 g-lg-4">
                 {projects.map(({ number, title, type, description, href, label, Icon, tone }) => (

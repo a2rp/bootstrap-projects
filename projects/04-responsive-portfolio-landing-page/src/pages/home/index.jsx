@@ -7,7 +7,7 @@ const skills = ["React", "Node.js", "MongoDB", "Bootstrap"];
 const Home = () => (
     <section className={styles.home} id="home" aria-labelledby="home-title">
         <div className={`container ${styles.container}`}>
-            <div className="row align-items-center g-5">
+            <div className="row align-items-center g-3 g-lg-5">
                 <div className={`col-lg-7 ${styles.copy}`}>
                     <p className={styles.eyebrow}><span /> Full Stack Developer | MERN</p>
                     <h1 id="home-title">I build useful <span>things</span> for the web.</h1>
@@ -28,7 +28,7 @@ const Home = () => (
                     <article className={styles.profileCard} aria-label="Developer profile card">
                         <div className={styles.cardTop}><span>Developer profile</span><span>01 / 01</span></div>
                         <div className={styles.identity}>
-                            <img className={styles.avatar} src="/profile.png" alt="" />
+                            <img className={styles.avatar} src="/portrait.jpg" alt="" />
                             <div>
                                 <p className={styles.status}><span /> Open to good ideas</p>
                                 <h2>Ashish Ranjan</h2>

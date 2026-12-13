@@ -13,6 +13,8 @@ const Header = () => {
     const [menuOpen, setMenuOpen] = useState(false);
 
     return (
+        <>
+        <a className={styles.skipLink} href="#main-content">Skip to content</a>
         <header className={styles.header}>
             <div className={`container ${styles.inner}`}>
                 <a className={styles.brand} href="#home" onClick={() => setMenuOpen(false)} aria-label="Ashish Ranjan, home">
@@ -28,6 +30,7 @@ const Header = () => {
                 </nav>
             </div>
         </header>
+        </>
     );
 };
 
