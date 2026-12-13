@@ -19,7 +19,7 @@
 .byline strong { color: var(--color-ink); }
 .byline > span:last-child { display: inline-flex; align-items: center; gap: 0.35rem; }
 .byline svg { width: 0.85rem; height: 0.85rem; color: var(--color-oxblood); }
-.readLink { display: inline-flex; align-items: center; gap: 0.55rem; margin-top: 1.5rem; padding-bottom: 0.3rem; border-bottom: 1px solid var(--color-oxblood); color: var(--color-oxblood); font-size: 0.85rem; font-weight: 800; }
+.readLink { display: inline-flex; align-items: center; gap: 0.55rem; margin-top: 1.5rem; padding: 0 0 0.3rem; border: 0; border-bottom: 1px solid var(--color-oxblood); color: var(--color-oxblood); background: transparent; font-size: 0.85rem; font-weight: 800; }
 .readLink:hover { color: var(--color-olive); border-color: var(--color-olive); }
 .readLink svg { width: 1rem; height: 1rem; }
 

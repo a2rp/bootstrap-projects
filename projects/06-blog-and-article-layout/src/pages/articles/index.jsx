@@ -1,11 +1,11 @@
 import React, { useMemo, useState } from "react";
-import { FiSearch } from "react-icons/fi";
+import { FiArrowUpRight, FiSearch } from "react-icons/fi";
 import { articles } from "../../data/articles";
 import styles from "./styles.module.css";
 
 const categories = ["All stories", "Ideas", "Design", "Technology", "Culture"];
 
-const Articles = () => {
+const Articles = ({ onRead }) => {
     const [category, setCategory] = useState("All stories");
     const [query, setQuery] = useState("");
     const visibleArticles = useMemo(() => articles.filter((article) => {
@@ -56,6 +56,7 @@ const Articles = () => {
                                         <span>By {article.author}</span>
                                         <time dateTime={article.dateTime}>{article.date}</time>
                                     </div>
+                                    <button className={styles.readLink} type="button" onClick={() => onRead(article)}>Read story <FiArrowUpRight aria-hidden="true" /></button>
                                 </div>
                             </article>
                         </div>
