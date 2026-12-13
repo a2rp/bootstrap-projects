@@ -25,6 +25,21 @@
     color: var(--color-coral);
 }
 
+.links {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.links a {
+    color: var(--color-muted);
+    font-size: 0.78rem;
+}
+
+.links a:hover {
+    color: var(--color-sage);
+}
+
 .inner a svg {
     width: 0.85rem;
     height: 0.85rem;
@@ -37,5 +52,11 @@
         justify-content: center;
         padding-top: 1rem;
         padding-bottom: 1rem;
+    }
+}
+
+.links {
+    @media (max-width: 575.98px) {
+        flex-wrap: wrap;
     }
 }
