@@ -1,0 +1,19 @@
+.footer {
+  display: flex;
+  width: min(100% - 3rem, 1280px);
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 auto;
+  padding: 1.5rem 0 2rem;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-muted);
+  font-size: 0.8rem;
+}
+
+@media (max-width: 600px) {
+  .footer {
+    width: min(100% - 2rem, 1280px);
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+}
