@@ -1,0 +1,18 @@
+#root {
+    min-height: 100vh;
+}
+
+.app-shell {
+    min-height: 100vh;
+    overflow: clip;
+    background: var(--gallery-paper);
+}
+
+.app-main {
+    width: min(100% - 2rem, 90rem);
+    margin-inline: auto;
+
+    @media (min-width: 48rem) {
+        width: min(100% - 4rem, 90rem);
+    }
+}
