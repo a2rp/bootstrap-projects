@@ -4,6 +4,7 @@
 
     &__main {
         width: min(100%, 90rem);
+        min-height: 100vh;
         margin-inline: auto;
     }
 }
