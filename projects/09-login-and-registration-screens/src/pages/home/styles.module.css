@@ -207,6 +207,53 @@
   }
 }
 
+.successPanel {
+  display: grid;
+  justify-items: start;
+  gap: 0.85rem;
+  padding: 1rem 0;
+
+  h2 {
+    margin: 0;
+    color: var(--color-ink);
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+    letter-spacing: -0.05em;
+  }
+
+  p {
+    margin: 0;
+    color: #625f72;
+    font-size: 0.9rem;
+  }
+
+  .submit {
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+}
+
+.successIcon {
+  display: grid;
+  width: 3.4rem;
+  height: 3.4rem;
+  margin-bottom: 0.3rem;
+  place-items: center;
+  border: 1px solid rgb(38 122 105 / 18%);
+  border-radius: 1rem;
+  color: #267a69;
+  background: #e9f8f4;
+  font-size: 1.4rem;
+}
+
+.successDisclosure {
+  width: 100%;
+  padding: 0.9rem;
+  border-radius: 0.7rem;
+  color: #655c7b !important;
+  background: #f2effb;
+  font-size: 0.8rem !important;
+}
+
 .kicker {
   color: #7364ca;
   font-size: 0.67rem;
