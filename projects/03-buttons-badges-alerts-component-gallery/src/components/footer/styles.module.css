@@ -29,3 +29,19 @@
         color: var(--color-accent);
     }
 }
+
+.copyright {
+    color: var(--color-muted);
+}
+
+.credit {
+    margin-left: auto;
+
+    a {
+        color: var(--color-ink);
+
+        &:hover {
+            color: var(--color-accent-strong);
+        }
+    }
+}
