@@ -1,8 +1,8 @@
-# Bootstrap Projects
+# Bootstrap Learning Lab
 
-A progressive collection of small, practical **frontend-only** projects for learning **Bootstrap with React**. The roadmap starts with simple profile cards and responsive layouts, then grows into forms, dashboards, data-driven interfaces, accessibility, reusable components, and larger UI capstones.
+Bootstrap Learning Lab is moving toward one beginner-friendly learning website for understanding Bootstrap: what it offers, how its classes and components work, and how to build responsive interfaces with it. Lessons and demonstrations will be organized together in one site instead of expanding the repository with more standalone apps. The numbered folders currently in this repository are earlier demos retained as examples during that transition.
 
-React builds the application and manages its state. Bootstrap provides responsive layout, utility classes, and ready-made visual patterns. The aim is to understand how the two work together by building real interfaces one project at a time.
+The learning site uses React for its interface, routes, and interactive examples. Bootstrap is the subject of the lessons: its grid, utilities, components, customization, and responsive behavior will be explained through practical examples.
 
 ## Who this repository is for
 
