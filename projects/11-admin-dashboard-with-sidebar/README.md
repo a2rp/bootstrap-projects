@@ -15,6 +15,20 @@ Orbit is a single-page admin dashboard for reviewing a team's projects, progress
 
 The dashboard uses example names and numbers. Creating a project changes only the current page state; it is not saved to an account or server.
 
+## Who this project is for
+
+This project is for learners who can read basic HTML and CSS and want to see how React state, a responsive layout, and everyday dashboard controls fit together. You can use it to study administrative interface patterns without connecting a database or creating an account.
+
+## What the implementation demonstrates
+
+- **React 19 and JavaScript:** `Header`, `Sidebar`, `Home`, `Activity`, and `About` keep the interface in reusable parts. React state controls the reporting period, status and team filters, table search, sort order, mobile menu, and new-project form. The filtered rows are derived with `useMemo`; the CSV export is built from those visible rows in the browser.
+- **Bootstrap 5:** the KPI cards use responsive grid classes such as `row`, `g-3`, `col-12`, `col-sm-6`, and `col-xl-3`. The project list uses Bootstrap's responsive table wrapper, then adds a project-specific table treatment.
+- **CSS Modules:** each component and page keeps its styles in `styles.module.css`. The dashboard palette is defined once in `src/index.css` and reused through CSS variables. Component media queries sit inside their relevant style selectors.
+- **React Icons:** `react-icons/fi` supplies recognizable navigation, status, and action icons. Icon-only controls have accessible names.
+- **Vite:** Vite provides the development server and production build. `vite.config.js` targets ES2019 and disables source maps for production output.
+
+The interface has no routes or router. Its navigation moves between sections on one page. New projects exist only in the current browser session, while CSV export downloads the currently filtered sample list.
+
 ## Run it locally
 
 ```bash
