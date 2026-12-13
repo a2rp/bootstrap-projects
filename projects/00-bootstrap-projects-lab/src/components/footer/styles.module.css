@@ -39,14 +39,14 @@
             }
         }
     }
-}
 
-@media (max-width: 40rem) {
-    .footer .inner {
-        width: min(100% - 1.25rem, var(--content-width));
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 0.35rem;
-        padding-block: 1.1rem;
+    @media (max-width: 40rem) {
+        & .inner {
+            width: min(100% - 1.25rem, var(--content-width));
+            align-items: flex-start;
+            flex-direction: column;
+            gap: 0.35rem;
+            padding-block: 1.1rem;
+        }
     }
 }
