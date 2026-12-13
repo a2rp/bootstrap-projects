@@ -8,8 +8,9 @@ import "./App.styled.css";
 
 const App = () => (
   <div className="app-shell">
+    <a className="skip-link" href="#main-content">Skip to main content</a>
     <Header />
-    <main className="app-main">
+    <main className="app-main" id="main-content">
       <Home />
       <About />
     </main>

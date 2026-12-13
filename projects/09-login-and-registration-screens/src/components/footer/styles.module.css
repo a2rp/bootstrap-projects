@@ -18,6 +18,10 @@
     &:hover {
       color: var(--color-cyan);
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
   }
 
   @media (max-width: 650px) {
