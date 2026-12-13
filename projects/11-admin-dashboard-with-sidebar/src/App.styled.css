@@ -1,0 +1,6 @@
+.appShell {
+  min-height: 100vh;
+  background: var(--page);
+  color: var(--text);
+  .appMain { min-height: 100vh; }
+}
