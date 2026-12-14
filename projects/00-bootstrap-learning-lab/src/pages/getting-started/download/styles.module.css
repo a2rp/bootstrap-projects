@@ -1,0 +1,678 @@
+.page {
+    padding: clamp(1.15rem, 4vw, 3.5rem);
+
+    @media (max-width: 48rem) {
+        padding: 1rem;
+    }
+
+    .content {
+        display: grid;
+        width: min(100%, 76rem);
+        gap: clamp(3.5rem, 7vw, 6rem);
+        margin-inline: auto;
+
+        @media (max-width: 48rem) {
+            gap: 3.5rem;
+        }
+
+        .breadcrumb {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.6rem;
+            color: var(--color-text-muted);
+            font-size: 0.84rem;
+
+            a {
+                transition: color 160ms ease;
+            }
+
+            a:hover {
+                color: var(--color-primary-hover);
+            }
+        }
+
+        .hero {
+            position: relative;
+            display: grid;
+            overflow: hidden;
+            min-height: 31rem;
+            grid-template-columns: minmax(0, 1.15fr) minmax(17rem, 0.85fr);
+            align-items: center;
+            gap: clamp(2rem, 5vw, 4.5rem);
+            padding: clamp(1.5rem, 5vw, 4rem);
+            border: 1px solid var(--color-border);
+            border-radius: 1.5rem;
+            background:
+                radial-gradient(ellipse at 86% 20%, rgb(241 90 41 / 19%), transparent 42%),
+                linear-gradient(135deg, #fff 0%, #fffaf4 58%, #f5eae0 100%);
+            box-shadow: var(--shadow-soft);
+
+            @media (max-width: 52rem) {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
+        .heroCopy {
+            position: relative;
+            z-index: 1;
+        }
+
+        .eyebrow,
+        .sectionIndex,
+        .cardKicker,
+        .decisionLabel {
+            color: var(--color-primary-hover);
+            font-size: 0.69rem;
+            font-weight: 800;
+            letter-spacing: 0.13em;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            margin-bottom: 1.1rem;
+
+            svg {
+                width: 1rem;
+                height: 1rem;
+            }
+        }
+
+        .hero h1 {
+            max-width: 11ch;
+            font-size: clamp(2.6rem, 5.4vw, 4.8rem);
+            letter-spacing: -0.06em;
+            line-height: 0.98;
+        }
+
+        .heroText {
+            max-width: 40rem;
+            margin-top: 1.25rem;
+            font-size: clamp(1rem, 1.6vw, 1.14rem);
+        }
+
+        .heroActions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 1.7rem;
+        }
+
+        .primaryButton,
+        .textLink,
+        .previousLink,
+        .nextLink {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: color 160ms ease, background-color 160ms ease, transform 160ms ease;
+
+            svg {
+                flex: 0 0 auto;
+            }
+        }
+
+        .primaryButton {
+            min-height: 3rem;
+            justify-content: center;
+            padding: 0.8rem 1.15rem;
+            border-radius: 999px;
+            background: var(--color-primary);
+            color: var(--color-on-primary);
+
+        }
+
+        .primaryButton:hover {
+            transform: translateY(-2px);
+            background: var(--color-primary-hover);
+            color: var(--color-on-primary);
+        }
+
+        .textLink {
+            color: var(--color-text);
+
+        }
+
+        .textLink:hover {
+            color: var(--color-primary-hover);
+        }
+
+        .heroVisual {
+            position: relative;
+            display: grid;
+            min-height: 23rem;
+            align-content: space-between;
+            padding: 1.4rem;
+            border: 1px solid rgb(255 255 255 / 62%);
+            border-radius: 1.3rem;
+            background:
+                radial-gradient(circle at 50% 49%, rgb(255 255 255 / 85%) 0 21%, transparent 21.3%),
+                radial-gradient(circle at 50% 49%, rgb(241 90 41 / 11%) 0 39%, transparent 39.3%),
+                linear-gradient(145deg, #f8eee4, #ead7c9);
+            box-shadow: 0 1.5rem 3rem rgb(82 48 32 / 12%);
+
+            @media (max-width: 52rem) {
+                min-height: 18rem;
+            }
+        }
+
+        .visualTopline,
+        .visualChoices {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .visualTopline {
+            color: var(--color-text-muted);
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+
+            svg {
+                width: 1.2rem;
+                height: 1.2rem;
+                color: var(--color-primary);
+            }
+        }
+
+        .visualMark {
+            display: grid;
+            width: 8rem;
+            aspect-ratio: 1;
+            place-items: center;
+            justify-self: center;
+            border: 0.8rem solid rgb(241 90 41 / 14%);
+            border-radius: 2rem;
+            background: var(--color-primary);
+            box-shadow: 0 1rem 2rem rgb(153 57 29 / 22%);
+            color: white;
+            font-size: 5rem;
+            font-weight: 900;
+            line-height: 1;
+            transform: rotate(-7deg);
+        }
+
+        .visualChoices {
+            justify-content: center;
+            gap: 0.65rem;
+
+            span {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.45rem;
+                padding: 0.55rem 0.7rem;
+                border: 1px solid rgb(87 57 44 / 13%);
+                border-radius: 999px;
+                background: rgb(255 255 255 / 72%);
+                color: var(--color-text);
+                font-size: 0.78rem;
+                font-weight: 750;
+            }
+        }
+
+        .heroVisual > p {
+            margin: 0;
+            color: var(--color-text-muted);
+            font-size: 0.78rem;
+            text-align: center;
+        }
+
+        .quickFacts {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.8rem;
+
+            @media (max-width: 42rem) {
+                grid-template-columns: 1fr;
+            }
+
+            > div {
+                display: flex;
+                min-height: 5rem;
+                align-items: center;
+                gap: 0.85rem;
+                padding: 1rem;
+                border: 1px solid var(--color-border);
+                border-radius: 1rem;
+                background: var(--color-surface);
+
+                > svg {
+                    width: 1.3rem;
+                    height: 1.3rem;
+                    flex: 0 0 auto;
+                    color: var(--color-primary);
+                }
+
+                span {
+                    display: grid;
+                    gap: 0.18rem;
+                    color: var(--color-text-muted);
+                    font-size: 0.8rem;
+                }
+
+                strong {
+                    color: var(--color-text);
+                    font-size: 0.9rem;
+                }
+            }
+        }
+
+        .section {
+            display: grid;
+            gap: 2rem;
+            scroll-margin-top: 2rem;
+        }
+
+        .sectionHeading,
+        .exerciseHeader {
+            max-width: 48rem;
+
+            h2 {
+                margin: 0.55rem 0 0.85rem;
+                font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+                letter-spacing: -0.045em;
+                line-height: 1.05;
+            }
+
+            > p:last-child {
+                margin: 0;
+                color: var(--color-text-muted);
+                line-height: 1.75;
+            }
+        }
+
+        .methodGrid,
+        .decisionGrid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1rem;
+
+            @media (max-width: 42rem) {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .methodCard,
+        .decisionCard {
+            padding: clamp(1.25rem, 3vw, 2rem);
+            border: 1px solid var(--color-border);
+            border-radius: 1.2rem;
+            background: var(--color-surface);
+
+            h3 {
+                margin: 0.75rem 0;
+                font-size: 1.35rem;
+                letter-spacing: -0.025em;
+            }
+
+            > p:not(.cardKicker, .decisionLabel) {
+                color: var(--color-text-muted);
+                line-height: 1.7;
+            }
+
+            code {
+                padding: 0.12rem 0.3rem;
+                border-radius: 0.3rem;
+                background: var(--color-surface-soft);
+                color: var(--color-primary-hover);
+                overflow-wrap: anywhere;
+            }
+
+            ul {
+                display: grid;
+                gap: 0.65rem;
+                margin: 1.3rem 0 0;
+                padding: 0;
+                list-style: none;
+            }
+
+            li {
+                display: flex;
+                align-items: flex-start;
+                gap: 0.55rem;
+                color: var(--color-text-muted);
+                font-size: 0.9rem;
+
+                svg {
+                    width: 1.1rem;
+                    height: 1.1rem;
+                    flex: 0 0 auto;
+                    color: var(--color-success);
+                }
+            }
+        }
+
+        .featuredCard {
+            border-color: rgb(241 90 41 / 36%);
+            background: linear-gradient(145deg, #fff9f4, #fff 70%);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .cardIcon,
+        .noteIcon {
+            display: grid;
+            width: 2.8rem;
+            height: 2.8rem;
+            place-items: center;
+            border-radius: 0.85rem;
+            background: rgb(241 90 41 / 11%);
+            color: var(--color-primary-hover);
+
+            svg {
+                width: 1.35rem;
+                height: 1.35rem;
+            }
+        }
+
+        .cardKicker {
+            margin: 1.3rem 0 0;
+        }
+
+        .codeGrid,
+        .installCode {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .codeBlock {
+            overflow: hidden;
+            border: 1px solid #2e3032;
+            border-radius: 1rem;
+            background: #17191b;
+            color: #f3f0ed;
+
+            pre {
+                overflow-x: auto;
+                margin: 0;
+                padding: 1.1rem 1.25rem 1.35rem;
+                color: #f6e8df;
+                font-size: 0.82rem;
+                line-height: 1.7;
+                tab-size: 2;
+            }
+
+            code {
+                font-family: var(--font-mono, "Cascadia Code", Consolas, monospace);
+                white-space: pre;
+            }
+        }
+
+        .codeHeader {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.85rem 1.25rem;
+            border-bottom: 1px solid #303235;
+            color: #b7b2ae;
+            font-size: 0.75rem;
+            font-weight: 700;
+
+            svg {
+                color: var(--color-primary);
+            }
+        }
+
+        .noteCard,
+        .warningCard {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1.25rem;
+            border: 1px solid rgb(241 90 41 / 25%);
+            border-radius: 1rem;
+            background: #fff8f2;
+
+            h3,
+            p {
+                margin: 0;
+            }
+
+            h3,
+            strong {
+                color: var(--color-text);
+                font-size: 0.98rem;
+            }
+
+            p {
+                margin-top: 0.45rem;
+                color: var(--color-text-muted);
+                font-size: 0.9rem;
+                line-height: 1.65;
+            }
+        }
+
+        .noteIcon {
+            flex: 0 0 auto;
+            background: white;
+        }
+
+        .installLayout {
+            display: grid;
+            grid-template-columns: minmax(14rem, 0.7fr) minmax(0, 1.3fr);
+            align-items: start;
+            gap: 1rem;
+
+            @media (max-width: 48rem) {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .installSteps {
+            display: grid;
+            gap: 0.65rem;
+
+            > div {
+                display: flex;
+                align-items: center;
+                gap: 0.85rem;
+                padding: 0.85rem;
+                border: 1px solid var(--color-border);
+                border-radius: 0.8rem;
+                background: var(--color-surface);
+            }
+
+            span {
+                display: grid;
+                width: 2rem;
+                height: 2rem;
+                flex: 0 0 auto;
+                place-items: center;
+                border-radius: 50%;
+                background: rgb(241 90 41 / 11%);
+                color: var(--color-primary-hover);
+                font-size: 0.72rem;
+                font-weight: 800;
+            }
+
+            p {
+                margin: 0;
+                color: var(--color-text-muted);
+                font-size: 0.88rem;
+                line-height: 1.5;
+            }
+        }
+
+        .warningCard {
+            display: block;
+        }
+
+        .decisionCard {
+            display: grid;
+            align-content: start;
+            gap: 0.35rem;
+
+            code {
+                display: block;
+                margin-top: 0.6rem;
+                padding: 0.8rem;
+                border: 1px solid var(--color-border);
+                border-radius: 0.65rem;
+                background: var(--color-surface-soft);
+                color: var(--color-primary-hover);
+                font-size: 0.78rem;
+                line-height: 1.6;
+                overflow-wrap: anywhere;
+            }
+        }
+
+        .decisionLabel {
+            margin: 0;
+        }
+
+        .checklist {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.75rem;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+
+            @media (max-width: 42rem) {
+                grid-template-columns: 1fr;
+            }
+
+            li {
+                display: flex;
+                align-items: flex-start;
+                gap: 0.8rem;
+                padding: 1rem;
+                border: 1px solid var(--color-border);
+                border-radius: 0.9rem;
+                background: var(--color-surface);
+                color: var(--color-text-muted);
+                font-size: 0.9rem;
+                line-height: 1.55;
+            }
+
+            span {
+                color: var(--color-primary-hover);
+                font-size: 0.72rem;
+                font-weight: 850;
+                letter-spacing: 0.08em;
+            }
+        }
+
+        .exerciseSection {
+            display: grid;
+            gap: 1.5rem;
+            padding: clamp(1.25rem, 4vw, 2.5rem);
+            border: 1px solid var(--color-border);
+            border-radius: 1.4rem;
+            background: linear-gradient(145deg, #fffaf5, #fff 68%);
+        }
+
+        .exerciseGrid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.8rem;
+
+            @media (max-width: 55rem) {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .exerciseCard {
+            padding: 1.1rem;
+            border: 1px solid var(--color-border);
+            border-radius: 1rem;
+            background: var(--color-surface);
+
+            h3 {
+                min-height: 5.2rem;
+                margin: 0.7rem 0 1rem;
+                font-size: 1rem;
+                line-height: 1.45;
+
+                @media (max-width: 55rem) {
+                    min-height: 0;
+                }
+            }
+
+            details {
+                padding-top: 0.85rem;
+                border-top: 1px solid var(--color-border);
+            }
+
+            summary {
+                color: var(--color-primary-hover);
+                cursor: pointer;
+                font-size: 0.86rem;
+                font-weight: 750;
+            }
+
+            details p {
+                margin: 0.75rem 0 0;
+                color: var(--color-text-muted);
+                font-size: 0.86rem;
+                line-height: 1.65;
+            }
+        }
+
+        .exerciseNumber {
+            color: var(--color-primary-hover);
+            font-size: 0.7rem;
+            font-weight: 850;
+            letter-spacing: 0.1em;
+        }
+
+        .lessonFooter {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--color-border);
+
+            @media (max-width: 36rem) {
+                align-items: stretch;
+                flex-direction: column;
+            }
+        }
+
+        .previousLink,
+        .nextLink {
+            min-width: 12rem;
+            padding: 0.85rem 1rem;
+            border: 1px solid var(--color-border);
+            border-radius: 0.85rem;
+            background: var(--color-surface);
+            color: var(--color-text);
+
+            span {
+                display: grid;
+                gap: 0.25rem;
+            }
+
+            small {
+                color: var(--color-text-muted);
+                font-size: 0.62rem;
+                letter-spacing: 0.1em;
+            }
+        }
+
+        .previousLink:hover,
+        .nextLink:hover {
+            border-color: rgb(241 90 41 / 45%);
+            color: var(--color-primary-hover);
+            transform: translateY(-2px);
+        }
+
+        .nextLink {
+            justify-content: flex-end;
+            margin-left: auto;
+            text-align: right;
+
+            @media (max-width: 36rem) {
+                margin-left: 0;
+            }
+        }
+    }
+}
