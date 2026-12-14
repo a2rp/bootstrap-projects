@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
     FiBookOpen,
     FiCompass,
@@ -71,6 +71,7 @@ const Header = () => {
     const [openPath, setOpenPath] = useState(null);
     const [searchTerm, setSearchTerm] = useState("");
     const [expandedSections, setExpandedSections] = useState(() => new Set());
+    const menuContentRef = useRef(null);
     const { pathname } = useLocation();
     const isMenuOpen = openPath === pathname;
     const filteredSections = useMemo(() => {
@@ -87,6 +88,31 @@ const Header = () => {
             }))
             .filter((section) => section.items.length > 0);
     }, [searchTerm]);
+
+    useEffect(() => {
+        if (!isMenuOpen || !menuContentRef.current) {
+            return;
+        }
+
+        const menuContent = menuContentRef.current;
+        const activeLink = Array.from(menuContent.querySelectorAll("a[href]"))
+            .find((link) => new URL(link.href).pathname === pathname);
+
+        if (!activeLink) {
+            return;
+        }
+
+        const itemTop = activeLink.getBoundingClientRect().top
+            - menuContent.getBoundingClientRect().top
+            + menuContent.scrollTop;
+        const centeredTop = itemTop - (menuContent.clientHeight - activeLink.offsetHeight) / 2;
+        const maxScrollTop = menuContent.scrollHeight - menuContent.clientHeight;
+
+        menuContent.scrollTo({
+            top: Math.max(0, Math.min(centeredTop, maxScrollTop)),
+            behavior: "smooth",
+        });
+    }, [expandedSections, isMenuOpen, pathname]);
 
     useEffect(() => {
         if (!isMenuOpen) {
@@ -171,11 +197,15 @@ const Header = () => {
                     />
                 </label>
 
-                <div className={styles.menuContent}>
+                <div className={styles.menuContent} ref={menuContentRef}>
                     {filteredSections.length > 0 ? (
                         filteredSections.map((section) => {
                             const SectionIcon = section.icon;
-                            const isExpanded = expandedSections.has(section.slug) || Boolean(searchTerm.trim());
+                            const isActiveSection = section.to === pathname
+                                || section.items.some((item) => item.to === pathname);
+                            const isExpanded = isActiveSection
+                                || expandedSections.has(section.slug)
+                                || Boolean(searchTerm.trim());
                             const subtopicId = `subtopics-${section.slug}`;
 
                             return (
@@ -203,7 +233,14 @@ const Header = () => {
                                             aria-label={`${isExpanded ? "Collapse" : "Expand"} ${section.title.toLowerCase()} topics`}
                                             className={styles.sectionToggle}
                                             onClick={() => {
+                                                const containsCurrentPage = section.to === pathname
+                                                    || section.items.some((item) => item.to === pathname);
+
                                                 setExpandedSections((current) => {
+                                                    if (containsCurrentPage) {
+                                                        return new Set(current).add(section.slug);
+                                                    }
+
                                                     const next = new Set(current);
                                                     if (next.has(section.slug)) {
                                                         next.delete(section.slug);
