@@ -143,9 +143,9 @@
         & .link {
             display: flex;
             min-height: 4rem;
-            align-items: center;
+            align-items: flex-start;
             gap: 0.65rem;
-            padding-inline: 0.85rem;
+            padding: 0.65rem 0.85rem;
             border-radius: var(--radius-small);
             color: var(--color-text-muted);
             font-weight: 600;
@@ -163,6 +163,12 @@
                 display: grid;
                 min-width: 0;
                 gap: 0.15rem;
+
+                & .linkTitle {
+                    display: flex;
+                    align-items: center;
+                    gap: 0.35rem;
+                }
 
                 & strong {
                     color: inherit;
