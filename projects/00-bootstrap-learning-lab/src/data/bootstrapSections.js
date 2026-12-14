@@ -7,7 +7,7 @@ const links = (section, entries) =>
         url: `${docs}${section}/${path}`,
     }));
 
-export const bootstrapSections = [
+const sectionData = [
     {
         title: "GETTING STARTED",
         icon: "start",
@@ -173,3 +173,30 @@ export const bootstrapSections = [
         ],
     },
 ];
+
+const slugify = (value) =>
+    value
+        .toLowerCase()
+        .replace(/&/g, "and")
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
+
+export const bootstrapSections = sectionData.map((section) => {
+    const slug = slugify(section.title);
+    const to = `/${slug}`;
+
+    return {
+        ...section,
+        slug,
+        to,
+        items: section.items.map((item) => {
+            const itemSlug = slugify(item.label);
+
+            return {
+                ...item,
+                slug: itemSlug,
+                to: `${to}/${itemSlug}`,
+            };
+        }),
+    };
+});

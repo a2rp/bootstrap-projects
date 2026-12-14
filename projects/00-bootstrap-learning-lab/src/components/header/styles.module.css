@@ -176,12 +176,31 @@
             display: grid;
             gap: 0.25rem;
 
-            & h2 {
+            & .sectionLink {
+                display: flex;
+                min-height: 2.25rem;
+                align-items: center;
+                gap: 0.5rem;
                 padding: 0.25rem 0.85rem;
                 color: var(--color-text-muted);
+                transition: color 160ms ease;
+
+                & svg {
+                    width: 0.95rem;
+                    height: 0.95rem;
+                    flex: none;
+                }
+
+                & h2 {
                 font-size: 0.72rem;
                 font-weight: 700;
                 letter-spacing: 0.12em;
+                }
+
+                &:hover,
+                &.active {
+                    color: var(--color-primary-hover);
+                }
             }
         }
 
