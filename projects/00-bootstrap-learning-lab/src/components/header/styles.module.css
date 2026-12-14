@@ -93,6 +93,7 @@
         flex-direction: column;
         gap: 0.5rem;
         padding: 1.25rem;
+        overflow: hidden;
         border-left: 1px solid var(--color-border);
         background: var(--color-surface);
         box-shadow: var(--shadow-soft);
@@ -116,6 +117,77 @@
             color: var(--color-text);
             font-size: 1.1rem;
             font-weight: 700;
+        }
+
+        & .menuSearch {
+            position: sticky;
+            z-index: 1;
+            top: 0;
+            display: flex;
+            min-height: 3rem;
+            align-items: center;
+            gap: 0.65rem;
+            padding-inline: 0.85rem;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-small);
+            background: var(--color-surface);
+            color: var(--color-text-muted);
+
+            & svg {
+                width: 1.1rem;
+                height: 1.1rem;
+                flex: none;
+            }
+
+            & input {
+                width: 100%;
+                min-width: 0;
+                border: 0;
+                outline: 0;
+                background: transparent;
+                color: var(--color-text);
+                font-size: 0.9rem;
+
+                &::placeholder {
+                    color: var(--color-text-muted);
+                }
+            }
+
+            &:focus-within {
+                border-color: var(--color-focus);
+                outline: 0.15rem solid color-mix(in srgb, var(--color-focus) 25%, transparent);
+            }
+        }
+
+        & .menuContent {
+            display: grid;
+            min-height: 0;
+            flex: 1;
+            align-content: start;
+            gap: 1.1rem;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            padding-block: 0.25rem 1rem;
+            scrollbar-color: var(--color-border) transparent;
+            scrollbar-width: thin;
+        }
+
+        & .menuSection {
+            display: grid;
+            gap: 0.25rem;
+
+            & h2 {
+                padding: 0.25rem 0.85rem;
+                color: var(--color-text-muted);
+                font-size: 0.72rem;
+                font-weight: 700;
+                letter-spacing: 0.12em;
+            }
+        }
+
+        & .emptySearch {
+            padding: 1rem 0.85rem;
+            font-size: 0.9rem;
         }
 
         & .closeButton {
@@ -162,6 +234,7 @@
             & .linkText {
                 display: grid;
                 min-width: 0;
+                flex: 1;
                 gap: 0.15rem;
 
                 & .linkTitle {
@@ -178,6 +251,7 @@
 
                 & small {
                     overflow: hidden;
+                    padding-inline-start: 1.45rem;
                     color: var(--color-text-muted);
                     font-size: 0.72rem;
                     font-weight: 400;
