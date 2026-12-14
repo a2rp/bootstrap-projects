@@ -176,8 +176,16 @@
             display: grid;
             gap: 0.25rem;
 
+            & .sectionHeading {
+                display: flex;
+                align-items: center;
+                gap: 0.25rem;
+            }
+
             & .sectionLink {
                 display: flex;
+                min-width: 0;
+                flex: 1;
                 min-height: 2.25rem;
                 align-items: center;
                 gap: 0.5rem;
@@ -192,14 +200,70 @@
                 }
 
                 & h2 {
-                font-size: 0.72rem;
-                font-weight: 700;
-                letter-spacing: 0.12em;
+                    font-size: 0.72rem;
+                    font-weight: 700;
+                    letter-spacing: 0.12em;
+                }
+
+                & .sectionText {
+                    display: grid;
+                    min-width: 0;
+                    gap: 0.1rem;
+
+                    & small {
+                        overflow: hidden;
+                        color: var(--color-text-muted);
+                        font-size: 0.68rem;
+                        font-weight: 400;
+                        letter-spacing: 0;
+                        text-overflow: ellipsis;
+                        white-space: nowrap;
+                    }
                 }
 
                 &:hover,
                 &.active {
                     color: var(--color-primary-hover);
+                }
+            }
+
+            & .sectionToggle {
+                display: grid;
+                width: 2.25rem;
+                height: 2.25rem;
+                flex: none;
+                place-items: center;
+                border: 0;
+                border-radius: var(--radius-small);
+                background: transparent;
+                color: var(--color-text-muted);
+                transition:
+                    background-color 160ms ease,
+                    color 160ms ease;
+
+                & svg {
+                    width: 1rem;
+                    height: 1rem;
+                    transition: transform 160ms ease;
+                }
+
+                &[aria-expanded="true"] svg {
+                    transform: rotate(180deg);
+                }
+
+                &:hover {
+                    background: var(--color-surface-soft);
+                    color: var(--color-primary-hover);
+                }
+            }
+
+            & .subtopicList {
+                display: grid;
+                gap: 0.15rem;
+                padding-inline-start: 0.5rem;
+
+                & .link {
+                    min-height: 3.25rem;
                 }
             }
         }
@@ -315,6 +379,11 @@
         & .backdrop,
         & .menu,
         & .menu .link {
+            transition: none;
+        }
+
+        & .menu .sectionToggle,
+        & .menu .sectionToggle svg {
             transition: none;
         }
     }

@@ -11,6 +11,7 @@ import {
     FiTool,
     FiEdit3,
     FiMenu,
+    FiChevronDown,
     FiX,
 } from "react-icons/fi";
 import { NavLink, useLocation } from "react-router-dom";
@@ -34,7 +35,7 @@ const menuSections = bootstrapSections.map((section) => ({
     icon: sectionIcons[section.icon],
     items: section.items.map((item) => ({
         ...item,
-        description: `${section.title} topic`,
+        description: item.to.slice(1),
         icon: sectionIcons[section.icon],
     })),
 }));
@@ -69,6 +70,7 @@ const MenuLink = ({ item, isMenuOpen, onClick }) => {
 const Header = () => {
     const [openPath, setOpenPath] = useState(null);
     const [searchTerm, setSearchTerm] = useState("");
+    const [expandedSections, setExpandedSections] = useState(() => new Set());
     const { pathname } = useLocation();
     const isMenuOpen = openPath === pathname;
     const filteredSections = useMemo(() => {
@@ -171,27 +173,67 @@ const Header = () => {
 
                 <div className={styles.menuContent}>
                     {filteredSections.length > 0 ? (
-                filteredSections.map((section) => (
-                            <section aria-label={section.title} className={styles.menuSection} key={section.title}>
-                                <NavLink
-                                    className={styles.sectionLink}
-                                    onClick={closeMenu}
-                                    tabIndex={isMenuOpen ? 0 : -1}
-                                    to={section.to}
+                        filteredSections.map((section) => {
+                            const SectionIcon = section.icon;
+                            const isExpanded = expandedSections.has(section.slug) || Boolean(searchTerm.trim());
+                            const subtopicId = `subtopics-${section.slug}`;
+
+                            return (
+                                <section
+                                    aria-label={section.title}
+                                    className={styles.menuSection}
+                                    key={section.title}
                                 >
-                                    <section.icon aria-hidden="true" />
-                                    <h2>{section.title}</h2>
-                                </NavLink>
-                                {section.items.map((item) => (
-                                    <MenuLink
-                                        isMenuOpen={isMenuOpen}
-                                        item={item}
-                                        key={item.label}
-                                        onClick={closeMenu}
-                                    />
-                                ))}
-                            </section>
-                        ))
+                                    <div className={styles.sectionHeading}>
+                                        <NavLink
+                                            className={styles.sectionLink}
+                                            onClick={closeMenu}
+                                            tabIndex={isMenuOpen ? 0 : -1}
+                                            to={section.to}
+                                        >
+                                            <SectionIcon aria-hidden="true" />
+                                            <span className={styles.sectionText}>
+                                                <h2>{section.title}</h2>
+                                                <small>{section.to.slice(1)}</small>
+                                            </span>
+                                        </NavLink>
+                                        <button
+                                            aria-controls={subtopicId}
+                                            aria-expanded={isExpanded}
+                                            aria-label={`${isExpanded ? "Collapse" : "Expand"} ${section.title.toLowerCase()} topics`}
+                                            className={styles.sectionToggle}
+                                            onClick={() => {
+                                                setExpandedSections((current) => {
+                                                    const next = new Set(current);
+                                                    if (next.has(section.slug)) {
+                                                        next.delete(section.slug);
+                                                    } else {
+                                                        next.add(section.slug);
+                                                    }
+                                                    return next;
+                                                });
+                                            }}
+                                            tabIndex={isMenuOpen ? 0 : -1}
+                                            type="button"
+                                        >
+                                            <FiChevronDown aria-hidden="true" />
+                                        </button>
+                                    </div>
+                                    {isExpanded && (
+                                        <div className={styles.subtopicList} id={subtopicId}>
+                                            {section.items.map((item) => (
+                                                <MenuLink
+                                                    isMenuOpen={isMenuOpen}
+                                                    item={item}
+                                                    key={item.label}
+                                                    onClick={closeMenu}
+                                                />
+                                            ))}
+                                        </div>
+                                    )}
+                                </section>
+                            );
+                        })
                     ) : (
                         <p className={styles.emptySearch}>No matching links found.</p>
                     )}
