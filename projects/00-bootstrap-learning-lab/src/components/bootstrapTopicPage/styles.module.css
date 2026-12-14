@@ -1,0 +1,150 @@
+.page {
+    display: grid;
+    align-content: start;
+    gap: 1.5rem;
+    padding: clamp(1.25rem, 4vw, 3rem);
+
+    & .eyebrow {
+        color: var(--color-primary-hover);
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+    }
+
+    & .breadcrumb {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.55rem;
+        color: var(--color-text-muted);
+        font-size: 0.85rem;
+
+        & a:hover {
+            color: var(--color-primary-hover);
+        }
+    }
+
+    & .heading {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding-block: 0.5rem 1rem;
+        border-bottom: 1px solid var(--color-border);
+
+        & .icon {
+            display: grid;
+            width: 3.5rem;
+            aspect-ratio: 1;
+            flex: none;
+            place-items: center;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-medium);
+            background: var(--color-surface-soft);
+            color: var(--color-primary-hover);
+
+            & svg {
+                width: 1.5rem;
+                height: 1.5rem;
+            }
+        }
+
+        & p {
+            margin-bottom: 0.25rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        & h1 {
+            font-size: clamp(1.8rem, 4vw, 3rem);
+        }
+    }
+
+    & .intro,
+    & .lesson {
+        max-width: 52rem;
+    }
+
+    & .topicGrid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+        gap: 0.75rem;
+
+        & .topicCard {
+            display: flex;
+            min-height: 4rem;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.9rem 1rem;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-small);
+            background: var(--color-surface);
+            font-weight: 600;
+            transition:
+                border-color 160ms ease,
+                color 160ms ease,
+                transform 160ms ease;
+
+            & svg {
+                width: 1rem;
+                height: 1rem;
+                flex: none;
+            }
+
+            &:hover,
+            &.active {
+                transform: translateY(-1px);
+                border-color: var(--color-primary);
+                color: var(--color-primary-hover);
+            }
+        }
+    }
+
+    & .lesson {
+        display: grid;
+        align-content: start;
+        gap: 0.75rem;
+        padding: 1.25rem;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-medium);
+        background: var(--color-surface);
+
+        & h2 {
+            font-size: 1.25rem;
+        }
+
+        & strong {
+            color: var(--color-text);
+        }
+
+        & .backLink {
+            display: inline-flex;
+            width: fit-content;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.25rem;
+            color: var(--color-primary-hover);
+            font-weight: 700;
+
+            & svg {
+                width: 1rem;
+                height: 1rem;
+                transform: rotate(180deg);
+            }
+        }
+    }
+
+    @media (max-width: 34rem) {
+        & .heading {
+            align-items: flex-start;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        & .topicGrid .topicCard {
+            transition: none;
+        }
+    }
+}
