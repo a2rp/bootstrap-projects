@@ -1116,6 +1116,8 @@ const UtilityDemo = ({ slug }) => {
     const [verticalAlignment, setVerticalAlignment] = useState("middle");
     const [verticalMarkerSize, setVerticalMarkerSize] = useState("4");
     const [visibilityMode, setVisibilityMode] = useState("visible");
+    const [zIndexFirst, setZIndexFirst] = useState("1");
+    const [zIndexSecond, setZIndexSecond] = useState("3");
 
     if (slug === "api") {
         const utilityClass = apiProperty === "width" ? "w" : "opacity";
@@ -2074,7 +2076,46 @@ const UtilityDemo = ({ slug }) => {
             </div>
         );
     }
-    if (slug === "z-index") return <div className="position-relative bg-body-tertiary rounded" style={{ height: "180px" }}><div className="position-absolute top-0 start-0 z-1 bg-primary text-white rounded p-3">z-1</div><div className="position-absolute top-0 start-0 translate-middle bg-success text-white rounded p-3" style={{ marginLeft: "5rem", marginTop: "4rem" }}>z-3</div><div className="position-absolute bottom-0 end-0 z-3 bg-dark text-white rounded p-3">z-3</div></div>;
+    if (slug === "z-index") {
+        const firstLayerClass = `z-${zIndexFirst}`;
+        const secondLayerClass = `z-${zIndexSecond}`;
+
+        return (
+            <div className="row g-4">
+                <div className="col-lg-5">
+                    <h3 className="h6 fw-bold">Set layer order</h3>
+                    <div className="vstack gap-3">
+                        <div>
+                            <label className="form-label" htmlFor="utility-z-index-first">Blue layer</label>
+                            <select className="form-select" id="utility-z-index-first" onChange={(event) => setZIndexFirst(event.target.value)} value={zIndexFirst}>
+                                {[0, 1, 2, 3].map((value) => <option key={value} value={value}>z-{value}</option>)}
+                            </select>
+                        </div>
+                        <div>
+                            <label className="form-label" htmlFor="utility-z-index-second">Green layer</label>
+                            <select className="form-select" id="utility-z-index-second" onChange={(event) => setZIndexSecond(event.target.value)} value={zIndexSecond}>
+                                {[0, 1, 2, 3].map((value) => <option key={value} value={value}>z-{value}</option>)}
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div className="col-lg-7">
+                    <h3 className="h6 fw-bold">Live preview</h3>
+                    <div aria-label="Overlapping z-index layers" className="position-relative bg-body-tertiary border rounded-3 overflow-hidden" style={{ height: "16rem" }}>
+                        <div className={`position-absolute top-50 start-50 translate-middle ${firstLayerClass} w-50 rounded-3 bg-primary p-4 text-white shadow`}>
+                            <span className="badge text-bg-light text-primary mb-2">Blue layer · {firstLayerClass}</span>
+                            <p className="mb-0">Positioned layer one</p>
+                        </div>
+                        <div className={`position-absolute top-50 start-50 translate-middle mt-5 ms-5 ${secondLayerClass} w-50 rounded-3 bg-success p-4 text-white shadow`}>
+                            <span className="badge text-bg-light text-success mb-2">Green layer · {secondLayerClass}</span>
+                            <p className="mb-0">Positioned layer two</p>
+                        </div>
+                    </div>
+                    <p className="small text-secondary mt-3 mb-0">Change both z-index utilities to see which positioned layer appears on top. Higher values stack above lower values within the same stacking context.</p>
+                </div>
+            </div>
+        );
+    }
 
     return <div className="alert alert-secondary mb-0">This utility family is documented above; use its class pattern directly in your layout.</div>;
 };
