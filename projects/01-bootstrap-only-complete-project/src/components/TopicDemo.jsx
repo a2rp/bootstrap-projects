@@ -167,7 +167,10 @@ const ComponentDemo = ({ slug }) => {
                 if (href?.startsWith("#")) setActiveScrollSection(href.slice(1));
             };
             element.addEventListener("activate.bs.scrollspy", onActivate);
-            const scrollspy = ScrollSpy.getOrCreateInstance(element, { target: "#demo-scrollspy-nav" });
+            const scrollspy = ScrollSpy.getOrCreateInstance(element, {
+                target: "#demo-scrollspy-nav",
+                rootMargin: "0px 0px -75%",
+            });
             scrollspy.refresh();
             instances.push(scrollspy);
             return () => {
