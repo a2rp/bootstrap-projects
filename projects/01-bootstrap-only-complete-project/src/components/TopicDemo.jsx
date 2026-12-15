@@ -1095,6 +1095,9 @@ const UtilityDemo = ({ slug }) => {
     const [overflowMode, setOverflowMode] = useState("auto");
     const [overflowAxis, setOverflowAxis] = useState("y");
     const [overflowLongContent, setOverflowLongContent] = useState(true);
+    const [positionAnchor, setPositionAnchor] = useState("top-end");
+    const [positionTranslate, setPositionTranslate] = useState("middle");
+    const [positionLabel, setPositionLabel] = useState("Notification");
 
     if (slug === "api") {
         const utilityClass = apiProperty === "width" ? "w" : "opacity";
@@ -1712,7 +1715,66 @@ const UtilityDemo = ({ slug }) => {
             </div>
         );
     }
-    if (slug === "position") return <div className="d-flex flex-wrap gap-4"><div className="position-relative border rounded bg-body-tertiary p-5"><span className="position-absolute top-0 start-100 translate-middle badge rounded-pill text-bg-danger">9+</span>position-relative parent</div><div className="position-relative border rounded p-5"><span className="position-absolute bottom-0 end-0 translate-middle badge text-bg-primary">bottom-end</span>Anchor and offset</div><div className="position-fixed bottom-0 end-0 bg-dark text-white rounded p-2">Fixed utility demo</div></div>;
+    if (slug === "position") {
+        const anchorClasses = {
+            "top-start": "top-0 start-0",
+            "top-center": "top-0 start-50",
+            "top-end": "top-0 start-100",
+            "middle-start": "top-50 start-0",
+            center: "top-50 start-50",
+            "middle-end": "top-50 start-100",
+            "bottom-start": "top-100 start-0",
+            "bottom-center": "top-100 start-50",
+            "bottom-end": "top-100 start-100",
+        };
+        const translateClass = {
+            none: "",
+            middle: "translate-middle",
+            horizontal: "translate-middle-x",
+            vertical: "translate-middle-y",
+        }[positionTranslate];
+        const positionedClass = `position-absolute ${anchorClasses[positionAnchor]} ${translateClass}`.trim();
+
+        return (
+            <div className="row g-4">
+                <div className="col-lg-5">
+                    <h3 className="h6 fw-bold">Configure placement</h3>
+                    <div className="vstack gap-3">
+                        <div>
+                            <label className="form-label" htmlFor="utility-position-anchor">Anchor</label>
+                            <select className="form-select" id="utility-position-anchor" onChange={(event) => setPositionAnchor(event.target.value)} value={positionAnchor}>
+                                {Object.keys(anchorClasses).map((anchor) => <option key={anchor} value={anchor}>{anchor.split("-").join(" ")}</option>)}
+                            </select>
+                        </div>
+                        <div>
+                            <label className="form-label" htmlFor="utility-position-translate">Translate</label>
+                            <select className="form-select" id="utility-position-translate" onChange={(event) => setPositionTranslate(event.target.value)} value={positionTranslate}>
+                                <option value="none">None</option>
+                                <option value="middle">Both axes</option>
+                                <option value="horizontal">Horizontal axis</option>
+                                <option value="vertical">Vertical axis</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label className="form-label" htmlFor="utility-position-label">Element label</label>
+                            <input className="form-control" id="utility-position-label" onChange={(event) => setPositionLabel(event.target.value)} value={positionLabel} />
+                        </div>
+                    </div>
+                </div>
+                <div className="col-lg-7">
+                    <h3 className="h6 fw-bold">Live preview</h3>
+                    <div aria-label="Positioning preview area" className="position-relative bg-body-tertiary border rounded-3 p-4" style={{ minHeight: "16rem" }}>
+                        <div className="d-flex h-100 flex-column justify-content-center align-items-center text-center" style={{ minHeight: "12rem" }}>
+                            <span className="badge text-bg-secondary mb-2">position-relative parent</span>
+                            <p className="mb-0">The badge is anchored to this container.</p>
+                        </div>
+                        <span className={`${positionedClass} badge text-bg-primary p-2`}>{positionLabel || "Positioned element"}</span>
+                    </div>
+                    <p className="small text-secondary mt-3 mb-0">Applied classes: <code>{positionedClass}</code>. The parent uses <code>position-relative</code> as the anchor.</p>
+                </div>
+            </div>
+        );
+    }
     if (slug === "shadows") return <div className="d-flex flex-wrap gap-4">{["shadow-none", "shadow-sm", "shadow", "shadow-lg"].map((shadow) => <div className={`${shadow} bg-white border rounded p-4`} key={shadow}>{shadow}</div>)}</div>;
     if (slug === "sizing") return <div className="vstack gap-3"><div className="bg-primary text-white p-2 w-25">w-25</div><div className="bg-primary text-white p-2 w-50">w-50</div><div className="bg-primary text-white p-2 w-75">w-75</div><div className="bg-success-subtle p-2 vw-100">Viewport width (vw-100) can overflow a narrow example frame.</div><div className="d-flex align-items-end gap-2" style={{ height: "160px" }}><div className="bg-warning-subtle h-25 p-2">h-25</div><div className="bg-warning-subtle h-50 p-2">h-50</div><div className="bg-warning-subtle h-100 p-2">h-100</div></div></div>;
     if (slug === "spacing") return <div className="d-flex flex-wrap gap-3"><div className="bg-primary-subtle p-1">p-1</div><div className="bg-primary-subtle p-3">p-3</div><div className="bg-primary-subtle p-5">p-5</div><div className="bg-success-subtle m-3 p-2">margin + padding</div><div className="d-flex gap-4 bg-body-tertiary p-3"><span>gap-4</span><span>spacing</span><span>utilities</span></div></div>;
