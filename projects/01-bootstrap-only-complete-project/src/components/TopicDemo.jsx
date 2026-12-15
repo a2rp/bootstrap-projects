@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Carousel, Popover, ScrollSpy, Toast, Tooltip } from "bootstrap";
+import { Carousel, Collapse, Popover, ScrollSpy, Toast, Tooltip } from "bootstrap";
 
 const alertExamples = [
     { variant: "primary", label: "Primary", title: "A helpful update", message: "Here is some important information to share." },
@@ -350,7 +350,32 @@ const ComponentDemo = ({ slug }) => {
             )}
         </div>
     );
-    if (slug === "collapse") return <div><button className="btn btn-primary mb-3" type="button" data-bs-toggle="collapse" data-bs-target={`#${collapseId}`} aria-expanded="false" aria-controls={collapseId}>Toggle details</button><div className="collapse" id={collapseId}><div className="card card-body">Collapsed content appears here when the trigger is activated.</div></div></div>;
+    if (slug === "collapse") return (
+        <div className="vstack gap-3" ref={demoRef}>
+            <div className="d-flex flex-wrap gap-2" role="group" aria-label="Control all collapse panels">
+                <button className="btn btn-sm btn-primary" onClick={() => demoRef.current?.querySelectorAll(".collapse").forEach((panel) => Collapse.getOrCreateInstance(panel, { toggle: false }).show())} type="button">Show all</button>
+                <button className="btn btn-sm btn-outline-secondary" onClick={() => demoRef.current?.querySelectorAll(".collapse").forEach((panel) => Collapse.getOrCreateInstance(panel, { toggle: false }).hide())} type="button">Hide all</button>
+            </div>
+            <section className="card">
+                <div className="card-header d-flex align-items-center justify-content-between gap-3">
+                    <h3 className="h6 mb-0">What does Collapse do?</h3>
+                    <button className="btn btn-sm btn-outline-primary" type="button" data-bs-toggle="collapse" data-bs-target={`#${collapseId}`} aria-expanded="false" aria-controls={collapseId}>Toggle</button>
+                </div>
+                <div className="collapse" id={collapseId}>
+                    <div className="card-body">Bootstrap Collapse shows or hides content with a transition and updates the trigger's expanded state.</div>
+                </div>
+            </section>
+            <section className="card">
+                <div className="card-header d-flex align-items-center justify-content-between gap-3">
+                    <h3 className="h6 mb-0">When should I use it?</h3>
+                    <button className="btn btn-sm btn-outline-primary" type="button" data-bs-toggle="collapse" data-bs-target={`#${collapseId}-usage`} aria-expanded="false" aria-controls={`${collapseId}-usage`}>Toggle</button>
+                </div>
+                <div className="collapse" id={`${collapseId}-usage`}>
+                    <div className="card-body">Use it to reveal secondary details on demand while keeping the initial view compact.</div>
+                </div>
+            </section>
+        </div>
+    );
     if (slug === "dropdowns") return <div className="dropdown"><button className="btn btn-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Choose an action</button><ul className="dropdown-menu"><li><button className="dropdown-item" type="button">Edit profile</button></li><li><button className="dropdown-item" type="button">Copy link</button></li><li><hr className="dropdown-divider" /></li><li><button className="dropdown-item text-danger" type="button">Archive</button></li></ul></div>;
     if (slug === "list-group") return <div className="list-group"><a className="list-group-item list-group-item-action active" href="#list-overview" aria-current="true">Overview <span className="badge text-bg-light text-primary rounded-pill float-end">4</span></a><a className="list-group-item list-group-item-action" href="#list-updates">Updates</a><a className="list-group-item list-group-item-action" href="#list-settings">Settings</a><div className="list-group-item disabled" aria-disabled="true">Unavailable item</div></div>;
     if (slug === "modal") return <div ref={demoRef}><button className="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target={`#${modalId}`}>Open example dialog</button><div className="modal fade" id={modalId} tabIndex="-1" aria-labelledby={`${modalId}-title`} aria-hidden="true"><div className="modal-dialog modal-dialog-centered"><div className="modal-content"><div className="modal-header"><h3 className="modal-title h5" id={`${modalId}-title`}>A focused dialog</h3><button className="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close" /></div><div className="modal-body">Use a modal for a short task that needs focused attention.</div><div className="modal-footer"><button className="btn btn-secondary" type="button" data-bs-dismiss="modal">Cancel</button><button className="btn btn-primary" type="button" data-bs-dismiss="modal">Confirm</button></div></div></div></div></div>;
