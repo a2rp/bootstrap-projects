@@ -154,7 +154,7 @@ const TextPage = () => {
 
                 <nav className={styles.topicNavigation} aria-label="Utilities topic navigation">
                     <NavLink to="/utilities/spacing"><FiArrowLeft aria-hidden="true" /><span><small>PREVIOUS TOPIC</small><b>Spacing</b></span></NavLink>
-                    <NavLink to="/utilities/vertical-align"><span><small>NEXT TOPIC</small><b>Vertical align</b></span><FiArrowRight aria-hidden="true" /></NavLink>
+                    <NavLink to="/utilities/vertical-alignment"><span><small>NEXT TOPIC</small><b>Vertical alignment</b></span><FiArrowRight aria-hidden="true" /></NavLink>
                 </nav>
             </div>
         </article>
