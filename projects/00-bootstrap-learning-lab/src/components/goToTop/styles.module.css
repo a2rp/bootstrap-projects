@@ -50,10 +50,18 @@
         visibility: visible;
     }
 
+    &.aboveFooter {
+        bottom: 6rem;
+    }
+
     @media (max-width: 40rem) {
         right: 1rem;
         bottom: 1rem;
         width: 2.75rem;
+
+        &.aboveFooter {
+            bottom: 1rem;
+        }
     }
 
     @media (prefers-reduced-motion: reduce) {

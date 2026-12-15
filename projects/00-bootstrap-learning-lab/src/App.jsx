@@ -11,6 +11,7 @@ import styles from "./App.module.css";
 const App = () => {
     const scrollbarsRef = useRef(null);
     const [showGoToTop, setShowGoToTop] = useState(false);
+    const [isFooterNear, setIsFooterNear] = useState(false);
     const { pathname } = useLocation();
 
     useEffect(() => {
@@ -21,7 +22,11 @@ const App = () => {
     }, [pathname]);
 
     const handleScroll = useCallback((instance) => {
-        setShowGoToTop(instance.elements().viewport.scrollTop > 240);
+        const viewport = instance.elements().viewport;
+        const distanceFromBottom = viewport.scrollHeight - viewport.scrollTop - viewport.clientHeight;
+
+        setShowGoToTop(viewport.scrollTop > 240);
+        setIsFooterNear(distanceFromBottom <= 120);
     }, []);
 
     const handleGoToTop = useCallback(() => {
@@ -50,7 +55,7 @@ const App = () => {
                 <AppRoutes />
             </main>
             <Footer />
-            <GoToTop isVisible={showGoToTop} onClick={handleGoToTop} />
+            <GoToTop isFooterNear={isFooterNear} isVisible={showGoToTop} onClick={handleGoToTop} />
         </OverlayScrollbarsComponent>
     );
 };
