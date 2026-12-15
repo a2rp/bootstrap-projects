@@ -1057,7 +1057,71 @@ const ComponentDemo = ({ slug }) => {
 };
 
 const UtilityDemo = ({ slug }) => {
-    if (slug === "api") return <div className="vstack gap-3"><div className="alert alert-info mb-0">The Utility API is a Sass build-time system. Bootstrap generates responsive utility classes from Sass maps.</div><pre className="bg-dark text-light rounded p-3 mb-0"><code>{`$utilities: (\n  "width": (\n    property: width,\n    class: w,\n    values: (25: 25%, 50: 50%, 100: 100%)\n  )\n);`}</code></pre><div className="d-flex gap-2"><div className="bg-primary text-white p-2 w-25">.w-25</div><div className="bg-primary text-white p-2 w-50">.w-50</div></div></div>;
+    const [apiProperty, setApiProperty] = useState("width");
+    const [apiValue, setApiValue] = useState("50");
+    const [apiColor, setApiColor] = useState("primary");
+
+    if (slug === "api") {
+        const utilityClass = apiProperty === "width" ? "w" : "opacity";
+        const previewClass = `${utilityClass}-${apiValue}`;
+        const propertyValues = apiProperty === "width"
+            ? ["25", "50", "75", "100"].map((value) => `${value}: ${value}%,`).join("\n      ")
+            : ["25", "50", "75", "100"].map((value) => `${value}: .${value},`).join("\n      ");
+        const textColor = ["warning", "light"].includes(apiColor) ? "text-dark" : "text-white";
+
+        return (
+            <div className="vstack gap-4">
+                <div className="alert alert-info mb-0" role="note">
+                    The Utility API is a Sass build-time system. Change the configuration below to explore how a Sass map can generate a utility family, then see the matching Bootstrap class in the preview.
+                </div>
+
+                <div className="row g-4">
+                    <div className="col-lg-5">
+                        <h3 className="h6 fw-bold">Configure a utility</h3>
+                        <div className="vstack gap-3">
+                            <div>
+                                <label className="form-label" htmlFor="utility-api-property">Property</label>
+                                <select className="form-select" id="utility-api-property" onChange={(event) => { setApiProperty(event.target.value); setApiValue("50"); }} value={apiProperty}>
+                                    <option value="width">Width</option>
+                                    <option value="opacity">Opacity</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label className="form-label" htmlFor="utility-api-value">Value: {apiValue}</label>
+                                <select className="form-select" id="utility-api-value" onChange={(event) => setApiValue(event.target.value)} value={apiValue}>
+                                    {["25", "50", "75", "100"].map((value) => <option key={value} value={value}>{value}{apiProperty === "width" ? "%" : " opacity"}</option>)}
+                                </select>
+                            </div>
+                            <div>
+                                <label className="form-label" htmlFor="utility-api-color">Preview color</label>
+                                <select className="form-select" id="utility-api-color" onChange={(event) => setApiColor(event.target.value)} value={apiColor}>
+                                    {["primary", "success", "warning", "danger", "dark"].map((color) => <option key={color} value={color}>{color[0].toUpperCase() + color.slice(1)}</option>)}
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="col-lg-7">
+                        <h3 className="h6 fw-bold">Generated Sass map</h3>
+                        <pre className="bg-dark text-light rounded p-3 mb-0 overflow-auto"><code>{`$utilities: (\n  "${apiProperty}": (\n    property: ${apiProperty},\n    class: ${utilityClass},\n    values: (\n      ${propertyValues}\n    )\n  )\n);`}</code></pre>
+                    </div>
+                </div>
+
+                <div className="border rounded-3 p-3 p-md-4">
+                    <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                        <h3 className="h6 fw-bold mb-0">Live preview</h3>
+                        <code className="badge text-bg-secondary">.{previewClass}</code>
+                    </div>
+                    <div aria-live="polite" className="bg-body-tertiary rounded p-3">
+                        <div className={`rounded p-3 ${previewClass} bg-${apiColor} ${textColor}`}>
+                            Utility API output: <strong>.{previewClass}</strong>
+                        </div>
+                    </div>
+                    <p className="small text-secondary mt-3 mb-0">The Sass map defines the available classes at build time. The controls preview an existing Bootstrap utility class; they do not compile Sass in the browser.</p>
+                </div>
+            </div>
+        );
+    }
     if (slug === "background") return <div className="d-flex flex-wrap gap-2">{["primary", "secondary", "success", "danger", "warning", "info", "light", "dark"].map((tone) => <div className={`bg-${tone} ${["warning", "info", "light"].includes(tone) ? "text-dark" : "text-white"} rounded p-3`} key={tone}>bg-{tone}</div>)}</div>;
     if (slug === "borders") return <div className="d-flex flex-wrap gap-3"><div className="border border-3 border-primary rounded p-4">Border color and width</div><div className="border-top border-success border-3 p-4">One side only</div><div className="border border-0 border-start border-danger border-3 bg-light p-4">Directional border</div><div className="border rounded-pill px-4 py-3">Rounded pill</div></div>;
     if (slug === "colors") return <div className="d-flex flex-wrap gap-2">{["primary", "secondary", "success", "danger", "warning", "info", "light", "dark", "body-secondary", "body-emphasis"].map((tone) => <span className={`text-${tone} border rounded px-3 py-2`} key={tone}>text-{tone}</span>)}</div>;
