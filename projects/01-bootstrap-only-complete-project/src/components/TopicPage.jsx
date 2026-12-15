@@ -34,14 +34,13 @@ const TopicPage = () => {
                 </ol>
             </nav>
 
-            <div className="row g-4 g-xl-5 align-items-start">
-                <div className="col-lg-4">
-                    <span className="badge rounded-pill text-bg-primary mb-3">{group.title}</span>
-                    <h1 className="display-5 fw-bold" id="topic-title">{topic.title}</h1>
-                    <p className="lead text-secondary">{topic.description}</p>
-                    <p className="small text-secondary">This example uses Bootstrap 5.3 classes and its bundled JavaScript behavior where the component requires interaction.</p>
-                    <a className="btn btn-outline-dark btn-sm" href={docsUrl} target="_blank" rel="noreferrer">Official documentation ↗</a>
-                </div>
+            <header className="mb-4 mb-lg-5">
+                <span className="badge rounded-pill text-bg-primary mb-3">{group.title}</span>
+                <h1 className="display-5 fw-bold" id="topic-title">{topic.title}</h1>
+                <p className="lead text-secondary" style={{ maxWidth: "52rem" }}>{topic.description}</p>
+                <a className="btn btn-outline-dark btn-sm" href={docsUrl} target="_blank" rel="noreferrer">Official documentation ↗</a>
+            </header>
+            <div className="row g-4 align-items-start">
                 <div className="col-lg-8">
                     <section className="card shadow-sm" aria-labelledby="demo-title">
                         <div className="card-header bg-white py-3">
@@ -54,8 +53,11 @@ const TopicPage = () => {
                             <TopicDemo topic={topic} />
                         </div>
                     </section>
-                    <section className="alert alert-light border mt-4 mb-0" aria-label="Implementation notes">
+                </div>
+                <div className="col-lg-4">
+                    <section className="alert alert-light border mb-0" aria-label="Implementation notes">
                         <h2 className="h6 fw-bold">How to use it</h2>
+                        <p>This example uses Bootstrap 5.3 classes and its bundled JavaScript behavior where the component requires interaction.</p>
                         <p className="mb-2">Add the shown Bootstrap pattern to a meaningful place in your page, keep the control label clear, and preserve the matching accessibility attributes.</p>
                         <p className="mb-0">Topic route: <code>/{topic.group}/{topic.slug}</code></p>
                     </section>
