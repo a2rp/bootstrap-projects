@@ -36,6 +36,9 @@ const ComponentDemo = ({ slug }) => {
     const [paginationPage, setPaginationPage] = useState(1);
     const [placeholderLoading, setPlaceholderLoading] = useState(true);
     const [placeholderAnimation, setPlaceholderAnimation] = useState("glow");
+    const [progressValue, setProgressValue] = useState(35);
+    const [progressVariant, setProgressVariant] = useState("primary");
+    const [progressAnimated, setProgressAnimated] = useState(true);
     const [buttonFeedback, setButtonFeedback] = useState("Choose a button to see its response.");
     const [isSaved, setIsSaved] = useState(false);
     const [buttonLoading, setButtonLoading] = useState(false);
@@ -828,7 +831,36 @@ const ComponentDemo = ({ slug }) => {
             <p aria-live="polite" className="small text-secondary mb-0">{popoverOpen ? `Popover is open on the ${popoverPlacement}.` : `Popover is closed. It will open on the ${popoverPlacement}.`}</p>
         </div>
     );
-    if (slug === "progress") return <div className="vstack gap-4"><div><div className="d-flex justify-content-between mb-1"><span>Profile setup</span><span>25%</span></div><div className="progress" role="progressbar" aria-label="Profile setup" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"><div className="progress-bar" style={{ width: "25%" }}>25%</div></div></div><div className="progress" role="progressbar" aria-label="Upload progress" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"><div className="progress-bar bg-success progress-bar-striped progress-bar-animated" style={{ width: "65%" }}>Uploading</div></div></div>;
+    if (slug === "progress") return (
+        <div className="vstack gap-4">
+            <section aria-labelledby="progress-demo-title" className="vstack gap-3">
+                <div className="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                    <h3 className="h6 mb-0" id="progress-demo-title">Profile setup</h3>
+                    <span aria-live="polite" className="fw-semibold">{progressValue}% complete</span>
+                </div>
+                <div aria-label="Profile setup progress" aria-valuemax="100" aria-valuemin="0" aria-valuenow={progressValue} className="progress" role="progressbar">
+                    <div className={`progress-bar bg-${progressVariant} ${progressAnimated ? "progress-bar-striped progress-bar-animated" : ""}`} style={{ width: `${progressValue}%` }}>{progressValue}%</div>
+                </div>
+                <div className="d-flex flex-wrap align-items-center gap-2">
+                    <label className="form-label mb-0 me-1" htmlFor="progress-value">Progress</label>
+                    <input aria-label="Set progress percentage" className="form-range flex-grow-1 mb-0" id="progress-value" max="100" min="0" onChange={(event) => setProgressValue(Number(event.target.value))} step="5" type="range" value={progressValue} />
+                    <button className="btn btn-sm btn-outline-secondary" onClick={() => setProgressValue(0)} type="button">Reset</button>
+                </div>
+            </section>
+            <div className="d-flex flex-wrap align-items-center gap-2">
+                <span className="fw-semibold me-1">Color</span>
+                {["primary", "success", "warning", "danger"].map((variant) => (
+                    <button aria-pressed={progressVariant === variant} className={`btn btn-sm ${progressVariant === variant ? `btn-${variant}` : `btn-outline-${variant}`} ${variant === "warning" ? "text-dark" : ""}`} key={variant} onClick={() => setProgressVariant(variant)} type="button">
+                        {variant[0].toUpperCase() + variant.slice(1)}
+                    </button>
+                ))}
+                <button aria-pressed={progressAnimated} className={`btn btn-sm ${progressAnimated ? "btn-dark" : "btn-outline-dark"}`} onClick={() => setProgressAnimated((animated) => !animated)} type="button">
+                    {progressAnimated ? "Turn animation off" : "Turn animation on"}
+                </button>
+            </div>
+            <p className="small text-secondary mb-0">Adjust the value and appearance to preview Bootstrap progress bar variants.</p>
+        </div>
+    );
     if (slug === "scrollspy") return <div className="row"><div className="col-4"><nav id="demo-scrollspy-nav" className="nav nav-pills flex-column"><a className="nav-link active" href="#demo-scroll-one">First</a><a className="nav-link" href="#demo-scroll-two">Second</a><a className="nav-link" href="#demo-scroll-three">Third</a></nav></div><div className="col-8"><div className="overflow-auto border rounded p-3" style={{ height: "220px" }} data-bs-spy="scroll" data-bs-target="#demo-scrollspy-nav" data-bs-smooth-scroll="true" tabIndex="0"><h3 id="demo-scroll-one" className="h5">First section</h3><p className="pb-5">Scroll this panel to update the active navigation item.</p><h3 id="demo-scroll-two" className="h5">Second section</h3><p className="pb-5">Scrollspy observes section positions inside this container.</p><h3 id="demo-scroll-three" className="h5">Third section</h3><p className="mb-0">The matching link reflects the current section.</p></div></div></div>;
     if (slug === "spinners") return <div className="d-flex flex-wrap align-items-center gap-4"><div className="spinner-border text-primary" role="status"><span className="visually-hidden">Loading</span></div><div className="spinner-grow text-success" role="status"><span className="visually-hidden">Loading</span></div><button className="btn btn-primary" type="button" disabled><span className="spinner-border spinner-border-sm me-2" aria-hidden="true" />Loading…</button></div>;
     if (slug === "toasts") return <div ref={demoRef}><button className="btn btn-primary mb-3" type="button" onClick={() => toastRef.current && Toast.getOrCreateInstance(toastRef.current).show()}>Show toast</button><div className="toast-container position-static"><div className="toast" ref={toastRef} role="status" aria-live="polite" aria-atomic="true"><div className="toast-header"><span className="rounded bg-primary me-2" style={{ width: "1rem", height: "1rem" }} /><strong className="me-auto">Bootstrap notice</strong><small>Just now</small><button className="btn-close" type="button" data-bs-dismiss="toast" aria-label="Close" /></div><div className="toast-body">Your preferences have been saved.</div></div></div></div>;
