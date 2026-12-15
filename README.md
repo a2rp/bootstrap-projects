@@ -12,6 +12,8 @@ A tutorial site with lessons and focused examples across Bootstrap's main topics
 - **Live site:** [Open Bootstrap Learning Lab](https://00-bootstrap-learning-lab.vercel.app)
 - **Project README:** [Read its setup and coverage](projects/00-bootstrap-learning-lab/README.md)
 
+![Bootstrap Learning Lab homepage](projects/00-bootstrap-learning-lab/screenshot.png)
+
 ### 01 - Bootstrap Only Complete Project
 
 An interactive reference covering 24 Bootstrap components and 20 utility groups. Each topic has its own route and live example.
@@ -19,6 +21,8 @@ An interactive reference covering 24 Bootstrap components and 20 utility groups.
 - **Source:** [Browse the complete project on GitHub](https://github.com/a2rp/bootstrap-projects/tree/main/projects/01-bootstrap-only-complete-project)
 - **Live site:** [Open Bootstrap Complete Showcase](https://01-bootstrap-only-complete-project.vercel.app)
 - **Project README:** [Read its setup and coverage](projects/01-bootstrap-only-complete-project/README.md)
+
+![Bootstrap Only Complete Project homepage](projects/01-bootstrap-only-complete-project/screenshot.png)
 
 ## Run a project locally
 
