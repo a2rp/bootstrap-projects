@@ -32,6 +32,7 @@ const ComponentDemo = ({ slug }) => {
     const [badgeCount, setBadgeCount] = useState(3);
     const [badgeVariant, setBadgeVariant] = useState("primary");
     const [breadcrumbPage, setBreadcrumbPage] = useState(3);
+    const [paginationPage, setPaginationPage] = useState(1);
     const [buttonFeedback, setButtonFeedback] = useState("Choose a button to see its response.");
     const [isSaved, setIsSaved] = useState(false);
     const [buttonLoading, setButtonLoading] = useState(false);
@@ -689,7 +690,59 @@ const ComponentDemo = ({ slug }) => {
             </div>
         </div>
     );
-    if (slug === "pagination") return <nav aria-label="Example result pages"><ul className="pagination mb-0"><li className="page-item disabled"><span className="page-link">Previous</span></li><li className="page-item active" aria-current="page"><span className="page-link">1</span></li><li className="page-item"><a className="page-link" href="#page-2">2</a></li><li className="page-item"><a className="page-link" href="#page-3">3</a></li><li className="page-item"><a className="page-link" href="#page-next">Next</a></li></ul></nav>;
+    if (slug === "pagination") {
+        const results = [
+            { title: "Getting started with the grid", type: "Layout guide" },
+            { title: "Choosing a responsive breakpoint", type: "Reference" },
+            { title: "Spacing utilities in practice", type: "Utility guide" },
+            { title: "Building accessible forms", type: "Component guide" },
+            { title: "Working with navigation tabs", type: "Component guide" },
+            { title: "Color modes and themes", type: "Customization" },
+            { title: "Designing a responsive navbar", type: "Component guide" },
+            { title: "Making tables scroll on small screens", type: "Content guide" },
+            { title: "Using flex utilities", type: "Utility guide" },
+            { title: "Creating a modal dialog", type: "Component guide" },
+            { title: "Aligning content with containers", type: "Layout guide" },
+            { title: "Adding feedback with alerts", type: "Component guide" },
+            { title: "Optimizing production styles", type: "Build guide" },
+            { title: "Applying border utilities", type: "Utility guide" },
+            { title: "Improving keyboard navigation", type: "Accessibility" },
+        ];
+        const pageSize = 3;
+        const pageCount = Math.ceil(results.length / pageSize);
+        const visibleResults = results.slice((paginationPage - 1) * pageSize, paginationPage * pageSize);
+        return (
+            <div className="vstack gap-3">
+                <div aria-live="polite" className="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                    <h3 className="h6 mb-0">Bootstrap learning resources</h3>
+                    <span className="small text-secondary">Showing {(paginationPage - 1) * pageSize + 1}–{Math.min(paginationPage * pageSize, results.length)} of {results.length} results</span>
+                </div>
+                <ul className="list-group">
+                    {visibleResults.map((result) => (
+                        <li className="list-group-item d-flex flex-wrap align-items-center justify-content-between gap-2" key={result.title}>
+                            <span className="fw-medium">{result.title}</span>
+                            <span className="badge text-bg-light border">{result.type}</span>
+                        </li>
+                    ))}
+                </ul>
+                <nav aria-label="Resource pages">
+                    <ul className="pagination flex-wrap mb-0">
+                        <li className={`page-item ${paginationPage === 1 ? "disabled" : ""}`}>
+                            <button aria-label="Go to previous page" className="page-link" disabled={paginationPage === 1} onClick={() => setPaginationPage((page) => page - 1)} type="button">Previous</button>
+                        </li>
+                        {Array.from({ length: pageCount }, (_, index) => index + 1).map((page) => (
+                            <li aria-current={paginationPage === page ? "page" : undefined} className={`page-item ${paginationPage === page ? "active" : ""}`} key={page}>
+                                <button aria-label={`Go to page ${page}`} aria-pressed={paginationPage === page} className="page-link" onClick={() => setPaginationPage(page)} type="button">{page}</button>
+                            </li>
+                        ))}
+                        <li className={`page-item ${paginationPage === pageCount ? "disabled" : ""}`}>
+                            <button aria-label="Go to next page" className="page-link" disabled={paginationPage === pageCount} onClick={() => setPaginationPage((page) => page + 1)} type="button">Next</button>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        );
+    }
     if (slug === "placeholders") return <div className="card" aria-label="Loading card example"><div className="card-body"><span className="placeholder col-5 mb-3" /><span className="placeholder placeholder-glow col-8 mb-2" /><span className="placeholder placeholder-wave col-6 mb-4" /><span className="placeholder btn btn-primary disabled col-3" /></div></div>;
     if (slug === "popovers") return <div ref={demoRef}><button className="btn btn-lg btn-danger" type="button" data-bs-toggle="popover" title="Popover title" data-bs-content="A short explanation can provide context without leaving the current view.">Show popover</button></div>;
     if (slug === "progress") return <div className="vstack gap-4"><div><div className="d-flex justify-content-between mb-1"><span>Profile setup</span><span>25%</span></div><div className="progress" role="progressbar" aria-label="Profile setup" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"><div className="progress-bar" style={{ width: "25%" }}>25%</div></div></div><div className="progress" role="progressbar" aria-label="Upload progress" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"><div className="progress-bar bg-success progress-bar-striped progress-bar-animated" style={{ width: "65%" }}>Uploading</div></div></div>;
