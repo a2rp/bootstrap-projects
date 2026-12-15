@@ -1,7 +1,9 @@
 import { NavLink } from "react-router-dom";
 import { topicGroups } from "../data/topics.js";
 
-const TopicDirectory = () => {
+const TopicDirectory = ({ groupSlug }) => {
+    const visibleGroups = groupSlug ? topicGroups.filter((group) => group.slug === groupSlug) : topicGroups;
+
     return (
         <section className="container py-4 py-lg-5" id="topics" aria-labelledby="topic-directory-title">
             <div className="mb-4">
@@ -10,7 +12,7 @@ const TopicDirectory = () => {
                 <p className="text-secondary mb-0">Choose a component or utility to open its full example and usage notes.</p>
             </div>
             <div className="row g-4">
-                {topicGroups.map((group) => (
+                {visibleGroups.map((group) => (
                     <div className="col-12 col-xl-6" key={group.slug}>
                         <section className="card h-100" aria-labelledby={`${group.slug}-directory-title`}>
                             <div className="card-header bg-white p-4">
