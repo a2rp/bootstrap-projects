@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Carousel, Collapse, Popover, ScrollSpy, Toast, Tooltip } from "bootstrap";
+import { Carousel, Collapse, Dropdown, Popover, ScrollSpy, Toast, Tooltip } from "bootstrap";
 
 const alertExamples = [
     { variant: "primary", label: "Primary", title: "A helpful update", message: "Here is some important information to share." },
@@ -23,6 +23,7 @@ const ComponentDemo = ({ slug }) => {
     const collapseId = `demo-collapse-${slug}`;
     const toastRef = useRef(null);
     const demoRef = useRef(null);
+    const dropdownTriggerRef = useRef(null);
     const [activeAlert, setActiveAlert] = useState(null);
     const [badgeCount, setBadgeCount] = useState(3);
     const [badgeVariant, setBadgeVariant] = useState("primary");
@@ -33,6 +34,7 @@ const ComponentDemo = ({ slug }) => {
     const [buttonGroupAlignment, setButtonGroupAlignment] = useState("center");
     const [buttonGroupView, setButtonGroupView] = useState("grid");
     const [dropdownSelection, setDropdownSelection] = useState("");
+    const [dropdownOpen, setDropdownOpen] = useState(false);
     const [cardFilter, setCardFilter] = useState("All");
     const [savedCardIds, setSavedCardIds] = useState([]);
     const [selectedCard, setSelectedCard] = useState(null);
@@ -65,6 +67,11 @@ const ComponentDemo = ({ slug }) => {
         setCollapseOpen(nextState);
     };
 
+    const selectDropdownAction = (selection) => {
+        setDropdownSelection(selection);
+        if (dropdownTriggerRef.current) Dropdown.getOrCreateInstance(dropdownTriggerRef.current).hide();
+    };
+
     useEffect(() => {
         const root = demoRef.current;
         if (!root) return undefined;
@@ -86,6 +93,19 @@ const ComponentDemo = ({ slug }) => {
                 else carousel.cycle();
                 instances.push(carousel);
             });
+        }
+        if (slug === "dropdowns" && dropdownTriggerRef.current) {
+            const trigger = dropdownTriggerRef.current;
+            const onShown = () => setDropdownOpen(true);
+            const onHidden = () => setDropdownOpen(false);
+            trigger.addEventListener("shown.bs.dropdown", onShown);
+            trigger.addEventListener("hidden.bs.dropdown", onHidden);
+            instances.push(Dropdown.getOrCreateInstance(trigger));
+            return () => {
+                trigger.removeEventListener("shown.bs.dropdown", onShown);
+                trigger.removeEventListener("hidden.bs.dropdown", onHidden);
+                instances.forEach((instance) => instance.dispose());
+            };
         }
 
         return () => instances.forEach((instance) => instance.dispose());
@@ -406,14 +426,14 @@ const ComponentDemo = ({ slug }) => {
     if (slug === "dropdowns") return (
         <div className="vstack align-items-start gap-3">
             <div className="dropdown">
-                <button className="btn btn-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <button id={`dropdown-trigger-${slug}`} ref={dropdownTriggerRef} className="btn btn-primary dropdown-toggle" type="button" onClick={() => Dropdown.getOrCreateInstance(dropdownTriggerRef.current).toggle()} aria-expanded={dropdownOpen} aria-controls={`dropdown-menu-${slug}`}>
                     {dropdownSelection || "Choose an action"}
                 </button>
-                <ul className="dropdown-menu">
-                    <li><button className="dropdown-item" onClick={() => setDropdownSelection("Edit profile selected")} type="button">Edit profile</button></li>
-                    <li><button className="dropdown-item" onClick={() => setDropdownSelection("Copy link selected")} type="button">Copy link</button></li>
+                <ul className="dropdown-menu" id={`dropdown-menu-${slug}`} aria-labelledby={`dropdown-trigger-${slug}`}>
+                    <li><button className="dropdown-item" onClick={() => selectDropdownAction("Edit profile selected")} type="button">Edit profile</button></li>
+                    <li><button className="dropdown-item" onClick={() => selectDropdownAction("Copy link selected")} type="button">Copy link</button></li>
                     <li><hr className="dropdown-divider" /></li>
-                    <li><button className="dropdown-item text-danger" onClick={() => setDropdownSelection("Archive selected")} type="button">Archive</button></li>
+                    <li><button className="dropdown-item text-danger" onClick={() => selectDropdownAction("Archive selected")} type="button">Archive</button></li>
                 </ul>
             </div>
             <p className="alert alert-info mb-0" role="status" aria-live="polite">
