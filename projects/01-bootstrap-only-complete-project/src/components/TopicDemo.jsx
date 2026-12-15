@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Carousel, Collapse, Dropdown, Modal, Popover, ScrollSpy, Tab, Toast, Tooltip } from "bootstrap";
+import { Carousel, Collapse, Dropdown, Modal, Offcanvas, Popover, ScrollSpy, Tab, Toast, Tooltip } from "bootstrap";
 
 const alertExamples = [
     { variant: "primary", label: "Primary", title: "A helpful update", message: "Here is some important information to share." },
@@ -25,6 +25,7 @@ const ComponentDemo = ({ slug }) => {
     const demoRef = useRef(null);
     const dropdownTriggerRef = useRef(null);
     const modalElementRef = useRef(null);
+    const offcanvasElementRef = useRef(null);
     const navbarCollapseRef = useRef(null);
     const tablistRef = useRef(null);
     const [activeAlert, setActiveAlert] = useState(null);
@@ -41,6 +42,9 @@ const ComponentDemo = ({ slug }) => {
     const [modalOpen, setModalOpen] = useState(false);
     const [modalDigestEnabled, setModalDigestEnabled] = useState(true);
     const [modalFeedback, setModalFeedback] = useState("");
+    const [offcanvasOpen, setOffcanvasOpen] = useState(false);
+    const [offcanvasPlacement, setOffcanvasPlacement] = useState("end");
+    const [offcanvasSection, setOffcanvasSection] = useState("Overview");
     const [navbarOpen, setNavbarOpen] = useState(false);
     const [navbarSection, setNavbarSection] = useState("Overview");
     const [selectedListItem, setSelectedListItem] = useState("overview");
@@ -120,6 +124,19 @@ const ComponentDemo = ({ slug }) => {
             return () => {
                 element.removeEventListener("shown.bs.modal", onShown);
                 element.removeEventListener("hidden.bs.modal", onHidden);
+                instances.forEach((instance) => instance.dispose());
+            };
+        }
+        if (slug === "offcanvas" && offcanvasElementRef.current) {
+            const element = offcanvasElementRef.current;
+            const onShown = () => setOffcanvasOpen(true);
+            const onHidden = () => setOffcanvasOpen(false);
+            element.addEventListener("shown.bs.offcanvas", onShown);
+            element.addEventListener("hidden.bs.offcanvas", onHidden);
+            instances.push(Offcanvas.getOrCreateInstance(element));
+            return () => {
+                element.removeEventListener("shown.bs.offcanvas", onShown);
+                element.removeEventListener("hidden.bs.offcanvas", onHidden);
                 instances.forEach((instance) => instance.dispose());
             };
         }
@@ -627,7 +644,51 @@ const ComponentDemo = ({ slug }) => {
             </div>
         );
     }
-    if (slug === "offcanvas") return <div><button className="btn btn-primary" type="button" data-bs-toggle="offcanvas" data-bs-target={`#${offcanvasId}`} aria-controls={offcanvasId}>Open side panel</button><div className="offcanvas offcanvas-end" tabIndex="-1" id={offcanvasId} aria-labelledby={`${offcanvasId}-title`}><div className="offcanvas-header"><h3 className="offcanvas-title h5" id={`${offcanvasId}-title`}>More information</h3><button type="button" className="btn-close" data-bs-dismiss="offcanvas" aria-label="Close" /></div><div className="offcanvas-body">Offcanvas panels can contain navigation, filters, or secondary details.</div></div></div>;
+    if (slug === "offcanvas") return (
+        <div className="vstack gap-3">
+            <div className="d-flex flex-wrap align-items-center gap-2">
+                <span className="fw-semibold me-1">Panel placement</span>
+                {[
+                    { value: "start", label: "Left" },
+                    { value: "end", label: "Right" },
+                    { value: "top", label: "Top" },
+                    { value: "bottom", label: "Bottom" },
+                ].map((placement) => (
+                    <button aria-pressed={offcanvasPlacement === placement.value} className={`btn btn-sm ${offcanvasPlacement === placement.value ? "btn-primary" : "btn-outline-primary"}`} key={placement.value} onClick={() => setOffcanvasPlacement(placement.value)} type="button">
+                        {placement.label}
+                    </button>
+                ))}
+                <button aria-controls={offcanvasId} aria-expanded={offcanvasOpen} className="btn btn-primary ms-sm-auto" onClick={() => Offcanvas.getOrCreateInstance(offcanvasElementRef.current).show()} type="button">
+                    Open {offcanvasPlacement} panel
+                </button>
+            </div>
+            <div aria-live="polite" className="card">
+                <div className="card-body">
+                    <p className="small text-secondary text-uppercase mb-1">Current selection</p>
+                    <h3 className="h5 mb-0">{offcanvasSection}</h3>
+                </div>
+            </div>
+            <div aria-hidden={!offcanvasOpen} aria-labelledby={`${offcanvasId}-title`} className={`offcanvas offcanvas-${offcanvasPlacement}`} id={offcanvasId} ref={offcanvasElementRef} tabIndex="-1">
+                <div className="offcanvas-header border-bottom">
+                    <div>
+                        <p className="small text-secondary text-uppercase mb-1">Field Notes</p>
+                        <h3 className="offcanvas-title h5 mb-0" id={`${offcanvasId}-title`}>Explore the workspace</h3>
+                    </div>
+                    <button aria-label="Close panel" className="btn-close" onClick={() => Offcanvas.getOrCreateInstance(offcanvasElementRef.current).hide()} type="button" />
+                </div>
+                <div className="offcanvas-body">
+                    <p className="text-secondary">An offcanvas panel can hold secondary navigation and tools while keeping the current page in view.</p>
+                    <div aria-label="Workspace sections" className="list-group">
+                        {["Overview", "Projects", "Preferences"].map((section) => (
+                            <button aria-current={offcanvasSection === section ? "page" : undefined} className={`list-group-item list-group-item-action ${offcanvasSection === section ? "active" : ""}`} key={section} onClick={() => { setOffcanvasSection(section); Offcanvas.getOrCreateInstance(offcanvasElementRef.current).hide(); }} type="button">
+                                {section}
+                            </button>
+                        ))}
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
     if (slug === "pagination") return <nav aria-label="Example result pages"><ul className="pagination mb-0"><li className="page-item disabled"><span className="page-link">Previous</span></li><li className="page-item active" aria-current="page"><span className="page-link">1</span></li><li className="page-item"><a className="page-link" href="#page-2">2</a></li><li className="page-item"><a className="page-link" href="#page-3">3</a></li><li className="page-item"><a className="page-link" href="#page-next">Next</a></li></ul></nav>;
     if (slug === "placeholders") return <div className="card" aria-label="Loading card example"><div className="card-body"><span className="placeholder col-5 mb-3" /><span className="placeholder placeholder-glow col-8 mb-2" /><span className="placeholder placeholder-wave col-6 mb-4" /><span className="placeholder btn btn-primary disabled col-3" /></div></div>;
     if (slug === "popovers") return <div ref={demoRef}><button className="btn btn-lg btn-danger" type="button" data-bs-toggle="popover" title="Popover title" data-bs-content="A short explanation can provide context without leaving the current view.">Show popover</button></div>;
