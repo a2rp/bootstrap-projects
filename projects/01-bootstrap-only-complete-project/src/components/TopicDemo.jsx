@@ -10,6 +10,11 @@ const alertExamples = [
     { variant: "info", label: "Info", title: "Did you know?", message: "You can choose another button to preview a different alert." },
 ];
 const breadcrumbPages = ["Home", "Projects", "Bootstrap", "Components", "Breadcrumb demo"];
+const cardExamples = [
+    { id: "responsive", category: "Guide", title: "Responsive layouts", description: "Combine Bootstrap grid classes to arrange content across screen sizes.", tone: "primary" },
+    { id: "utilities", category: "Note", title: "Utility classes", description: "Use small helper classes to adjust spacing, color, and alignment.", tone: "success" },
+    { id: "components", category: "Guide", title: "Component patterns", description: "Group related content and actions into a clear card structure.", tone: "dark" },
+];
 
 const ComponentDemo = ({ slug }) => {
     const carouselId = `demo-carousel-${slug}`;
@@ -27,6 +32,9 @@ const ComponentDemo = ({ slug }) => {
     const [buttonLoading, setButtonLoading] = useState(false);
     const [buttonGroupAlignment, setButtonGroupAlignment] = useState("center");
     const [buttonGroupView, setButtonGroupView] = useState("grid");
+    const [cardFilter, setCardFilter] = useState("All");
+    const [savedCardIds, setSavedCardIds] = useState([]);
+    const [selectedCard, setSelectedCard] = useState(null);
 
     useEffect(() => {
         const root = demoRef.current;
@@ -232,7 +240,62 @@ const ComponentDemo = ({ slug }) => {
             </section>
         </div>
     );
-    if (slug === "cards") return <div className="row row-cols-1 row-cols-md-2 g-3"><div className="col"><article className="card h-100"><div className="ratio ratio-16x9 bg-primary-subtle d-flex align-items-center justify-content-center"><span className="text-primary fw-semibold">Featured story</span></div><div className="card-body"><span className="badge text-bg-primary mb-2">Guide</span><h3 className="h5 card-title">A card with a clear hierarchy</h3><p className="card-text">Use a card to group related content, metadata, and an action.</p><a href="#card-details" className="card-link">Read the guide →</a></div></article></div><div className="col"><div className="card h-100"><div className="card-header">Quick note</div><div className="card-body"><h3 className="h5 card-title">Header and footer</h3><p className="card-text">Cards can also include supporting regions.</p></div><div className="card-footer text-secondary small">Updated today</div></div></div></div>;
+    if (slug === "cards") {
+        const visibleCards = cardFilter === "All" ? cardExamples : cardExamples.filter((card) => card.category === cardFilter);
+
+        return (
+            <div className="vstack gap-4">
+                <section aria-labelledby="card-filter-title">
+                    <h3 className="h6 fw-semibold mb-2" id="card-filter-title">Filter the cards</h3>
+                    <div className="d-flex flex-wrap gap-2" role="group" aria-label="Filter cards by category">
+                        {["All", "Guide", "Note"].map((category) => (
+                            <button
+                                aria-pressed={cardFilter === category}
+                                className={`btn btn-sm ${cardFilter === category ? "btn-primary" : "btn-outline-secondary"}`}
+                                key={category}
+                                onClick={() => setCardFilter(category)}
+                                type="button"
+                            >
+                                {category}
+                            </button>
+                        ))}
+                    </div>
+                </section>
+                <div className="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3" aria-live="polite">
+                    {visibleCards.map((card) => {
+                        const isSaved = savedCardIds.includes(card.id);
+                        return (
+                            <div className="col" key={card.id}>
+                                <article className="card h-100">
+                                    <div className={`ratio ratio-16x9 bg-${card.tone}-subtle d-flex align-items-center justify-content-center`}>
+                                        <span className={`text-${card.tone} fw-semibold`}>{card.category} preview</span>
+                                    </div>
+                                    <div className="card-body">
+                                        <span className={`badge text-bg-${card.tone} mb-2`}>{card.category}</span>
+                                        <h3 className="h5 card-title">{card.title}</h3>
+                                        <p className="card-text">{card.description}</p>
+                                        <div className="d-flex flex-wrap gap-2">
+                                            <button className="btn btn-primary btn-sm" onClick={() => setSelectedCard(card)} type="button">View details</button>
+                                            <button aria-pressed={isSaved} className={`btn btn-sm ${isSaved ? "btn-success" : "btn-outline-secondary"}`} onClick={() => setSavedCardIds((ids) => isSaved ? ids.filter((id) => id !== card.id) : [...ids, card.id])} type="button">
+                                                {isSaved ? "Saved" : "Save"}
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div className="card-footer small text-secondary">Bootstrap card · {card.category}</div>
+                                </article>
+                            </div>
+                        );
+                    })}
+                </div>
+                {selectedCard && (
+                    <div className="alert alert-info mb-0" role="status" aria-live="polite">
+                        <strong>{selectedCard.title}:</strong> {selectedCard.description}
+                        <button className="btn-close" type="button" onClick={() => setSelectedCard(null)} aria-label="Close details" />
+                    </div>
+                )}
+            </div>
+        );
+    }
     if (slug === "carousel") return <div id={carouselId} className="carousel slide" data-bs-ride="carousel"><div className="carousel-indicators"><button type="button" data-bs-target={`#${carouselId}`} data-bs-slide-to="0" className="active" aria-current="true" aria-label="Slide 1" /><button type="button" data-bs-target={`#${carouselId}`} data-bs-slide-to="1" aria-label="Slide 2" /><button type="button" data-bs-target={`#${carouselId}`} data-bs-slide-to="2" aria-label="Slide 3" /></div><div className="carousel-inner rounded-3"><div className="carousel-item active"><div className="d-flex align-items-center justify-content-center bg-primary text-white" style={{ minHeight: "260px" }}><div className="text-center"><span className="badge text-bg-light text-primary mb-2">01 / 03</span><h3 className="h2">First slide</h3><p className="mb-0">Pair imagery with a short message.</p></div></div></div><div className="carousel-item"><div className="d-flex align-items-center justify-content-center bg-success text-white" style={{ minHeight: "260px" }}><div className="text-center"><span className="badge text-bg-light text-success mb-2">02 / 03</span><h3 className="h2">Second slide</h3><p className="mb-0">Indicators show the current position.</p></div></div></div><div className="carousel-item"><div className="d-flex align-items-center justify-content-center bg-dark text-white" style={{ minHeight: "260px" }}><div className="text-center"><span className="badge text-bg-light text-dark mb-2">03 / 03</span><h3 className="h2">Third slide</h3><p className="mb-0">Controls let visitors move at their pace.</p></div></div></div></div><button className="carousel-control-prev" type="button" data-bs-target={`#${carouselId}`} data-bs-slide="prev"><span className="carousel-control-prev-icon" aria-hidden="true" /><span className="visually-hidden">Previous</span></button><button className="carousel-control-next" type="button" data-bs-target={`#${carouselId}`} data-bs-slide="next"><span className="carousel-control-next-icon" aria-hidden="true" /><span className="visually-hidden">Next</span></button></div>;
     if (slug === "close-button") return <div className="vstack gap-3"><div className="d-flex justify-content-between align-items-center border rounded p-3">Dismissible notice<button type="button" className="btn-close" aria-label="Close" /></div><div className="d-flex justify-content-between align-items-center bg-dark text-white rounded p-3">Close button on a dark surface<button type="button" className="btn-close btn-close-white" aria-label="Close" /></div></div>;
     if (slug === "collapse") return <div><button className="btn btn-primary mb-3" type="button" data-bs-toggle="collapse" data-bs-target={`#${collapseId}`} aria-expanded="false" aria-controls={collapseId}>Toggle details</button><div className="collapse" id={collapseId}><div className="card card-body">Collapsed content appears here when the trigger is activated.</div></div></div>;
