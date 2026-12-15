@@ -4,7 +4,7 @@ const ShowcaseNavbar = () => {
     return (
         <header className="sticky-top" style={{ zIndex: 1030 }}>
             <nav className="navbar navbar-expand-lg bg-white border-bottom" aria-label="Main navigation">
-                <div className="container py-2">
+                <div className="container-fluid py-2">
                     <NavLink className="navbar-brand d-flex align-items-center gap-2 fw-bold" to="/">
                         <img src="/logo.png" alt="" width="36" height="36" />
                         <span>Bootstrap Complete</span>
