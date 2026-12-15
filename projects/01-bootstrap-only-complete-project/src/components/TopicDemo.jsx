@@ -18,6 +18,8 @@ const ComponentDemo = ({ slug }) => {
     const toastRef = useRef(null);
     const demoRef = useRef(null);
     const [activeAlert, setActiveAlert] = useState(null);
+    const [badgeCount, setBadgeCount] = useState(3);
+    const [badgeVariant, setBadgeVariant] = useState("primary");
 
     useEffect(() => {
         const root = demoRef.current;
@@ -84,7 +86,45 @@ const ComponentDemo = ({ slug }) => {
             </div>
         </div>
     );
-    if (slug === "badge") return <div className="vstack gap-4"><h3 className="h2">Inbox <span className="badge text-bg-danger">4</span></h3><div className="d-flex flex-wrap gap-2">{["Primary", "Secondary", "Success", "Warning", "Info", "Dark"].map((color) => <span className={`badge text-bg-${color.toLowerCase()}`} key={color}>{color}</span>)}</div><button className="btn btn-primary" type="button">Notifications <span className="badge text-bg-light text-primary">3</span></button></div>;
+    if (slug === "badge") return (
+        <div className="vstack gap-4">
+            <section className="border rounded-3 p-3 p-md-4" aria-labelledby="badge-count-title">
+                <div className="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+                    <div>
+                        <p className="small text-secondary mb-1">LIVE NOTIFICATION COUNT</p>
+                        <h3 className="h4 mb-0" id="badge-count-title">Inbox <span className={`badge text-bg-${badgeVariant} ms-1`}>{badgeCount}</span></h3>
+                    </div>
+                    <button className="btn btn-outline-secondary position-relative" type="button">
+                        Notifications
+                        <span className={`position-absolute top-0 start-100 translate-middle badge rounded-pill text-bg-${badgeVariant}`}>
+                            {badgeCount}<span className="visually-hidden">unread notifications</span>
+                        </span>
+                    </button>
+                </div>
+                <div className="d-flex flex-wrap gap-2" role="group" aria-label="Change notification count">
+                    <button className="btn btn-primary" onClick={() => setBadgeCount((count) => count + 1)} type="button">Add notification</button>
+                    <button className="btn btn-outline-secondary" disabled={badgeCount === 0} onClick={() => setBadgeCount((count) => Math.max(0, count - 1))} type="button">Mark one read</button>
+                    <button className="btn btn-outline-danger" disabled={badgeCount === 0} onClick={() => setBadgeCount(0)} type="button">Clear all</button>
+                </div>
+            </section>
+            <section aria-labelledby="badge-variant-title">
+                <h3 className="h6 fw-semibold mb-2" id="badge-variant-title">Choose a badge variant</h3>
+                <div className="d-flex flex-wrap gap-2" role="group" aria-label="Badge color variants">
+                    {["primary", "secondary", "success", "danger", "warning", "info"].map((variant) => (
+                        <button
+                            aria-pressed={badgeVariant === variant}
+                            className={`btn btn-outline-${variant} ${variant === "warning" ? "text-dark" : ""}`}
+                            key={variant}
+                            onClick={() => setBadgeVariant(variant)}
+                            type="button"
+                        >
+                            {variant[0].toUpperCase() + variant.slice(1)} <span className={`badge text-bg-${variant} ms-1`}>{badgeCount}</span>
+                        </button>
+                    ))}
+                </div>
+            </section>
+        </div>
+    );
     if (slug === "breadcrumb") return <nav aria-label="breadcrumb"><ol className="breadcrumb mb-0"><li className="breadcrumb-item"><a href="#breadcrumb-home">Home</a></li><li className="breadcrumb-item"><a href="#breadcrumb-guides">Guides</a></li><li className="breadcrumb-item active" aria-current="page">Bootstrap</li></ol></nav>;
     if (slug === "buttons") return <div className="d-flex flex-wrap gap-2"><button className="btn btn-primary">Primary</button><button className="btn btn-outline-secondary">Secondary</button><button className="btn btn-success">Confirm</button><button className="btn btn-danger">Delete</button><button className="btn btn-link">Text link</button><button className="btn btn-dark btn-lg">Large action</button></div>;
     if (slug === "button-group") return <div className="vstack gap-4"><div className="btn-group" role="group" aria-label="Text alignment"><button className="btn btn-outline-primary" type="button">Left</button><button className="btn btn-outline-primary active" type="button" aria-pressed="true">Center</button><button className="btn btn-outline-primary" type="button">Right</button></div><div className="btn-group" role="group" aria-label="View choices"><input className="btn-check" type="radio" name="demo-view" id="demo-grid" defaultChecked /><label className="btn btn-outline-dark" htmlFor="demo-grid">Grid</label><input className="btn-check" type="radio" name="demo-view" id="demo-list" /><label className="btn btn-outline-dark" htmlFor="demo-list">List</label></div></div>;
