@@ -226,6 +226,15 @@
                 &.active {
                     color: var(--color-primary-hover);
                 }
+
+                &.active {
+                    border-radius: var(--radius-small);
+                    background: var(--color-surface-soft);
+
+                    & .sectionText small {
+                        color: var(--color-primary-hover);
+                    }
+                }
             }
 
             & .sectionToggle {

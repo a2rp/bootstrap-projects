@@ -83,7 +83,7 @@ const sectionData = [
             ["List group", "list-group/"],
             ["Modal", "modal/"],
             ["Navbar", "navbar/"],
-            ["Navs & tabs", "navs-tabs/"],
+            ["Navs and tabs", "navs-and-tabs/"],
             ["Offcanvas", "offcanvas/"],
             ["Pagination", "pagination/"],
             ["Placeholders", "placeholders/"],

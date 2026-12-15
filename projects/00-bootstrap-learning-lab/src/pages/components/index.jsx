@@ -27,7 +27,7 @@ const componentDetails = {
     "list-group": { group: "content", summary: "Display related items, links, and selectable rows in a clear list." },
     modal: { group: "feedback", summary: "Focus attention on a dialog that sits above the current page." },
     navbar: { group: "navigation", summary: "Build responsive site navigation that adapts to available space." },
-    "navs-tabs": { group: "navigation", summary: "Organize related views with navigation links or tab-like controls." },
+    "navs-and-tabs": { group: "navigation", summary: "Organize related views with navigation links or tab-like controls." },
     offcanvas: { group: "feedback", summary: "Reveal a side panel for navigation, filters, or supporting content." },
     pagination: { group: "navigation", summary: "Let people move through pages of results or long content." },
     placeholders: { group: "feedback", summary: "Reserve space with loading placeholders while content is pending." },

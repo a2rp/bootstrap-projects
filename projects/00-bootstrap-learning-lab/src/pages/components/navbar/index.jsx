@@ -273,7 +273,7 @@ const NavbarPage = () => {
 
                 <nav className={styles.topicNav} aria-label="Component topic navigation">
                     <NavLink to="/components/modal"><span><small>PREVIOUS TOPIC</small><b><FiArrowRight aria-hidden="true" /> Modal</b></span></NavLink>
-                    <NavLink to="/components/navs-tabs"><span><small>UP NEXT</small><b>Navs and tabs <FiArrowRight aria-hidden="true" /></b></span></NavLink>
+                    <NavLink to="/components/navs-and-tabs"><span><small>UP NEXT</small><b>Navs and tabs <FiArrowRight aria-hidden="true" /></b></span></NavLink>
                 </nav>
             </div>
         </article>

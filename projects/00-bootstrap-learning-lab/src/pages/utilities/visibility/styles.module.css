@@ -1459,4 +1459,13 @@
             }
         }
     }
+
+
+    .hero {
+        .heroVisual {
+            border-color: #3d436d;
+            color: #f7f8fc;
+            background: linear-gradient(145deg, #293856, #3d436d);
+        }
+    }
 }
