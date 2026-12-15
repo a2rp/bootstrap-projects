@@ -37,6 +37,32 @@ const ComponentDemo = ({ slug }) => {
     const [selectedCard, setSelectedCard] = useState(null);
     const [carouselPaused, setCarouselPaused] = useState(false);
     const [closeButtonNotices, setCloseButtonNotices] = useState({ light: true, dark: true });
+    const [collapseOpen, setCollapseOpen] = useState({});
+
+    const toggleCollapsePanel = (panelId) => {
+        const panel = demoRef.current?.querySelector(`#${panelId}`);
+        if (!panel) return;
+
+        const shouldShow = !panel.classList.contains("show");
+        const collapse = Collapse.getOrCreateInstance(panel, { toggle: false });
+        if (shouldShow) collapse.show();
+        else collapse.hide();
+        setCollapseOpen((openPanels) => ({ ...openPanels, [panelId]: shouldShow }));
+    };
+
+    const setAllCollapsePanels = (shouldShow) => {
+        const panels = demoRef.current?.querySelectorAll(".collapse");
+        if (!panels) return;
+
+        const nextState = {};
+        panels.forEach((panel) => {
+            const collapse = Collapse.getOrCreateInstance(panel, { toggle: false });
+            if (shouldShow) collapse.show();
+            else collapse.hide();
+            nextState[panel.id] = shouldShow;
+        });
+        setCollapseOpen(nextState);
+    };
 
     useEffect(() => {
         const root = demoRef.current;
@@ -353,13 +379,13 @@ const ComponentDemo = ({ slug }) => {
     if (slug === "collapse") return (
         <div className="vstack gap-3" ref={demoRef}>
             <div className="d-flex flex-wrap gap-2" role="group" aria-label="Control all collapse panels">
-                <button className="btn btn-sm btn-primary" onClick={() => demoRef.current?.querySelectorAll(".collapse").forEach((panel) => Collapse.getOrCreateInstance(panel, { toggle: false }).show())} type="button">Show all</button>
-                <button className="btn btn-sm btn-outline-secondary" onClick={() => demoRef.current?.querySelectorAll(".collapse").forEach((panel) => Collapse.getOrCreateInstance(panel, { toggle: false }).hide())} type="button">Hide all</button>
+                <button className="btn btn-sm btn-primary" onClick={() => setAllCollapsePanels(true)} type="button">Show all</button>
+                <button className="btn btn-sm btn-outline-secondary" onClick={() => setAllCollapsePanels(false)} type="button">Hide all</button>
             </div>
             <section className="card">
                 <div className="card-header d-flex align-items-center justify-content-between gap-3">
                     <h3 className="h6 mb-0">What does Collapse do?</h3>
-                    <button className="btn btn-sm btn-outline-primary" type="button" data-bs-toggle="collapse" data-bs-target={`#${collapseId}`} aria-expanded="false" aria-controls={collapseId}>Toggle</button>
+                    <button className="btn btn-sm btn-outline-primary" type="button" onClick={() => toggleCollapsePanel(collapseId)} aria-expanded={Boolean(collapseOpen[collapseId])} aria-controls={collapseId}>Toggle</button>
                 </div>
                 <div className="collapse" id={collapseId}>
                     <div className="card-body">Bootstrap Collapse shows or hides content with a transition and updates the trigger's expanded state.</div>
@@ -368,7 +394,7 @@ const ComponentDemo = ({ slug }) => {
             <section className="card">
                 <div className="card-header d-flex align-items-center justify-content-between gap-3">
                     <h3 className="h6 mb-0">When should I use it?</h3>
-                    <button className="btn btn-sm btn-outline-primary" type="button" data-bs-toggle="collapse" data-bs-target={`#${collapseId}-usage`} aria-expanded="false" aria-controls={`${collapseId}-usage`}>Toggle</button>
+                    <button className="btn btn-sm btn-outline-primary" type="button" onClick={() => toggleCollapsePanel(`${collapseId}-usage`)} aria-expanded={Boolean(collapseOpen[`${collapseId}-usage`])} aria-controls={`${collapseId}-usage`}>Toggle</button>
                 </div>
                 <div className="collapse" id={`${collapseId}-usage`}>
                     <div className="card-body">Use it to reveal secondary details on demand while keeping the initial view compact.</div>
