@@ -1,4 +1,4 @@
-const SiteHeader = () => {
+const SiteHeader = ({ bagCount = 0 }) => {
     return (
         <header>
             <nav className="navbar navbar-expand-lg bg-white border-bottom sticky-top" aria-label="Main navigation">
@@ -37,7 +37,7 @@ const SiteHeader = () => {
                                 data-bs-target="#shoppingCart"
                                 aria-controls="shoppingCart"
                             >
-                                Bag <span className="badge text-bg-light ms-1">0</span>
+                                Bag <span className="badge text-bg-light ms-1">{bagCount}</span>
                             </button>
                         </div>
                     </div>

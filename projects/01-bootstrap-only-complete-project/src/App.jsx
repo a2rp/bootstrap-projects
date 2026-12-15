@@ -1,14 +1,23 @@
+import { useState } from "react";
 import SiteHeader from "./components/SiteHeader.jsx";
 import HeroSection from "./components/HeroSection.jsx";
 import CategoryShowcase from "./components/CategoryShowcase.jsx";
+import ProductCatalog from "./components/ProductCatalog.jsx";
 
 const App = () => {
+    const [bagItems, setBagItems] = useState([]);
+
+    const addToBag = (product) => {
+        setBagItems((items) => [...items, product]);
+    };
+
     return (
         <>
-            <SiteHeader />
+            <SiteHeader bagCount={bagItems.length} />
             <main>
                 <HeroSection />
                 <CategoryShowcase />
+                <ProductCatalog onAddToBag={addToBag} />
             </main>
         </>
     );
