@@ -1,17 +1,28 @@
 # Bootstrap Projects
 
-This repository is for learning Bootstrap and building practical interfaces with it. The tutorial and the standalone application projects have separate roles.
+This repository contains two Bootstrap learning projects: a guided tutorial site and a complete interactive showcase of Bootstrap components and utilities.
 
-## Current contents
+## Projects
 
-- **[Bootstrap Learning Lab](projects/00-bootstrap-learning-lab/README.md)** is the tutorial site. It covers Bootstrap topics through lessons and examples. [Browse its source code on GitHub](https://github.com/a2rp/bootstrap-projects/tree/main/projects/00-bootstrap-learning-lab) or [open the live site](https://00-bootstrap-learning-lab.vercel.app).
-- **Project 01** will be a complete, cohesive application built with Bootstrap. It will be added after the project direction and scope are set.
+### 00 - Bootstrap Learning Lab
 
-The Learning Lab is a teaching resource. It is not the standalone Bootstrap application planned as Project 01.
+A tutorial site with lessons and focused examples across Bootstrap's main topics.
 
-## Run the Learning Lab
+- **Source:** [Browse the Learning Lab on GitHub](https://github.com/a2rp/bootstrap-projects/tree/main/projects/00-bootstrap-learning-lab)
+- **Live site:** [Open Bootstrap Learning Lab](https://00-bootstrap-learning-lab.vercel.app)
+- **Project README:** [Read its setup and coverage](projects/00-bootstrap-learning-lab/README.md)
 
-Open the app folder and install its dependencies:
+### 01 - Bootstrap Only Complete Project
+
+An interactive reference covering 24 Bootstrap components and 20 utility groups. Each topic has its own route and live example.
+
+- **Source:** [Browse the complete project on GitHub](https://github.com/a2rp/bootstrap-projects/tree/main/projects/01-bootstrap-only-complete-project)
+- **Live site:** [Open Bootstrap Complete Showcase](https://01-bootstrap-only-complete-project.vercel.app)
+- **Project README:** [Read its setup and coverage](projects/01-bootstrap-only-complete-project/README.md)
+
+## Run a project locally
+
+Each project is a separate Vite app. Open its directory, install dependencies, and start the development server:
 
 ```bash
 cd projects/00-bootstrap-learning-lab
@@ -19,17 +30,7 @@ npm install
 npm run dev
 ```
 
-Run the checks and production build from the same folder:
-
-```bash
-npm run lint
-npm run build
-npm run preview
-```
-
-## Technology
-
-The Learning Lab uses React, Vite, React Router, CSS Modules, React Icons, and OverlayScrollbars. Its lessons explain Bootstrap 5.3. Project 01 will use Bootstrap to build a complete application.
+Use `projects/01-bootstrap-only-complete-project` instead to run the complete showcase. In either app directory, run `npm run lint` and `npm run build` to check the project and create a production build.
 
 ## License
 
