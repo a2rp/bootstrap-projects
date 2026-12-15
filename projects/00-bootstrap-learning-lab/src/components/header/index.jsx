@@ -196,8 +196,18 @@ const Header = () => {
                 className={`${styles.menu} ${isMenuOpen ? styles.menuOpen : ""}`}
                 id="site-menu"
             >
-                <div className={styles.menuHeader}>
-                    <span>Menu</span>
+                <div className={styles.menuSearchRow}>
+                    <label className={styles.menuSearch}>
+                        <FiSearch aria-hidden="true" />
+                        <input
+                            aria-label="Search menu links"
+                            onChange={(event) => setSearchTerm(event.target.value)}
+                            placeholder="Search menu..."
+                            tabIndex={isMenuOpen ? 0 : -1}
+                            type="search"
+                            value={searchTerm}
+                        />
+                    </label>
                     <button
                         aria-label="Close navigation menu"
                         className={styles.closeButton}
@@ -208,18 +218,6 @@ const Header = () => {
                         <FiX aria-hidden="true" />
                     </button>
                 </div>
-
-                <label className={styles.menuSearch}>
-                    <FiSearch aria-hidden="true" />
-                    <input
-                        aria-label="Search menu links"
-                        onChange={(event) => setSearchTerm(event.target.value)}
-                        placeholder="Search menu..."
-                        tabIndex={isMenuOpen ? 0 : -1}
-                        type="search"
-                        value={searchTerm}
-                    />
-                </label>
 
                 <div className={styles.menuContent} ref={menuContentRef}>
                     {filteredSections.length > 0 ? (
