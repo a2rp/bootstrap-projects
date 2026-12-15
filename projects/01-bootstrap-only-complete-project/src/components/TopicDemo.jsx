@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Popover, ScrollSpy, Toast, Tooltip } from "bootstrap";
+import { Carousel, Popover, ScrollSpy, Toast, Tooltip } from "bootstrap";
 
 const alertExamples = [
     { variant: "primary", label: "Primary", title: "A helpful update", message: "Here is some important information to share." },
@@ -35,6 +35,7 @@ const ComponentDemo = ({ slug }) => {
     const [cardFilter, setCardFilter] = useState("All");
     const [savedCardIds, setSavedCardIds] = useState([]);
     const [selectedCard, setSelectedCard] = useState(null);
+    const [carouselPaused, setCarouselPaused] = useState(false);
 
     useEffect(() => {
         const root = demoRef.current;
@@ -50,9 +51,17 @@ const ComponentDemo = ({ slug }) => {
         if (slug === "scrollspy") {
             root.querySelectorAll('[data-bs-spy="scroll"]').forEach((element) => instances.push(ScrollSpy.getOrCreateInstance(element)));
         }
+        if (slug === "carousel") {
+            root.querySelectorAll(".carousel").forEach((element) => {
+                const carousel = Carousel.getOrCreateInstance(element);
+                if (carouselPaused) carousel.pause();
+                else carousel.cycle();
+                instances.push(carousel);
+            });
+        }
 
         return () => instances.forEach((instance) => instance.dispose());
-    }, [slug]);
+    }, [slug, carouselPaused]);
 
     if (slug === "accordion") return (
         <div className="accordion" id="demoAccordion">
@@ -296,7 +305,30 @@ const ComponentDemo = ({ slug }) => {
             </div>
         );
     }
-    if (slug === "carousel") return <div id={carouselId} className="carousel slide" data-bs-ride="carousel"><div className="carousel-indicators"><button type="button" data-bs-target={`#${carouselId}`} data-bs-slide-to="0" className="active" aria-current="true" aria-label="Slide 1" /><button type="button" data-bs-target={`#${carouselId}`} data-bs-slide-to="1" aria-label="Slide 2" /><button type="button" data-bs-target={`#${carouselId}`} data-bs-slide-to="2" aria-label="Slide 3" /></div><div className="carousel-inner rounded-3"><div className="carousel-item active"><div className="d-flex align-items-center justify-content-center bg-primary text-white" style={{ minHeight: "260px" }}><div className="text-center"><span className="badge text-bg-light text-primary mb-2">01 / 03</span><h3 className="h2">First slide</h3><p className="mb-0">Pair imagery with a short message.</p></div></div></div><div className="carousel-item"><div className="d-flex align-items-center justify-content-center bg-success text-white" style={{ minHeight: "260px" }}><div className="text-center"><span className="badge text-bg-light text-success mb-2">02 / 03</span><h3 className="h2">Second slide</h3><p className="mb-0">Indicators show the current position.</p></div></div></div><div className="carousel-item"><div className="d-flex align-items-center justify-content-center bg-dark text-white" style={{ minHeight: "260px" }}><div className="text-center"><span className="badge text-bg-light text-dark mb-2">03 / 03</span><h3 className="h2">Third slide</h3><p className="mb-0">Controls let visitors move at their pace.</p></div></div></div></div><button className="carousel-control-prev" type="button" data-bs-target={`#${carouselId}`} data-bs-slide="prev"><span className="carousel-control-prev-icon" aria-hidden="true" /><span className="visually-hidden">Previous</span></button><button className="carousel-control-next" type="button" data-bs-target={`#${carouselId}`} data-bs-slide="next"><span className="carousel-control-next-icon" aria-hidden="true" /><span className="visually-hidden">Next</span></button></div>;
+    if (slug === "carousel") return (
+        <div className="vstack gap-3" ref={demoRef}>
+            <div className="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                <p className="small text-secondary mb-0">Use the arrows or indicators to move between slides.</p>
+                <button className="btn btn-sm btn-outline-secondary" type="button" aria-pressed={carouselPaused} onClick={() => setCarouselPaused((paused) => !paused)}>
+                    {carouselPaused ? "Resume rotation" : "Pause rotation"}
+                </button>
+            </div>
+            <div id={carouselId} className="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
+                <div className="carousel-indicators">
+                    <button type="button" data-bs-target={`#${carouselId}`} data-bs-slide-to="0" className="active" aria-current="true" aria-label="Slide 1" />
+                    <button type="button" data-bs-target={`#${carouselId}`} data-bs-slide-to="1" aria-label="Slide 2" />
+                    <button type="button" data-bs-target={`#${carouselId}`} data-bs-slide-to="2" aria-label="Slide 3" />
+                </div>
+                <div className="carousel-inner rounded-3">
+                    <div className="carousel-item active"><div className="d-flex align-items-center justify-content-center bg-primary text-white" style={{ minHeight: "260px" }}><div className="text-center"><span className="badge text-bg-light text-primary mb-2">01 / 03</span><h3 className="h2">First slide</h3><p className="mb-0">Pair imagery with a short message.</p></div></div></div>
+                    <div className="carousel-item"><div className="d-flex align-items-center justify-content-center bg-success text-white" style={{ minHeight: "260px" }}><div className="text-center"><span className="badge text-bg-light text-success mb-2">02 / 03</span><h3 className="h2">Second slide</h3><p className="mb-0">Indicators show the current position.</p></div></div></div>
+                    <div className="carousel-item"><div className="d-flex align-items-center justify-content-center bg-dark text-white" style={{ minHeight: "260px" }}><div className="text-center"><span className="badge text-bg-light text-dark mb-2">03 / 03</span><h3 className="h2">Third slide</h3><p className="mb-0">Controls let visitors move at their pace.</p></div></div></div>
+                </div>
+                <button className="carousel-control-prev" type="button" data-bs-target={`#${carouselId}`} data-bs-slide="prev"><span className="carousel-control-prev-icon" aria-hidden="true" /><span className="visually-hidden">Previous</span></button>
+                <button className="carousel-control-next" type="button" data-bs-target={`#${carouselId}`} data-bs-slide="next"><span className="carousel-control-next-icon" aria-hidden="true" /><span className="visually-hidden">Next</span></button>
+            </div>
+        </div>
+    );
     if (slug === "close-button") return <div className="vstack gap-3"><div className="d-flex justify-content-between align-items-center border rounded p-3">Dismissible notice<button type="button" className="btn-close" aria-label="Close" /></div><div className="d-flex justify-content-between align-items-center bg-dark text-white rounded p-3">Close button on a dark surface<button type="button" className="btn-close btn-close-white" aria-label="Close" /></div></div>;
     if (slug === "collapse") return <div><button className="btn btn-primary mb-3" type="button" data-bs-toggle="collapse" data-bs-target={`#${collapseId}`} aria-expanded="false" aria-controls={collapseId}>Toggle details</button><div className="collapse" id={collapseId}><div className="card card-body">Collapsed content appears here when the trigger is activated.</div></div></div>;
     if (slug === "dropdowns") return <div className="dropdown"><button className="btn btn-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Choose an action</button><ul className="dropdown-menu"><li><button className="dropdown-item" type="button">Edit profile</button></li><li><button className="dropdown-item" type="button">Copy link</button></li><li><hr className="dropdown-divider" /></li><li><button className="dropdown-item text-danger" type="button">Archive</button></li></ul></div>;
