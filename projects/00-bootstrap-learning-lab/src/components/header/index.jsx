@@ -216,7 +216,7 @@ const Header = () => {
                                 >
                                     <div className={styles.sectionHeading}>
                                         <NavLink
-                                            className={styles.sectionLink}
+                                            className={`${styles.sectionLink} ${isActiveSection ? styles.active : ""}`}
                                             onClick={closeMenu}
                                             tabIndex={isMenuOpen ? 0 : -1}
                                             to={section.to}

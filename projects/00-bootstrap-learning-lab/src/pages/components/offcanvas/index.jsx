@@ -284,7 +284,7 @@ const OffcanvasPage = () => {
                 </section>
 
                 <nav className={styles.topicNav} aria-label="Component topic navigation">
-                    <NavLink to="/components/navs-tabs"><span><small>PREVIOUS TOPIC</small><b><FiArrowRight aria-hidden="true" /> Navs and tabs</b></span></NavLink>
+                    <NavLink to="/components/navs-and-tabs"><span><small>PREVIOUS TOPIC</small><b><FiArrowRight aria-hidden="true" /> Navs and tabs</b></span></NavLink>
                     <NavLink to="/components/pagination"><span><small>UP NEXT</small><b>Pagination <FiArrowRight aria-hidden="true" /></b></span></NavLink>
                 </nav>
             </div>
