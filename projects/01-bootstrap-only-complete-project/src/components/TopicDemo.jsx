@@ -25,6 +25,7 @@ const ComponentDemo = ({ slug }) => {
     const demoRef = useRef(null);
     const dropdownTriggerRef = useRef(null);
     const modalElementRef = useRef(null);
+    const navbarCollapseRef = useRef(null);
     const [activeAlert, setActiveAlert] = useState(null);
     const [badgeCount, setBadgeCount] = useState(3);
     const [badgeVariant, setBadgeVariant] = useState("primary");
@@ -39,6 +40,8 @@ const ComponentDemo = ({ slug }) => {
     const [modalOpen, setModalOpen] = useState(false);
     const [modalDigestEnabled, setModalDigestEnabled] = useState(true);
     const [modalFeedback, setModalFeedback] = useState("");
+    const [navbarOpen, setNavbarOpen] = useState(false);
+    const [navbarSection, setNavbarSection] = useState("Overview");
     const [selectedListItem, setSelectedListItem] = useState("overview");
     const [cardFilter, setCardFilter] = useState("All");
     const [savedCardIds, setSavedCardIds] = useState([]);
@@ -77,6 +80,11 @@ const ComponentDemo = ({ slug }) => {
         if (dropdownTriggerRef.current) Dropdown.getOrCreateInstance(dropdownTriggerRef.current).hide();
     };
 
+    const selectNavbarSection = (section) => {
+        setNavbarSection(section);
+        if (navbarCollapseRef.current) Collapse.getOrCreateInstance(navbarCollapseRef.current, { toggle: false }).hide();
+    };
+
     useEffect(() => {
         const root = demoRef.current;
         if (!root) return undefined;
@@ -109,6 +117,19 @@ const ComponentDemo = ({ slug }) => {
             return () => {
                 element.removeEventListener("shown.bs.modal", onShown);
                 element.removeEventListener("hidden.bs.modal", onHidden);
+                instances.forEach((instance) => instance.dispose());
+            };
+        }
+        if (slug === "navbar" && navbarCollapseRef.current) {
+            const element = navbarCollapseRef.current;
+            const onShown = () => setNavbarOpen(true);
+            const onHidden = () => setNavbarOpen(false);
+            element.addEventListener("shown.bs.collapse", onShown);
+            element.addEventListener("hidden.bs.collapse", onHidden);
+            instances.push(Collapse.getOrCreateInstance(element, { toggle: false }));
+            return () => {
+                element.removeEventListener("shown.bs.collapse", onShown);
+                element.removeEventListener("hidden.bs.collapse", onHidden);
                 instances.forEach((instance) => instance.dispose());
             };
         }
@@ -527,7 +548,32 @@ const ComponentDemo = ({ slug }) => {
             </div>
         </div>
     );
-    if (slug === "navbar") return <nav className="navbar navbar-expand-lg bg-body-tertiary rounded px-3" aria-label="Example project navigation"><a className="navbar-brand fw-semibold" href="#brand">Field Notes</a><button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#demoNavbarLinks" aria-controls="demoNavbarLinks" aria-expanded="false" aria-label="Toggle navigation"><span className="navbar-toggler-icon" /></button><div className="collapse navbar-collapse" id="demoNavbarLinks"><ul className="navbar-nav me-auto"><li className="nav-item"><a className="nav-link active" href="#overview">Overview</a></li><li className="nav-item"><a className="nav-link" href="#journal">Journal</a></li></ul><button className="btn btn-primary btn-sm" type="button">Get updates</button></div></nav>;
+    if (slug === "navbar") return (
+        <div className="vstack gap-3">
+            <nav className="navbar bg-body-tertiary rounded px-3" aria-label="Example project navigation">
+                <a className="navbar-brand fw-semibold" href="#navbar-preview" onClick={(event) => { event.preventDefault(); selectNavbarSection("Overview"); }}>Field Notes</a>
+                <button className="navbar-toggler" type="button" onClick={() => Collapse.getOrCreateInstance(navbarCollapseRef.current, { toggle: false }).toggle()} aria-controls="demoNavbarLinks" aria-expanded={navbarOpen} aria-label="Toggle navigation">
+                    <span className="navbar-toggler-icon" />
+                </button>
+                <div className="collapse navbar-collapse" id="demoNavbarLinks" ref={navbarCollapseRef}>
+                    <ul className="navbar-nav me-auto mb-2 mb-lg-0">
+                        {["Overview", "Journal", "About"].map((section) => (
+                            <li className="nav-item" key={section}>
+                                <a className={`nav-link ${navbarSection === section ? "active" : ""}`} aria-current={navbarSection === section ? "page" : undefined} href="#navbar-preview" onClick={(event) => { event.preventDefault(); selectNavbarSection(section); }}>{section}</a>
+                            </li>
+                        ))}
+                    </ul>
+                    <button className="btn btn-primary btn-sm" onClick={() => selectNavbarSection("Updates requested")} type="button">Get updates</button>
+                </div>
+            </nav>
+            <section className="card" id="navbar-preview" aria-live="polite">
+                <div className="card-body">
+                    <p className="small text-secondary text-uppercase mb-1">Selected navigation item</p>
+                    <h3 className="h5 mb-0">{navbarSection}</h3>
+                </div>
+            </section>
+        </div>
+    );
     if (slug === "navs-and-tabs") return <div><ul className="nav nav-tabs" id="demo-tabs" role="tablist"><li className="nav-item" role="presentation"><button className="nav-link active" id="demo-tab-one" data-bs-toggle="tab" data-bs-target="#demo-pane-one" type="button" role="tab" aria-controls="demo-pane-one" aria-selected="true">Overview</button></li><li className="nav-item" role="presentation"><button className="nav-link" id="demo-tab-two" data-bs-toggle="tab" data-bs-target="#demo-pane-two" type="button" role="tab" aria-controls="demo-pane-two" aria-selected="false">Details</button></li><li className="nav-item" role="presentation"><button className="nav-link" id="demo-tab-three" data-bs-toggle="tab" data-bs-target="#demo-pane-three" type="button" role="tab" aria-controls="demo-pane-three" aria-selected="false">Reviews</button></li></ul><div className="tab-content border border-top-0 rounded-bottom p-3"><div className="tab-pane fade show active" id="demo-pane-one" role="tabpanel" aria-labelledby="demo-tab-one" tabIndex="0">Use tabs when the content belongs to one focused view.</div><div className="tab-pane fade" id="demo-pane-two" role="tabpanel" aria-labelledby="demo-tab-two" tabIndex="0">Keep each panel concise and related to its tab label.</div><div className="tab-pane fade" id="demo-pane-three" role="tabpanel" aria-labelledby="demo-tab-three" tabIndex="0">Use the tab pattern only when switching views helps comprehension.</div></div></div>;
     if (slug === "offcanvas") return <div><button className="btn btn-primary" type="button" data-bs-toggle="offcanvas" data-bs-target={`#${offcanvasId}`} aria-controls={offcanvasId}>Open side panel</button><div className="offcanvas offcanvas-end" tabIndex="-1" id={offcanvasId} aria-labelledby={`${offcanvasId}-title`}><div className="offcanvas-header"><h3 className="offcanvas-title h5" id={`${offcanvasId}-title`}>More information</h3><button type="button" className="btn-close" data-bs-dismiss="offcanvas" aria-label="Close" /></div><div className="offcanvas-body">Offcanvas panels can contain navigation, filters, or secondary details.</div></div></div>;
     if (slug === "pagination") return <nav aria-label="Example result pages"><ul className="pagination mb-0"><li className="page-item disabled"><span className="page-link">Previous</span></li><li className="page-item active" aria-current="page"><span className="page-link">1</span></li><li className="page-item"><a className="page-link" href="#page-2">2</a></li><li className="page-item"><a className="page-link" href="#page-3">3</a></li><li className="page-item"><a className="page-link" href="#page-next">Next</a></li></ul></nav>;
