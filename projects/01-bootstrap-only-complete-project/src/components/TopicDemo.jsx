@@ -1067,6 +1067,8 @@ const UtilityDemo = ({ slug }) => {
     const [borderWidth, setBorderWidth] = useState("3");
     const [borderColor, setBorderColor] = useState("primary");
     const [borderRadius, setBorderRadius] = useState("3");
+    const [utilityTextColor, setUtilityTextColor] = useState("primary");
+    const [utilityBackgroundColor, setUtilityBackgroundColor] = useState("primary-subtle");
 
     if (slug === "api") {
         const utilityClass = apiProperty === "width" ? "w" : "opacity";
@@ -1240,7 +1242,47 @@ const UtilityDemo = ({ slug }) => {
             </div>
         );
     }
-    if (slug === "colors") return <div className="d-flex flex-wrap gap-2">{["primary", "secondary", "success", "danger", "warning", "info", "light", "dark", "body-secondary", "body-emphasis"].map((tone) => <span className={`text-${tone} border rounded px-3 py-2`} key={tone}>text-{tone}</span>)}</div>;
+    if (slug === "colors") {
+        const textClass = `text-${utilityTextColor}`;
+        const backgroundClass = `bg-${utilityBackgroundColor}`;
+
+        return (
+            <div className="vstack gap-4">
+                <div className="row g-4">
+                    <div className="col-lg-5">
+                        <h3 className="h6 fw-bold">Choose a color utility</h3>
+                        <div className="vstack gap-3">
+                            <div>
+                                <label className="form-label" htmlFor="utility-text-color">Text color</label>
+                                <select className="form-select" id="utility-text-color" onChange={(event) => setUtilityTextColor(event.target.value)} value={utilityTextColor}>
+                                    {["primary", "secondary", "success", "danger", "warning", "info", "body-emphasis", "body-secondary", "dark", "white"].map((color) => <option key={color} value={color}>{color[0].toUpperCase() + color.slice(1).replace(/-/g, " ")}</option>)}
+                                </select>
+                            </div>
+                            <div>
+                                <label className="form-label" htmlFor="utility-background-color-choice">Background color</label>
+                                <select className="form-select" id="utility-background-color-choice" onChange={(event) => setUtilityBackgroundColor(event.target.value)} value={utilityBackgroundColor}>
+                                    {["body", "body-secondary", "primary-subtle", "secondary-subtle", "success-subtle", "danger-subtle", "warning-subtle", "info-subtle", "light", "dark", "primary", "success", "warning", "danger", "info"].map((color) => <option key={color} value={color}>{color[0].toUpperCase() + color.slice(1).replace(/-/g, " ")}</option>)}
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="col-lg-7">
+                        <h3 className="h6 fw-bold">Live preview</h3>
+                        <div aria-live="polite" className={`rounded-3 border p-4 p-md-5 ${backgroundClass}`}>
+                            <span className={`badge bg-body border mb-3 ${textClass}`}>Bootstrap color utilities</span>
+                            <h4 className={`h5 fw-bold ${textClass}`}>Use color with purpose</h4>
+                            <p className={`mb-0 ${textClass}`}>Pair text and background utilities to emphasize a message, status, or section.</p>
+                        </div>
+                        <p className="small text-secondary mt-3 mb-0">Applied classes: <code>{textClass}</code> <code>{backgroundClass}</code></p>
+                    </div>
+                </div>
+                <div className="alert alert-warning mb-0" role="note">
+                    Check text contrast when pairing colors, especially for small text and interactive controls.
+                </div>
+            </div>
+        );
+    }
     if (slug === "display") return <div className="vstack gap-3"><div className="d-block d-md-none bg-primary-subtle p-3 rounded">Visible below the md breakpoint: <code>d-block d-md-none</code></div><div className="d-none d-md-block bg-success-subtle p-3 rounded">Visible from md and wider: <code>d-none d-md-block</code></div><div className="d-inline-block bg-warning-subtle p-2">Inline block one</div><div className="d-inline-block bg-warning-subtle p-2">Inline block two</div></div>;
     if (slug === "flex") return <div className="vstack gap-3"><div className="d-flex justify-content-between align-items-center gap-2 border rounded p-3"><span className="badge text-bg-primary">Start</span><span className="badge text-bg-success">Centered</span><span className="badge text-bg-dark">End</span></div><div className="d-flex flex-column flex-md-row gap-2"><div className="bg-primary-subtle p-3 flex-fill">flex-fill</div><div className="bg-success-subtle p-3 flex-fill">Responsive direction</div></div></div>;
     if (slug === "float") return <div className="clearfix border rounded p-3"><span className="float-start badge text-bg-primary">float-start</span><span className="float-end badge text-bg-success">float-end</span><p className="text-center mb-0">The clearfix parent contains both floated elements.</p></div>;
