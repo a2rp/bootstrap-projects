@@ -293,8 +293,8 @@
         & .profileLink {
             position: relative;
             display: grid;
-            min-width: 2.5rem;
-            min-height: 2.5rem;
+            min-width: 2.25rem;
+            min-height: 2.25rem;
             place-items: center;
             border: 1px solid var(--color-border);
             border-radius: var(--radius-small);
@@ -307,8 +307,8 @@
                 transform 160ms ease;
 
             & svg {
-                width: 1.1rem;
-                height: 1.1rem;
+                width: 1rem;
+                height: 1rem;
             }
 
             &:hover,
