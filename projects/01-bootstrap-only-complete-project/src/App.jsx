@@ -3,6 +3,7 @@ import SiteHeader from "./components/SiteHeader.jsx";
 import HeroSection from "./components/HeroSection.jsx";
 import CategoryShowcase from "./components/CategoryShowcase.jsx";
 import ProductCatalog from "./components/ProductCatalog.jsx";
+import PromiseStrip from "./components/PromiseStrip.jsx";
 
 const App = () => {
     const [bagItems, setBagItems] = useState([]);
@@ -18,6 +19,7 @@ const App = () => {
                 <HeroSection />
                 <CategoryShowcase />
                 <ProductCatalog onAddToBag={addToBag} />
+                <PromiseStrip />
             </main>
         </>
     );
