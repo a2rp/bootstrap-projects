@@ -1069,6 +1069,8 @@ const UtilityDemo = ({ slug }) => {
     const [borderRadius, setBorderRadius] = useState("3");
     const [utilityTextColor, setUtilityTextColor] = useState("primary");
     const [utilityBackgroundColor, setUtilityBackgroundColor] = useState("primary-subtle");
+    const [displayBreakpoint, setDisplayBreakpoint] = useState("md");
+    const [displayMode, setDisplayMode] = useState("block");
 
     if (slug === "api") {
         const utilityClass = apiProperty === "width" ? "w" : "opacity";
@@ -1283,7 +1285,56 @@ const UtilityDemo = ({ slug }) => {
             </div>
         );
     }
-    if (slug === "display") return <div className="vstack gap-3"><div className="d-block d-md-none bg-primary-subtle p-3 rounded">Visible below the md breakpoint: <code>d-block d-md-none</code></div><div className="d-none d-md-block bg-success-subtle p-3 rounded">Visible from md and wider: <code>d-none d-md-block</code></div><div className="d-inline-block bg-warning-subtle p-2">Inline block one</div><div className="d-inline-block bg-warning-subtle p-2">Inline block two</div></div>;
+    if (slug === "display") {
+        const displayClass = displayMode === "none"
+            ? "d-none"
+            : displayBreakpoint === "always"
+                ? `d-${displayMode}`
+                : `d-none d-${displayBreakpoint}-${displayMode}`;
+        const breakpointLabel = displayBreakpoint === "always" ? "all viewport sizes" : `the ${displayBreakpoint} breakpoint and wider`;
+
+        return (
+            <div className="vstack gap-4">
+                <div className="row g-4">
+                    <div className="col-lg-5">
+                        <h3 className="h6 fw-bold">Configure responsive display</h3>
+                        <div className="vstack gap-3">
+                            <div>
+                                <label className="form-label" htmlFor="utility-display-mode">Display mode</label>
+                                <select className="form-select" id="utility-display-mode" onChange={(event) => setDisplayMode(event.target.value)} value={displayMode}>
+                                    {["none", "block", "inline-block", "flex", "grid"].map((mode) => <option key={mode} value={mode}>{mode}</option>)}
+                                </select>
+                            </div>
+                            <div>
+                                <label className="form-label" htmlFor="utility-display-breakpoint">Visible from</label>
+                                <select className="form-select" disabled={displayMode === "none"} id="utility-display-breakpoint" onChange={(event) => setDisplayBreakpoint(event.target.value)} value={displayBreakpoint}>
+                                    <option value="always">All viewport sizes</option>
+                                    {["sm", "md", "lg", "xl", "xxl"].map((breakpoint) => <option key={breakpoint} value={breakpoint}>{breakpoint.toUpperCase()} and wider</option>)}
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="col-lg-7">
+                        <h3 className="h6 fw-bold">Live preview</h3>
+                        <div className="bg-body-tertiary rounded-3 p-3 p-md-4">
+                            <div aria-live="polite" className={`bg-body border rounded-3 p-3 ${displayClass}`}>
+                                <span className="badge text-bg-primary mb-2">Responsive notice</span>
+                                <h4 className="h6 fw-bold">Display utilities respond to breakpoints</h4>
+                                <p className="mb-3">This notice uses the selected display class to control its layout and visibility.</p>
+                                <div className="d-flex flex-wrap gap-2">
+                                    <span className="badge text-bg-success">Content</span>
+                                    <span className="badge text-bg-warning">Actions</span>
+                                    <span className="badge text-bg-secondary">Details</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p className="small text-secondary mt-3 mb-0">Applied class: <code>{displayClass}</code>. {displayMode === "none" ? "The preview is hidden at every width." : `It uses ${displayMode} at ${breakpointLabel}. Resize the browser to cross the breakpoint.`}</p>
+                    </div>
+                </div>
+            </div>
+        );
+    }
     if (slug === "flex") return <div className="vstack gap-3"><div className="d-flex justify-content-between align-items-center gap-2 border rounded p-3"><span className="badge text-bg-primary">Start</span><span className="badge text-bg-success">Centered</span><span className="badge text-bg-dark">End</span></div><div className="d-flex flex-column flex-md-row gap-2"><div className="bg-primary-subtle p-3 flex-fill">flex-fill</div><div className="bg-success-subtle p-3 flex-fill">Responsive direction</div></div></div>;
     if (slug === "float") return <div className="clearfix border rounded p-3"><span className="float-start badge text-bg-primary">float-start</span><span className="float-end badge text-bg-success">float-end</span><p className="text-center mb-0">The clearfix parent contains both floated elements.</p></div>;
     if (slug === "interactions") return <div className="d-flex flex-wrap gap-3"><div className="user-select-all border rounded p-3">Select all this text</div><div className="user-select-none border rounded p-3">This text cannot be selected</div><button className="btn btn-secondary pe-none" type="button" tabIndex="-1">Pointer events disabled</button></div>;
