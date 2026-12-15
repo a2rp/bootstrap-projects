@@ -15,6 +15,11 @@ const cardExamples = [
     { id: "utilities", category: "Note", title: "Utility classes", description: "Use small helper classes to adjust spacing, color, and alignment.", tone: "success" },
     { id: "components", category: "Guide", title: "Component patterns", description: "Group related content and actions into a clear card structure.", tone: "dark" },
 ];
+const toastExamples = [
+    { id: "saved", label: "Save complete", variant: "success", title: "Changes saved", message: "Your profile preferences are up to date." },
+    { id: "message", label: "New message", variant: "primary", title: "New message", message: "You have a new note in your project inbox." },
+    { id: "reminder", label: "Reminder", variant: "warning", title: "Review reminder", message: "Check the latest updates before you continue." },
+];
 
 const ComponentDemo = ({ slug }) => {
     const carouselId = `demo-carousel-${slug}`;
@@ -43,6 +48,7 @@ const ComponentDemo = ({ slug }) => {
     const [spinnerLoading, setSpinnerLoading] = useState(false);
     const [spinnerStyle, setSpinnerStyle] = useState("border");
     const [spinnerNotice, setSpinnerNotice] = useState("Ready to simulate a request.");
+    const [activeToast, setActiveToast] = useState(toastExamples[0]);
     const [buttonFeedback, setButtonFeedback] = useState("Choose a button to see its response.");
     const [isSaved, setIsSaved] = useState(false);
     const [buttonLoading, setButtonLoading] = useState(false);
@@ -104,6 +110,11 @@ const ComponentDemo = ({ slug }) => {
     const selectNavbarSection = (section) => {
         setNavbarSection(section);
         if (navbarCollapseRef.current) Collapse.getOrCreateInstance(navbarCollapseRef.current, { toggle: false }).hide();
+    };
+
+    const showToastExample = (example) => {
+        setActiveToast(example);
+        if (toastRef.current) Toast.getOrCreateInstance(toastRef.current, { autohide: true, delay: 4000 }).show();
     };
 
     useEffect(() => {
@@ -954,7 +965,32 @@ const ComponentDemo = ({ slug }) => {
             </div>
         </div>
     );
-    if (slug === "toasts") return <div ref={demoRef}><button className="btn btn-primary mb-3" type="button" onClick={() => toastRef.current && Toast.getOrCreateInstance(toastRef.current).show()}>Show toast</button><div className="toast-container position-static"><div className="toast" ref={toastRef} role="status" aria-live="polite" aria-atomic="true"><div className="toast-header"><span className="rounded bg-primary me-2" style={{ width: "1rem", height: "1rem" }} /><strong className="me-auto">Bootstrap notice</strong><small>Just now</small><button className="btn-close" type="button" data-bs-dismiss="toast" aria-label="Close" /></div><div className="toast-body">Your preferences have been saved.</div></div></div></div>;
+    if (slug === "toasts") return (
+        <div className="vstack gap-3" ref={demoRef}>
+            <div>
+                <p className="fw-semibold mb-2">Trigger a notification</p>
+                <div className="d-flex flex-wrap gap-2" role="group" aria-label="Toast examples">
+                    {toastExamples.map((example) => (
+                        <button aria-pressed={activeToast.id === example.id} className={`btn btn-outline-${example.variant} ${example.variant === "warning" ? "text-dark" : ""}`} key={example.id} onClick={() => showToastExample(example)} type="button">
+                            {example.label}
+                        </button>
+                    ))}
+                </div>
+            </div>
+            <div aria-label="Toast preview area" className="toast-container position-static">
+                <div aria-atomic="true" aria-live="polite" className="toast" ref={toastRef} role="status">
+                    <div className="toast-header">
+                        <span aria-hidden="true" className={`rounded-circle text-bg-${activeToast.variant} me-2 p-2`} />
+                        <strong className="me-auto">{activeToast.title}</strong>
+                        <small>Just now</small>
+                        <button aria-label="Close notification" className="btn-close" onClick={() => toastRef.current && Toast.getOrCreateInstance(toastRef.current, { autohide: true, delay: 4000 }).hide()} type="button" />
+                    </div>
+                    <div className="toast-body">{activeToast.message}</div>
+                </div>
+            </div>
+            <p aria-live="polite" className="small text-secondary mb-0">The toast closes automatically after four seconds, or use the close button to dismiss it now.</p>
+        </div>
+    );
     if (slug === "tooltips") return <div ref={demoRef} className="d-flex flex-wrap gap-3"><button className="btn btn-secondary" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="A short hint above the control">Hover or focus me</button><button className="btn btn-outline-primary" type="button" data-bs-toggle="tooltip" data-bs-placement="right" title="Tooltips can use different placements">Another hint</button></div>;
 
     return <p className="text-secondary mb-0">Select a component topic to view its Bootstrap example.</p>;
