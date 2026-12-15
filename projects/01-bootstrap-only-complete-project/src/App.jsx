@@ -9,6 +9,7 @@ import FaqSection from "./components/FaqSection.jsx";
 import CartOffcanvas from "./components/CartOffcanvas.jsx";
 import CheckoutModal from "./components/CheckoutModal.jsx";
 import NewsletterSection from "./components/NewsletterSection.jsx";
+import SiteFooter from "./components/SiteFooter.jsx";
 
 const App = () => {
     const [bagItems, setBagItems] = useState([]);
@@ -45,6 +46,7 @@ const App = () => {
                 <FaqSection />
                 <NewsletterSection />
             </main>
+            <SiteFooter />
             <CartOffcanvas items={bagItems} onUpdateQuantity={updateQuantity} />
             <CheckoutModal onPlaceOrder={completeDemoOrder} />
         </>
