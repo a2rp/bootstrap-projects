@@ -6,6 +6,8 @@ Bootstrap Learning Lab is a single learning website for exploring Bootstrap's cl
 
 **Source code:** [Browse this project's files on GitHub](https://github.com/a2rp/bootstrap-projects/tree/main/projects/00-bootstrap-learning-lab)
 
+![Bootstrap Learning Lab homepage](./screenshot.png)
+
 ## Related project
 
 For interactive examples of Bootstrap's components and utility classes, see [01 - Bootstrap Only Complete Project](../01-bootstrap-only-complete-project/README.md), [browse its source on GitHub](https://github.com/a2rp/bootstrap-projects/tree/main/projects/01-bootstrap-only-complete-project), or [open its live showcase](https://01-bootstrap-only-complete-project.vercel.app).
