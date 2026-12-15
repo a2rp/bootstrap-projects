@@ -1,33 +1,37 @@
 # Bootstrap Learning Lab
 
-Bootstrap Learning Lab is planned as one learning website for understanding Bootstrap: what it provides, how its classes and components work, and how to use them to build responsive interfaces. Lessons and examples will live together in this site instead of becoming separate full-sized applications.
+Bootstrap Learning Lab is a single learning website for exploring Bootstrap's classes, layout system, components, helpers, utilities, and customization options. Lessons pair clear explanations with focused interface examples so you can see what each Bootstrap feature does and when to use it.
 
-## Current status
+## What this project demonstrates
 
-The React and Vite application shell is in place. It has a sliding navigation menu, route handling, an OverlayScrollbars viewport, a footer, and a floating go-to-top button. The Home and Not Found routes are still placeholders. Bootstrap itself and the Bootstrap lessons have not been added yet.
+- A guided Bootstrap learning experience across 9 main topics and 100 topic pages.
+- Core ideas including responsive breakpoints, containers, grid and columns, gutters, typography, images, tables, forms, and accessibility.
+- Common interface components such as buttons, cards, navigation, modals, alerts, accordions, and feedback patterns.
+- Utility classes for layout, spacing, color, sizing, borders, flexbox, and responsive behavior.
+- Bootstrap customization topics covering Sass, design tokens, color modes, CSS variables, and extending the framework.
+- A searchable, expandable sidebar, route-based lessons, responsive layouts, and accessible navigation.
+
+The lessons focus on understanding and demonstrating Bootstrap techniques. The surrounding learning site is built with React and its own project-specific styling.
 
 ## Technology
 
-- **React** provides the component and application structure.
-- **Vite** runs the development server and creates production builds.
-- **React Router** provides client-side route handling.
-- **OverlayScrollbars** provides the custom overlay scrollbar.
-- **Bootstrap** is the subject of the learning site and will be added with the lessons.
-
-The production build targets ES2017 and source maps are disabled in `vite.config.js`.
+- React 19 and Vite 8
+- React Router for client-side routes and lazy-loaded pages
+- CSS Modules for page and component styles
+- React Icons for interface icons
+- OverlayScrollbars for the custom scroll area
+- JavaScript production build target: ES2017, with source maps disabled
 
 ## Run locally
 
-Use Node.js and npm. From this directory, install dependencies and start Vite:
+Install dependencies and start the development server from this directory:
 
 ```bash
 npm install
 npm run dev
 ```
 
-Vite prints a local URL in the terminal. Open it in a browser to view the site. Changes to files in `src/` appear during development.
-
-## Checks and production preview
+Open the local URL printed by Vite. To check the code and create a production build:
 
 ```bash
 npm run lint
@@ -38,16 +42,15 @@ npm run preview
 ## Project structure
 
 ```text
-public/        Static files copied to the production output
-src/           React app, routes, shared components, and styles
-index.html     Browser document and social-sharing metadata
-vite.config.js Vite plugins and production build settings
+public/       Static assets, including the browser favicon
+src/data/     Main topic and lesson navigation data
+src/pages/    Home, not-found, topic, and lesson pages
+src/components/ Shared navigation, layout, and interface components
+src/          Routes, global styles, and application entry points
 ```
 
-## Learning-site direction
+Lessons are grouped under `src/pages/` by their main Bootstrap topic. Each lesson uses an `index.jsx` page and a matching `styles.module.css` file. Topic labels and routes are maintained in `src/data/bootstrapSections.js`.
 
-The site will explain Bootstrap from beginner to advanced topics, with practical examples that show which classes and components are used and why. Planned areas include setup, containers and the grid, responsive breakpoints, utilities, typography, buttons, forms, navigation, cards, feedback components, accessibility, and customization. Each lesson should make the Bootstrap behavior easy to see and practice.
+## Reference
 
-## License
-
-This workspace is part of the [Bootstrap Learning Lab repository](../../README.md) and uses the repository's [MIT License](../../LICENSE).
+The lessons follow the Bootstrap 5.3 documentation. Use the [official Bootstrap documentation](https://getbootstrap.com/docs/5.3/) as the reference for framework APIs and version-specific details.
