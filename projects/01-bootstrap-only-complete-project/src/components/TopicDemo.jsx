@@ -1063,6 +1063,10 @@ const UtilityDemo = ({ slug }) => {
     const [backgroundColor, setBackgroundColor] = useState("primary");
     const [backgroundOpacity, setBackgroundOpacity] = useState("100");
     const [backgroundGradient, setBackgroundGradient] = useState(false);
+    const [borderSide, setBorderSide] = useState("all");
+    const [borderWidth, setBorderWidth] = useState("3");
+    const [borderColor, setBorderColor] = useState("primary");
+    const [borderRadius, setBorderRadius] = useState("3");
 
     if (slug === "api") {
         const utilityClass = apiProperty === "width" ? "w" : "opacity";
@@ -1172,7 +1176,70 @@ const UtilityDemo = ({ slug }) => {
             </div>
         );
     }
-    if (slug === "borders") return <div className="d-flex flex-wrap gap-3"><div className="border border-3 border-primary rounded p-4">Border color and width</div><div className="border-top border-success border-3 p-4">One side only</div><div className="border border-0 border-start border-danger border-3 bg-light p-4">Directional border</div><div className="border rounded-pill px-4 py-3">Rounded pill</div></div>;
+    if (slug === "borders") {
+        const sideClass = borderSide === "all" ? "border" : `border-${borderSide}`;
+        const radiusClass = borderRadius === "pill" ? "rounded-pill" : `rounded-${borderRadius}`;
+        const previewClasses = `${sideClass} border-${borderWidth} border-${borderColor} ${radiusClass}`;
+
+        return (
+            <div className="vstack gap-4">
+                <div className="row g-4">
+                    <div className="col-lg-5">
+                        <h3 className="h6 fw-bold">Configure the border</h3>
+                        <div className="vstack gap-3">
+                            <fieldset>
+                                <legend className="form-label">Side</legend>
+                                <div aria-label="Border side" className="btn-group flex-wrap" role="group">
+                                    {["all", "top", "end", "bottom", "start"].map((side) => (
+                                        <button aria-pressed={borderSide === side} className={`btn ${borderSide === side ? "btn-primary" : "btn-outline-primary"}`} key={side} onClick={() => setBorderSide(side)} type="button">
+                                            {side[0].toUpperCase() + side.slice(1)}
+                                        </button>
+                                    ))}
+                                </div>
+                            </fieldset>
+                            <fieldset>
+                                <legend className="form-label">Thickness</legend>
+                                <div aria-label="Border thickness" className="btn-group" role="group">
+                                    {["1", "2", "3", "4", "5"].map((width) => (
+                                        <button aria-pressed={borderWidth === width} className={`btn ${borderWidth === width ? "btn-primary" : "btn-outline-primary"}`} key={width} onClick={() => setBorderWidth(width)} type="button">
+                                            {width}
+                                        </button>
+                                    ))}
+                                </div>
+                            </fieldset>
+                            <div>
+                                <label className="form-label" htmlFor="utility-border-color">Border color</label>
+                                <select className="form-select" id="utility-border-color" onChange={(event) => setBorderColor(event.target.value)} value={borderColor}>
+                                    {["primary", "secondary", "success", "danger", "warning", "info", "dark"].map((color) => <option key={color} value={color}>{color[0].toUpperCase() + color.slice(1)}</option>)}
+                                </select>
+                            </div>
+                            <div>
+                                <label className="form-label" htmlFor="utility-border-radius">Corner radius</label>
+                                <select className="form-select" id="utility-border-radius" onChange={(event) => setBorderRadius(event.target.value)} value={borderRadius}>
+                                    <option value="0">None</option>
+                                    <option value="1">Small</option>
+                                    <option value="3">Medium</option>
+                                    <option value="pill">Pill</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="col-lg-7">
+                        <h3 className="h6 fw-bold">Live preview</h3>
+                        <div aria-live="polite" className="bg-body-tertiary rounded p-3 p-md-4">
+                            <div className={`bg-body p-4 ${previewClasses}`}>
+                                <span className="badge text-bg-secondary mb-3">Border utility preview</span>
+                                <h4 className="h5 fw-bold">A clear edge for this content</h4>
+                                <p className="mb-0">Change the side, thickness, color, or radius to see the border utilities combine.</p>
+                            </div>
+                        </div>
+                        <p className="small text-secondary mt-3 mb-0">Applied classes: <code>{previewClasses}</code></p>
+                    </div>
+                </div>
+            </div>
+        );
+    }
     if (slug === "colors") return <div className="d-flex flex-wrap gap-2">{["primary", "secondary", "success", "danger", "warning", "info", "light", "dark", "body-secondary", "body-emphasis"].map((tone) => <span className={`text-${tone} border rounded px-3 py-2`} key={tone}>text-{tone}</span>)}</div>;
     if (slug === "display") return <div className="vstack gap-3"><div className="d-block d-md-none bg-primary-subtle p-3 rounded">Visible below the md breakpoint: <code>d-block d-md-none</code></div><div className="d-none d-md-block bg-success-subtle p-3 rounded">Visible from md and wider: <code>d-none d-md-block</code></div><div className="d-inline-block bg-warning-subtle p-2">Inline block one</div><div className="d-inline-block bg-warning-subtle p-2">Inline block two</div></div>;
     if (slug === "flex") return <div className="vstack gap-3"><div className="d-flex justify-content-between align-items-center gap-2 border rounded p-3"><span className="badge text-bg-primary">Start</span><span className="badge text-bg-success">Centered</span><span className="badge text-bg-dark">End</span></div><div className="d-flex flex-column flex-md-row gap-2"><div className="bg-primary-subtle p-3 flex-fill">flex-fill</div><div className="bg-success-subtle p-3 flex-fill">Responsive direction</div></div></div>;
