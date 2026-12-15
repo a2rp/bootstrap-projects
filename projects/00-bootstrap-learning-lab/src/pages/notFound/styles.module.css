@@ -1,0 +1,349 @@
+.page {
+    --missing-ink: #2b2c43;
+    --missing-muted: #6d7084;
+    --missing-accent: #bd542e;
+    --missing-accent-deep: #913d22;
+    --missing-accent-soft: #f8e9de;
+    --missing-line: #e8ded8;
+    min-height: 100vh;
+    padding: 32px 24px 78px;
+    color: var(--missing-ink);
+    background:
+        radial-gradient(ellipse at 87% 7%, rgb(189 84 46 / 9%), transparent 27rem),
+        linear-gradient(180deg, #fffdfb, #f8f5f2 58%, #ffffff);
+
+    .shell {
+        display: grid;
+        width: min(1120px, 100%);
+        gap: 52px;
+        margin: 0 auto;
+    }
+
+    .breadcrumb {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #97929a;
+        font-size: 0.76rem;
+
+        a {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #635f69;
+        }
+
+        a:hover {
+            color: var(--missing-accent-deep);
+        }
+
+        svg {
+            width: 0.9rem;
+            height: 0.9rem;
+        }
+    }
+
+    .errorPanel {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(260px, 0.75fr);
+        align-items: center;
+        gap: 40px;
+        overflow: hidden;
+        min-height: 410px;
+        padding: clamp(30px, 6vw, 70px);
+        border: 1px solid #e8d9ce;
+        border-radius: 28px;
+        background: linear-gradient(125deg, #fbf1e9, #fffdfb 63%, #f6eef4);
+        box-shadow: 0 22px 58px rgb(52 40 48 / 7%);
+    }
+
+    .errorCopy {
+        max-width: 630px;
+
+        h1 {
+            margin-top: 18px;
+            color: var(--missing-ink);
+            font-size: clamp(2.65rem, 5.3vw, 4.8rem);
+            font-weight: 790;
+            letter-spacing: -0.07em;
+            line-height: 0.98;
+        }
+    }
+
+    .eyebrow,
+    .sectionLabel {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0;
+        color: var(--missing-accent-deep);
+        font-size: 0.67rem;
+        font-weight: 850;
+        letter-spacing: 0.14em;
+    }
+
+    .eyebrow svg {
+        width: 0.9rem;
+        height: 0.9rem;
+    }
+
+    .description {
+        max-width: 550px;
+        margin-top: 20px;
+        color: #686572;
+        font-size: 0.98rem;
+        line-height: 1.8;
+    }
+
+    .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 11px;
+        margin-top: 26px;
+
+        a {
+            display: inline-flex;
+            min-height: 2.8rem;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 0 15px;
+            border: 1px solid #ddd2cb;
+            border-radius: 999px;
+            color: #494651;
+            font-size: 0.78rem;
+            font-weight: 760;
+            transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
+        }
+
+        a:hover {
+            border-color: #c8aa99;
+            background: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        svg {
+            width: 0.95rem;
+            height: 0.95rem;
+        }
+
+        .startAction {
+            border-color: var(--missing-accent-deep);
+            background: var(--missing-accent-deep);
+            color: #ffffff;
+        }
+
+        .startAction:hover {
+            border-color: var(--missing-accent);
+            background: var(--missing-accent);
+            color: #ffffff;
+        }
+    }
+
+    .errorVisual {
+        position: relative;
+        display: grid;
+        min-height: 260px;
+        place-items: center;
+        overflow: hidden;
+        border: 1px solid #e8d9ce;
+        border-radius: 22px;
+        background:
+            radial-gradient(circle at 50% 50%, #ffffff 0 28%, transparent 28.5%),
+            linear-gradient(145deg, #f5e3d6, #f2edf4);
+    }
+
+    .errorCode {
+        position: relative;
+        z-index: 1;
+        color: #313248;
+        font-size: clamp(6rem, 14vw, 10rem);
+        font-weight: 850;
+        letter-spacing: -0.1em;
+        line-height: 1;
+        text-shadow: 0 12px 30px rgb(42 40 62 / 10%);
+    }
+
+    .orbit {
+        position: absolute;
+        width: 78%;
+        aspect-ratio: 1;
+        border: 1px solid rgb(189 84 46 / 28%);
+        border-radius: 50%;
+        transform: rotate(-24deg) scaleY(0.52);
+    }
+
+    .marker {
+        position: absolute;
+        z-index: 2;
+        top: 23%;
+        right: 21%;
+        display: grid;
+        width: 3rem;
+        height: 3rem;
+        place-items: center;
+        border: 1px solid #e5d5ca;
+        border-radius: 14px;
+        background: #ffffff;
+        box-shadow: 0 12px 30px rgb(46 40 44 / 10%);
+        color: var(--missing-accent-deep);
+
+        svg {
+            width: 1.35rem;
+            height: 1.35rem;
+        }
+    }
+
+    .visualLabel {
+        position: absolute;
+        bottom: 19px;
+        color: #756d79;
+        font-size: 0.59rem;
+        font-weight: 850;
+        letter-spacing: 0.15em;
+    }
+
+    .destinations {
+        display: grid;
+        gap: 22px;
+    }
+
+    .sectionHeading {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 22px;
+
+        h2 {
+            margin-top: 9px;
+            color: var(--missing-ink);
+            font-size: clamp(1.55rem, 3vw, 2.2rem);
+            letter-spacing: -0.05em;
+        }
+
+        > p {
+            max-width: 350px;
+            color: var(--missing-muted);
+            font-size: 0.84rem;
+            line-height: 1.65;
+        }
+    }
+
+    .destinationGrid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+    }
+
+    .destinationCard {
+        display: flex;
+        min-width: 0;
+        min-height: 78px;
+        align-items: center;
+        gap: 12px;
+        padding: 13px 16px;
+        border: 1px solid var(--missing-line);
+        border-radius: 13px;
+        background: #ffffff;
+        transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+    }
+
+    .destinationCard:hover {
+        border-color: #d7bbaa;
+        background: #fffdfa;
+        transform: translateY(-2px);
+    }
+
+    .destinationIcon {
+        display: grid;
+        width: 2.45rem;
+        height: 2.45rem;
+        flex: none;
+        place-items: center;
+        border-radius: 10px;
+        background: var(--missing-accent-soft);
+        color: var(--missing-accent-deep);
+
+        svg {
+            width: 1.1rem;
+            height: 1.1rem;
+        }
+    }
+
+    .destinationText {
+        display: grid;
+        min-width: 0;
+        flex: 1;
+        gap: 3px;
+
+        b {
+            color: var(--missing-ink);
+            font-size: 0.82rem;
+        }
+
+        small {
+            color: var(--missing-muted);
+            font-size: 0.7rem;
+        }
+    }
+
+    .destinationArrow {
+        width: 1rem;
+        height: 1rem;
+        flex: none;
+        color: #8c8490;
+    }
+
+    @media (max-width: 760px) {
+        padding: 25px 18px 60px;
+
+        .shell {
+            gap: 40px;
+        }
+
+        .errorPanel {
+            grid-template-columns: 1fr;
+            gap: 26px;
+            min-height: 0;
+            padding: 34px;
+        }
+
+        .errorVisual {
+            min-height: 230px;
+        }
+
+        .sectionHeading {
+            align-items: flex-start;
+            flex-direction: column;
+            gap: 9px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        padding: 21px 14px 52px;
+
+        .errorPanel {
+            padding: 27px 20px;
+            border-radius: 21px;
+        }
+
+        .errorCopy h1 {
+            font-size: clamp(2.45rem, 12vw, 3.4rem);
+        }
+
+        .errorVisual {
+            min-height: 195px;
+        }
+
+        .destinationGrid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .actions a,
+        .destinationCard {
+            transition: none;
+        }
+    }
+}
