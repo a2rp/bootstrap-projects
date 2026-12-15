@@ -1,5 +1,6 @@
 import SiteHeader from "./components/SiteHeader.jsx";
 import HeroSection from "./components/HeroSection.jsx";
+import CategoryShowcase from "./components/CategoryShowcase.jsx";
 
 const App = () => {
     return (
@@ -7,6 +8,7 @@ const App = () => {
             <SiteHeader />
             <main>
                 <HeroSection />
+                <CategoryShowcase />
             </main>
         </>
     );
