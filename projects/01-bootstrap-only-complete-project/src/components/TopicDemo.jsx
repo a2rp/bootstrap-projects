@@ -40,6 +40,9 @@ const ComponentDemo = ({ slug }) => {
     const [progressValue, setProgressValue] = useState(35);
     const [progressVariant, setProgressVariant] = useState("primary");
     const [progressAnimated, setProgressAnimated] = useState(true);
+    const [spinnerLoading, setSpinnerLoading] = useState(false);
+    const [spinnerStyle, setSpinnerStyle] = useState("border");
+    const [spinnerNotice, setSpinnerNotice] = useState("Ready to simulate a request.");
     const [buttonFeedback, setButtonFeedback] = useState("Choose a button to see its response.");
     const [isSaved, setIsSaved] = useState(false);
     const [buttonLoading, setButtonLoading] = useState(false);
@@ -214,6 +217,16 @@ const ComponentDemo = ({ slug }) => {
 
         return () => instances.forEach((instance) => instance.dispose());
     }, [slug, carouselPaused, popoverPlacement]);
+
+    useEffect(() => {
+        if (slug !== "spinners" || !spinnerLoading) return undefined;
+
+        const timeout = window.setTimeout(() => {
+            setSpinnerLoading(false);
+            setSpinnerNotice("Request completed successfully.");
+        }, 1800);
+        return () => window.clearTimeout(timeout);
+    }, [slug, spinnerLoading]);
 
     if (slug === "accordion") return (
         <div className="accordion" id="demoAccordion">
@@ -909,7 +922,38 @@ const ComponentDemo = ({ slug }) => {
             </div>
         );
     }
-    if (slug === "spinners") return <div className="d-flex flex-wrap align-items-center gap-4"><div className="spinner-border text-primary" role="status"><span className="visually-hidden">Loading</span></div><div className="spinner-grow text-success" role="status"><span className="visually-hidden">Loading</span></div><button className="btn btn-primary" type="button" disabled><span className="spinner-border spinner-border-sm me-2" aria-hidden="true" />Loading…</button></div>;
+    if (slug === "spinners") return (
+        <div className="vstack gap-3">
+            <div className="d-flex flex-wrap align-items-center justify-content-between gap-3">
+                <div>
+                    <p className="fw-semibold mb-1">Simulate loading content</p>
+                    <p className="small text-secondary mb-0">Choose a Bootstrap spinner style, then start a short request.</p>
+                </div>
+                <div aria-label="Spinner style" className="btn-group" role="group">
+                    {["border", "grow"].map((style) => (
+                        <button aria-pressed={spinnerStyle === style} className={`btn ${spinnerStyle === style ? "btn-primary" : "btn-outline-primary"}`} key={style} onClick={() => setSpinnerStyle(style)} type="button">
+                            {style === "border" ? "Border" : "Grow"}
+                        </button>
+                    ))}
+                </div>
+            </div>
+            <div aria-busy={spinnerLoading} aria-live="polite" className={`alert ${spinnerLoading ? "alert-primary" : "alert-light border"} d-flex align-items-center gap-3 mb-0`} role="status">
+                {spinnerLoading ? (
+                    <span aria-hidden="true" className={`${spinnerStyle === "border" ? "spinner-border" : "spinner-grow"} text-primary flex-shrink-0`} />
+                ) : (
+                    <span className="badge text-bg-success">Ready</span>
+                )}
+                <span>{spinnerLoading ? "Loading your content…" : spinnerNotice}</span>
+            </div>
+            <div className="d-flex flex-wrap gap-2">
+                <button className="btn btn-primary" disabled={spinnerLoading} onClick={() => { setSpinnerNotice("Loading request started."); setSpinnerLoading(true); }} type="button">
+                    {spinnerLoading && <span aria-hidden="true" className="spinner-border spinner-border-sm me-2" />}
+                    {spinnerLoading ? "Loading…" : "Start request"}
+                </button>
+                {spinnerLoading && <button className="btn btn-outline-secondary" onClick={() => { setSpinnerLoading(false); setSpinnerNotice("Request cancelled."); }} type="button">Cancel</button>}
+            </div>
+        </div>
+    );
     if (slug === "toasts") return <div ref={demoRef}><button className="btn btn-primary mb-3" type="button" onClick={() => toastRef.current && Toast.getOrCreateInstance(toastRef.current).show()}>Show toast</button><div className="toast-container position-static"><div className="toast" ref={toastRef} role="status" aria-live="polite" aria-atomic="true"><div className="toast-header"><span className="rounded bg-primary me-2" style={{ width: "1rem", height: "1rem" }} /><strong className="me-auto">Bootstrap notice</strong><small>Just now</small><button className="btn-close" type="button" data-bs-dismiss="toast" aria-label="Close" /></div><div className="toast-body">Your preferences have been saved.</div></div></div></div>;
     if (slug === "tooltips") return <div ref={demoRef} className="d-flex flex-wrap gap-3"><button className="btn btn-secondary" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="A short hint above the control">Hover or focus me</button><button className="btn btn-outline-primary" type="button" data-bs-toggle="tooltip" data-bs-placement="right" title="Tooltips can use different placements">Another hint</button></div>;
 
