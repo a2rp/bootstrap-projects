@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Carousel, Collapse, Dropdown, Modal, Popover, ScrollSpy, Toast, Tooltip } from "bootstrap";
+import { Carousel, Collapse, Dropdown, Modal, Popover, ScrollSpy, Tab, Toast, Tooltip } from "bootstrap";
 
 const alertExamples = [
     { variant: "primary", label: "Primary", title: "A helpful update", message: "Here is some important information to share." },
@@ -26,6 +26,7 @@ const ComponentDemo = ({ slug }) => {
     const dropdownTriggerRef = useRef(null);
     const modalElementRef = useRef(null);
     const navbarCollapseRef = useRef(null);
+    const tablistRef = useRef(null);
     const [activeAlert, setActiveAlert] = useState(null);
     const [badgeCount, setBadgeCount] = useState(3);
     const [badgeVariant, setBadgeVariant] = useState("primary");
@@ -49,6 +50,8 @@ const ComponentDemo = ({ slug }) => {
     const [carouselPaused, setCarouselPaused] = useState(false);
     const [closeButtonNotices, setCloseButtonNotices] = useState({ light: true, dark: true });
     const [collapseOpen, setCollapseOpen] = useState({});
+    const [activeTab, setActiveTab] = useState("overview");
+    const [tabsPresentation, setTabsPresentation] = useState("tabs");
 
     const toggleCollapsePanel = (panelId) => {
         const panel = demoRef.current?.querySelector(`#${panelId}`);
@@ -143,6 +146,18 @@ const ComponentDemo = ({ slug }) => {
             return () => {
                 trigger.removeEventListener("shown.bs.dropdown", onShown);
                 trigger.removeEventListener("hidden.bs.dropdown", onHidden);
+                instances.forEach((instance) => instance.dispose());
+            };
+        }
+        if (slug === "navs-and-tabs" && tablistRef.current) {
+            const triggers = [...tablistRef.current.querySelectorAll('[role="tab"]')];
+            const onShown = (event) => setActiveTab(event.currentTarget.dataset.tabKey);
+            triggers.forEach((trigger) => {
+                trigger.addEventListener("shown.bs.tab", onShown);
+                instances.push(Tab.getOrCreateInstance(trigger));
+            });
+            return () => {
+                triggers.forEach((trigger) => trigger.removeEventListener("shown.bs.tab", onShown));
                 instances.forEach((instance) => instance.dispose());
             };
         }
@@ -574,7 +589,44 @@ const ComponentDemo = ({ slug }) => {
             </section>
         </div>
     );
-    if (slug === "navs-and-tabs") return <div><ul className="nav nav-tabs" id="demo-tabs" role="tablist"><li className="nav-item" role="presentation"><button className="nav-link active" id="demo-tab-one" data-bs-toggle="tab" data-bs-target="#demo-pane-one" type="button" role="tab" aria-controls="demo-pane-one" aria-selected="true">Overview</button></li><li className="nav-item" role="presentation"><button className="nav-link" id="demo-tab-two" data-bs-toggle="tab" data-bs-target="#demo-pane-two" type="button" role="tab" aria-controls="demo-pane-two" aria-selected="false">Details</button></li><li className="nav-item" role="presentation"><button className="nav-link" id="demo-tab-three" data-bs-toggle="tab" data-bs-target="#demo-pane-three" type="button" role="tab" aria-controls="demo-pane-three" aria-selected="false">Reviews</button></li></ul><div className="tab-content border border-top-0 rounded-bottom p-3"><div className="tab-pane fade show active" id="demo-pane-one" role="tabpanel" aria-labelledby="demo-tab-one" tabIndex="0">Use tabs when the content belongs to one focused view.</div><div className="tab-pane fade" id="demo-pane-two" role="tabpanel" aria-labelledby="demo-tab-two" tabIndex="0">Keep each panel concise and related to its tab label.</div><div className="tab-pane fade" id="demo-pane-three" role="tabpanel" aria-labelledby="demo-tab-three" tabIndex="0">Use the tab pattern only when switching views helps comprehension.</div></div></div>;
+    if (slug === "navs-and-tabs") {
+        const tabItems = [
+            { key: "overview", label: "Overview", content: "Use tabs when the content belongs to one focused view. Bootstrap manages the active tab, panel visibility, and keyboard interactions." },
+            { key: "details", label: "Details", content: "Keep each panel concise and related to its tab label. The same navigation can use the nav-tabs or nav-pills presentation." },
+            { key: "reviews", label: "Reviews", content: "Use the tab pattern only when switching views helps comprehension. Every tab should have a clear, accessible name." },
+        ];
+        return (
+            <div className="vstack gap-3">
+                <div className="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                    <p className="fw-semibold mb-0">Choose a navigation style</p>
+                    <div className="btn-group btn-group-sm" role="group" aria-label="Tab presentation">
+                        {["tabs", "pills"].map((style) => (
+                            <button aria-pressed={tabsPresentation === style} className={`btn ${tabsPresentation === style ? "btn-primary" : "btn-outline-primary"}`} key={style} onClick={() => setTabsPresentation(style)} type="button">
+                                {style === "tabs" ? "Tabs" : "Pills"}
+                            </button>
+                        ))}
+                    </div>
+                </div>
+                <ul className={`nav ${tabsPresentation === "tabs" ? "nav-tabs" : "nav-pills"}`} ref={tablistRef} role="tablist" aria-label="Example content">
+                    {tabItems.map((item) => (
+                        <li className="nav-item" key={item.key} role="presentation">
+                            <button aria-controls={`demo-pane-${item.key}`} aria-selected={activeTab === item.key} className={`nav-link ${activeTab === item.key ? "active" : ""}`} data-bs-target={`#demo-pane-${item.key}`} data-tab-key={item.key} id={`demo-tab-${item.key}`} onClick={(event) => Tab.getOrCreateInstance(event.currentTarget).show()} role="tab" type="button">
+                                {item.label}
+                            </button>
+                        </li>
+                    ))}
+                </ul>
+                <div className={`tab-content border rounded p-3 ${tabsPresentation === "tabs" ? "rounded-top-0" : ""}`}>
+                    {tabItems.map((item) => (
+                        <div aria-labelledby={`demo-tab-${item.key}`} className={`tab-pane fade ${activeTab === item.key ? "show active" : ""}`} id={`demo-pane-${item.key}`} key={item.key} role="tabpanel" tabIndex="0">
+                            {item.content}
+                        </div>
+                    ))}
+                </div>
+                <p aria-live="polite" className="small text-secondary mb-0">Showing the {tabItems.find((item) => item.key === activeTab)?.label} panel with Bootstrap {tabsPresentation}.</p>
+            </div>
+        );
+    }
     if (slug === "offcanvas") return <div><button className="btn btn-primary" type="button" data-bs-toggle="offcanvas" data-bs-target={`#${offcanvasId}`} aria-controls={offcanvasId}>Open side panel</button><div className="offcanvas offcanvas-end" tabIndex="-1" id={offcanvasId} aria-labelledby={`${offcanvasId}-title`}><div className="offcanvas-header"><h3 className="offcanvas-title h5" id={`${offcanvasId}-title`}>More information</h3><button type="button" className="btn-close" data-bs-dismiss="offcanvas" aria-label="Close" /></div><div className="offcanvas-body">Offcanvas panels can contain navigation, filters, or secondary details.</div></div></div>;
     if (slug === "pagination") return <nav aria-label="Example result pages"><ul className="pagination mb-0"><li className="page-item disabled"><span className="page-link">Previous</span></li><li className="page-item active" aria-current="page"><span className="page-link">1</span></li><li className="page-item"><a className="page-link" href="#page-2">2</a></li><li className="page-item"><a className="page-link" href="#page-3">3</a></li><li className="page-item"><a className="page-link" href="#page-next">Next</a></li></ul></nav>;
     if (slug === "placeholders") return <div className="card" aria-label="Loading card example"><div className="card-body"><span className="placeholder col-5 mb-3" /><span className="placeholder placeholder-glow col-8 mb-2" /><span className="placeholder placeholder-wave col-6 mb-4" /><span className="placeholder btn btn-primary disabled col-3" /></div></div>;
