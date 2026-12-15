@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Popover, ScrollSpy, Toast, Tooltip } from "bootstrap";
 
 const ComponentDemo = ({ slug }) => {
@@ -8,6 +8,7 @@ const ComponentDemo = ({ slug }) => {
     const collapseId = `demo-collapse-${slug}`;
     const toastRef = useRef(null);
     const demoRef = useRef(null);
+    const [alertVisible, setAlertVisible] = useState(true);
 
     useEffect(() => {
         const root = demoRef.current;
@@ -43,7 +44,28 @@ const ComponentDemo = ({ slug }) => {
             ))}
         </div>
     );
-    if (slug === "alerts") return <div className="vstack gap-3"><div className="alert alert-primary mb-0" role="alert">A simple primary alert with <a href="#alert-info" className="alert-link">an example link</a>.</div><div className="alert alert-success mb-0" role="status">Your changes have been saved.</div><div className="alert alert-warning alert-dismissible fade show mb-0" role="alert">This alert can be dismissed.<button className="btn-close" type="button" data-bs-dismiss="alert" aria-label="Close" /></div></div>;
+    if (slug === "alerts") return (
+        <div className="vstack gap-3" id="alerts-demo">
+            <div className="alert alert-primary mb-0" role="alert">
+                <h3 className="h6 alert-heading">A helpful update</h3>
+                <p className="mb-2">Use a contextual alert to bring an important message into view.</p>
+                <a href="#alerts-demo" className="alert-link">Review the update</a>
+            </div>
+            <div className="alert alert-success mb-0" role="status">
+                <strong>Saved.</strong> Your changes are ready.
+            </div>
+            {alertVisible ? (
+                <div className="alert alert-warning alert-dismissible fade show mb-0" role="alert">
+                    <strong>Action needed:</strong> Check the highlighted details before continuing.
+                    <button className="btn-close" type="button" onClick={() => setAlertVisible(false)} aria-label="Dismiss alert" />
+                </div>
+            ) : (
+                <button className="btn btn-outline-warning align-self-start" type="button" onClick={() => setAlertVisible(true)}>
+                    Show dismissed alert
+                </button>
+            )}
+        </div>
+    );
     if (slug === "badge") return <div className="vstack gap-4"><h3 className="h2">Inbox <span className="badge text-bg-danger">4</span></h3><div className="d-flex flex-wrap gap-2">{["Primary", "Secondary", "Success", "Warning", "Info", "Dark"].map((color) => <span className={`badge text-bg-${color.toLowerCase()}`} key={color}>{color}</span>)}</div><button className="btn btn-primary" type="button">Notifications <span className="badge text-bg-light text-primary">3</span></button></div>;
     if (slug === "breadcrumb") return <nav aria-label="breadcrumb"><ol className="breadcrumb mb-0"><li className="breadcrumb-item"><a href="#breadcrumb-home">Home</a></li><li className="breadcrumb-item"><a href="#breadcrumb-guides">Guides</a></li><li className="breadcrumb-item active" aria-current="page">Bootstrap</li></ol></nav>;
     if (slug === "buttons") return <div className="d-flex flex-wrap gap-2"><button className="btn btn-primary">Primary</button><button className="btn btn-outline-secondary">Secondary</button><button className="btn btn-success">Confirm</button><button className="btn btn-danger">Delete</button><button className="btn btn-link">Text link</button><button className="btn btn-dark btn-lg">Large action</button></div>;
