@@ -22,6 +22,9 @@ const ComponentDemo = ({ slug }) => {
     const [badgeCount, setBadgeCount] = useState(3);
     const [badgeVariant, setBadgeVariant] = useState("primary");
     const [breadcrumbPage, setBreadcrumbPage] = useState(3);
+    const [buttonFeedback, setButtonFeedback] = useState("Choose a button to see its response.");
+    const [isSaved, setIsSaved] = useState(false);
+    const [buttonLoading, setButtonLoading] = useState(false);
 
     useEffect(() => {
         const root = demoRef.current;
@@ -162,7 +165,32 @@ const ComponentDemo = ({ slug }) => {
             </div>
         </div>
     );
-    if (slug === "buttons") return <div className="d-flex flex-wrap gap-2"><button className="btn btn-primary">Primary</button><button className="btn btn-outline-secondary">Secondary</button><button className="btn btn-success">Confirm</button><button className="btn btn-danger">Delete</button><button className="btn btn-link">Text link</button><button className="btn btn-dark btn-lg">Large action</button></div>;
+    if (slug === "buttons") return (
+        <div className="vstack gap-4">
+            <section aria-labelledby="button-variants-title">
+                <h3 className="h6 fw-semibold mb-2" id="button-variants-title">Button variants</h3>
+                <div className="d-flex flex-wrap align-items-center gap-2">
+                    <button className="btn btn-primary" onClick={() => setButtonFeedback("Primary action selected.")} type="button">Primary</button>
+                    <button className="btn btn-outline-secondary" onClick={() => setButtonFeedback("Secondary action selected.")} type="button">Secondary</button>
+                    <button className="btn btn-success" onClick={() => setButtonFeedback("Changes confirmed.")} type="button">Confirm</button>
+                    <button className="btn btn-danger" onClick={() => setButtonFeedback("Delete action selected; no data was removed.")} type="button">Delete</button>
+                    <button className="btn btn-link" onClick={() => setButtonFeedback("The link-style button was selected.")} type="button">Text action</button>
+                    <button aria-pressed={isSaved} className={`btn ${isSaved ? "btn-warning" : "btn-outline-warning text-dark"}`} onClick={() => { setIsSaved((saved) => !saved); setButtonFeedback(isSaved ? "Item removed from saved items." : "Item added to saved items."); }} type="button">{isSaved ? "Saved" : "Save item"}</button>
+                    <button className="btn btn-dark btn-lg" onClick={() => setButtonFeedback("Large button action selected.")} type="button">Large action</button>
+                    <button className="btn btn-secondary" disabled type="button">Disabled</button>
+                </div>
+            </section>
+            <section aria-labelledby="button-loading-title">
+                <h3 className="h6 fw-semibold mb-2" id="button-loading-title">Loading state</h3>
+                <button className="btn btn-primary" disabled={buttonLoading} onClick={() => setButtonLoading(true)} type="button">
+                    {buttonLoading && <span className="spinner-border spinner-border-sm me-2" aria-hidden="true" />}
+                    {buttonLoading ? "Working…" : "Start action"}
+                </button>
+                <button className="btn btn-link" disabled={!buttonLoading} onClick={() => setButtonLoading(false)} type="button">Reset</button>
+            </section>
+            <p className="alert alert-light border mb-0" role="status" aria-live="polite">{buttonFeedback}</p>
+        </div>
+    );
     if (slug === "button-group") return <div className="vstack gap-4"><div className="btn-group" role="group" aria-label="Text alignment"><button className="btn btn-outline-primary" type="button">Left</button><button className="btn btn-outline-primary active" type="button" aria-pressed="true">Center</button><button className="btn btn-outline-primary" type="button">Right</button></div><div className="btn-group" role="group" aria-label="View choices"><input className="btn-check" type="radio" name="demo-view" id="demo-grid" defaultChecked /><label className="btn btn-outline-dark" htmlFor="demo-grid">Grid</label><input className="btn-check" type="radio" name="demo-view" id="demo-list" /><label className="btn btn-outline-dark" htmlFor="demo-list">List</label></div></div>;
     if (slug === "cards") return <div className="row row-cols-1 row-cols-md-2 g-3"><div className="col"><article className="card h-100"><div className="ratio ratio-16x9 bg-primary-subtle d-flex align-items-center justify-content-center"><span className="text-primary fw-semibold">Featured story</span></div><div className="card-body"><span className="badge text-bg-primary mb-2">Guide</span><h3 className="h5 card-title">A card with a clear hierarchy</h3><p className="card-text">Use a card to group related content, metadata, and an action.</p><a href="#card-details" className="card-link">Read the guide →</a></div></article></div><div className="col"><div className="card h-100"><div className="card-header">Quick note</div><div className="card-body"><h3 className="h5 card-title">Header and footer</h3><p className="card-text">Cards can also include supporting regions.</p></div><div className="card-footer text-secondary small">Updated today</div></div></div></div>;
     if (slug === "carousel") return <div id={carouselId} className="carousel slide" data-bs-ride="carousel"><div className="carousel-indicators"><button type="button" data-bs-target={`#${carouselId}`} data-bs-slide-to="0" className="active" aria-current="true" aria-label="Slide 1" /><button type="button" data-bs-target={`#${carouselId}`} data-bs-slide-to="1" aria-label="Slide 2" /><button type="button" data-bs-target={`#${carouselId}`} data-bs-slide-to="2" aria-label="Slide 3" /></div><div className="carousel-inner rounded-3"><div className="carousel-item active"><div className="d-flex align-items-center justify-content-center bg-primary text-white" style={{ minHeight: "260px" }}><div className="text-center"><span className="badge text-bg-light text-primary mb-2">01 / 03</span><h3 className="h2">First slide</h3><p className="mb-0">Pair imagery with a short message.</p></div></div></div><div className="carousel-item"><div className="d-flex align-items-center justify-content-center bg-success text-white" style={{ minHeight: "260px" }}><div className="text-center"><span className="badge text-bg-light text-success mb-2">02 / 03</span><h3 className="h2">Second slide</h3><p className="mb-0">Indicators show the current position.</p></div></div></div><div className="carousel-item"><div className="d-flex align-items-center justify-content-center bg-dark text-white" style={{ minHeight: "260px" }}><div className="text-center"><span className="badge text-bg-light text-dark mb-2">03 / 03</span><h3 className="h2">Third slide</h3><p className="mb-0">Controls let visitors move at their pace.</p></div></div></div></div><button className="carousel-control-prev" type="button" data-bs-target={`#${carouselId}`} data-bs-slide="prev"><span className="carousel-control-prev-icon" aria-hidden="true" /><span className="visually-hidden">Previous</span></button><button className="carousel-control-next" type="button" data-bs-target={`#${carouselId}`} data-bs-slide="next"><span className="carousel-control-next-icon" aria-hidden="true" /><span className="visually-hidden">Next</span></button></div>;
