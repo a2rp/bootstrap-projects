@@ -1092,6 +1092,9 @@ const UtilityDemo = ({ slug }) => {
     const [objectFitMode, setObjectFitMode] = useState("cover");
     const [objectFitRatio, setObjectFitRatio] = useState("4x3");
     const [opacityUtilityValue, setOpacityUtilityValue] = useState("100");
+    const [overflowMode, setOverflowMode] = useState("auto");
+    const [overflowAxis, setOverflowAxis] = useState("y");
+    const [overflowLongContent, setOverflowLongContent] = useState(true);
 
     if (slug === "api") {
         const utilityClass = apiProperty === "width" ? "w" : "opacity";
@@ -1653,7 +1656,62 @@ const UtilityDemo = ({ slug }) => {
             </div>
         );
     }
-    if (slug === "overflow") return <div className="row g-3"><div className="col-md-6"><p className="small">overflow-auto</p><div className="overflow-auto border rounded p-3" style={{ height: "120px" }}><p>Scrollable content stays inside this fixed-height box.</p><p>Additional content demonstrates vertical scrolling.</p><p className="mb-0">The box uses <code>overflow-auto</code>.</p></div></div><div className="col-md-6"><p className="small">overflow-hidden</p><div className="overflow-hidden border rounded p-3" style={{ height: "120px" }}><p>Overflowing content is clipped at the box edge.</p><p>Additional content is not visible outside the boundary.</p><p>This line is clipped.</p></div></div></div>;
+    if (slug === "overflow") {
+        const overflowClass = overflowAxis === "all" ? `overflow-${overflowMode}` : `overflow-${overflowAxis}-${overflowMode}`;
+        const contentCount = overflowLongContent ? 8 : 2;
+
+        return (
+            <div className="vstack gap-4">
+                <div className="row g-4">
+                    <div className="col-lg-5">
+                        <h3 className="h6 fw-bold">Configure overflow</h3>
+                        <div className="vstack gap-3">
+                            <div>
+                                <label className="form-label" htmlFor="utility-overflow-axis">Axis</label>
+                                <select className="form-select" id="utility-overflow-axis" onChange={(event) => setOverflowAxis(event.target.value)} value={overflowAxis}>
+                                    <option value="all">Both axes</option>
+                                    <option value="x">Horizontal (x)</option>
+                                    <option value="y">Vertical (y)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label className="form-label" htmlFor="utility-overflow-mode">Behavior</label>
+                                <select className="form-select" id="utility-overflow-mode" onChange={(event) => setOverflowMode(event.target.value)} value={overflowMode}>
+                                    {["auto", "hidden", "scroll", "visible"].map((mode) => <option key={mode} value={mode}>{mode}</option>)}
+                                </select>
+                            </div>
+                            <fieldset>
+                                <legend className="form-label">Content amount</legend>
+                                <div aria-label="Content amount" className="btn-group" role="group">
+                                    {[false, true].map((isLong) => (
+                                        <button aria-pressed={overflowLongContent === isLong} className={`btn ${overflowLongContent === isLong ? "btn-primary" : "btn-outline-primary"}`} key={String(isLong)} onClick={() => setOverflowLongContent(isLong)} type="button">
+                                            {isLong ? "Long" : "Short"}
+                                        </button>
+                                    ))}
+                                </div>
+                            </fieldset>
+                        </div>
+                    </div>
+
+                    <div className="col-lg-7">
+                        <h3 className="h6 fw-bold">Live preview</h3>
+                        <div aria-live="polite" className={`${overflowClass} bg-body-tertiary border rounded-3 p-3`} style={{ height: "12rem" }}>
+                            {overflowAxis === "x" ? (
+                                <div className="d-flex flex-nowrap gap-2 text-nowrap">
+                                    {Array.from({ length: contentCount }, (_, index) => <span className="badge text-bg-primary flex-shrink-0 p-3" key={index}>Horizontal item {index + 1}</span>)}
+                                </div>
+                            ) : (
+                                <div className="vstack gap-2">
+                                    {Array.from({ length: contentCount }, (_, index) => <p className="bg-body border rounded p-2 mb-0" key={index}>Content line {index + 1}: overflow behavior changes how this content fits inside the box.</p>)}
+                                </div>
+                            )}
+                        </div>
+                        <p className="small text-secondary mt-3 mb-0">Applied class: <code>{overflowClass}</code>. Try long content, then switch between auto, hidden, scroll, and visible.</p>
+                    </div>
+                </div>
+            </div>
+        );
+    }
     if (slug === "position") return <div className="d-flex flex-wrap gap-4"><div className="position-relative border rounded bg-body-tertiary p-5"><span className="position-absolute top-0 start-100 translate-middle badge rounded-pill text-bg-danger">9+</span>position-relative parent</div><div className="position-relative border rounded p-5"><span className="position-absolute bottom-0 end-0 translate-middle badge text-bg-primary">bottom-end</span>Anchor and offset</div><div className="position-fixed bottom-0 end-0 bg-dark text-white rounded p-2">Fixed utility demo</div></div>;
     if (slug === "shadows") return <div className="d-flex flex-wrap gap-4">{["shadow-none", "shadow-sm", "shadow", "shadow-lg"].map((shadow) => <div className={`${shadow} bg-white border rounded p-4`} key={shadow}>{shadow}</div>)}</div>;
     if (slug === "sizing") return <div className="vstack gap-3"><div className="bg-primary text-white p-2 w-25">w-25</div><div className="bg-primary text-white p-2 w-50">w-50</div><div className="bg-primary text-white p-2 w-75">w-75</div><div className="bg-success-subtle p-2 vw-100">Viewport width (vw-100) can overflow a narrow example frame.</div><div className="d-flex align-items-end gap-2" style={{ height: "160px" }}><div className="bg-warning-subtle h-25 p-2">h-25</div><div className="bg-warning-subtle h-50 p-2">h-50</div><div className="bg-warning-subtle h-100 p-2">h-100</div></div></div>;
