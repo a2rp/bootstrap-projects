@@ -1,23 +1,24 @@
 # 01 - Bootstrap Only Complete Project
 
-A single-page application built with React and Bootstrap. Its purpose is to show Bootstrap being used in one complete, practical interface. The Bootstrap Learning Lab in Project 00 remains the tutorial; this project is the hands-on application.
+Common Goods is a single-page demo storefront built to show how Bootstrap can shape a complete responsive web experience. Visitors can browse and filter products, add items to a shopping bag, adjust quantities, and try a clearly labeled demo checkout. No payment is collected and no order is sent.
 
-## Project scope
+## What this project demonstrates
 
-- Build one responsive page with sections and same-page navigation.
-- Use Bootstrap 5.3 classes and components for the layout and interface.
-- Use React for the page structure and interactive behavior.
-- Keep the project single-page. Do not add React Router or separate app pages.
-- Keep custom CSS focused on project-specific details that Bootstrap does not cover.
+- Responsive navigation, grid layouts, cards, badges, buttons, and utility classes.
+- Product search, category filters, and price sorting with Bootstrap form controls.
+- A Bootstrap offcanvas shopping bag with quantity controls and a live subtotal.
+- A modal checkout form with native required-field and email validation.
+- A collapsible FAQ accordion, responsive content sections, and a newsletter form with success feedback.
+- React state for interactive behavior, while Bootstrap provides the layout, styling, and component interactions.
+
+The storefront is a single page with anchor navigation. It does not use React Router. Product photography is loaded from Unsplash; all other interface styling comes from Bootstrap, with no additional component or icon library.
 
 ## Technology
 
 - React 19
-- Bootstrap 5.3, planned for the interface styling
+- Bootstrap 5.3
 - JavaScript
 - Vite 8
-
-The current code is the initial React and Vite scaffold. Bootstrap integration and the project interface are still to be built.
 
 ## Source code and live site
 
