@@ -28,6 +28,7 @@ const ComponentDemo = ({ slug }) => {
     const collapseId = `demo-collapse-${slug}`;
     const toastRef = useRef(null);
     const demoRef = useRef(null);
+    const tooltipTriggerRef = useRef(null);
     const dropdownTriggerRef = useRef(null);
     const popoverTriggerRef = useRef(null);
     const scrollspyContainerRef = useRef(null);
@@ -49,6 +50,9 @@ const ComponentDemo = ({ slug }) => {
     const [spinnerStyle, setSpinnerStyle] = useState("border");
     const [spinnerNotice, setSpinnerNotice] = useState("Ready to simulate a request.");
     const [activeToast, setActiveToast] = useState(toastExamples[0]);
+    const [tooltipOpen, setTooltipOpen] = useState(false);
+    const [tooltipPlacement, setTooltipPlacement] = useState("top");
+    const [tooltipActivation, setTooltipActivation] = useState("hover");
     const [buttonFeedback, setButtonFeedback] = useState("Choose a button to see its response.");
     const [isSaved, setIsSaved] = useState(false);
     const [buttonLoading, setButtonLoading] = useState(false);
@@ -122,8 +126,22 @@ const ComponentDemo = ({ slug }) => {
         if (!root) return undefined;
 
         const instances = [];
-        if (slug === "tooltips") {
-            root.querySelectorAll('[data-bs-toggle="tooltip"]').forEach((element) => instances.push(Tooltip.getOrCreateInstance(element)));
+        if (slug === "tooltips" && tooltipTriggerRef.current) {
+            const trigger = tooltipTriggerRef.current;
+            const onShown = () => setTooltipOpen(true);
+            const onHidden = () => setTooltipOpen(false);
+            trigger.addEventListener("shown.bs.tooltip", onShown);
+            trigger.addEventListener("hidden.bs.tooltip", onHidden);
+            instances.push(Tooltip.getOrCreateInstance(trigger, {
+                placement: tooltipPlacement,
+                title: "A short hint appears beside this control.",
+                trigger: tooltipActivation,
+            }));
+            return () => {
+                trigger.removeEventListener("shown.bs.tooltip", onShown);
+                trigger.removeEventListener("hidden.bs.tooltip", onHidden);
+                instances.forEach((instance) => instance.dispose());
+            };
         }
         if (slug === "popovers" && popoverTriggerRef.current) {
             const trigger = popoverTriggerRef.current;
@@ -227,7 +245,7 @@ const ComponentDemo = ({ slug }) => {
         }
 
         return () => instances.forEach((instance) => instance.dispose());
-    }, [slug, carouselPaused, popoverPlacement]);
+    }, [slug, carouselPaused, popoverPlacement, tooltipPlacement, tooltipActivation]);
 
     useEffect(() => {
         if (slug !== "spinners" || !spinnerLoading) return undefined;
@@ -991,7 +1009,32 @@ const ComponentDemo = ({ slug }) => {
             <p aria-live="polite" className="small text-secondary mb-0">The toast closes automatically after four seconds, or use the close button to dismiss it now.</p>
         </div>
     );
-    if (slug === "tooltips") return <div ref={demoRef} className="d-flex flex-wrap gap-3"><button className="btn btn-secondary" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="A short hint above the control">Hover or focus me</button><button className="btn btn-outline-primary" type="button" data-bs-toggle="tooltip" data-bs-placement="right" title="Tooltips can use different placements">Another hint</button></div>;
+    if (slug === "tooltips") return (
+        <div className="vstack gap-3" ref={demoRef}>
+            <div className="d-flex flex-wrap align-items-center gap-2">
+                <span className="fw-semibold me-1">Placement</span>
+                {["top", "right", "bottom", "left"].map((placement) => (
+                    <button aria-pressed={tooltipPlacement === placement} className={`btn btn-sm ${tooltipPlacement === placement ? "btn-primary" : "btn-outline-primary"}`} key={placement} onClick={() => { setTooltipOpen(false); setTooltipPlacement(placement); }} type="button">
+                        {placement[0].toUpperCase() + placement.slice(1)}
+                    </button>
+                ))}
+            </div>
+            <div className="d-flex flex-wrap align-items-center gap-2">
+                <span className="fw-semibold me-1">Show on</span>
+                {["hover", "focus", "click"].map((activation) => (
+                    <button aria-pressed={tooltipActivation === activation} className={`btn btn-sm ${tooltipActivation === activation ? "btn-dark" : "btn-outline-dark"}`} key={activation} onClick={() => { setTooltipOpen(false); setTooltipActivation(activation); }} type="button">
+                        {activation[0].toUpperCase() + activation.slice(1)}
+                    </button>
+                ))}
+            </div>
+            <div className="border rounded p-5 text-center">
+                <button aria-expanded={tooltipOpen} className="btn btn-outline-primary" ref={tooltipTriggerRef} title="A short hint appears beside this control." type="button">
+                    {tooltipActivation === "hover" ? "Hover or focus here" : tooltipActivation === "focus" ? "Focus here to see the hint" : "Click to toggle the hint"}
+                </button>
+            </div>
+            <p aria-live="polite" className="small text-secondary mb-0">{tooltipOpen ? `Tooltip shown on the ${tooltipPlacement}.` : `Tooltip set to appear on ${tooltipActivation}, placed on the ${tooltipPlacement}.`}</p>
+        </div>
+    );
 
     return <p className="text-secondary mb-0">Select a component topic to view its Bootstrap example.</p>;
 };
