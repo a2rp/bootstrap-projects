@@ -25,6 +25,7 @@ const ComponentDemo = ({ slug }) => {
     const demoRef = useRef(null);
     const dropdownTriggerRef = useRef(null);
     const popoverTriggerRef = useRef(null);
+    const scrollspyContainerRef = useRef(null);
     const modalElementRef = useRef(null);
     const offcanvasElementRef = useRef(null);
     const navbarCollapseRef = useRef(null);
@@ -48,6 +49,7 @@ const ComponentDemo = ({ slug }) => {
     const [dropdownOpen, setDropdownOpen] = useState(false);
     const [popoverOpen, setPopoverOpen] = useState(false);
     const [popoverPlacement, setPopoverPlacement] = useState("right");
+    const [activeScrollSection, setActiveScrollSection] = useState("demo-scroll-one");
     const [modalOpen, setModalOpen] = useState(false);
     const [modalDigestEnabled, setModalDigestEnabled] = useState(true);
     const [modalFeedback, setModalFeedback] = useState("");
@@ -122,8 +124,20 @@ const ComponentDemo = ({ slug }) => {
                 instances.forEach((instance) => instance.dispose());
             };
         }
-        if (slug === "scrollspy") {
-            root.querySelectorAll('[data-bs-spy="scroll"]').forEach((element) => instances.push(ScrollSpy.getOrCreateInstance(element)));
+        if (slug === "scrollspy" && scrollspyContainerRef.current) {
+            const element = scrollspyContainerRef.current;
+            const onActivate = (event) => {
+                const href = event.relatedTarget?.getAttribute("href");
+                if (href?.startsWith("#")) setActiveScrollSection(href.slice(1));
+            };
+            element.addEventListener("activate.bs.scrollspy", onActivate);
+            const scrollspy = ScrollSpy.getOrCreateInstance(element, { target: "#demo-scrollspy-nav" });
+            scrollspy.refresh();
+            instances.push(scrollspy);
+            return () => {
+                element.removeEventListener("activate.bs.scrollspy", onActivate);
+                instances.forEach((instance) => instance.dispose());
+            };
         }
         if (slug === "carousel") {
             root.querySelectorAll(".carousel").forEach((element) => {
@@ -861,7 +875,40 @@ const ComponentDemo = ({ slug }) => {
             <p className="small text-secondary mb-0">Adjust the value and appearance to preview Bootstrap progress bar variants.</p>
         </div>
     );
-    if (slug === "scrollspy") return <div className="row"><div className="col-4"><nav id="demo-scrollspy-nav" className="nav nav-pills flex-column"><a className="nav-link active" href="#demo-scroll-one">First</a><a className="nav-link" href="#demo-scroll-two">Second</a><a className="nav-link" href="#demo-scroll-three">Third</a></nav></div><div className="col-8"><div className="overflow-auto border rounded p-3" style={{ height: "220px" }} data-bs-spy="scroll" data-bs-target="#demo-scrollspy-nav" data-bs-smooth-scroll="true" tabIndex="0"><h3 id="demo-scroll-one" className="h5">First section</h3><p className="pb-5">Scroll this panel to update the active navigation item.</p><h3 id="demo-scroll-two" className="h5">Second section</h3><p className="pb-5">Scrollspy observes section positions inside this container.</p><h3 id="demo-scroll-three" className="h5">Third section</h3><p className="mb-0">The matching link reflects the current section.</p></div></div></div>;
+    if (slug === "scrollspy") {
+        const sections = [
+            { id: "demo-scroll-one", label: "Containers", copy: "Containers provide responsive width constraints so content stays readable across screen sizes. Bootstrap includes fixed-width and fluid options for common layouts." },
+            { id: "demo-scroll-two", label: "Grid system", copy: "Rows and columns create a flexible layout. Combine breakpoint-aware column classes to change the arrangement as the viewport grows." },
+            { id: "demo-scroll-three", label: "Utilities", copy: "Spacing, display, and alignment utilities help refine a layout directly in markup. Scrollspy tracks which section is currently in view." },
+        ];
+        return (
+            <div className="vstack gap-3" ref={demoRef}>
+                <div className="row g-3">
+                    <nav aria-label="Guide sections" className="col-12 col-sm-4" id="demo-scrollspy-nav">
+                        <div className="nav nav-pills flex-column">
+                            {sections.map((section) => (
+                                <a aria-current={activeScrollSection === section.id ? "location" : undefined} className={`nav-link ${activeScrollSection === section.id ? "active" : ""}`} href={`#${section.id}`} key={section.id} onClick={() => setActiveScrollSection(section.id)}>
+                                    {section.label}
+                                </a>
+                            ))}
+                        </div>
+                    </nav>
+                    <div className="col-12 col-sm-8">
+                        <div className="overflow-auto border rounded p-3" data-bs-smooth-scroll="true" data-bs-spy="scroll" ref={scrollspyContainerRef} style={{ height: "240px" }} tabIndex="0">
+                            {sections.map((section) => (
+                                <section aria-labelledby={`${section.id}-title`} className="mb-4" key={section.id}>
+                                    <h3 className="h5" id={section.id}><span id={`${section.id}-title`}>{section.label}</span></h3>
+                                    <p>{section.copy}</p>
+                                    <p className="mb-0">Scroll this panel or choose a section name to see the active navigation state update.</p>
+                                </section>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+                <p aria-live="polite" className="small text-secondary mb-0">Active section: {sections.find((section) => section.id === activeScrollSection)?.label ?? sections[0].label}. Scroll the content panel to update it.</p>
+            </div>
+        );
+    }
     if (slug === "spinners") return <div className="d-flex flex-wrap align-items-center gap-4"><div className="spinner-border text-primary" role="status"><span className="visually-hidden">Loading</span></div><div className="spinner-grow text-success" role="status"><span className="visually-hidden">Loading</span></div><button className="btn btn-primary" type="button" disabled><span className="spinner-border spinner-border-sm me-2" aria-hidden="true" />Loading…</button></div>;
     if (slug === "toasts") return <div ref={demoRef}><button className="btn btn-primary mb-3" type="button" onClick={() => toastRef.current && Toast.getOrCreateInstance(toastRef.current).show()}>Show toast</button><div className="toast-container position-static"><div className="toast" ref={toastRef} role="status" aria-live="polite" aria-atomic="true"><div className="toast-header"><span className="rounded bg-primary me-2" style={{ width: "1rem", height: "1rem" }} /><strong className="me-auto">Bootstrap notice</strong><small>Just now</small><button className="btn-close" type="button" data-bs-dismiss="toast" aria-label="Close" /></div><div className="toast-body">Your preferences have been saved.</div></div></div></div>;
     if (slug === "tooltips") return <div ref={demoRef} className="d-flex flex-wrap gap-3"><button className="btn btn-secondary" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="A short hint above the control">Hover or focus me</button><button className="btn btn-outline-primary" type="button" data-bs-toggle="tooltip" data-bs-placement="right" title="Tooltips can use different placements">Another hint</button></div>;
