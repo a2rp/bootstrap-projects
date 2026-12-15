@@ -1089,6 +1089,8 @@ const UtilityDemo = ({ slug }) => {
     const [utilityLinkHoverUnderline, setUtilityLinkHoverUnderline] = useState(true);
     const [utilityLinkHoverOpacity, setUtilityLinkHoverOpacity] = useState(false);
     const [utilityLinkFeedback, setUtilityLinkFeedback] = useState("Activate the link to test its action.");
+    const [objectFitMode, setObjectFitMode] = useState("cover");
+    const [objectFitRatio, setObjectFitRatio] = useState("4x3");
 
     if (slug === "api") {
         const utilityClass = apiProperty === "width" ? "w" : "opacity";
@@ -1577,7 +1579,49 @@ const UtilityDemo = ({ slug }) => {
             </div>
         );
     }
-    if (slug === "object-fit") return <div className="row row-cols-2 row-cols-md-4 g-3">{["cover", "contain", "fill", "scale", "none"].map((fit) => <div className="col" key={fit}><div className="ratio ratio-1x1 bg-body-secondary rounded overflow-hidden"><img className={`w-100 h-100 object-fit-${fit}`} src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=400&q=70" alt="Mountain scenery crop demonstration" loading="lazy" /></div><p className="small text-center mt-2 mb-0">object-fit-{fit}</p></div>)}</div>;
+    if (slug === "object-fit") {
+        const objectFitClass = `object-fit-${objectFitMode}`;
+        const ratioClass = `ratio-${objectFitRatio}`;
+
+        return (
+            <div className="vstack gap-4">
+                <div className="row g-4">
+                    <div className="col-lg-5">
+                        <h3 className="h6 fw-bold">Adjust the image frame</h3>
+                        <div className="vstack gap-3">
+                            <div>
+                                <label className="form-label" htmlFor="utility-object-fit-mode">Object fit</label>
+                                <select className="form-select" id="utility-object-fit-mode" onChange={(event) => setObjectFitMode(event.target.value)} value={objectFitMode}>
+                                    <option value="cover">Cover</option>
+                                    <option value="contain">Contain</option>
+                                    <option value="fill">Fill</option>
+                                    <option value="scale">Scale down</option>
+                                    <option value="none">None</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label className="form-label" htmlFor="utility-object-fit-ratio">Frame ratio</label>
+                                <select className="form-select" id="utility-object-fit-ratio" onChange={(event) => setObjectFitRatio(event.target.value)} value={objectFitRatio}>
+                                    <option value="1x1">Square (1:1)</option>
+                                    <option value="4x3">Landscape (4:3)</option>
+                                    <option value="16x9">Wide (16:9)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="col-lg-7">
+                        <h3 className="h6 fw-bold">Live preview</h3>
+                        <div className={`ratio ${ratioClass} bg-body-tertiary rounded-3 overflow-hidden`}>
+                            <img alt="Mountain landscape used to demonstrate image fitting" className={`w-100 h-100 ${objectFitClass}`} loading="lazy" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80" />
+                        </div>
+                        <p className="small text-secondary mt-3 mb-0">Applied classes: <code>{objectFitClass}</code> <code>{ratioClass}</code></p>
+                    </div>
+                </div>
+                <p className="small text-secondary mb-0">Cover fills the frame and crops excess image. Contain shows the whole image, while fill stretches it to the frame.</p>
+            </div>
+        );
+    }
     if (slug === "opacity") return <div className="d-flex flex-wrap gap-3">{[25, 50, 75, 100].map((value) => <div className={`bg-primary text-white rounded p-4 opacity-${value}`} key={value}>opacity-{value}</div>)}</div>;
     if (slug === "overflow") return <div className="row g-3"><div className="col-md-6"><p className="small">overflow-auto</p><div className="overflow-auto border rounded p-3" style={{ height: "120px" }}><p>Scrollable content stays inside this fixed-height box.</p><p>Additional content demonstrates vertical scrolling.</p><p className="mb-0">The box uses <code>overflow-auto</code>.</p></div></div><div className="col-md-6"><p className="small">overflow-hidden</p><div className="overflow-hidden border rounded p-3" style={{ height: "120px" }}><p>Overflowing content is clipped at the box edge.</p><p>Additional content is not visible outside the boundary.</p><p>This line is clipped.</p></div></div></div>;
     if (slug === "position") return <div className="d-flex flex-wrap gap-4"><div className="position-relative border rounded bg-body-tertiary p-5"><span className="position-absolute top-0 start-100 translate-middle badge rounded-pill text-bg-danger">9+</span>position-relative parent</div><div className="position-relative border rounded p-5"><span className="position-absolute bottom-0 end-0 translate-middle badge text-bg-primary">bottom-end</span>Anchor and offset</div><div className="position-fixed bottom-0 end-0 bg-dark text-white rounded p-2">Fixed utility demo</div></div>;
