@@ -1079,6 +1079,9 @@ const UtilityDemo = ({ slug }) => {
     const [floatSide, setFloatSide] = useState("end");
     const [floatBreakpoint, setFloatBreakpoint] = useState("always");
     const [clearfixEnabled, setClearfixEnabled] = useState(true);
+    const [userSelection, setUserSelection] = useState("all");
+    const [pointerEventsEnabled, setPointerEventsEnabled] = useState(true);
+    const [interactionFeedback, setInteractionFeedback] = useState("The action has not been activated yet.");
 
     if (slug === "api") {
         const utilityClass = apiProperty === "width" ? "w" : "opacity";
@@ -1462,7 +1465,47 @@ const UtilityDemo = ({ slug }) => {
             </div>
         );
     }
-    if (slug === "interactions") return <div className="d-flex flex-wrap gap-3"><div className="user-select-all border rounded p-3">Select all this text</div><div className="user-select-none border rounded p-3">This text cannot be selected</div><button className="btn btn-secondary pe-none" type="button" tabIndex="-1">Pointer events disabled</button></div>;
+    if (slug === "interactions") {
+        const selectionClass = `user-select-${userSelection}`;
+        const pointerClass = pointerEventsEnabled ? "pe-auto" : "pe-none";
+
+        return (
+            <div className="vstack gap-4">
+                <div className="row g-4">
+                    <div className="col-lg-5">
+                        <h3 className="h6 fw-bold">Text selection</h3>
+                        <label className="form-label" htmlFor="utility-user-select">Selection behavior</label>
+                        <select className="form-select" id="utility-user-select" onChange={(event) => setUserSelection(event.target.value)} value={userSelection}>
+                            {["auto", "all", "none"].map((mode) => <option key={mode} value={mode}>{mode}</option>)}
+                        </select>
+                    </div>
+                    <div className="col-lg-7">
+                        <h3 className="h6 fw-bold">Try selecting this text</h3>
+                        <div aria-live="polite" className={`bg-body-tertiary border rounded-3 p-4 ${selectionClass}`}>
+                            <p className="fw-bold mb-2">Bootstrap interaction utilities</p>
+                            <p className="mb-0">Select this sentence to test <code>{selectionClass}</code>. Choose another mode and try selecting it again.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div className="border-top pt-4">
+                    <h3 className="h6 fw-bold">Pointer events</h3>
+                    <div className="form-check form-switch mb-3">
+                        <input checked={pointerEventsEnabled} className="form-check-input" id="utility-pointer-events" onChange={(event) => setPointerEventsEnabled(event.target.checked)} role="switch" type="checkbox" />
+                        <label className="form-check-label" htmlFor="utility-pointer-events">Allow pointer interaction</label>
+                    </div>
+                    <div className="d-flex flex-wrap align-items-center gap-3">
+                        <button className={`btn btn-primary ${pointerClass}`} onClick={() => setInteractionFeedback("Button activated. The pointer event reached this control.")} type="button">
+                            Test the button
+                        </button>
+                        <code>{pointerClass}</code>
+                        <span aria-live="polite" className="small text-secondary">{interactionFeedback}</span>
+                    </div>
+                    <p className="small text-secondary mt-3 mb-0">When pointer events are disabled, the button still works from the keyboard. Tab to it and press Enter to compare.</p>
+                </div>
+            </div>
+        );
+    }
     if (slug === "link") return <div className="d-flex flex-wrap gap-4"><a className="link-primary link-underline-opacity-25 link-underline-opacity-100-hover" href="#utility-link-one">Primary link with hover underline</a><a className="link-success link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover" href="#utility-link-two">Offset link underline</a><a className="link-danger link-opacity-50-hover" href="#utility-link-three">Opacity on hover</a></div>;
     if (slug === "object-fit") return <div className="row row-cols-2 row-cols-md-4 g-3">{["cover", "contain", "fill", "scale", "none"].map((fit) => <div className="col" key={fit}><div className="ratio ratio-1x1 bg-body-secondary rounded overflow-hidden"><img className={`w-100 h-100 object-fit-${fit}`} src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=400&q=70" alt="Mountain scenery crop demonstration" loading="lazy" /></div><p className="small text-center mt-2 mb-0">object-fit-{fit}</p></div>)}</div>;
     if (slug === "opacity") return <div className="d-flex flex-wrap gap-3">{[25, 50, 75, 100].map((value) => <div className={`bg-primary text-white rounded p-4 opacity-${value}`} key={value}>opacity-{value}</div>)}</div>;
