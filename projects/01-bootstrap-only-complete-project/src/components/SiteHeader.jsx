@@ -27,9 +27,9 @@ const SiteHeader = ({ bagCount = 0 }) => {
                             <li className="nav-item"><a className="nav-link" href="#story">Our story</a></li>
                         </ul>
                         <div className="d-flex gap-2 align-items-center">
-                            <button className="btn btn-outline-dark" type="button" aria-label="Search products">
+                            <a className="btn btn-outline-dark" href="#product-search" aria-label="Search products">
                                 Search
-                            </button>
+                            </a>
                             <button
                                 className="btn btn-dark position-relative"
                                 type="button"
