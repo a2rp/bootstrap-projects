@@ -28,7 +28,7 @@ const TopicPage = ({ topic, group }) => {
                     </a>
                 </div>
                 <div className="border rounded-3 bg-body p-3 p-md-4">
-                    <TopicDemo topic={topic} />
+                    <TopicDemo topic={{ ...topic, group: group.slug }} />
                 </div>
             </section>
 

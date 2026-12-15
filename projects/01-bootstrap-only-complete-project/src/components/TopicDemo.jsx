@@ -31,12 +31,12 @@ const ComponentDemo = ({ slug }) => {
         <div className="accordion" id="demoAccordion">
             {["Choose a clear question", "Write a focused answer", "Keep the group related"].map((title, index) => (
                 <div className="accordion-item" key={title}>
-                    <h3 className="accordion-header">
-                        <button className={`accordion-button ${index ? "collapsed" : ""}`} type="button" data-bs-toggle="collapse" data-bs-target={`#demo-accordion-${index}`} aria-expanded={!index}>
+                    <h3 className="accordion-header" id={`demo-accordion-heading-${index}`}>
+                        <button className={`accordion-button ${index ? "collapsed" : ""}`} type="button" data-bs-toggle="collapse" data-bs-target={`#demo-accordion-${index}`} aria-expanded={!index} aria-controls={`demo-accordion-${index}`}>
                             {title}
                         </button>
                     </h3>
-                    <div id={`demo-accordion-${index}`} className={`accordion-collapse collapse ${index ? "" : "show"}`} data-bs-parent="#demoAccordion">
+                    <div id={`demo-accordion-${index}`} className={`accordion-collapse collapse ${index ? "" : "show"}`} aria-labelledby={`demo-accordion-heading-${index}`} data-bs-parent="#demoAccordion">
                         <div className="accordion-body">Bootstrap handles the disclosure state, keyboard behavior, and transition for this panel.</div>
                     </div>
                 </div>
