@@ -158,6 +158,10 @@ const ComponentDemo = ({ slug }) => {
         }
         if (slug === "scrollspy" && scrollspyContainerRef.current) {
             const element = scrollspyContainerRef.current;
+            if (window.location.hash.startsWith("#demo-scroll-")) {
+                window.history.replaceState(window.history.state, "", `${window.location.pathname}${window.location.search}`);
+                window.scrollTo({ top: 0, behavior: "auto" });
+            }
             const onActivate = (event) => {
                 const href = event.relatedTarget?.getAttribute("href");
                 if (href?.startsWith("#")) setActiveScrollSection(href.slice(1));
@@ -929,7 +933,17 @@ const ComponentDemo = ({ slug }) => {
                     <nav aria-label="Guide sections" className="col-12 col-sm-4" id="demo-scrollspy-nav">
                         <div className="nav nav-pills flex-column">
                             {sections.map((section) => (
-                                <a aria-current={activeScrollSection === section.id ? "location" : undefined} className={`nav-link ${activeScrollSection === section.id ? "active" : ""}`} href={`#${section.id}`} key={section.id} onClick={() => setActiveScrollSection(section.id)}>
+                                <a aria-current={activeScrollSection === section.id ? "location" : undefined} className={`nav-link ${activeScrollSection === section.id ? "active" : ""}`} href={`#${section.id}`} key={section.id} onClick={(event) => {
+                                    event.preventDefault();
+                                    const container = scrollspyContainerRef.current;
+                                    const target = container?.querySelector(`#${section.id}`);
+                                    if (container && target) {
+                                        const containerTop = container.getBoundingClientRect().top;
+                                        const targetTop = target.getBoundingClientRect().top;
+                                        container.scrollTo({ top: container.scrollTop + targetTop - containerTop - container.clientTop, behavior: "smooth" });
+                                    }
+                                    setActiveScrollSection(section.id);
+                                }}>
                                     {section.label}
                                 </a>
                             ))}
