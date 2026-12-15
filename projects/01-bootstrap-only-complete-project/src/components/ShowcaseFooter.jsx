@@ -3,7 +3,7 @@ import { NavLink } from "react-router-dom";
 const ShowcaseFooter = () => {
     return (
         <footer className="border-top bg-body-tertiary">
-            <div className="container py-4">
+            <div className="container-fluid py-4">
                 <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
                     <div>
                         <p className="fw-semibold mb-1">Bootstrap Complete Showcase</p>
