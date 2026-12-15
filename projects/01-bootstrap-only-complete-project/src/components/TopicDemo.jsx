@@ -1105,6 +1105,14 @@ const UtilityDemo = ({ slug }) => {
     const [spacingPadding, setSpacingPadding] = useState("3");
     const [spacingMargin, setSpacingMargin] = useState("2");
     const [spacingGap, setSpacingGap] = useState("3");
+    const [utilityText, setUtilityText] = useState("Bootstrap text utilities make it easy to tune hierarchy, alignment, and readability.");
+    const [textAlignment, setTextAlignment] = useState("start");
+    const [textSize, setTextSize] = useState("4");
+    const [textWeight, setTextWeight] = useState("normal");
+    const [textTransform, setTextTransform] = useState("none");
+    const [textColor, setTextColor] = useState("body");
+    const [textLineHeight, setTextLineHeight] = useState("base");
+    const [textOverflowMode, setTextOverflowMode] = useState("wrap");
 
     if (slug === "api") {
         const utilityClass = apiProperty === "width" ? "w" : "opacity";
@@ -1911,7 +1919,92 @@ const UtilityDemo = ({ slug }) => {
             </div>
         );
     }
-    if (slug === "text") return <div className="vstack gap-3"><p className="text-start mb-0">text-start aligns to the start edge.</p><p className="text-center fw-bold text-uppercase mb-0">Centered, bold, uppercase</p><p className="text-end text-secondary mb-0">text-end aligns to the end edge.</p><p className="text-break text-primary mb-0">text-break-handles-an-extremely-long-unbroken-string-of-content</p><p className="text-truncate border rounded p-2 mb-0" style={{ maxWidth: "18rem" }}>This line is truncated when it cannot fit in its container.</p></div>;
+    if (slug === "text") {
+        const overflowClass = textOverflowMode === "wrap" ? "" : `text-${textOverflowMode}`;
+        const textClass = [
+            `text-${textAlignment}`,
+            `fs-${textSize}`,
+            `fw-${textWeight}`,
+            textTransform === "none" ? "" : `text-${textTransform}`,
+            `text-${textColor}`,
+            `lh-${textLineHeight}`,
+            overflowClass,
+        ].filter(Boolean).join(" ");
+
+        return (
+            <div className="row g-4">
+                <div className="col-lg-5">
+                    <h3 className="h6 fw-bold">Configure text</h3>
+                    <div className="vstack gap-3">
+                        <div>
+                            <label className="form-label" htmlFor="utility-text-content">Sample text</label>
+                            <textarea className="form-control" id="utility-text-content" onChange={(event) => setUtilityText(event.target.value)} rows="3" value={utilityText} />
+                        </div>
+                        <div className="row g-3">
+                            <div className="col-sm-6">
+                                <label className="form-label" htmlFor="utility-text-alignment">Alignment</label>
+                                <select className="form-select" id="utility-text-alignment" onChange={(event) => setTextAlignment(event.target.value)} value={textAlignment}>
+                                    {["start", "center", "end"].map((value) => <option key={value} value={value}>{value}</option>)}
+                                </select>
+                            </div>
+                            <div className="col-sm-6">
+                                <label className="form-label" htmlFor="utility-text-size">Font size</label>
+                                <select className="form-select" id="utility-text-size" onChange={(event) => setTextSize(event.target.value)} value={textSize}>
+                                    {[1, 2, 3, 4, 5, 6].map((value) => <option key={value} value={value}>fs-{value}</option>)}
+                                </select>
+                            </div>
+                            <div className="col-sm-6">
+                                <label className="form-label" htmlFor="utility-text-weight">Font weight</label>
+                                <select className="form-select" id="utility-text-weight" onChange={(event) => setTextWeight(event.target.value)} value={textWeight}>
+                                    <option value="light">Light</option>
+                                    <option value="normal">Normal</option>
+                                    <option value="medium">Medium</option>
+                                    <option value="semibold">Semibold</option>
+                                    <option value="bold">Bold</option>
+                                </select>
+                            </div>
+                            <div className="col-sm-6">
+                                <label className="form-label" htmlFor="utility-text-transform">Transform</label>
+                                <select className="form-select" id="utility-text-transform" onChange={(event) => setTextTransform(event.target.value)} value={textTransform}>
+                                    <option value="none">As typed</option>
+                                    <option value="lowercase">Lowercase</option>
+                                    <option value="uppercase">Uppercase</option>
+                                    <option value="capitalize">Capitalize</option>
+                                </select>
+                            </div>
+                            <div className="col-sm-6">
+                                <label className="form-label" htmlFor="utility-text-color">Text color</label>
+                                <select className="form-select" id="utility-text-color" onChange={(event) => setTextColor(event.target.value)} value={textColor}>
+                                    {["body", "primary", "secondary", "success", "danger", "warning"].map((value) => <option key={value} value={value}>{value}</option>)}
+                                </select>
+                            </div>
+                            <div className="col-sm-6">
+                                <label className="form-label" htmlFor="utility-text-line-height">Line height</label>
+                                <select className="form-select" id="utility-text-line-height" onChange={(event) => setTextLineHeight(event.target.value)} value={textLineHeight}>
+                                    {["1", "sm", "base", "lg"].map((value) => <option key={value} value={value}>lh-{value}</option>)}
+                                </select>
+                            </div>
+                            <div className="col-sm-6">
+                                <label className="form-label" htmlFor="utility-text-overflow">Wrapping</label>
+                                <select className="form-select" id="utility-text-overflow" onChange={(event) => setTextOverflowMode(event.target.value)} value={textOverflowMode}>
+                                    <option value="wrap">Wrap normally</option>
+                                    <option value="break">Break long words</option>
+                                    <option value="truncate">Truncate to one line</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div className="col-lg-7">
+                    <h3 className="h6 fw-bold">Live preview</h3>
+                    <div aria-live="polite" className="bg-body-tertiary border rounded-3 p-4">
+                        <p className={`${textClass} mb-0`} style={{ minHeight: "7rem" }}>{utilityText || "Your sample text will appear here."}</p>
+                    </div>
+                    <p className="small text-secondary mt-3 mb-0">Applied classes: <code>{textClass}</code>.</p>
+                </div>
+            </div>
+        );
+    }
     if (slug === "vertical-align") return <p className="fs-3 mb-0">Baseline <span className="badge text-bg-primary align-baseline">baseline</span> <span className="badge text-bg-success align-top">top</span> <span className="badge text-bg-danger align-middle">middle</span> <span className="badge text-bg-warning align-bottom">bottom</span></p>;
     if (slug === "visibility") return <div className="d-flex align-items-center gap-3"><span className="badge text-bg-primary">Visible</span><span className="badge text-bg-light invisible">Hidden but space remains</span><span className="badge text-bg-success">Following item</span><span className="small text-secondary">The invisible item keeps its layout space.</span></div>;
     if (slug === "z-index") return <div className="position-relative bg-body-tertiary rounded" style={{ height: "180px" }}><div className="position-absolute top-0 start-0 z-1 bg-primary text-white rounded p-3">z-1</div><div className="position-absolute top-0 start-0 translate-middle bg-success text-white rounded p-3" style={{ marginLeft: "5rem", marginTop: "4rem" }}>z-3</div><div className="position-absolute bottom-0 end-0 z-3 bg-dark text-white rounded p-3">z-3</div></div>;
