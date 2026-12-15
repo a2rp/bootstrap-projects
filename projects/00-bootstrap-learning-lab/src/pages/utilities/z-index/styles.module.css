@@ -1864,4 +1864,37 @@
             transition: none;
         }
     }
+
+    .hero {
+        border-color: #ecdcc8;
+        color: var(--layer-ink);
+        background: linear-gradient(125deg, #fbf0e3, #fff9f1 68%, #fbf0e3);
+        box-shadow: 0 22px 52px rgb(32 35 45 / 8%);
+
+        .heroCopy h1 {
+            color: var(--layer-ink);
+        }
+
+        .eyebrow {
+            color: var(--layer-orange);
+        }
+
+        .heroText {
+            color: var(--layer-muted);
+        }
+
+        .heroActions {
+            a:not(.primaryAction) {
+                color: var(--layer-ink);
+            }
+
+            a:not(.primaryAction):hover {
+                color: var(--layer-orange);
+            }
+
+            .primaryAction {
+                color: #fff;
+            }
+        }
+    }
 }

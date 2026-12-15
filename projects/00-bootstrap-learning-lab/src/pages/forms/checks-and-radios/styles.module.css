@@ -1267,4 +1267,37 @@
             padding: 12px;
         }
     }
+
+    .hero {
+        border-color: #e2d8f0;
+        color: var(--choice-ink);
+        background: linear-gradient(125deg, #f3edfa, #fcf9ff 68%, #f3edfa);
+        box-shadow: 0 22px 52px rgb(32 35 45 / 8%);
+
+        .heroCopy h1 {
+            color: var(--choice-ink);
+        }
+
+        .eyebrow {
+            color: var(--choice-accent);
+        }
+
+        .heroText {
+            color: var(--choice-muted);
+        }
+
+        .heroActions {
+            a:not(.primaryAction) {
+                color: var(--choice-ink);
+            }
+
+            a:not(.primaryAction):hover {
+                color: var(--choice-accent);
+            }
+
+            .primaryAction {
+                color: #fff;
+            }
+        }
+    }
 }
