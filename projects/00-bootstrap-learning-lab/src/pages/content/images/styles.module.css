@@ -1474,4 +1474,37 @@
             padding: 17px 8px;
         }
     }
+
+    .hero {
+        border-color: #ecd9ca;
+        color: var(--image-ink);
+        background: linear-gradient(125deg, #fbefe5, #fff9f3 68%, #fbefe5);
+        box-shadow: 0 22px 52px rgb(32 35 45 / 8%);
+
+        .heroCopy h1 {
+            color: var(--image-ink);
+        }
+
+        .eyebrow {
+            color: var(--image-accent);
+        }
+
+        .heroText {
+            color: var(--image-muted);
+        }
+
+        .heroActions {
+            a:not(.primaryAction) {
+                color: var(--image-ink);
+            }
+
+            a:not(.primaryAction):hover {
+                color: var(--image-accent);
+            }
+
+            .primaryAction {
+                color: #fff;
+            }
+        }
+    }
 }
