@@ -1,16 +1,42 @@
-# React + Vite
+# 01 - Bootstrap Only Complete Project
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A single-page application built with React and Bootstrap. Its purpose is to show Bootstrap being used in one complete, practical interface. The Bootstrap Learning Lab in Project 00 remains the tutorial; this project is the hands-on application.
 
-Currently, two official plugins are available:
+## Project scope
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Build one responsive page with sections and same-page navigation.
+- Use Bootstrap 5.3 classes and components for the layout and interface.
+- Use React for the page structure and interactive behavior.
+- Keep the project single-page. Do not add React Router or separate app pages.
+- Keep custom CSS focused on project-specific details that Bootstrap does not cover.
 
-## React Compiler
+## Technology
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React 19
+- Bootstrap 5.3, planned for the interface styling
+- JavaScript
+- Vite 8
 
-## Expanding the ESLint configuration
+The current code is the initial React and Vite scaffold. Bootstrap integration and the project interface are still to be built.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Source code and live site
+
+- **Source code:** [Browse this project on GitHub](https://github.com/a2rp/bootstrap-projects/tree/main/projects/01-bootstrap-only-complete-project)
+- **Live site:** Not deployed yet.
+
+## Run locally
+
+From this directory, install dependencies and start the development server:
+
+```bash
+npm install
+npm run dev
+```
+
+Run lint and create a production build with:
+
+```bash
+npm run lint
+npm run build
+npm run preview
+```
