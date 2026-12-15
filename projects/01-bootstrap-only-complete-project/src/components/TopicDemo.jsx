@@ -1102,6 +1102,9 @@ const UtilityDemo = ({ slug }) => {
     const [shadowSurface, setShadowSurface] = useState("body-tertiary");
     const [sizingWidth, setSizingWidth] = useState("50");
     const [sizingHeight, setSizingHeight] = useState("50");
+    const [spacingPadding, setSpacingPadding] = useState("3");
+    const [spacingMargin, setSpacingMargin] = useState("2");
+    const [spacingGap, setSpacingGap] = useState("3");
 
     if (slug === "api") {
         const utilityClass = apiProperty === "width" ? "w" : "opacity";
@@ -1866,7 +1869,48 @@ const UtilityDemo = ({ slug }) => {
             </div>
         );
     }
-    if (slug === "spacing") return <div className="d-flex flex-wrap gap-3"><div className="bg-primary-subtle p-1">p-1</div><div className="bg-primary-subtle p-3">p-3</div><div className="bg-primary-subtle p-5">p-5</div><div className="bg-success-subtle m-3 p-2">margin + padding</div><div className="d-flex gap-4 bg-body-tertiary p-3"><span>gap-4</span><span>spacing</span><span>utilities</span></div></div>;
+    if (slug === "spacing") {
+        const paddingClass = `p-${spacingPadding}`;
+        const marginClass = `m-${spacingMargin}`;
+        const gapClass = `gap-${spacingGap}`;
+
+        return (
+            <div className="row g-4">
+                <div className="col-lg-5">
+                    <h3 className="h6 fw-bold">Adjust spacing</h3>
+                    <div className="vstack gap-3">
+                        <div>
+                            <label className="form-label" htmlFor="utility-spacing-padding">Container padding</label>
+                            <select className="form-select" id="utility-spacing-padding" onChange={(event) => setSpacingPadding(event.target.value)} value={spacingPadding}>
+                                {[0, 1, 2, 3, 4, 5].map((value) => <option key={value} value={value}>p-{value}</option>)}
+                            </select>
+                        </div>
+                        <div>
+                            <label className="form-label" htmlFor="utility-spacing-margin">Item margin</label>
+                            <select className="form-select" id="utility-spacing-margin" onChange={(event) => setSpacingMargin(event.target.value)} value={spacingMargin}>
+                                {[0, 1, 2, 3, 4, 5].map((value) => <option key={value} value={value}>m-{value}</option>)}
+                            </select>
+                        </div>
+                        <div>
+                            <label className="form-label" htmlFor="utility-spacing-gap">Flex gap</label>
+                            <select className="form-select" id="utility-spacing-gap" onChange={(event) => setSpacingGap(event.target.value)} value={spacingGap}>
+                                {[0, 1, 2, 3, 4, 5].map((value) => <option key={value} value={value}>gap-{value}</option>)}
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div className="col-lg-7">
+                    <h3 className="h6 fw-bold">Live preview</h3>
+                    <div aria-label="Spacing preview area" className={`d-flex flex-wrap align-content-start ${gapClass} ${paddingClass} bg-body-tertiary border rounded-3`} style={{ minHeight: "15rem" }}>
+                        {["First item", "Second item", "Third item"].map((item) => (
+                            <div className={`${marginClass} rounded-3 bg-primary text-white p-3`} key={item}>{item}</div>
+                        ))}
+                    </div>
+                    <p className="small text-secondary mt-3 mb-0">Applied classes: <code>{paddingClass}</code>, <code>{marginClass}</code>, and <code>{gapClass}</code>.</p>
+                </div>
+            </div>
+        );
+    }
     if (slug === "text") return <div className="vstack gap-3"><p className="text-start mb-0">text-start aligns to the start edge.</p><p className="text-center fw-bold text-uppercase mb-0">Centered, bold, uppercase</p><p className="text-end text-secondary mb-0">text-end aligns to the end edge.</p><p className="text-break text-primary mb-0">text-break-handles-an-extremely-long-unbroken-string-of-content</p><p className="text-truncate border rounded p-2 mb-0" style={{ maxWidth: "18rem" }}>This line is truncated when it cannot fit in its container.</p></div>;
     if (slug === "vertical-align") return <p className="fs-3 mb-0">Baseline <span className="badge text-bg-primary align-baseline">baseline</span> <span className="badge text-bg-success align-top">top</span> <span className="badge text-bg-danger align-middle">middle</span> <span className="badge text-bg-warning align-bottom">bottom</span></p>;
     if (slug === "visibility") return <div className="d-flex align-items-center gap-3"><span className="badge text-bg-primary">Visible</span><span className="badge text-bg-light invisible">Hidden but space remains</span><span className="badge text-bg-success">Following item</span><span className="small text-secondary">The invisible item keeps its layout space.</span></div>;
