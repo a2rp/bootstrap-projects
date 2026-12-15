@@ -1,17 +1,20 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { NavLink, Route, Routes, useLocation } from "react-router-dom";
 import CoverageHero from "./components/CoverageHero.jsx";
 import GoToTopButton from "./components/GoToTopButton.jsx";
 import ShowcaseFooter from "./components/ShowcaseFooter.jsx";
 import ShowcaseNavbar from "./components/ShowcaseNavbar.jsx";
 import TopicDirectory from "./components/TopicDirectory.jsx";
-import TopicPage from "./components/TopicPage.jsx";
+import TopicExplorer from "./components/TopicExplorer.jsx";
 
 const ScrollToRouteTop = () => {
     const { pathname } = useLocation();
+    const lastSection = useRef("");
 
     useEffect(() => {
-        window.scrollTo({ top: 0, behavior: "auto" });
+        const section = pathname.split("/").filter(Boolean)[0] ?? "home";
+        if (section !== lastSection.current) window.scrollTo({ top: 0, behavior: "auto" });
+        lastSection.current = section;
     }, [pathname]);
 
     return null;
@@ -41,9 +44,10 @@ const App = () => {
             <ShowcaseNavbar />
             <Routes>
                 <Route path="/" element={<HomePage />} />
-                <Route path="/components" element={<main><TopicDirectory groupSlug="components" /></main>} />
-                <Route path="/utilities" element={<main><TopicDirectory groupSlug="utilities" /></main>} />
-                <Route path="/:group/:topic" element={<TopicPage />} />
+                <Route path="/components" element={<TopicExplorer groupSlug="components" />} />
+                <Route path="/components/:topic" element={<TopicExplorer groupSlug="components" />} />
+                <Route path="/utilities" element={<TopicExplorer groupSlug="utilities" />} />
+                <Route path="/utilities/:topic" element={<TopicExplorer groupSlug="utilities" />} />
                 <Route path="*" element={<NotFoundPage />} />
             </Routes>
             <ShowcaseFooter />

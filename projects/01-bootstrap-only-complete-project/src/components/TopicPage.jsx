@@ -1,74 +1,47 @@
-import { NavLink, useParams } from "react-router-dom";
-import { findTopic, topicGroups } from "../data/topics.js";
+import { NavLink } from "react-router-dom";
 import TopicDemo from "./TopicDemo.jsx";
 
-const TopicPage = () => {
-    const { group: groupSlug, topic: topicSlug } = useParams();
-    const topic = findTopic(groupSlug, topicSlug);
+const TopicPage = ({ topic, group }) => {
+    if (!topic || !group) return <div className="alert alert-secondary">Choose a topic from the list.</div>;
 
-    if (!topic) {
-        return (
-            <main className="container py-5">
-                <div className="alert alert-warning" role="alert">
-                    That Bootstrap topic was not found. <NavLink to="/">Browse the full topic directory.</NavLink>
-                </div>
-            </main>
-        );
-    }
-
-    const group = topicGroups.find((item) => item.slug === groupSlug);
-    const siblings = group.topics;
-    const topicIndex = siblings.findIndex((item) => item.slug === topicSlug);
-    const previousTopic = siblings[topicIndex - 1];
-    const nextTopic = siblings[topicIndex + 1];
+    const index = group.topics.findIndex((item) => item.slug === topic.slug);
+    const previous = group.topics[index - 1];
+    const next = group.topics[index + 1];
     const docsTopicSlug = topic.slug === "cards" ? "card" : topic.slug;
-    const docsUrl = `https://getbootstrap.com/docs/5.3/${groupSlug}/${docsTopicSlug}/`;
 
     return (
-        <main className="container py-4 py-lg-5">
-            <nav aria-label="breadcrumb" className="mb-4">
-                <ol className="breadcrumb">
-                    <li className="breadcrumb-item"><NavLink to="/">Home</NavLink></li>
-                    <li className="breadcrumb-item"><NavLink to={`/${groupSlug}`}>{group.title}</NavLink></li>
-                    <li className="breadcrumb-item active" aria-current="page">{topic.title}</li>
-                </ol>
-            </nav>
-
-            <header className="mb-4 mb-lg-5">
-                <span className="badge rounded-pill text-bg-primary mb-3">{group.title}</span>
-                <h1 className="display-5 fw-bold" id="topic-title">{topic.title}</h1>
-                <p className="lead text-secondary" style={{ maxWidth: "52rem" }}>{topic.description}</p>
-                <a className="btn btn-outline-dark btn-sm" href={docsUrl} target="_blank" rel="noreferrer">Official documentation ↗</a>
+        <article aria-labelledby="selected-topic-title">
+            <header className="border-bottom pb-4 mb-4">
+                <div className="d-flex flex-wrap align-items-center gap-2 mb-2">
+                    <span className="badge text-bg-primary">{group.title}</span>
+                    <span className="text-secondary small">{String(index + 1).padStart(2, "0")} / {String(group.topics.length).padStart(2, "0")}</span>
+                </div>
+                <h1 className="display-6 fw-bold mb-2" id="selected-topic-title">{topic.title}</h1>
+                <p className="lead text-secondary mb-0">{topic.description}</p>
             </header>
-            <div className="row g-4 align-items-start">
-                <div className="col-lg-8">
-                    <section className="card shadow-sm" aria-labelledby="demo-title">
-                        <div className="card-header bg-white py-3">
-                            <div className="d-flex justify-content-between align-items-center gap-3">
-                                <h2 className="h6 fw-bold mb-0" id="demo-title">Working example</h2>
-                                <span className="badge text-bg-success">Interactive</span>
-                            </div>
-                        </div>
-                        <div className="card-body p-3 p-md-4">
-                            <TopicDemo topic={topic} />
-                        </div>
-                    </section>
-                </div>
-                <div className="col-lg-4">
-                    <section className="alert alert-light border mb-0" aria-label="Implementation notes">
-                        <h2 className="h6 fw-bold">How to use it</h2>
-                        <p>This example uses Bootstrap 5.3 classes and its bundled JavaScript behavior where the component requires interaction.</p>
-                        <p className="mb-2">Add the shown Bootstrap pattern to a meaningful place in your page, keep the control label clear, and preserve the matching accessibility attributes.</p>
-                        <p className="mb-0">Topic route: <code>/{topic.group}/{topic.slug}</code></p>
-                    </section>
-                </div>
-            </div>
 
-            <nav className="d-flex justify-content-between gap-3 border-top mt-5 pt-4" aria-label="Topic navigation">
-                {previousTopic ? <NavLink className="btn btn-outline-secondary" to={`/${groupSlug}/${previousTopic.slug}`}>← {previousTopic.title}</NavLink> : <span />}
-                {nextTopic ? <NavLink className="btn btn-outline-dark ms-auto" to={`/${groupSlug}/${nextTopic.slug}`}>{nextTopic.title} →</NavLink> : <NavLink className="btn btn-outline-dark ms-auto" to={`/${groupSlug}`}>Back to {group.title} →</NavLink>}
+            <section aria-labelledby="demo-title" className="mb-4">
+                <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                    <h2 className="h5 fw-bold mb-0" id="demo-title">Live example</h2>
+                    <a className="btn btn-sm btn-outline-secondary" href={`https://getbootstrap.com/docs/5.3/${group.slug}/${docsTopicSlug}/`} target="_blank" rel="noreferrer">
+                        Bootstrap docs <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
+                <div className="border rounded-3 bg-body p-3 p-md-4">
+                    <TopicDemo topic={topic} />
+                </div>
+            </section>
+
+            <aside className="alert alert-light border mb-4" aria-label="Implementation note">
+                <strong className="d-block mb-1">What to notice</strong>
+                <span>{topic.description} The example uses Bootstrap classes and component behavior directly.</span>
+            </aside>
+
+            <nav aria-label="Adjacent topics" className="d-flex justify-content-between gap-3 border-top pt-3">
+                {previous ? <NavLink className="btn btn-outline-secondary text-start" to={`/${group.slug}/${previous.slug}`}><span className="small d-block">Previous</span>{previous.title}</NavLink> : <span />}
+                {next ? <NavLink className="btn btn-outline-primary text-end ms-auto" to={`/${group.slug}/${next.slug}`}><span className="small d-block">Next</span>{next.title}</NavLink> : <span />}
             </nav>
-        </main>
+        </article>
     );
 };
 
