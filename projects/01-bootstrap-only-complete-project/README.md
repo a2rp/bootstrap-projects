@@ -1,22 +1,20 @@
-# 01 - Bootstrap Only Complete Project
+# 01 - Bootstrap Complete Showcase
 
-Common Goods is a single-page demo storefront built to show how Bootstrap can shape a complete responsive web experience. Visitors can browse and filter products, add items to a shopping bag, adjust quantities, and try a clearly labeled demo checkout. No payment is collected and no order is sent.
+An interactive, multi-page reference project for exploring Bootstrap 5.3 components and utilities. Each topic has its own route with a live example, usage notes, and a link to the official Bootstrap documentation.
 
-## What this project demonstrates
+## Coverage
 
-- Responsive navigation, grid layouts, cards, badges, buttons, and utility classes.
-- Product search, category filters, and price sorting with Bootstrap form controls.
-- A Bootstrap offcanvas shopping bag with quantity controls and a live subtotal.
-- A modal checkout form with native required-field and email validation.
-- A collapsible FAQ accordion, responsive content sections, and a newsletter form with success feedback.
-- React state for interactive behavior, while Bootstrap provides the layout, styling, and component interactions.
-
-The storefront is a single page with anchor navigation. It does not use React Router. Product photography is loaded from Unsplash; all other interface styling comes from Bootstrap, with no additional component or icon library.
+- 24 Bootstrap components, including accordion, carousel, dropdowns, modal, offcanvas, tabs, toast, and tooltip.
+- 20 utility groups, including background, display, flex, spacing, text, sizing, position, and z-index.
+- The home page links directly to every topic. Topic routes provide previous/next navigation within their group.
+- Interactive examples use the Bootstrap JavaScript bundle when needed; the layout and styling use Bootstrap classes.
+- A scroll-aware “Go to top” control appears after scrolling down.
 
 ## Technology
 
 - React 19
 - Bootstrap 5.3
+- React Router
 - JavaScript
 - Vite 8
 
