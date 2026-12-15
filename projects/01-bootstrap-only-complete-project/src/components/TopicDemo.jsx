@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Carousel, Collapse, Dropdown, Popover, ScrollSpy, Toast, Tooltip } from "bootstrap";
+import { Carousel, Collapse, Dropdown, Modal, Popover, ScrollSpy, Toast, Tooltip } from "bootstrap";
 
 const alertExamples = [
     { variant: "primary", label: "Primary", title: "A helpful update", message: "Here is some important information to share." },
@@ -24,6 +24,7 @@ const ComponentDemo = ({ slug }) => {
     const toastRef = useRef(null);
     const demoRef = useRef(null);
     const dropdownTriggerRef = useRef(null);
+    const modalElementRef = useRef(null);
     const [activeAlert, setActiveAlert] = useState(null);
     const [badgeCount, setBadgeCount] = useState(3);
     const [badgeVariant, setBadgeVariant] = useState("primary");
@@ -35,6 +36,9 @@ const ComponentDemo = ({ slug }) => {
     const [buttonGroupView, setButtonGroupView] = useState("grid");
     const [dropdownSelection, setDropdownSelection] = useState("");
     const [dropdownOpen, setDropdownOpen] = useState(false);
+    const [modalOpen, setModalOpen] = useState(false);
+    const [modalDigestEnabled, setModalDigestEnabled] = useState(true);
+    const [modalFeedback, setModalFeedback] = useState("");
     const [selectedListItem, setSelectedListItem] = useState("overview");
     const [cardFilter, setCardFilter] = useState("All");
     const [savedCardIds, setSavedCardIds] = useState([]);
@@ -94,6 +98,19 @@ const ComponentDemo = ({ slug }) => {
                 else carousel.cycle();
                 instances.push(carousel);
             });
+        }
+        if (slug === "modal" && modalElementRef.current) {
+            const element = modalElementRef.current;
+            const onShown = () => setModalOpen(true);
+            const onHidden = () => setModalOpen(false);
+            element.addEventListener("shown.bs.modal", onShown);
+            element.addEventListener("hidden.bs.modal", onHidden);
+            instances.push(Modal.getOrCreateInstance(element));
+            return () => {
+                element.removeEventListener("shown.bs.modal", onShown);
+                element.removeEventListener("hidden.bs.modal", onHidden);
+                instances.forEach((instance) => instance.dispose());
+            };
         }
         if (slug === "dropdowns" && dropdownTriggerRef.current) {
             const trigger = dropdownTriggerRef.current;
@@ -483,7 +500,33 @@ const ComponentDemo = ({ slug }) => {
             </div>
         );
     }
-    if (slug === "modal") return <div ref={demoRef}><button className="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target={`#${modalId}`}>Open example dialog</button><div className="modal fade" id={modalId} tabIndex="-1" aria-labelledby={`${modalId}-title`} aria-hidden="true"><div className="modal-dialog modal-dialog-centered"><div className="modal-content"><div className="modal-header"><h3 className="modal-title h5" id={`${modalId}-title`}>A focused dialog</h3><button className="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close" /></div><div className="modal-body">Use a modal for a short task that needs focused attention.</div><div className="modal-footer"><button className="btn btn-secondary" type="button" data-bs-dismiss="modal">Cancel</button><button className="btn btn-primary" type="button" data-bs-dismiss="modal">Confirm</button></div></div></div></div></div>;
+    if (slug === "modal") return (
+        <div className="vstack align-items-start gap-3">
+            <button className="btn btn-primary" onClick={() => Modal.getOrCreateInstance(modalElementRef.current).show()} type="button" aria-expanded={modalOpen}>Open example dialog</button>
+            {modalFeedback && <p className="alert alert-success mb-0" role="status" aria-live="polite">{modalFeedback}</p>}
+            <div ref={modalElementRef} className="modal fade" id={modalId} tabIndex="-1" aria-labelledby={`${modalId}-title`} aria-hidden={!modalOpen}>
+                <div className="modal-dialog modal-dialog-centered">
+                    <div className="modal-content">
+                        <div className="modal-header">
+                            <h3 className="modal-title h5" id={`${modalId}-title`}>Update your preferences</h3>
+                            <button className="btn-close" onClick={() => Modal.getOrCreateInstance(modalElementRef.current).hide()} type="button" aria-label="Close" />
+                        </div>
+                        <div className="modal-body">
+                            <p>Choose whether to receive a weekly summary of your activity.</p>
+                            <div className="form-check">
+                                <input className="form-check-input" id={`${modalId}-digest`} type="checkbox" checked={modalDigestEnabled} onChange={(event) => setModalDigestEnabled(event.target.checked)} />
+                                <label className="form-check-label" htmlFor={`${modalId}-digest`}>Email me a weekly summary</label>
+                            </div>
+                        </div>
+                        <div className="modal-footer">
+                            <button className="btn btn-outline-secondary" onClick={() => Modal.getOrCreateInstance(modalElementRef.current).hide()} type="button">Cancel</button>
+                            <button className="btn btn-primary" onClick={() => { setModalFeedback(modalDigestEnabled ? "Weekly summary enabled." : "Weekly summary disabled."); Modal.getOrCreateInstance(modalElementRef.current).hide(); }} type="button">Save preferences</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
     if (slug === "navbar") return <nav className="navbar navbar-expand-lg bg-body-tertiary rounded px-3" aria-label="Example project navigation"><a className="navbar-brand fw-semibold" href="#brand">Field Notes</a><button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#demoNavbarLinks" aria-controls="demoNavbarLinks" aria-expanded="false" aria-label="Toggle navigation"><span className="navbar-toggler-icon" /></button><div className="collapse navbar-collapse" id="demoNavbarLinks"><ul className="navbar-nav me-auto"><li className="nav-item"><a className="nav-link active" href="#overview">Overview</a></li><li className="nav-item"><a className="nav-link" href="#journal">Journal</a></li></ul><button className="btn btn-primary btn-sm" type="button">Get updates</button></div></nav>;
     if (slug === "navs-and-tabs") return <div><ul className="nav nav-tabs" id="demo-tabs" role="tablist"><li className="nav-item" role="presentation"><button className="nav-link active" id="demo-tab-one" data-bs-toggle="tab" data-bs-target="#demo-pane-one" type="button" role="tab" aria-controls="demo-pane-one" aria-selected="true">Overview</button></li><li className="nav-item" role="presentation"><button className="nav-link" id="demo-tab-two" data-bs-toggle="tab" data-bs-target="#demo-pane-two" type="button" role="tab" aria-controls="demo-pane-two" aria-selected="false">Details</button></li><li className="nav-item" role="presentation"><button className="nav-link" id="demo-tab-three" data-bs-toggle="tab" data-bs-target="#demo-pane-three" type="button" role="tab" aria-controls="demo-pane-three" aria-selected="false">Reviews</button></li></ul><div className="tab-content border border-top-0 rounded-bottom p-3"><div className="tab-pane fade show active" id="demo-pane-one" role="tabpanel" aria-labelledby="demo-tab-one" tabIndex="0">Use tabs when the content belongs to one focused view.</div><div className="tab-pane fade" id="demo-pane-two" role="tabpanel" aria-labelledby="demo-tab-two" tabIndex="0">Keep each panel concise and related to its tab label.</div><div className="tab-pane fade" id="demo-pane-three" role="tabpanel" aria-labelledby="demo-tab-three" tabIndex="0">Use the tab pattern only when switching views helps comprehension.</div></div></div>;
     if (slug === "offcanvas") return <div><button className="btn btn-primary" type="button" data-bs-toggle="offcanvas" data-bs-target={`#${offcanvasId}`} aria-controls={offcanvasId}>Open side panel</button><div className="offcanvas offcanvas-end" tabIndex="-1" id={offcanvasId} aria-labelledby={`${offcanvasId}-title`}><div className="offcanvas-header"><h3 className="offcanvas-title h5" id={`${offcanvasId}-title`}>More information</h3><button type="button" className="btn-close" data-bs-dismiss="offcanvas" aria-label="Close" /></div><div className="offcanvas-body">Offcanvas panels can contain navigation, filters, or secondary details.</div></div></div>;
