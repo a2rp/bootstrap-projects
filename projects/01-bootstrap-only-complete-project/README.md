@@ -6,6 +6,8 @@ An interactive reference for learning Bootstrap 5.3 components and utility class
 
 **Source code:** [Browse this project on GitHub](https://github.com/a2rp/bootstrap-projects/tree/main/projects/01-bootstrap-only-complete-project)
 
+![Bootstrap Only Complete Project homepage](./screenshot.png)
+
 ## Coverage
 
 - All 24 Bootstrap components, including accordions, alerts, buttons, cards, carousels, dropdowns, modals, navigation, offcanvas panels, toasts, and tooltips.
