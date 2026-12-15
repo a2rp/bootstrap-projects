@@ -29,12 +29,12 @@ const TopicExplorer = ({ groupSlug }) => {
         <main className="container-fluid px-3 px-lg-4 py-3 py-lg-4">
             <div className="row g-3 g-xl-4 align-items-start">
                 <aside className="col-12 col-lg-3 col-xl-2" aria-label={`${group.title} topic navigation`}>
-                    <div className="card sticky-lg-top overflow-hidden" style={{ top: "1rem", maxHeight: "calc(100vh - 2rem)" }}>
+                    <div className="card sticky-lg-top overflow-hidden" style={{ top: "6rem", maxHeight: "calc(100vh - 7rem)" }}>
                         <div className="card-header bg-body py-3">
                             <h2 className="h6 fw-bold mb-1">{group.title}</h2>
                             <p className="small text-secondary mb-0">{group.topics.length} Bootstrap topics</p>
                         </div>
-                        <nav className="list-group list-group-flush overflow-auto" aria-label={`${group.title} examples`} ref={sidebarNavRef}>
+                        <nav className="list-group list-group-flush flex-grow-1 overflow-auto" aria-label={`${group.title} examples`} ref={sidebarNavRef}>
                             {group.topics.map((topic, index) => (
                                 <NavLink
                                     aria-current={topic.slug === selectedTopic?.slug ? "page" : undefined}
