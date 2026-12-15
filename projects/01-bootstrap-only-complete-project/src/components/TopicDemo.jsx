@@ -25,6 +25,8 @@ const ComponentDemo = ({ slug }) => {
     const [buttonFeedback, setButtonFeedback] = useState("Choose a button to see its response.");
     const [isSaved, setIsSaved] = useState(false);
     const [buttonLoading, setButtonLoading] = useState(false);
+    const [buttonGroupAlignment, setButtonGroupAlignment] = useState("center");
+    const [buttonGroupView, setButtonGroupView] = useState("grid");
 
     useEffect(() => {
         const root = demoRef.current;
@@ -191,7 +193,45 @@ const ComponentDemo = ({ slug }) => {
             <p className="alert alert-light border mb-0" role="status" aria-live="polite">{buttonFeedback}</p>
         </div>
     );
-    if (slug === "button-group") return <div className="vstack gap-4"><div className="btn-group" role="group" aria-label="Text alignment"><button className="btn btn-outline-primary" type="button">Left</button><button className="btn btn-outline-primary active" type="button" aria-pressed="true">Center</button><button className="btn btn-outline-primary" type="button">Right</button></div><div className="btn-group" role="group" aria-label="View choices"><input className="btn-check" type="radio" name="demo-view" id="demo-grid" defaultChecked /><label className="btn btn-outline-dark" htmlFor="demo-grid">Grid</label><input className="btn-check" type="radio" name="demo-view" id="demo-list" /><label className="btn btn-outline-dark" htmlFor="demo-list">List</label></div></div>;
+    if (slug === "button-group") return (
+        <div className="vstack gap-4">
+            <section aria-labelledby="button-group-align-title">
+                <h3 className="h6 fw-semibold mb-2" id="button-group-align-title">Text alignment</h3>
+                <div className="btn-group mb-3" role="group" aria-label="Choose text alignment">
+                    {["left", "center", "right"].map((alignment) => (
+                        <button
+                            aria-pressed={buttonGroupAlignment === alignment}
+                            className={`btn btn-outline-primary ${buttonGroupAlignment === alignment ? "active" : ""}`}
+                            key={alignment}
+                            onClick={() => setButtonGroupAlignment(alignment)}
+                            type="button"
+                        >
+                            {alignment[0].toUpperCase() + alignment.slice(1)}
+                        </button>
+                    ))}
+                </div>
+                <div className={`border rounded p-3 text-${buttonGroupAlignment}`} aria-live="polite">
+                    The selected button controls this text alignment.
+                </div>
+            </section>
+            <section aria-labelledby="button-group-view-title">
+                <h3 className="h6 fw-semibold mb-2" id="button-group-view-title">Choose a layout</h3>
+                <div className="btn-group mb-3" role="group" aria-label="Choose preview layout">
+                    <input className="btn-check" type="radio" name="demo-view" id="demo-grid" checked={buttonGroupView === "grid"} onChange={() => setButtonGroupView("grid")} />
+                    <label className="btn btn-outline-dark" htmlFor="demo-grid">Grid</label>
+                    <input className="btn-check" type="radio" name="demo-view" id="demo-list" checked={buttonGroupView === "list"} onChange={() => setButtonGroupView("list")} />
+                    <label className="btn btn-outline-dark" htmlFor="demo-list">List</label>
+                </div>
+                <div className={buttonGroupView === "grid" ? "row row-cols-1 row-cols-md-3 g-2" : "vstack gap-2"} aria-live="polite">
+                    {["Overview", "Activity", "Settings"].map((item) => (
+                        <div className={buttonGroupView === "grid" ? "col" : ""} key={item}>
+                            <div className="border rounded p-3">{item}</div>
+                        </div>
+                    ))}
+                </div>
+            </section>
+        </div>
+    );
     if (slug === "cards") return <div className="row row-cols-1 row-cols-md-2 g-3"><div className="col"><article className="card h-100"><div className="ratio ratio-16x9 bg-primary-subtle d-flex align-items-center justify-content-center"><span className="text-primary fw-semibold">Featured story</span></div><div className="card-body"><span className="badge text-bg-primary mb-2">Guide</span><h3 className="h5 card-title">A card with a clear hierarchy</h3><p className="card-text">Use a card to group related content, metadata, and an action.</p><a href="#card-details" className="card-link">Read the guide →</a></div></article></div><div className="col"><div className="card h-100"><div className="card-header">Quick note</div><div className="card-body"><h3 className="h5 card-title">Header and footer</h3><p className="card-text">Cards can also include supporting regions.</p></div><div className="card-footer text-secondary small">Updated today</div></div></div></div>;
     if (slug === "carousel") return <div id={carouselId} className="carousel slide" data-bs-ride="carousel"><div className="carousel-indicators"><button type="button" data-bs-target={`#${carouselId}`} data-bs-slide-to="0" className="active" aria-current="true" aria-label="Slide 1" /><button type="button" data-bs-target={`#${carouselId}`} data-bs-slide-to="1" aria-label="Slide 2" /><button type="button" data-bs-target={`#${carouselId}`} data-bs-slide-to="2" aria-label="Slide 3" /></div><div className="carousel-inner rounded-3"><div className="carousel-item active"><div className="d-flex align-items-center justify-content-center bg-primary text-white" style={{ minHeight: "260px" }}><div className="text-center"><span className="badge text-bg-light text-primary mb-2">01 / 03</span><h3 className="h2">First slide</h3><p className="mb-0">Pair imagery with a short message.</p></div></div></div><div className="carousel-item"><div className="d-flex align-items-center justify-content-center bg-success text-white" style={{ minHeight: "260px" }}><div className="text-center"><span className="badge text-bg-light text-success mb-2">02 / 03</span><h3 className="h2">Second slide</h3><p className="mb-0">Indicators show the current position.</p></div></div></div><div className="carousel-item"><div className="d-flex align-items-center justify-content-center bg-dark text-white" style={{ minHeight: "260px" }}><div className="text-center"><span className="badge text-bg-light text-dark mb-2">03 / 03</span><h3 className="h2">Third slide</h3><p className="mb-0">Controls let visitors move at their pace.</p></div></div></div></div><button className="carousel-control-prev" type="button" data-bs-target={`#${carouselId}`} data-bs-slide="prev"><span className="carousel-control-prev-icon" aria-hidden="true" /><span className="visually-hidden">Previous</span></button><button className="carousel-control-next" type="button" data-bs-target={`#${carouselId}`} data-bs-slide="next"><span className="carousel-control-next-icon" aria-hidden="true" /><span className="visually-hidden">Next</span></button></div>;
     if (slug === "close-button") return <div className="vstack gap-3"><div className="d-flex justify-content-between align-items-center border rounded p-3">Dismissible notice<button type="button" className="btn-close" aria-label="Close" /></div><div className="d-flex justify-content-between align-items-center bg-dark text-white rounded p-3">Close button on a dark surface<button type="button" className="btn-close btn-close-white" aria-label="Close" /></div></div>;
