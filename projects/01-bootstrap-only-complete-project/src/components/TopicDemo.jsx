@@ -1115,6 +1115,7 @@ const UtilityDemo = ({ slug }) => {
     const [textOverflowMode, setTextOverflowMode] = useState("wrap");
     const [verticalAlignment, setVerticalAlignment] = useState("middle");
     const [verticalMarkerSize, setVerticalMarkerSize] = useState("4");
+    const [visibilityMode, setVisibilityMode] = useState("visible");
 
     if (slug === "api") {
         const utilityClass = apiProperty === "width" ? "w" : "opacity";
@@ -2040,7 +2041,39 @@ const UtilityDemo = ({ slug }) => {
             </div>
         );
     }
-    if (slug === "visibility") return <div className="d-flex align-items-center gap-3"><span className="badge text-bg-primary">Visible</span><span className="badge text-bg-light invisible">Hidden but space remains</span><span className="badge text-bg-success">Following item</span><span className="small text-secondary">The invisible item keeps its layout space.</span></div>;
+    if (slug === "visibility") {
+        const visibilityClass = visibilityMode === "display-none" ? "d-none" : visibilityMode;
+        const visibilityExplanation = visibilityMode === "invisible"
+            ? "The element is hidden, but its layout space remains."
+            : visibilityMode === "display-none"
+                ? "The element is removed from layout, so the other items move together."
+                : "The element is visible and takes up its normal layout space.";
+
+        return (
+            <div className="vstack gap-4">
+                <div>
+                    <h3 className="h6 fw-bold">Choose visibility</h3>
+                    <div aria-label="Visibility mode" className="btn-group flex-wrap" role="group">
+                        {[
+                            ["visible", "Visible"],
+                            ["invisible", "Invisible"],
+                            ["display-none", "Display none"],
+                        ].map(([value, label]) => (
+                            <button aria-pressed={visibilityMode === value} className={`btn ${visibilityMode === value ? "btn-primary" : "btn-outline-primary"}`} key={value} onClick={() => setVisibilityMode(value)} type="button">
+                                {label}
+                            </button>
+                        ))}
+                    </div>
+                </div>
+                <div aria-live="polite" className="d-flex flex-wrap align-items-center gap-3 bg-body-tertiary border rounded-3 p-4">
+                    <span className="badge text-bg-secondary p-3">Before</span>
+                    <span className={`${visibilityClass} badge text-bg-primary p-3`}>Target element</span>
+                    <span className="badge text-bg-success p-3">After</span>
+                </div>
+                <p className="small text-secondary mb-0">Applied class: <code>{visibilityClass}</code>. {visibilityExplanation}</p>
+            </div>
+        );
+    }
     if (slug === "z-index") return <div className="position-relative bg-body-tertiary rounded" style={{ height: "180px" }}><div className="position-absolute top-0 start-0 z-1 bg-primary text-white rounded p-3">z-1</div><div className="position-absolute top-0 start-0 translate-middle bg-success text-white rounded p-3" style={{ marginLeft: "5rem", marginTop: "4rem" }}>z-3</div><div className="position-absolute bottom-0 end-0 z-3 bg-dark text-white rounded p-3">z-3</div></div>;
 
     return <div className="alert alert-secondary mb-0">This utility family is documented above; use its class pattern directly in your layout.</div>;
