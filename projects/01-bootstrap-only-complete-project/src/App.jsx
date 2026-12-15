@@ -6,17 +6,33 @@ import ProductCatalog from "./components/ProductCatalog.jsx";
 import PromiseStrip from "./components/PromiseStrip.jsx";
 import StorySection from "./components/StorySection.jsx";
 import FaqSection from "./components/FaqSection.jsx";
+import CartOffcanvas from "./components/CartOffcanvas.jsx";
 
 const App = () => {
     const [bagItems, setBagItems] = useState([]);
 
     const addToBag = (product) => {
-        setBagItems((items) => [...items, product]);
+        setBagItems((items) => {
+            const existingItem = items.find((item) => item.id === product.id);
+            if (existingItem) {
+                return items.map((item) => item.id === product.id
+                    ? { ...item, quantity: item.quantity + 1 }
+                    : item);
+            }
+            return [...items, { ...product, quantity: 1 }];
+        });
     };
+
+    const updateQuantity = (productId, quantity) => {
+        setBagItems((items) => quantity < 1
+            ? items.filter((item) => item.id !== productId)
+            : items.map((item) => item.id === productId ? { ...item, quantity } : item));
+    };
+    const bagCount = bagItems.reduce((count, item) => count + item.quantity, 0);
 
     return (
         <>
-            <SiteHeader bagCount={bagItems.length} />
+            <SiteHeader bagCount={bagCount} />
             <main>
                 <HeroSection />
                 <CategoryShowcase />
@@ -25,6 +41,7 @@ const App = () => {
                 <StorySection />
                 <FaqSection />
             </main>
+            <CartOffcanvas items={bagItems} onUpdateQuantity={updateQuantity} />
         </>
     );
 };
