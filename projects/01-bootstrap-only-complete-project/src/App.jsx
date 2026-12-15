@@ -8,6 +8,7 @@ import StorySection from "./components/StorySection.jsx";
 import FaqSection from "./components/FaqSection.jsx";
 import CartOffcanvas from "./components/CartOffcanvas.jsx";
 import CheckoutModal from "./components/CheckoutModal.jsx";
+import NewsletterSection from "./components/NewsletterSection.jsx";
 
 const App = () => {
     const [bagItems, setBagItems] = useState([]);
@@ -42,6 +43,7 @@ const App = () => {
                 <PromiseStrip />
                 <StorySection />
                 <FaqSection />
+                <NewsletterSection />
             </main>
             <CartOffcanvas items={bagItems} onUpdateQuantity={updateQuantity} />
             <CheckoutModal onPlaceOrder={completeDemoOrder} />
