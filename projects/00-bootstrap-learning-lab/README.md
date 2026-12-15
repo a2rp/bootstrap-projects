@@ -2,6 +2,10 @@
 
 Bootstrap Learning Lab is a single learning website for exploring Bootstrap's classes, layout system, components, helpers, utilities, and customization options. Lessons pair clear explanations with focused interface examples so you can see what each Bootstrap feature does and when to use it.
 
+**Live site:** [Open Bootstrap Learning Lab](https://00-bootstrap-learning-lab.vercel.app)
+
+**Source code:** [Browse this project's files on GitHub](https://github.com/a2rp/bootstrap-projects/tree/main/projects/00-bootstrap-learning-lab)
+
 ## What this project demonstrates
 
 - A guided Bootstrap learning experience across 9 main topics and 100 topic pages.

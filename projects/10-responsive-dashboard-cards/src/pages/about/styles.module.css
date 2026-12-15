@@ -1,9 +1,0 @@
-.about { height: 100vh; min-height: 740px; display: grid; place-items: center; padding: 5rem 1.5rem; background: var(--color-mint); @media (max-width: 700px) { padding: 4rem 1.1rem; } @media (max-width: 540px) { height: max(100vh, 1050px); } }
-.content { width: min(100%, 1080px); }
-.eyebrow { color: var(--color-forest); font-size: 0.8rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
-.content h2 { max-width: 760px; margin-top: 0.9rem; font-size: clamp(2.4rem, 6vw, 5rem); }
-.copy { max-width: 680px; margin-top: 1.25rem; font-size: 1.1rem; }
-.points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 3rem; @media (max-width: 700px) { grid-template-columns: 1fr; margin-top: 2rem; } }
-.points article { display: grid; gap: 0.7rem; padding: 1.4rem; border: 1px solid #17473c24; border-radius: 18px; background: #ffffffa8; }
-.points strong { color: var(--color-forest-deep); }
-.points span { color: var(--color-muted); font-size: 0.92rem; }
