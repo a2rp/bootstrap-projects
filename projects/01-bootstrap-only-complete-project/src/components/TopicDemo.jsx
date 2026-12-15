@@ -1,6 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 import { Popover, ScrollSpy, Toast, Tooltip } from "bootstrap";
 
+const alertExamples = [
+    { variant: "primary", label: "Primary", title: "A helpful update", message: "Here is some important information to share." },
+    { variant: "secondary", label: "Secondary", title: "More details", message: "Use a neutral alert for supporting information." },
+    { variant: "success", label: "Success", title: "Changes saved", message: "Your work has been saved successfully." },
+    { variant: "danger", label: "Danger", title: "Something went wrong", message: "Check your details and try the action again." },
+    { variant: "warning", label: "Warning", title: "Action needed", message: "Review the highlighted details before continuing." },
+    { variant: "info", label: "Info", title: "Did you know?", message: "You can choose another button to preview a different alert." },
+];
+
 const ComponentDemo = ({ slug }) => {
     const carouselId = `demo-carousel-${slug}`;
     const modalId = `demo-modal-${slug}`;
@@ -8,7 +17,7 @@ const ComponentDemo = ({ slug }) => {
     const collapseId = `demo-collapse-${slug}`;
     const toastRef = useRef(null);
     const demoRef = useRef(null);
-    const [alertVisible, setAlertVisible] = useState(true);
+    const [activeAlert, setActiveAlert] = useState(null);
 
     useEffect(() => {
         const root = demoRef.current;
@@ -45,25 +54,34 @@ const ComponentDemo = ({ slug }) => {
         </div>
     );
     if (slug === "alerts") return (
-        <div className="vstack gap-3" id="alerts-demo">
-            <div className="alert alert-primary mb-0" role="alert">
-                <h3 className="h6 alert-heading">A helpful update</h3>
-                <p className="mb-2">Use a contextual alert to bring an important message into view.</p>
-                <a href="#alerts-demo" className="alert-link">Review the update</a>
-            </div>
-            <div className="alert alert-success mb-0" role="status">
-                <strong>Saved.</strong> Your changes are ready.
-            </div>
-            {alertVisible ? (
-                <div className="alert alert-warning alert-dismissible fade show mb-0" role="alert">
-                    <strong>Action needed:</strong> Check the highlighted details before continuing.
-                    <button className="btn-close" type="button" onClick={() => setAlertVisible(false)} aria-label="Dismiss alert" />
+        <div className="vstack gap-4" id="alerts-demo">
+            <div>
+                <p className="fw-semibold mb-2">Choose an alert variant</p>
+                <div className="d-flex flex-wrap gap-2" role="group" aria-label="Alert variants">
+                    {alertExamples.map((example) => (
+                        <button
+                            aria-pressed={activeAlert?.variant === example.variant}
+                            className={`btn btn-outline-${example.variant} ${example.variant === "warning" ? "text-dark" : ""}`}
+                            key={example.variant}
+                            onClick={() => setActiveAlert(example)}
+                            type="button"
+                        >
+                            {example.label}
+                        </button>
+                    ))}
                 </div>
-            ) : (
-                <button className="btn btn-outline-warning align-self-start" type="button" onClick={() => setAlertVisible(true)}>
-                    Show dismissed alert
-                </button>
-            )}
+            </div>
+            <div aria-live="polite">
+                {activeAlert ? (
+                    <div className={`alert alert-${activeAlert.variant} alert-dismissible fade show mb-0`} key={activeAlert.variant} role="alert">
+                        <h3 className="h6 alert-heading">{activeAlert.title}</h3>
+                        <p className="mb-0">{activeAlert.message}</p>
+                        <button className="btn-close" onClick={() => setActiveAlert(null)} type="button" aria-label="Dismiss alert" />
+                    </div>
+                ) : (
+                    <p className="text-secondary border rounded p-3 mb-0">Choose a button to see its Bootstrap alert.</p>
+                )}
+            </div>
         </div>
     );
     if (slug === "badge") return <div className="vstack gap-4"><h3 className="h2">Inbox <span className="badge text-bg-danger">4</span></h3><div className="d-flex flex-wrap gap-2">{["Primary", "Secondary", "Success", "Warning", "Info", "Dark"].map((color) => <span className={`badge text-bg-${color.toLowerCase()}`} key={color}>{color}</span>)}</div><button className="btn btn-primary" type="button">Notifications <span className="badge text-bg-light text-primary">3</span></button></div>;
