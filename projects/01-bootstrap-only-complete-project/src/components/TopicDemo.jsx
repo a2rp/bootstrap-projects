@@ -1091,6 +1091,7 @@ const UtilityDemo = ({ slug }) => {
     const [utilityLinkFeedback, setUtilityLinkFeedback] = useState("Activate the link to test its action.");
     const [objectFitMode, setObjectFitMode] = useState("cover");
     const [objectFitRatio, setObjectFitRatio] = useState("4x3");
+    const [opacityUtilityValue, setOpacityUtilityValue] = useState("100");
 
     if (slug === "api") {
         const utilityClass = apiProperty === "width" ? "w" : "opacity";
@@ -1622,7 +1623,36 @@ const UtilityDemo = ({ slug }) => {
             </div>
         );
     }
-    if (slug === "opacity") return <div className="d-flex flex-wrap gap-3">{[25, 50, 75, 100].map((value) => <div className={`bg-primary text-white rounded p-4 opacity-${value}`} key={value}>opacity-{value}</div>)}</div>;
+    if (slug === "opacity") {
+        const opacityClass = `opacity-${opacityUtilityValue}`;
+
+        return (
+            <div className="vstack gap-4">
+                <div className="row g-4 align-items-center">
+                    <div className="col-lg-5">
+                        <h3 className="h6 fw-bold">Set element opacity</h3>
+                        <label className="form-label" htmlFor="utility-opacity-value">Opacity: {opacityUtilityValue}%</label>
+                        <input aria-valuetext={`${opacityUtilityValue} percent`} className="form-range" id="utility-opacity-value" max="100" min="0" onChange={(event) => setOpacityUtilityValue(event.target.value)} step="25" type="range" value={opacityUtilityValue} />
+                        <div className="d-flex justify-content-between small text-secondary" aria-hidden="true">
+                            {["0", "25", "50", "75", "100"].map((value) => <span key={value}>{value}</span>)}
+                        </div>
+                    </div>
+
+                    <div className="col-lg-7">
+                        <h3 className="h6 fw-bold">Live preview</h3>
+                        <div className="bg-warning-subtle rounded-3 p-3 p-md-4">
+                            <div aria-live="polite" className={`bg-primary text-white rounded-3 p-4 ${opacityClass}`}>
+                                <span className="badge text-bg-light text-primary mb-3">Opacity utility</span>
+                                <h4 className="h5 fw-bold">The whole element fades</h4>
+                                <p className="mb-0">Text and background both use <code>{opacityClass}</code>.</p>
+                            </div>
+                        </div>
+                        <p className="small text-secondary mt-3 mb-0">Applied class: <code>{opacityClass}</code>. The backdrop remains fully visible.</p>
+                    </div>
+                </div>
+            </div>
+        );
+    }
     if (slug === "overflow") return <div className="row g-3"><div className="col-md-6"><p className="small">overflow-auto</p><div className="overflow-auto border rounded p-3" style={{ height: "120px" }}><p>Scrollable content stays inside this fixed-height box.</p><p>Additional content demonstrates vertical scrolling.</p><p className="mb-0">The box uses <code>overflow-auto</code>.</p></div></div><div className="col-md-6"><p className="small">overflow-hidden</p><div className="overflow-hidden border rounded p-3" style={{ height: "120px" }}><p>Overflowing content is clipped at the box edge.</p><p>Additional content is not visible outside the boundary.</p><p>This line is clipped.</p></div></div></div>;
     if (slug === "position") return <div className="d-flex flex-wrap gap-4"><div className="position-relative border rounded bg-body-tertiary p-5"><span className="position-absolute top-0 start-100 translate-middle badge rounded-pill text-bg-danger">9+</span>position-relative parent</div><div className="position-relative border rounded p-5"><span className="position-absolute bottom-0 end-0 translate-middle badge text-bg-primary">bottom-end</span>Anchor and offset</div><div className="position-fixed bottom-0 end-0 bg-dark text-white rounded p-2">Fixed utility demo</div></div>;
     if (slug === "shadows") return <div className="d-flex flex-wrap gap-4">{["shadow-none", "shadow-sm", "shadow", "shadow-lg"].map((shadow) => <div className={`${shadow} bg-white border rounded p-4`} key={shadow}>{shadow}</div>)}</div>;
