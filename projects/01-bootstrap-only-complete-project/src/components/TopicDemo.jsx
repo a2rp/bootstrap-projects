@@ -35,6 +35,7 @@ const ComponentDemo = ({ slug }) => {
     const [buttonGroupView, setButtonGroupView] = useState("grid");
     const [dropdownSelection, setDropdownSelection] = useState("");
     const [dropdownOpen, setDropdownOpen] = useState(false);
+    const [selectedListItem, setSelectedListItem] = useState("overview");
     const [cardFilter, setCardFilter] = useState("All");
     const [savedCardIds, setSavedCardIds] = useState([]);
     const [selectedCard, setSelectedCard] = useState(null);
@@ -441,7 +442,47 @@ const ComponentDemo = ({ slug }) => {
             </p>
         </div>
     );
-    if (slug === "list-group") return <div className="list-group"><a className="list-group-item list-group-item-action active" href="#list-overview" aria-current="true">Overview <span className="badge text-bg-light text-primary rounded-pill float-end">4</span></a><a className="list-group-item list-group-item-action" href="#list-updates">Updates</a><a className="list-group-item list-group-item-action" href="#list-settings">Settings</a><div className="list-group-item disabled" aria-disabled="true">Unavailable item</div></div>;
+    if (slug === "list-group") {
+        const listItems = [
+            { id: "overview", label: "Overview", description: "A summary of your workspace and recent activity.", badge: "4" },
+            { id: "updates", label: "Updates", description: "The latest changes from your team and projects.", badge: "2 new" },
+            { id: "settings", label: "Settings", description: "Manage preferences for this workspace." },
+        ];
+        const activeItem = listItems.find((item) => item.id === selectedListItem);
+
+        return (
+            <div className="row g-3">
+                <nav className="col-12 col-md-5" aria-label="Workspace sections">
+                    <div className="list-group">
+                        {listItems.map((item) => (
+                            <button
+                                aria-current={selectedListItem === item.id ? "true" : undefined}
+                                aria-pressed={selectedListItem === item.id}
+                                className={`list-group-item list-group-item-action d-flex align-items-center justify-content-between gap-3 ${selectedListItem === item.id ? "active" : ""}`}
+                                key={item.id}
+                                onClick={() => setSelectedListItem(item.id)}
+                                type="button"
+                            >
+                                <span>{item.label}</span>
+                                {item.badge && <span className={`badge rounded-pill ${selectedListItem === item.id ? "text-bg-light text-primary" : "text-bg-secondary"}`}>{item.badge}</span>}
+                            </button>
+                        ))}
+                        <button className="list-group-item list-group-item-action" disabled type="button">Unavailable item</button>
+                    </div>
+                </nav>
+                <section className="col-12 col-md-7" aria-live="polite" aria-labelledby="list-group-preview-title">
+                    <div className="card h-100">
+                        <div className="card-body">
+                            <p className="small text-secondary text-uppercase mb-2">Selected section</p>
+                            <h3 className="h5 card-title" id="list-group-preview-title">{activeItem?.label}</h3>
+                            <p className="card-text mb-0">{activeItem?.description}</p>
+                        </div>
+                        <div className="card-footer small text-secondary">The preview updates when you select a list item.</div>
+                    </div>
+                </section>
+            </div>
+        );
+    }
     if (slug === "modal") return <div ref={demoRef}><button className="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target={`#${modalId}`}>Open example dialog</button><div className="modal fade" id={modalId} tabIndex="-1" aria-labelledby={`${modalId}-title`} aria-hidden="true"><div className="modal-dialog modal-dialog-centered"><div className="modal-content"><div className="modal-header"><h3 className="modal-title h5" id={`${modalId}-title`}>A focused dialog</h3><button className="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close" /></div><div className="modal-body">Use a modal for a short task that needs focused attention.</div><div className="modal-footer"><button className="btn btn-secondary" type="button" data-bs-dismiss="modal">Cancel</button><button className="btn btn-primary" type="button" data-bs-dismiss="modal">Confirm</button></div></div></div></div></div>;
     if (slug === "navbar") return <nav className="navbar navbar-expand-lg bg-body-tertiary rounded px-3" aria-label="Example project navigation"><a className="navbar-brand fw-semibold" href="#brand">Field Notes</a><button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#demoNavbarLinks" aria-controls="demoNavbarLinks" aria-expanded="false" aria-label="Toggle navigation"><span className="navbar-toggler-icon" /></button><div className="collapse navbar-collapse" id="demoNavbarLinks"><ul className="navbar-nav me-auto"><li className="nav-item"><a className="nav-link active" href="#overview">Overview</a></li><li className="nav-item"><a className="nav-link" href="#journal">Journal</a></li></ul><button className="btn btn-primary btn-sm" type="button">Get updates</button></div></nav>;
     if (slug === "navs-and-tabs") return <div><ul className="nav nav-tabs" id="demo-tabs" role="tablist"><li className="nav-item" role="presentation"><button className="nav-link active" id="demo-tab-one" data-bs-toggle="tab" data-bs-target="#demo-pane-one" type="button" role="tab" aria-controls="demo-pane-one" aria-selected="true">Overview</button></li><li className="nav-item" role="presentation"><button className="nav-link" id="demo-tab-two" data-bs-toggle="tab" data-bs-target="#demo-pane-two" type="button" role="tab" aria-controls="demo-pane-two" aria-selected="false">Details</button></li><li className="nav-item" role="presentation"><button className="nav-link" id="demo-tab-three" data-bs-toggle="tab" data-bs-target="#demo-pane-three" type="button" role="tab" aria-controls="demo-pane-three" aria-selected="false">Reviews</button></li></ul><div className="tab-content border border-top-0 rounded-bottom p-3"><div className="tab-pane fade show active" id="demo-pane-one" role="tabpanel" aria-labelledby="demo-tab-one" tabIndex="0">Use tabs when the content belongs to one focused view.</div><div className="tab-pane fade" id="demo-pane-two" role="tabpanel" aria-labelledby="demo-tab-two" tabIndex="0">Keep each panel concise and related to its tab label.</div><div className="tab-pane fade" id="demo-pane-three" role="tabpanel" aria-labelledby="demo-tab-three" tabIndex="0">Use the tab pattern only when switching views helps comprehension.</div></div></div>;
