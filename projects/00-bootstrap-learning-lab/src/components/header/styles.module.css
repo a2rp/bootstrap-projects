@@ -453,6 +453,67 @@
                 }
             }
         }
+
+        & .menu {
+            width: min(22rem, 92vw);
+            gap: 0.35rem;
+            padding: 0.75rem;
+
+            & .menuSearchRow {
+                gap: 0.45rem;
+            }
+
+            & .menuSearch {
+                min-height: 2.75rem;
+                gap: 0.5rem;
+                padding-inline: 0.65rem;
+
+                & input {
+                    font-size: 0.85rem;
+                }
+            }
+
+            & .closeButton {
+                width: 2.75rem;
+                height: 2.75rem;
+            }
+
+            & .menuContent {
+                gap: 0.65rem;
+                padding-block: 0.15rem 0.5rem;
+            }
+
+            & .menuSection .sectionLink {
+                min-height: 2rem;
+                gap: 0.4rem;
+                padding: 0.2rem 0.55rem;
+            }
+
+            & .menuSection .sectionToggle {
+                width: 2rem;
+                height: 2rem;
+            }
+
+            & .menuSection .subtopicList .link {
+                min-height: 2.75rem;
+                padding: 0.5rem 0.65rem;
+            }
+
+            & .profileLinks {
+                gap: 0.3rem;
+                padding-top: 0.6rem;
+            }
+
+            & .profileLink {
+                width: 2rem;
+                height: 2rem;
+
+                & svg {
+                    width: 0.9rem;
+                    height: 0.9rem;
+                }
+            }
+        }
     }
 
     @media (prefers-reduced-motion: reduce) {
