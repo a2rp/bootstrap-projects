@@ -188,7 +188,7 @@
                 min-width: 0;
                 flex: 1;
                 min-height: 2.25rem;
-                align-items: center;
+                align-items: flex-start;
                 gap: 0.5rem;
                 padding: 0.25rem 0.85rem;
                 color: var(--color-text-muted);
@@ -198,12 +198,14 @@
                     width: 0.95rem;
                     height: 0.95rem;
                     flex: none;
+                    margin-top: 0.02rem;
                 }
 
                 & h2 {
                     font-size: 0.72rem;
                     font-weight: 700;
                     letter-spacing: 0.12em;
+                    line-height: 1.1;
                 }
 
                 & .sectionText {
