@@ -9,6 +9,7 @@ const alertExamples = [
     { variant: "warning", label: "Warning", title: "Action needed", message: "Review the highlighted details before continuing." },
     { variant: "info", label: "Info", title: "Did you know?", message: "You can choose another button to preview a different alert." },
 ];
+const breadcrumbPages = ["Home", "Projects", "Bootstrap", "Components", "Breadcrumb demo"];
 
 const ComponentDemo = ({ slug }) => {
     const carouselId = `demo-carousel-${slug}`;
@@ -20,6 +21,7 @@ const ComponentDemo = ({ slug }) => {
     const [activeAlert, setActiveAlert] = useState(null);
     const [badgeCount, setBadgeCount] = useState(3);
     const [badgeVariant, setBadgeVariant] = useState("primary");
+    const [breadcrumbPage, setBreadcrumbPage] = useState(3);
 
     useEffect(() => {
         const root = demoRef.current;
@@ -125,7 +127,41 @@ const ComponentDemo = ({ slug }) => {
             </section>
         </div>
     );
-    if (slug === "breadcrumb") return <nav aria-label="breadcrumb"><ol className="breadcrumb mb-0"><li className="breadcrumb-item"><a href="#breadcrumb-home">Home</a></li><li className="breadcrumb-item"><a href="#breadcrumb-guides">Guides</a></li><li className="breadcrumb-item active" aria-current="page">Bootstrap</li></ol></nav>;
+    if (slug === "breadcrumb") return (
+        <div className="vstack gap-4">
+            <section aria-labelledby="breadcrumb-destination-title">
+                <h3 className="h6 fw-semibold mb-2" id="breadcrumb-destination-title">Choose a destination</h3>
+                <div className="d-flex flex-wrap gap-2" role="group" aria-label="Breadcrumb destinations">
+                    {breadcrumbPages.map((page, index) => (
+                        <button
+                            aria-pressed={breadcrumbPage === index}
+                            className={`btn btn-sm ${breadcrumbPage === index ? "btn-primary" : "btn-outline-secondary"}`}
+                            key={page}
+                            onClick={() => setBreadcrumbPage(index)}
+                            type="button"
+                        >
+                            {page}
+                        </button>
+                    ))}
+                </div>
+            </section>
+            <nav aria-label="Breadcrumb example">
+                <ol className="breadcrumb mb-0">
+                    {breadcrumbPages.slice(0, breadcrumbPage + 1).map((page, index) => (
+                        <li className={`breadcrumb-item ${index === breadcrumbPage ? "active" : ""}`} key={page} aria-current={index === breadcrumbPage ? "page" : undefined}>
+                            {index === breadcrumbPage ? page : (
+                                <a href="#breadcrumb-current-page" onClick={(event) => { event.preventDefault(); setBreadcrumbPage(index); }}>{page}</a>
+                            )}
+                        </li>
+                    ))}
+                </ol>
+            </nav>
+            <div className="border rounded-3 p-3 p-md-4" id="breadcrumb-current-page" aria-live="polite">
+                <p className="small text-secondary text-uppercase mb-1">Current location</p>
+                <h3 className="h5 mb-0">{breadcrumbPages[breadcrumbPage]}</h3>
+            </div>
+        </div>
+    );
     if (slug === "buttons") return <div className="d-flex flex-wrap gap-2"><button className="btn btn-primary">Primary</button><button className="btn btn-outline-secondary">Secondary</button><button className="btn btn-success">Confirm</button><button className="btn btn-danger">Delete</button><button className="btn btn-link">Text link</button><button className="btn btn-dark btn-lg">Large action</button></div>;
     if (slug === "button-group") return <div className="vstack gap-4"><div className="btn-group" role="group" aria-label="Text alignment"><button className="btn btn-outline-primary" type="button">Left</button><button className="btn btn-outline-primary active" type="button" aria-pressed="true">Center</button><button className="btn btn-outline-primary" type="button">Right</button></div><div className="btn-group" role="group" aria-label="View choices"><input className="btn-check" type="radio" name="demo-view" id="demo-grid" defaultChecked /><label className="btn btn-outline-dark" htmlFor="demo-grid">Grid</label><input className="btn-check" type="radio" name="demo-view" id="demo-list" /><label className="btn btn-outline-dark" htmlFor="demo-list">List</label></div></div>;
     if (slug === "cards") return <div className="row row-cols-1 row-cols-md-2 g-3"><div className="col"><article className="card h-100"><div className="ratio ratio-16x9 bg-primary-subtle d-flex align-items-center justify-content-center"><span className="text-primary fw-semibold">Featured story</span></div><div className="card-body"><span className="badge text-bg-primary mb-2">Guide</span><h3 className="h5 card-title">A card with a clear hierarchy</h3><p className="card-text">Use a card to group related content, metadata, and an action.</p><a href="#card-details" className="card-link">Read the guide →</a></div></article></div><div className="col"><div className="card h-100"><div className="card-header">Quick note</div><div className="card-body"><h3 className="h5 card-title">Header and footer</h3><p className="card-text">Cards can also include supporting regions.</p></div><div className="card-footer text-secondary small">Updated today</div></div></div></div>;
