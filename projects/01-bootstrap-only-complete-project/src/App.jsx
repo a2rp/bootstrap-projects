@@ -7,6 +7,7 @@ import PromiseStrip from "./components/PromiseStrip.jsx";
 import StorySection from "./components/StorySection.jsx";
 import FaqSection from "./components/FaqSection.jsx";
 import CartOffcanvas from "./components/CartOffcanvas.jsx";
+import CheckoutModal from "./components/CheckoutModal.jsx";
 
 const App = () => {
     const [bagItems, setBagItems] = useState([]);
@@ -28,6 +29,7 @@ const App = () => {
             ? items.filter((item) => item.id !== productId)
             : items.map((item) => item.id === productId ? { ...item, quantity } : item));
     };
+    const completeDemoOrder = () => setBagItems([]);
     const bagCount = bagItems.reduce((count, item) => count + item.quantity, 0);
 
     return (
@@ -42,6 +44,7 @@ const App = () => {
                 <FaqSection />
             </main>
             <CartOffcanvas items={bagItems} onUpdateQuantity={updateQuantity} />
+            <CheckoutModal onPlaceOrder={completeDemoOrder} />
         </>
     );
 };
