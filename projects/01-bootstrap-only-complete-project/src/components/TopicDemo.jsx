@@ -24,6 +24,7 @@ const ComponentDemo = ({ slug }) => {
     const toastRef = useRef(null);
     const demoRef = useRef(null);
     const dropdownTriggerRef = useRef(null);
+    const popoverTriggerRef = useRef(null);
     const modalElementRef = useRef(null);
     const offcanvasElementRef = useRef(null);
     const navbarCollapseRef = useRef(null);
@@ -42,6 +43,8 @@ const ComponentDemo = ({ slug }) => {
     const [buttonGroupView, setButtonGroupView] = useState("grid");
     const [dropdownSelection, setDropdownSelection] = useState("");
     const [dropdownOpen, setDropdownOpen] = useState(false);
+    const [popoverOpen, setPopoverOpen] = useState(false);
+    const [popoverPlacement, setPopoverPlacement] = useState("right");
     const [modalOpen, setModalOpen] = useState(false);
     const [modalDigestEnabled, setModalDigestEnabled] = useState(true);
     const [modalFeedback, setModalFeedback] = useState("");
@@ -103,8 +106,18 @@ const ComponentDemo = ({ slug }) => {
         if (slug === "tooltips") {
             root.querySelectorAll('[data-bs-toggle="tooltip"]').forEach((element) => instances.push(Tooltip.getOrCreateInstance(element)));
         }
-        if (slug === "popovers") {
-            root.querySelectorAll('[data-bs-toggle="popover"]').forEach((element) => instances.push(Popover.getOrCreateInstance(element)));
+        if (slug === "popovers" && popoverTriggerRef.current) {
+            const trigger = popoverTriggerRef.current;
+            const onShown = () => setPopoverOpen(true);
+            const onHidden = () => setPopoverOpen(false);
+            trigger.addEventListener("shown.bs.popover", onShown);
+            trigger.addEventListener("hidden.bs.popover", onHidden);
+            instances.push(Popover.getOrCreateInstance(trigger, { placement: popoverPlacement, trigger: "manual" }));
+            return () => {
+                trigger.removeEventListener("shown.bs.popover", onShown);
+                trigger.removeEventListener("hidden.bs.popover", onHidden);
+                instances.forEach((instance) => instance.dispose());
+            };
         }
         if (slug === "scrollspy") {
             root.querySelectorAll('[data-bs-spy="scroll"]').forEach((element) => instances.push(ScrollSpy.getOrCreateInstance(element)));
@@ -183,7 +196,7 @@ const ComponentDemo = ({ slug }) => {
         }
 
         return () => instances.forEach((instance) => instance.dispose());
-    }, [slug, carouselPaused]);
+    }, [slug, carouselPaused, popoverPlacement]);
 
     if (slug === "accordion") return (
         <div className="accordion" id="demoAccordion">
@@ -797,7 +810,24 @@ const ComponentDemo = ({ slug }) => {
             <p className="small text-secondary mb-0">{placeholderLoading ? `Showing Bootstrap's ${placeholderAnimation} placeholder utilities.` : "The placeholder has been replaced with the loaded card content."}</p>
         </div>
     );
-    if (slug === "popovers") return <div ref={demoRef}><button className="btn btn-lg btn-danger" type="button" data-bs-toggle="popover" title="Popover title" data-bs-content="A short explanation can provide context without leaving the current view.">Show popover</button></div>;
+    if (slug === "popovers") return (
+        <div className="vstack gap-3" ref={demoRef}>
+            <div className="d-flex flex-wrap align-items-center gap-2">
+                <span className="fw-semibold me-1">Popover placement</span>
+                {["top", "right", "bottom", "left"].map((placement) => (
+                    <button aria-pressed={popoverPlacement === placement} className={`btn btn-sm ${popoverPlacement === placement ? "btn-primary" : "btn-outline-primary"}`} key={placement} onClick={() => { setPopoverOpen(false); setPopoverPlacement(placement); }} type="button">
+                        {placement[0].toUpperCase() + placement.slice(1)}
+                    </button>
+                ))}
+            </div>
+            <div className="border rounded p-5 text-center">
+                <button aria-expanded={popoverOpen} className="btn btn-primary" onClick={() => Popover.getOrCreateInstance(popoverTriggerRef.current, { placement: popoverPlacement, trigger: "manual" }).toggle()} ref={popoverTriggerRef} type="button" title="Popover title" data-bs-content="A short explanation can provide context without leaving the current view.">
+                    {popoverOpen ? "Hide popover" : "Show popover"}
+                </button>
+            </div>
+            <p aria-live="polite" className="small text-secondary mb-0">{popoverOpen ? `Popover is open on the ${popoverPlacement}.` : `Popover is closed. It will open on the ${popoverPlacement}.`}</p>
+        </div>
+    );
     if (slug === "progress") return <div className="vstack gap-4"><div><div className="d-flex justify-content-between mb-1"><span>Profile setup</span><span>25%</span></div><div className="progress" role="progressbar" aria-label="Profile setup" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"><div className="progress-bar" style={{ width: "25%" }}>25%</div></div></div><div className="progress" role="progressbar" aria-label="Upload progress" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"><div className="progress-bar bg-success progress-bar-striped progress-bar-animated" style={{ width: "65%" }}>Uploading</div></div></div>;
     if (slug === "scrollspy") return <div className="row"><div className="col-4"><nav id="demo-scrollspy-nav" className="nav nav-pills flex-column"><a className="nav-link active" href="#demo-scroll-one">First</a><a className="nav-link" href="#demo-scroll-two">Second</a><a className="nav-link" href="#demo-scroll-three">Third</a></nav></div><div className="col-8"><div className="overflow-auto border rounded p-3" style={{ height: "220px" }} data-bs-spy="scroll" data-bs-target="#demo-scrollspy-nav" data-bs-smooth-scroll="true" tabIndex="0"><h3 id="demo-scroll-one" className="h5">First section</h3><p className="pb-5">Scroll this panel to update the active navigation item.</p><h3 id="demo-scroll-two" className="h5">Second section</h3><p className="pb-5">Scrollspy observes section positions inside this container.</p><h3 id="demo-scroll-three" className="h5">Third section</h3><p className="mb-0">The matching link reflects the current section.</p></div></div></div>;
     if (slug === "spinners") return <div className="d-flex flex-wrap align-items-center gap-4"><div className="spinner-border text-primary" role="status"><span className="visually-hidden">Loading</span></div><div className="spinner-grow text-success" role="status"><span className="visually-hidden">Loading</span></div><button className="btn btn-primary" type="button" disabled><span className="spinner-border spinner-border-sm me-2" aria-hidden="true" />Loading…</button></div>;
