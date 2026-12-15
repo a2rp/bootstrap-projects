@@ -1113,6 +1113,8 @@ const UtilityDemo = ({ slug }) => {
     const [textColor, setTextColor] = useState("body");
     const [textLineHeight, setTextLineHeight] = useState("base");
     const [textOverflowMode, setTextOverflowMode] = useState("wrap");
+    const [verticalAlignment, setVerticalAlignment] = useState("middle");
+    const [verticalMarkerSize, setVerticalMarkerSize] = useState("4");
 
     if (slug === "api") {
         const utilityClass = apiProperty === "width" ? "w" : "opacity";
@@ -2005,7 +2007,39 @@ const UtilityDemo = ({ slug }) => {
             </div>
         );
     }
-    if (slug === "vertical-align") return <p className="fs-3 mb-0">Baseline <span className="badge text-bg-primary align-baseline">baseline</span> <span className="badge text-bg-success align-top">top</span> <span className="badge text-bg-danger align-middle">middle</span> <span className="badge text-bg-warning align-bottom">bottom</span></p>;
+    if (slug === "vertical-align") {
+        const alignmentClass = `align-${verticalAlignment}`;
+        const markerClass = `d-inline-block ${alignmentClass} fs-${verticalMarkerSize} badge text-bg-primary`;
+
+        return (
+            <div className="row g-4">
+                <div className="col-lg-5">
+                    <h3 className="h6 fw-bold">Configure alignment</h3>
+                    <div className="vstack gap-3">
+                        <div>
+                            <label className="form-label" htmlFor="utility-vertical-alignment">Vertical alignment</label>
+                            <select className="form-select" id="utility-vertical-alignment" onChange={(event) => setVerticalAlignment(event.target.value)} value={verticalAlignment}>
+                                {["baseline", "top", "middle", "bottom", "text-top", "text-bottom", "sub", "super"].map((value) => <option key={value} value={value}>{value}</option>)}
+                            </select>
+                        </div>
+                        <div>
+                            <label className="form-label" htmlFor="utility-vertical-size">Marker size</label>
+                            <select className="form-select" id="utility-vertical-size" onChange={(event) => setVerticalMarkerSize(event.target.value)} value={verticalMarkerSize}>
+                                {[1, 2, 3, 4, 5, 6].map((value) => <option key={value} value={value}>fs-{value}</option>)}
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div className="col-lg-7">
+                    <h3 className="h6 fw-bold">Live preview</h3>
+                    <div aria-live="polite" className="bg-body-tertiary border rounded-3 p-4">
+                        <p className="fs-3 mb-0">Baseline text <span className={markerClass}>Marker</span> continues on the same line.</p>
+                    </div>
+                    <p className="small text-secondary mt-3 mb-0">Applied classes: <code>d-inline-block</code> and <code>{alignmentClass}</code>. Change marker size to see how its position relates to the text baseline.</p>
+                </div>
+            </div>
+        );
+    }
     if (slug === "visibility") return <div className="d-flex align-items-center gap-3"><span className="badge text-bg-primary">Visible</span><span className="badge text-bg-light invisible">Hidden but space remains</span><span className="badge text-bg-success">Following item</span><span className="small text-secondary">The invisible item keeps its layout space.</span></div>;
     if (slug === "z-index") return <div className="position-relative bg-body-tertiary rounded" style={{ height: "180px" }}><div className="position-absolute top-0 start-0 z-1 bg-primary text-white rounded p-3">z-1</div><div className="position-absolute top-0 start-0 translate-middle bg-success text-white rounded p-3" style={{ marginLeft: "5rem", marginTop: "4rem" }}>z-3</div><div className="position-absolute bottom-0 end-0 z-3 bg-dark text-white rounded p-3">z-3</div></div>;
 
