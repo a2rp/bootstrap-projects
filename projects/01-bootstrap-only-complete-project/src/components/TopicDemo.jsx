@@ -33,6 +33,8 @@ const ComponentDemo = ({ slug }) => {
     const [badgeVariant, setBadgeVariant] = useState("primary");
     const [breadcrumbPage, setBreadcrumbPage] = useState(3);
     const [paginationPage, setPaginationPage] = useState(1);
+    const [placeholderLoading, setPlaceholderLoading] = useState(true);
+    const [placeholderAnimation, setPlaceholderAnimation] = useState("glow");
     const [buttonFeedback, setButtonFeedback] = useState("Choose a button to see its response.");
     const [isSaved, setIsSaved] = useState(false);
     const [buttonLoading, setButtonLoading] = useState(false);
@@ -743,7 +745,58 @@ const ComponentDemo = ({ slug }) => {
             </div>
         );
     }
-    if (slug === "placeholders") return <div className="card" aria-label="Loading card example"><div className="card-body"><span className="placeholder col-5 mb-3" /><span className="placeholder placeholder-glow col-8 mb-2" /><span className="placeholder placeholder-wave col-6 mb-4" /><span className="placeholder btn btn-primary disabled col-3" /></div></div>;
+    if (slug === "placeholders") return (
+        <div className="vstack gap-3">
+            <div className="d-flex flex-wrap align-items-center justify-content-between gap-3">
+                <div>
+                    <p className="fw-semibold mb-1">Preview a loading card</p>
+                    <p className="small text-secondary mb-0">Switch the skeleton animation, then compare it with loaded content.</p>
+                </div>
+                <div className="d-flex flex-wrap gap-2">
+                    <div aria-label="Placeholder animation" className="btn-group btn-group-sm" role="group">
+                        {["glow", "wave"].map((animation) => (
+                            <button aria-pressed={placeholderAnimation === animation} className={`btn ${placeholderAnimation === animation ? "btn-primary" : "btn-outline-primary"}`} key={animation} onClick={() => setPlaceholderAnimation(animation)} type="button">
+                                {animation === "glow" ? "Glow" : "Wave"}
+                            </button>
+                        ))}
+                    </div>
+                    <button aria-pressed={!placeholderLoading} className="btn btn-sm btn-outline-secondary" onClick={() => setPlaceholderLoading((loading) => !loading)} type="button">
+                        {placeholderLoading ? "Show loaded card" : "Show placeholder"}
+                    </button>
+                </div>
+            </div>
+            <div aria-busy={placeholderLoading} aria-live="polite" className="card" role="status">
+                {placeholderLoading ? (
+                    <div className={`card-body placeholder-${placeholderAnimation}`} aria-label={`${placeholderAnimation} loading placeholder`}>
+                        <div className="d-flex align-items-center gap-3 mb-3">
+                            <span className="placeholder rounded-circle flex-shrink-0 p-4" />
+                            <div className="flex-grow-1">
+                                <span className="placeholder col-5 mb-2" />
+                                <span className="placeholder col-3" />
+                            </div>
+                        </div>
+                        <span className="placeholder col-11 mb-2" />
+                        <span className="placeholder col-8 mb-4" />
+                        <span className="placeholder btn btn-primary disabled col-3" />
+                        <span className="visually-hidden">Loading card content</span>
+                    </div>
+                ) : (
+                    <div className="card-body">
+                        <div className="d-flex align-items-center gap-3 mb-3">
+                            <div className="rounded-circle bg-primary-subtle text-primary d-flex align-items-center justify-content-center flex-shrink-0 p-3 fw-semibold" aria-hidden="true">BL</div>
+                            <div>
+                                <h3 className="h5 mb-1">Bootstrap layout guide</h3>
+                                <p className="small text-secondary mb-0">Updated just now</p>
+                            </div>
+                        </div>
+                        <p className="card-text">Learn how containers, rows, and columns work together to build responsive pages.</p>
+                        <button className="btn btn-primary btn-sm" onClick={() => setPlaceholderLoading(true)} type="button">Read the guide</button>
+                    </div>
+                )}
+            </div>
+            <p className="small text-secondary mb-0">{placeholderLoading ? `Showing Bootstrap's ${placeholderAnimation} placeholder utilities.` : "The placeholder has been replaced with the loaded card content."}</p>
+        </div>
+    );
     if (slug === "popovers") return <div ref={demoRef}><button className="btn btn-lg btn-danger" type="button" data-bs-toggle="popover" title="Popover title" data-bs-content="A short explanation can provide context without leaving the current view.">Show popover</button></div>;
     if (slug === "progress") return <div className="vstack gap-4"><div><div className="d-flex justify-content-between mb-1"><span>Profile setup</span><span>25%</span></div><div className="progress" role="progressbar" aria-label="Profile setup" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"><div className="progress-bar" style={{ width: "25%" }}>25%</div></div></div><div className="progress" role="progressbar" aria-label="Upload progress" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"><div className="progress-bar bg-success progress-bar-striped progress-bar-animated" style={{ width: "65%" }}>Uploading</div></div></div>;
     if (slug === "scrollspy") return <div className="row"><div className="col-4"><nav id="demo-scrollspy-nav" className="nav nav-pills flex-column"><a className="nav-link active" href="#demo-scroll-one">First</a><a className="nav-link" href="#demo-scroll-two">Second</a><a className="nav-link" href="#demo-scroll-three">Third</a></nav></div><div className="col-8"><div className="overflow-auto border rounded p-3" style={{ height: "220px" }} data-bs-spy="scroll" data-bs-target="#demo-scrollspy-nav" data-bs-smooth-scroll="true" tabIndex="0"><h3 id="demo-scroll-one" className="h5">First section</h3><p className="pb-5">Scroll this panel to update the active navigation item.</p><h3 id="demo-scroll-two" className="h5">Second section</h3><p className="pb-5">Scrollspy observes section positions inside this container.</p><h3 id="demo-scroll-three" className="h5">Third section</h3><p className="mb-0">The matching link reflects the current section.</p></div></div></div>;
