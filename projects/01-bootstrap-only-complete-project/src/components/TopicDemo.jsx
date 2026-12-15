@@ -36,6 +36,7 @@ const ComponentDemo = ({ slug }) => {
     const [savedCardIds, setSavedCardIds] = useState([]);
     const [selectedCard, setSelectedCard] = useState(null);
     const [carouselPaused, setCarouselPaused] = useState(false);
+    const [closeButtonNotices, setCloseButtonNotices] = useState({ light: true, dark: true });
 
     useEffect(() => {
         const root = demoRef.current;
@@ -329,7 +330,26 @@ const ComponentDemo = ({ slug }) => {
             </div>
         </div>
     );
-    if (slug === "close-button") return <div className="vstack gap-3"><div className="d-flex justify-content-between align-items-center border rounded p-3">Dismissible notice<button type="button" className="btn-close" aria-label="Close" /></div><div className="d-flex justify-content-between align-items-center bg-dark text-white rounded p-3">Close button on a dark surface<button type="button" className="btn-close btn-close-white" aria-label="Close" /></div></div>;
+    if (slug === "close-button") return (
+        <div className="vstack gap-3">
+            {closeButtonNotices.light ? (
+                <div className="d-flex justify-content-between align-items-center gap-3 border rounded p-3" role="status">
+                    <span>Dismissible notice on a light surface.</span>
+                    <button className="btn-close flex-shrink-0" onClick={() => setCloseButtonNotices((notices) => ({ ...notices, light: false }))} type="button" aria-label="Close light notice" />
+                </div>
+            ) : (
+                <button className="btn btn-outline-secondary align-self-start" onClick={() => setCloseButtonNotices((notices) => ({ ...notices, light: true }))} type="button">Restore light notice</button>
+            )}
+            {closeButtonNotices.dark ? (
+                <div className="d-flex justify-content-between align-items-center gap-3 bg-dark text-white rounded p-3" role="status">
+                    <span>Close button on a dark surface.</span>
+                    <button className="btn-close btn-close-white flex-shrink-0" onClick={() => setCloseButtonNotices((notices) => ({ ...notices, dark: false }))} type="button" aria-label="Close dark notice" />
+                </div>
+            ) : (
+                <button className="btn btn-outline-dark align-self-start" onClick={() => setCloseButtonNotices((notices) => ({ ...notices, dark: true }))} type="button">Restore dark notice</button>
+            )}
+        </div>
+    );
     if (slug === "collapse") return <div><button className="btn btn-primary mb-3" type="button" data-bs-toggle="collapse" data-bs-target={`#${collapseId}`} aria-expanded="false" aria-controls={collapseId}>Toggle details</button><div className="collapse" id={collapseId}><div className="card card-body">Collapsed content appears here when the trigger is activated.</div></div></div>;
     if (slug === "dropdowns") return <div className="dropdown"><button className="btn btn-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Choose an action</button><ul className="dropdown-menu"><li><button className="dropdown-item" type="button">Edit profile</button></li><li><button className="dropdown-item" type="button">Copy link</button></li><li><hr className="dropdown-divider" /></li><li><button className="dropdown-item text-danger" type="button">Archive</button></li></ul></div>;
     if (slug === "list-group") return <div className="list-group"><a className="list-group-item list-group-item-action active" href="#list-overview" aria-current="true">Overview <span className="badge text-bg-light text-primary rounded-pill float-end">4</span></a><a className="list-group-item list-group-item-action" href="#list-updates">Updates</a><a className="list-group-item list-group-item-action" href="#list-settings">Settings</a><div className="list-group-item disabled" aria-disabled="true">Unavailable item</div></div>;
