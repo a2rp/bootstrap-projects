@@ -1,13 +1,27 @@
+import { useEffect, useRef } from "react";
 import { NavLink, useParams } from "react-router-dom";
 import { topicGroups } from "../data/topics.js";
 import TopicPage from "./TopicPage.jsx";
 
 const TopicExplorer = ({ groupSlug }) => {
     const { topic: topicSlug } = useParams();
+    const sidebarNavRef = useRef(null);
+    const activeTopicRef = useRef(null);
     const group = topicGroups.find((item) => item.slug === groupSlug);
     const selectedTopic = topicSlug
         ? group?.topics.find((item) => item.slug === topicSlug)
         : group?.topics[0];
+
+    useEffect(() => {
+        const nav = sidebarNavRef.current;
+        const activeTopic = activeTopicRef.current;
+        if (!nav || !activeTopic) return;
+
+        const navRect = nav.getBoundingClientRect();
+        const topicRect = activeTopic.getBoundingClientRect();
+        const centeredTop = nav.scrollTop + topicRect.top - navRect.top - nav.clientTop - (nav.clientHeight - activeTopic.clientHeight) / 2;
+        nav.scrollTo({ top: centeredTop, behavior: "smooth" });
+    }, [groupSlug, selectedTopic?.slug]);
 
     if (!group) return null;
 
@@ -20,12 +34,13 @@ const TopicExplorer = ({ groupSlug }) => {
                             <h2 className="h6 fw-bold mb-1">{group.title}</h2>
                             <p className="small text-secondary mb-0">{group.topics.length} Bootstrap topics</p>
                         </div>
-                        <nav className="list-group list-group-flush overflow-auto" aria-label={`${group.title} examples`}>
+                        <nav className="list-group list-group-flush overflow-auto" aria-label={`${group.title} examples`} ref={sidebarNavRef}>
                             {group.topics.map((topic, index) => (
                                 <NavLink
                                     aria-current={topic.slug === selectedTopic?.slug ? "page" : undefined}
                                     className={({ isActive }) => `list-group-item list-group-item-action py-2 px-3 ${isActive || (!topicSlug && index === 0) ? "active" : ""}`}
                                     key={topic.slug}
+                                    ref={topic.slug === selectedTopic?.slug ? activeTopicRef : null}
                                     to={`/${group.slug}/${topic.slug}`}
                                 >
                                     <span className="d-block fw-semibold small">{topic.title}</span>
