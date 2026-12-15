@@ -1071,6 +1071,11 @@ const UtilityDemo = ({ slug }) => {
     const [utilityBackgroundColor, setUtilityBackgroundColor] = useState("primary-subtle");
     const [displayBreakpoint, setDisplayBreakpoint] = useState("md");
     const [displayMode, setDisplayMode] = useState("block");
+    const [flexDirection, setFlexDirection] = useState("row");
+    const [flexJustify, setFlexJustify] = useState("between");
+    const [flexAlign, setFlexAlign] = useState("center");
+    const [flexGap, setFlexGap] = useState("3");
+    const [flexWrap, setFlexWrap] = useState(true);
 
     if (slug === "api") {
         const utilityClass = apiProperty === "width" ? "w" : "opacity";
@@ -1335,7 +1340,72 @@ const UtilityDemo = ({ slug }) => {
             </div>
         );
     }
-    if (slug === "flex") return <div className="vstack gap-3"><div className="d-flex justify-content-between align-items-center gap-2 border rounded p-3"><span className="badge text-bg-primary">Start</span><span className="badge text-bg-success">Centered</span><span className="badge text-bg-dark">End</span></div><div className="d-flex flex-column flex-md-row gap-2"><div className="bg-primary-subtle p-3 flex-fill">flex-fill</div><div className="bg-success-subtle p-3 flex-fill">Responsive direction</div></div></div>;
+    if (slug === "flex") {
+        const flexClasses = `d-flex flex-${flexDirection} justify-content-${flexJustify} align-items-${flexAlign} gap-${flexGap} ${flexWrap ? "flex-wrap" : "flex-nowrap"}`;
+
+        return (
+            <div className="vstack gap-4">
+                <div className="row g-4">
+                    <div className="col-lg-5">
+                        <h3 className="h6 fw-bold">Arrange the items</h3>
+                        <div className="vstack gap-3">
+                            <div>
+                                <label className="form-label" htmlFor="utility-flex-direction">Direction</label>
+                                <select className="form-select" id="utility-flex-direction" onChange={(event) => setFlexDirection(event.target.value)} value={flexDirection}>
+                                    <option value="row">Row</option>
+                                    <option value="column">Column</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label className="form-label" htmlFor="utility-flex-justify">Justify content</label>
+                                <select className="form-select" id="utility-flex-justify" onChange={(event) => setFlexJustify(event.target.value)} value={flexJustify}>
+                                    {["start", "center", "end", "between", "around", "evenly"].map((value) => <option key={value} value={value}>{value.replace(/-/g, " ")}</option>)}
+                                </select>
+                            </div>
+                            <div>
+                                <label className="form-label" htmlFor="utility-flex-align">Align items</label>
+                                <select className="form-select" id="utility-flex-align" onChange={(event) => setFlexAlign(event.target.value)} value={flexAlign}>
+                                    {["start", "center", "end", "baseline", "stretch"].map((value) => <option key={value} value={value}>{value}</option>)}
+                                </select>
+                            </div>
+                            <fieldset>
+                                <legend className="form-label">Gap</legend>
+                                <div aria-label="Flex gap" className="btn-group" role="group">
+                                    {["0", "1", "2", "3", "4", "5"].map((value) => (
+                                        <button aria-pressed={flexGap === value} className={`btn ${flexGap === value ? "btn-primary" : "btn-outline-primary"}`} key={value} onClick={() => setFlexGap(value)} type="button">
+                                            {value}
+                                        </button>
+                                    ))}
+                                </div>
+                            </fieldset>
+                            <button aria-pressed={flexWrap} className={`btn align-self-start ${flexWrap ? "btn-dark" : "btn-outline-dark"}`} onClick={() => setFlexWrap((enabled) => !enabled)} type="button">
+                                {flexWrap ? "Disable wrapping" : "Enable wrapping"}
+                            </button>
+                        </div>
+                    </div>
+
+                    <div className="col-lg-7">
+                        <h3 className="h6 fw-bold">Live preview</h3>
+                        <div aria-live="polite" className={`bg-body-tertiary rounded-3 p-3 ${flexClasses}`}>
+                            <div className="bg-body border rounded-3 p-3">
+                                <span className="badge text-bg-primary mb-2">Item 1</span>
+                                <p className="mb-0">A longer item shows alignment.</p>
+                            </div>
+                            <div className="bg-body border rounded-3 p-3">
+                                <span className="badge text-bg-success mb-2">Item 2</span>
+                                <p className="mb-0">Short item.</p>
+                            </div>
+                            <div className="bg-body border rounded-3 p-3">
+                                <span className="badge text-bg-dark mb-2">Item 3</span>
+                                <p className="mb-0">A third item to arrange.</p>
+                            </div>
+                        </div>
+                        <p className="small text-secondary mt-3 mb-0">Applied classes: <code>{flexClasses}</code></p>
+                    </div>
+                </div>
+            </div>
+        );
+    }
     if (slug === "float") return <div className="clearfix border rounded p-3"><span className="float-start badge text-bg-primary">float-start</span><span className="float-end badge text-bg-success">float-end</span><p className="text-center mb-0">The clearfix parent contains both floated elements.</p></div>;
     if (slug === "interactions") return <div className="d-flex flex-wrap gap-3"><div className="user-select-all border rounded p-3">Select all this text</div><div className="user-select-none border rounded p-3">This text cannot be selected</div><button className="btn btn-secondary pe-none" type="button" tabIndex="-1">Pointer events disabled</button></div>;
     if (slug === "link") return <div className="d-flex flex-wrap gap-4"><a className="link-primary link-underline-opacity-25 link-underline-opacity-100-hover" href="#utility-link-one">Primary link with hover underline</a><a className="link-success link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover" href="#utility-link-two">Offset link underline</a><a className="link-danger link-opacity-50-hover" href="#utility-link-three">Opacity on hover</a></div>;
