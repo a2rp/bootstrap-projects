@@ -1076,6 +1076,9 @@ const UtilityDemo = ({ slug }) => {
     const [flexAlign, setFlexAlign] = useState("center");
     const [flexGap, setFlexGap] = useState("3");
     const [flexWrap, setFlexWrap] = useState(true);
+    const [floatSide, setFloatSide] = useState("end");
+    const [floatBreakpoint, setFloatBreakpoint] = useState("always");
+    const [clearfixEnabled, setClearfixEnabled] = useState(true);
 
     if (slug === "api") {
         const utilityClass = apiProperty === "width" ? "w" : "opacity";
@@ -1406,7 +1409,59 @@ const UtilityDemo = ({ slug }) => {
             </div>
         );
     }
-    if (slug === "float") return <div className="clearfix border rounded p-3"><span className="float-start badge text-bg-primary">float-start</span><span className="float-end badge text-bg-success">float-end</span><p className="text-center mb-0">The clearfix parent contains both floated elements.</p></div>;
+    if (slug === "float") {
+        const floatClass = floatSide === "none"
+            ? "float-none"
+            : floatBreakpoint === "always"
+                ? `float-${floatSide}`
+                : `float-none float-${floatBreakpoint}-${floatSide}`;
+        const parentClass = clearfixEnabled ? "clearfix" : "";
+
+        return (
+            <div className="vstack gap-4">
+                <div className="row g-4">
+                    <div className="col-lg-5">
+                        <h3 className="h6 fw-bold">Configure the float</h3>
+                        <div className="vstack gap-3">
+                            <div>
+                                <label className="form-label" htmlFor="utility-float-side">Float side</label>
+                                <select className="form-select" id="utility-float-side" onChange={(event) => setFloatSide(event.target.value)} value={floatSide}>
+                                    <option value="start">Start</option>
+                                    <option value="end">End</option>
+                                    <option value="none">None</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label className="form-label" htmlFor="utility-float-breakpoint">Apply at</label>
+                                <select className="form-select" disabled={floatSide === "none"} id="utility-float-breakpoint" onChange={(event) => setFloatBreakpoint(event.target.value)} value={floatBreakpoint}>
+                                    <option value="always">All viewport sizes</option>
+                                    {["sm", "md", "lg", "xl", "xxl"].map((breakpoint) => <option key={breakpoint} value={breakpoint}>{breakpoint.toUpperCase()} and wider</option>)}
+                                </select>
+                            </div>
+                            <div className="form-check form-switch">
+                                <input checked={clearfixEnabled} className="form-check-input" id="utility-float-clearfix" onChange={(event) => setClearfixEnabled(event.target.checked)} role="switch" type="checkbox" />
+                                <label className="form-check-label" htmlFor="utility-float-clearfix">Contain the float with clearfix</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="col-lg-7">
+                        <h3 className="h6 fw-bold">Live preview</h3>
+                        <div className="border rounded-3 p-3 p-md-4">
+                            <div className={`bg-body-tertiary rounded p-3 ${parentClass}`}>
+                                <div className={`${floatClass} bg-primary-subtle border rounded-3 p-3 mx-3 mb-2`}>
+                                    <span className="badge text-bg-primary">Floated card</span>
+                                    <span className="d-block small mt-2">{floatClass}</span>
+                                </div>
+                                <p className="mb-0">Bootstrap float utilities place this card at the inline start or end, allowing surrounding text to flow beside it. Try another side or breakpoint, then toggle clearfix to see the parent contain the floated content.</p>
+                            </div>
+                        </div>
+                        <p className="small text-secondary mt-3 mb-0">Applied classes: <code>{floatClass || "none"}</code>{clearfixEnabled ? <> and <code>clearfix</code></> : null}</p>
+                    </div>
+                </div>
+            </div>
+        );
+    }
     if (slug === "interactions") return <div className="d-flex flex-wrap gap-3"><div className="user-select-all border rounded p-3">Select all this text</div><div className="user-select-none border rounded p-3">This text cannot be selected</div><button className="btn btn-secondary pe-none" type="button" tabIndex="-1">Pointer events disabled</button></div>;
     if (slug === "link") return <div className="d-flex flex-wrap gap-4"><a className="link-primary link-underline-opacity-25 link-underline-opacity-100-hover" href="#utility-link-one">Primary link with hover underline</a><a className="link-success link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover" href="#utility-link-two">Offset link underline</a><a className="link-danger link-opacity-50-hover" href="#utility-link-three">Opacity on hover</a></div>;
     if (slug === "object-fit") return <div className="row row-cols-2 row-cols-md-4 g-3">{["cover", "contain", "fill", "scale", "none"].map((fit) => <div className="col" key={fit}><div className="ratio ratio-1x1 bg-body-secondary rounded overflow-hidden"><img className={`w-100 h-100 object-fit-${fit}`} src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=400&q=70" alt="Mountain scenery crop demonstration" loading="lazy" /></div><p className="small text-center mt-2 mb-0">object-fit-{fit}</p></div>)}</div>;
