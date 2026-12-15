@@ -109,22 +109,16 @@
             visibility: visible;
         }
 
-        & .menuHeader {
+        & .menuSearchRow {
             display: flex;
-            min-height: 3rem;
             align-items: center;
-            justify-content: space-between;
-            margin-bottom: 0.75rem;
-            color: var(--color-text);
-            font-size: 1.1rem;
-            font-weight: 700;
+            gap: 0.65rem;
         }
 
         & .menuSearch {
-            position: sticky;
-            z-index: 1;
-            top: 0;
             display: flex;
+            min-width: 0;
+            flex: 1;
             min-height: 3rem;
             align-items: center;
             gap: 0.65rem;
@@ -360,8 +354,9 @@
 
         & .closeButton {
             display: grid;
-            width: 2.5rem;
-            aspect-ratio: 1;
+            width: 3rem;
+            height: 3rem;
+            flex: none;
             place-items: center;
             border: 1px solid var(--color-border);
             border-radius: var(--radius-small);
