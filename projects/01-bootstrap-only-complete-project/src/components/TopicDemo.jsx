@@ -1100,6 +1100,8 @@ const UtilityDemo = ({ slug }) => {
     const [positionLabel, setPositionLabel] = useState("Notification");
     const [shadowLevel, setShadowLevel] = useState("default");
     const [shadowSurface, setShadowSurface] = useState("body-tertiary");
+    const [sizingWidth, setSizingWidth] = useState("50");
+    const [sizingHeight, setSizingHeight] = useState("50");
 
     if (slug === "api") {
         const utilityClass = apiProperty === "width" ? "w" : "opacity";
@@ -1819,7 +1821,51 @@ const UtilityDemo = ({ slug }) => {
             </div>
         );
     }
-    if (slug === "sizing") return <div className="vstack gap-3"><div className="bg-primary text-white p-2 w-25">w-25</div><div className="bg-primary text-white p-2 w-50">w-50</div><div className="bg-primary text-white p-2 w-75">w-75</div><div className="bg-success-subtle p-2 vw-100">Viewport width (vw-100) can overflow a narrow example frame.</div><div className="d-flex align-items-end gap-2" style={{ height: "160px" }}><div className="bg-warning-subtle h-25 p-2">h-25</div><div className="bg-warning-subtle h-50 p-2">h-50</div><div className="bg-warning-subtle h-100 p-2">h-100</div></div></div>;
+    if (slug === "sizing") {
+        const widthClass = sizingWidth === "auto" ? "w-auto" : `w-${sizingWidth}`;
+        const heightClass = sizingHeight === "auto" ? "h-auto" : `h-${sizingHeight}`;
+
+        return (
+            <div className="row g-4">
+                <div className="col-lg-5">
+                    <h3 className="h6 fw-bold">Adjust the dimensions</h3>
+                    <div className="vstack gap-3">
+                        <div>
+                            <label className="form-label" htmlFor="utility-sizing-width">Width utility</label>
+                            <select className="form-select" id="utility-sizing-width" onChange={(event) => setSizingWidth(event.target.value)} value={sizingWidth}>
+                                <option value="25">25% (w-25)</option>
+                                <option value="50">50% (w-50)</option>
+                                <option value="75">75% (w-75)</option>
+                                <option value="100">100% (w-100)</option>
+                                <option value="auto">Auto (w-auto)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label className="form-label" htmlFor="utility-sizing-height">Height utility</label>
+                            <select className="form-select" id="utility-sizing-height" onChange={(event) => setSizingHeight(event.target.value)} value={sizingHeight}>
+                                <option value="25">25% (h-25)</option>
+                                <option value="50">50% (h-50)</option>
+                                <option value="75">75% (h-75)</option>
+                                <option value="100">100% (h-100)</option>
+                                <option value="auto">Auto (h-auto)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div className="col-lg-7">
+                    <h3 className="h6 fw-bold">Live preview</h3>
+                    <div aria-label="Sizing preview area" className="bg-body-tertiary border rounded-3 p-3" style={{ height: "16rem" }}>
+                        <div className="d-flex h-100 align-items-end">
+                            <div className={`${widthClass} ${heightClass} d-flex align-items-center justify-content-center rounded-3 bg-primary text-white p-3`}>
+                                <span className="text-center">{widthClass} · {heightClass}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p className="small text-secondary mt-3 mb-0">Applied classes: <code>{widthClass}</code> and <code>{heightClass}</code>. Height percentages use the fixed-height parent as their reference.</p>
+                </div>
+            </div>
+        );
+    }
     if (slug === "spacing") return <div className="d-flex flex-wrap gap-3"><div className="bg-primary-subtle p-1">p-1</div><div className="bg-primary-subtle p-3">p-3</div><div className="bg-primary-subtle p-5">p-5</div><div className="bg-success-subtle m-3 p-2">margin + padding</div><div className="d-flex gap-4 bg-body-tertiary p-3"><span>gap-4</span><span>spacing</span><span>utilities</span></div></div>;
     if (slug === "text") return <div className="vstack gap-3"><p className="text-start mb-0">text-start aligns to the start edge.</p><p className="text-center fw-bold text-uppercase mb-0">Centered, bold, uppercase</p><p className="text-end text-secondary mb-0">text-end aligns to the end edge.</p><p className="text-break text-primary mb-0">text-break-handles-an-extremely-long-unbroken-string-of-content</p><p className="text-truncate border rounded p-2 mb-0" style={{ maxWidth: "18rem" }}>This line is truncated when it cannot fit in its container.</p></div>;
     if (slug === "vertical-align") return <p className="fs-3 mb-0">Baseline <span className="badge text-bg-primary align-baseline">baseline</span> <span className="badge text-bg-success align-top">top</span> <span className="badge text-bg-danger align-middle">middle</span> <span className="badge text-bg-warning align-bottom">bottom</span></p>;
