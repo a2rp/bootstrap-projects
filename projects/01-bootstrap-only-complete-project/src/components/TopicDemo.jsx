@@ -32,6 +32,7 @@ const ComponentDemo = ({ slug }) => {
     const [buttonLoading, setButtonLoading] = useState(false);
     const [buttonGroupAlignment, setButtonGroupAlignment] = useState("center");
     const [buttonGroupView, setButtonGroupView] = useState("grid");
+    const [dropdownSelection, setDropdownSelection] = useState("");
     const [cardFilter, setCardFilter] = useState("All");
     const [savedCardIds, setSavedCardIds] = useState([]);
     const [selectedCard, setSelectedCard] = useState(null);
@@ -402,7 +403,24 @@ const ComponentDemo = ({ slug }) => {
             </section>
         </div>
     );
-    if (slug === "dropdowns") return <div className="dropdown"><button className="btn btn-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Choose an action</button><ul className="dropdown-menu"><li><button className="dropdown-item" type="button">Edit profile</button></li><li><button className="dropdown-item" type="button">Copy link</button></li><li><hr className="dropdown-divider" /></li><li><button className="dropdown-item text-danger" type="button">Archive</button></li></ul></div>;
+    if (slug === "dropdowns") return (
+        <div className="vstack align-items-start gap-3">
+            <div className="dropdown">
+                <button className="btn btn-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    {dropdownSelection || "Choose an action"}
+                </button>
+                <ul className="dropdown-menu">
+                    <li><button className="dropdown-item" onClick={() => setDropdownSelection("Edit profile selected")} type="button">Edit profile</button></li>
+                    <li><button className="dropdown-item" onClick={() => setDropdownSelection("Copy link selected")} type="button">Copy link</button></li>
+                    <li><hr className="dropdown-divider" /></li>
+                    <li><button className="dropdown-item text-danger" onClick={() => setDropdownSelection("Archive selected")} type="button">Archive</button></li>
+                </ul>
+            </div>
+            <p className="alert alert-info mb-0" role="status" aria-live="polite">
+                {dropdownSelection ? `Action: ${dropdownSelection}.` : "Choose a menu item to see the selected action."}
+            </p>
+        </div>
+    );
     if (slug === "list-group") return <div className="list-group"><a className="list-group-item list-group-item-action active" href="#list-overview" aria-current="true">Overview <span className="badge text-bg-light text-primary rounded-pill float-end">4</span></a><a className="list-group-item list-group-item-action" href="#list-updates">Updates</a><a className="list-group-item list-group-item-action" href="#list-settings">Settings</a><div className="list-group-item disabled" aria-disabled="true">Unavailable item</div></div>;
     if (slug === "modal") return <div ref={demoRef}><button className="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target={`#${modalId}`}>Open example dialog</button><div className="modal fade" id={modalId} tabIndex="-1" aria-labelledby={`${modalId}-title`} aria-hidden="true"><div className="modal-dialog modal-dialog-centered"><div className="modal-content"><div className="modal-header"><h3 className="modal-title h5" id={`${modalId}-title`}>A focused dialog</h3><button className="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close" /></div><div className="modal-body">Use a modal for a short task that needs focused attention.</div><div className="modal-footer"><button className="btn btn-secondary" type="button" data-bs-dismiss="modal">Cancel</button><button className="btn btn-primary" type="button" data-bs-dismiss="modal">Confirm</button></div></div></div></div></div>;
     if (slug === "navbar") return <nav className="navbar navbar-expand-lg bg-body-tertiary rounded px-3" aria-label="Example project navigation"><a className="navbar-brand fw-semibold" href="#brand">Field Notes</a><button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#demoNavbarLinks" aria-controls="demoNavbarLinks" aria-expanded="false" aria-label="Toggle navigation"><span className="navbar-toggler-icon" /></button><div className="collapse navbar-collapse" id="demoNavbarLinks"><ul className="navbar-nav me-auto"><li className="nav-item"><a className="nav-link active" href="#overview">Overview</a></li><li className="nav-item"><a className="nav-link" href="#journal">Journal</a></li></ul><button className="btn btn-primary btn-sm" type="button">Get updates</button></div></nav>;
