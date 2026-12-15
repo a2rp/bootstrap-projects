@@ -287,6 +287,77 @@
             font-size: 0.9rem;
         }
 
+        & .profileLinks {
+            display: grid;
+            flex: none;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 0.5rem;
+            padding-top: 0.85rem;
+            border-top: 1px solid var(--color-border);
+        }
+
+        & .profileLink {
+            position: relative;
+            display: grid;
+            min-width: 2.5rem;
+            min-height: 2.5rem;
+            place-items: center;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-small);
+            background: var(--color-surface-soft);
+            color: var(--color-text-muted);
+            transition:
+                border-color 160ms ease,
+                background-color 160ms ease,
+                color 160ms ease,
+                transform 160ms ease;
+
+            & svg {
+                width: 1.1rem;
+                height: 1.1rem;
+            }
+
+            &:hover,
+            &:focus-visible {
+                border-color: var(--color-primary);
+                background: var(--color-surface);
+                color: var(--color-primary-hover);
+                transform: translateY(-2px);
+            }
+
+            &::after {
+                position: absolute;
+                z-index: 3;
+                right: 50%;
+                bottom: calc(100% + 0.45rem);
+                width: max-content;
+                max-width: 12rem;
+                padding: 0.4rem 0.55rem;
+                border-radius: var(--radius-small);
+                background: var(--color-text);
+                color: var(--color-surface);
+                content: attr(data-tooltip);
+                font-size: 0.7rem;
+                font-weight: 600;
+                line-height: 1.2;
+                opacity: 0;
+                pointer-events: none;
+                transform: translate(50%, 0.2rem);
+                transition:
+                    opacity 140ms ease,
+                    transform 140ms ease,
+                    visibility 140ms ease;
+                visibility: hidden;
+            }
+
+            &:hover::after,
+            &:focus-visible::after {
+                opacity: 1;
+                transform: translate(50%, 0);
+                visibility: visible;
+            }
+        }
+
         & .closeButton {
             display: grid;
             width: 2.5rem;
