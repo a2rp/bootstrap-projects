@@ -21,7 +21,7 @@ An interactive, multi-page reference project for exploring Bootstrap 5.3 compone
 ## Source code and live site
 
 - **Source code:** [Browse this project on GitHub](https://github.com/a2rp/bootstrap-projects/tree/main/projects/01-bootstrap-only-complete-project)
-- **Live site:** Not deployed yet.
+- **Live site:** [Open the Bootstrap Complete Showcase](https://01-bootstrap-only-complete-project.vercel.app)
 
 ## Run locally
 
