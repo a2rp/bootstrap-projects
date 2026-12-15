@@ -1082,6 +1082,13 @@ const UtilityDemo = ({ slug }) => {
     const [userSelection, setUserSelection] = useState("all");
     const [pointerEventsEnabled, setPointerEventsEnabled] = useState(true);
     const [interactionFeedback, setInteractionFeedback] = useState("The action has not been activated yet.");
+    const [utilityLinkColor, setUtilityLinkColor] = useState("primary");
+    const [utilityLinkUnderline, setUtilityLinkUnderline] = useState("25");
+    const [utilityLinkOffset, setUtilityLinkOffset] = useState("2");
+    const [utilityLinkOpacity, setUtilityLinkOpacity] = useState("100");
+    const [utilityLinkHoverUnderline, setUtilityLinkHoverUnderline] = useState(true);
+    const [utilityLinkHoverOpacity, setUtilityLinkHoverOpacity] = useState(false);
+    const [utilityLinkFeedback, setUtilityLinkFeedback] = useState("Activate the link to test its action.");
 
     if (slug === "api") {
         const utilityClass = apiProperty === "width" ? "w" : "opacity";
@@ -1506,7 +1513,70 @@ const UtilityDemo = ({ slug }) => {
             </div>
         );
     }
-    if (slug === "link") return <div className="d-flex flex-wrap gap-4"><a className="link-primary link-underline-opacity-25 link-underline-opacity-100-hover" href="#utility-link-one">Primary link with hover underline</a><a className="link-success link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover" href="#utility-link-two">Offset link underline</a><a className="link-danger link-opacity-50-hover" href="#utility-link-three">Opacity on hover</a></div>;
+    if (slug === "link") {
+        const linkClasses = [
+            `link-${utilityLinkColor}`,
+            `link-underline-opacity-${utilityLinkUnderline}`,
+            `link-offset-${utilityLinkOffset}`,
+            `link-opacity-${utilityLinkOpacity}`,
+            utilityLinkHoverUnderline ? "link-underline-opacity-100-hover" : "",
+            utilityLinkHoverOpacity ? "link-opacity-100-hover" : "",
+        ].filter(Boolean).join(" ");
+
+        return (
+            <div className="vstack gap-4">
+                <div className="row g-4">
+                    <div className="col-lg-5">
+                        <h3 className="h6 fw-bold">Style the link</h3>
+                        <div className="vstack gap-3">
+                            <div>
+                                <label className="form-label" htmlFor="utility-link-color">Link color</label>
+                                <select className="form-select" id="utility-link-color" onChange={(event) => setUtilityLinkColor(event.target.value)} value={utilityLinkColor}>
+                                    {["primary", "secondary", "success", "danger", "warning", "info", "dark"].map((color) => <option key={color} value={color}>{color[0].toUpperCase() + color.slice(1)}</option>)}
+                                </select>
+                            </div>
+                            <div>
+                                <label className="form-label" htmlFor="utility-link-underline">Underline opacity</label>
+                                <select className="form-select" id="utility-link-underline" onChange={(event) => setUtilityLinkUnderline(event.target.value)} value={utilityLinkUnderline}>
+                                    {["0", "10", "25", "50", "75", "100"].map((value) => <option key={value} value={value}>{value}%</option>)}
+                                </select>
+                            </div>
+                            <div>
+                                <label className="form-label" htmlFor="utility-link-offset">Underline offset</label>
+                                <select className="form-select" id="utility-link-offset" onChange={(event) => setUtilityLinkOffset(event.target.value)} value={utilityLinkOffset}>
+                                    {["1", "2", "3"].map((value) => <option key={value} value={value}>Offset {value}</option>)}
+                                </select>
+                            </div>
+                            <div>
+                                <label className="form-label" htmlFor="utility-link-opacity">Link opacity</label>
+                                <select className="form-select" id="utility-link-opacity" onChange={(event) => setUtilityLinkOpacity(event.target.value)} value={utilityLinkOpacity}>
+                                    {["25", "50", "75", "100"].map((value) => <option key={value} value={value}>{value}%</option>)}
+                                </select>
+                            </div>
+                            <div className="form-check form-switch">
+                                <input checked={utilityLinkHoverUnderline} className="form-check-input" id="utility-link-hover-underline" onChange={(event) => setUtilityLinkHoverUnderline(event.target.checked)} role="switch" type="checkbox" />
+                                <label className="form-check-label" htmlFor="utility-link-hover-underline">Underline fully on hover</label>
+                            </div>
+                            <div className="form-check form-switch">
+                                <input checked={utilityLinkHoverOpacity} className="form-check-input" id="utility-link-hover-opacity" onChange={(event) => setUtilityLinkHoverOpacity(event.target.checked)} role="switch" type="checkbox" />
+                                <label className="form-check-label" htmlFor="utility-link-hover-opacity">Full opacity on hover</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="col-lg-7">
+                        <h3 className="h6 fw-bold">Live preview</h3>
+                        <div className="bg-body-tertiary border rounded-3 p-4 p-md-5">
+                            <p className="mb-3">Read the <a className={linkClasses} href="#utility-link-preview" onClick={(event) => { event.preventDefault(); setUtilityLinkFeedback("Link activated without leaving the demo."); }}>project guide</a> to explore the next steps.</p>
+                            <p aria-live="polite" className="small text-secondary mb-0">{utilityLinkFeedback}</p>
+                        </div>
+                        <p className="small text-secondary mt-3 mb-0">Applied classes: <code>{linkClasses}</code></p>
+                        <p className="small text-secondary mt-2 mb-0">Hover or focus the link to test its hover utilities. Click it to see the inline feedback.</p>
+                    </div>
+                </div>
+            </div>
+        );
+    }
     if (slug === "object-fit") return <div className="row row-cols-2 row-cols-md-4 g-3">{["cover", "contain", "fill", "scale", "none"].map((fit) => <div className="col" key={fit}><div className="ratio ratio-1x1 bg-body-secondary rounded overflow-hidden"><img className={`w-100 h-100 object-fit-${fit}`} src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=400&q=70" alt="Mountain scenery crop demonstration" loading="lazy" /></div><p className="small text-center mt-2 mb-0">object-fit-{fit}</p></div>)}</div>;
     if (slug === "opacity") return <div className="d-flex flex-wrap gap-3">{[25, 50, 75, 100].map((value) => <div className={`bg-primary text-white rounded p-4 opacity-${value}`} key={value}>opacity-{value}</div>)}</div>;
     if (slug === "overflow") return <div className="row g-3"><div className="col-md-6"><p className="small">overflow-auto</p><div className="overflow-auto border rounded p-3" style={{ height: "120px" }}><p>Scrollable content stays inside this fixed-height box.</p><p>Additional content demonstrates vertical scrolling.</p><p className="mb-0">The box uses <code>overflow-auto</code>.</p></div></div><div className="col-md-6"><p className="small">overflow-hidden</p><div className="overflow-hidden border rounded p-3" style={{ height: "120px" }}><p>Overflowing content is clipped at the box edge.</p><p>Additional content is not visible outside the boundary.</p><p>This line is clipped.</p></div></div></div>;
