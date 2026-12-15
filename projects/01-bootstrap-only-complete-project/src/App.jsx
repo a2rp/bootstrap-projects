@@ -4,6 +4,7 @@ import HeroSection from "./components/HeroSection.jsx";
 import CategoryShowcase from "./components/CategoryShowcase.jsx";
 import ProductCatalog from "./components/ProductCatalog.jsx";
 import PromiseStrip from "./components/PromiseStrip.jsx";
+import StorySection from "./components/StorySection.jsx";
 
 const App = () => {
     const [bagItems, setBagItems] = useState([]);
@@ -20,6 +21,7 @@ const App = () => {
                 <CategoryShowcase />
                 <ProductCatalog onAddToBag={addToBag} />
                 <PromiseStrip />
+                <StorySection />
             </main>
         </>
     );
