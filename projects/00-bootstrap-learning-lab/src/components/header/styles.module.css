@@ -270,7 +270,9 @@
             & .subtopicList {
                 display: grid;
                 gap: 0.15rem;
-                padding-inline-start: 0.5rem;
+                margin-inline-start: 1rem;
+                padding-inline-start: 0.45rem;
+                border-inline-start: 1px solid var(--color-border);
 
                 & .link {
                     min-height: 3.25rem;
