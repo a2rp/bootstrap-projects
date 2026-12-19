@@ -46,7 +46,7 @@ A polished, single-page pricing site for a fictional team workspace product. It 
 
 ### 04 - Bootstrap Restaurant Landing Page
 
-A single-page restaurant website concept built with React and Bootstrap. It demonstrates a responsive navigation menu, hero carousel, tabbed sample menu, local photo gallery with lightbox, sample guest reviews, venue information, and a browser-validated reservation form.
+A single-page restaurant website concept built with React and Bootstrap. It demonstrates a responsive navigation menu, hero carousel, tabbed sample menu, local photo gallery with lightbox, sample guest reviews, venue information, and a browser-validated reservation form. Restaurant photography and the social preview image are stored in the project under `public/`, so the app does not depend on third-party image hosting at runtime.
 
 - **Source:** [Browse the restaurant project on GitHub](https://github.com/a2rp/bootstrap-projects/tree/main/projects/04-bootstrap-restaurant-landing-page)
 - **Live site:** [Open Saffron & Ember](https://04-bootstrap-restaurant-landing-pag.vercel.app)
