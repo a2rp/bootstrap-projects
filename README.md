@@ -39,6 +39,7 @@ A responsive single-page portfolio built with React and Bootstrap. It demonstrat
 A polished, single-page pricing site for a fictional team workspace product. It demonstrates responsive Bootstrap navigation, monthly and yearly pricing, plan cards, feature comparison, and an FAQ accordion. The yearly toggle updates prices in React. The page is a frontend demo and does not process payments.
 
 - **Source:** [Browse the SaaS pricing project on GitHub](https://github.com/a2rp/bootstrap-projects/tree/main/projects/03-bootstrap-saas-pricing-page)
+- **Live site:** [Open the SaaS Pricing Page](https://03-bootstrap-saas-pricing-page.vercel.app) (Vercel sign-in required)
 - **Project README:** [Read setup, features, and screenshots](projects/03-bootstrap-saas-pricing-page/README.md)
 
 ![Flowbase SaaS pricing page hero](projects/03-bootstrap-saas-pricing-page/docs/screenshots/hero.png)
