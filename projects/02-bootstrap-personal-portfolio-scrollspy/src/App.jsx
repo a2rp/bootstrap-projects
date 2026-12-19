@@ -15,19 +15,7 @@ const App = () => {
             />
 
             <main>
-                <Hero
-                    profile={portfolioData.profile}
-                    styles={{
-                        hero: styles.hero,
-                        content: styles.heroContent,
-                        eyebrow: styles.eyebrow,
-                        title: styles.heroTitle,
-                        introduction: styles.heroLead,
-                        action: styles.primaryAction,
-                        visual: styles.heroVisual,
-                        profileImage: styles.profileImage,
-                    }}
-                />
+                <Hero profile={portfolioData.profile} />
 
                 {portfolioData.sections.map(({ id, number, eyebrow, title, description }) => (
                     <section
