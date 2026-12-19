@@ -7,14 +7,15 @@ A responsive, single-page portfolio built with React, Vite, Bootstrap 5, and Boo
 - Responsive Bootstrap navigation with links to each portfolio section
 - Bootstrap Scrollspy highlights the section currently in view
 - Hero section with profile image and profile links
-- About, skills, projects, experience, and education sections
-- Responsive project cards with technology badges and source links
+- About, skills, education, certification, and language details
+- Project cards covering current full-stack demos and earlier desktop and web applications
+- Project dates, technology badges, and source links where a public repository is available
 - Contact form with browser-side validation and accessible feedback
 - Footer with copyright and profile links
 - Favicon and Open Graph and Twitter sharing metadata
 - Keyboard skip link for the main content
 
-The contact form is a frontend demonstration. It validates the fields in the browser but does not send messages because no backend is configured. The background section currently displays the education details listed in `src/data/portfolioData.js`. Add professional experience only when verified details are available.
+The profile content is based on verified details from the public LinkedIn profile and the listed projects. The contact form is a frontend demonstration. It validates the fields in the browser but does not send messages because no backend is configured. Profile content and project details are maintained in `src/data/portfolioData.js`.
 
 ## Technology
 
