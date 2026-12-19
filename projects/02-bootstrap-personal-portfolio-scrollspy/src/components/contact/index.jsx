@@ -113,6 +113,17 @@ const Contact = () => {
                                 GitHub
                             </a>
                         </li>
+                        <li>
+                            <a
+                                className="link-body-emphasis"
+                                href={portfolioData.profile.linkedin}
+                                target="_blank"
+                                rel="noreferrer"
+                            >
+                                <i className="bi bi-linkedin me-2" aria-hidden="true" />
+                                LinkedIn
+                            </a>
+                        </li>
                     </ul>
                 </div>
             </div>
