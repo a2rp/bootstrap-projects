@@ -24,18 +24,22 @@ const portfolioData = {
     skills: [
         {
             category: "Frontend",
+            description: "Building responsive, clear interfaces for web applications.",
             items: ["HTML", "CSS", "JavaScript", "React", "Bootstrap", "Bootstrap Icons"],
         },
         {
             category: "Backend and APIs",
+            description: "Connecting application features through server-side logic and REST APIs.",
             items: ["Node.js", "Express.js", "Fastify", "REST APIs"],
         },
         {
             category: "Databases",
+            description: "Working with relational and document data in application projects.",
             items: ["MongoDB", "PostgreSQL", "SQL", "Oracle Database", "Apache Derby"],
         },
         {
             category: "Tools and workflow",
+            description: "Tools used to develop, run, and manage the projects in this portfolio.",
             items: ["TypeScript", "Vite", "npm", "Git", "GitHub"],
         },
     ],
