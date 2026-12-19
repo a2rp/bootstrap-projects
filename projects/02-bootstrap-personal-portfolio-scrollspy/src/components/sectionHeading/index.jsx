@@ -1,3 +1,5 @@
+import styles from "./style.module.css";
+
 function SectionHeading({
     eyebrow,
     number,
@@ -9,16 +11,16 @@ function SectionHeading({
     const HeadingTag = `h${level}`;
 
     return (
-        <header className={`section-heading ${className}`.trim()}>
+        <header className={`${styles.sectionHeading} ${className}`.trim()}>
             {(number || eyebrow) && (
-                <p className="section-heading__eyebrow">
+                <p className={styles.eyebrow}>
                     {number && <span>{number} / </span>}
                     {eyebrow}
                 </p>
             )}
-            <HeadingTag className="section-heading__title">{title}</HeadingTag>
+            <HeadingTag className={styles.title}>{title}</HeadingTag>
             {description && (
-                <p className="section-heading__description">{description}</p>
+                <p className={styles.description}>{description}</p>
             )}
         </header>
     );
