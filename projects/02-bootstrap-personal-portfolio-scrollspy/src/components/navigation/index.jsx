@@ -1,6 +1,15 @@
+import { Collapse } from "bootstrap";
 import portfolioData from "../../data/portfolioData.js";
 
 const Navigation = () => {
+    const closeMobileMenu = () => {
+        const menu = document.querySelector("#portfolio-navigation");
+
+        if (menu && window.matchMedia("(max-width: 991.98px)").matches) {
+            Collapse.getOrCreateInstance(menu).hide();
+        }
+    };
+
     return (
         <nav
             id="portfolio-navbar"
@@ -26,7 +35,11 @@ const Navigation = () => {
                     <ul className="navbar-nav ms-auto mb-2 mb-lg-0">
                         {portfolioData.navigation.map((item) => (
                             <li className="nav-item" key={item.id}>
-                                <a className="nav-link" href={`#${item.id}`}>
+                                <a
+                                    className="nav-link"
+                                    href={`#${item.id}`}
+                                    onClick={closeMobileMenu}
+                                >
                                     {item.label}
                                 </a>
                             </li>
