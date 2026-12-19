@@ -68,10 +68,15 @@ Vite writes generated production files to `dist/`. This directory is excluded fr
 
 ```text
 .
+├── docs/
+│   └── screenshots/
+│       ├── comparison.png
+│       ├── faq.png
+│       ├── hero.png
+│       └── pricing.png
 ├── public/
 │   ├── favicon.ico
 │   ├── logo.png
-│   ├── profile.png
 │   └── preview.png
 ├── src/
 │   ├── components/
@@ -93,6 +98,9 @@ Vite writes generated production files to `dist/`. This directory is excluded fr
 │   ├── App.jsx
 │   └── main.jsx
 ├── index.html
+├── .gitignore
+├── eslint.config.js
+├── package-lock.json
 ├── package.json
 └── vite.config.js
 ```
