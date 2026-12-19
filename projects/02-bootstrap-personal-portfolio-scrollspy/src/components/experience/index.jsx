@@ -21,8 +21,8 @@ const Experience = () => {
         >
             <SectionHeading
                 eyebrow="Background"
-                title="Experience and education"
-                description="A timeline of professional experience and education."
+                title="Education"
+                description="Academic background and related activities."
             />
             {timelineEntries.length > 0 ? (
                 <div className="row g-4">
