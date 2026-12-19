@@ -1,27 +1,29 @@
-function Hero({ profile, styles = {} }) {
+import styles from "./style.module.css";
+
+function Hero({ profile }) {
     return (
         <section
             id="home"
-            className={`min-vh-100 d-flex align-items-center py-5 ${styles.hero ?? ""}`.trim()}
+            className={`min-vh-100 d-flex align-items-center py-5 ${styles.hero}`}
             aria-labelledby="home-title"
         >
             <div className="container">
                 <div className="row align-items-center gy-5">
-                    <div className={`col-lg-7 ${styles.content ?? ""}`.trim()}>
-                        <p className={`text-uppercase fw-semibold small mb-3 ${styles.eyebrow ?? ""}`.trim()}>
+                    <div className={`col-lg-7 ${styles.content}`}>
+                        <p className={`text-uppercase fw-semibold small mb-3 ${styles.eyebrow}`}>
                             {profile.role}
                         </p>
                         <h1
-                            className={`display-2 fw-bold ${styles.title ?? ""}`.trim()}
+                            className={`display-2 fw-bold ${styles.title}`}
                             id="home-title"
                         >
                             Hello, I&apos;m {profile.name}.
                         </h1>
-                        <p className={`lead mt-4 ${styles.introduction ?? ""}`.trim()}>
+                        <p className={`lead mt-4 ${styles.introduction}`}>
                             {profile.introduction}
                         </p>
                         <a
-                            className={`btn btn-lg mt-3 ${styles.action ?? ""}`.trim()}
+                            className={`btn btn-lg mt-3 ${styles.action}`}
                             href="#projects"
                         >
                             Explore my work
@@ -31,9 +33,9 @@ function Hero({ profile, styles = {} }) {
                             />
                         </a>
                     </div>
-                    <div className={`col-lg-5 text-center ${styles.visual ?? ""}`.trim()}>
+                    <div className={`col-lg-5 text-center ${styles.visual}`}>
                         <img
-                            className={`img-fluid rounded-circle ${styles.profileImage ?? ""}`.trim()}
+                            className={`img-fluid rounded-circle ${styles.profileImage}`}
                             src={profile.image}
                             alt={`Portrait of ${profile.name}`}
                             width="360"
