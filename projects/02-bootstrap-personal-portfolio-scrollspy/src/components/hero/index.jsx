@@ -12,7 +12,7 @@ const Hero = () => {
             <div className="row align-items-center justify-content-center g-5 w-100">
                 <div className="col-12 col-lg-7 order-2 order-lg-1">
                     <p className="text-uppercase text-primary fw-semibold mb-2">
-                        Personal portfolio
+                        Full-stack web development
                     </p>
                     <h1 className="display-2 fw-bold mb-3" id="hero-title">
                         Hi, I&apos;m {profile.name}.
@@ -21,10 +21,28 @@ const Hero = () => {
                     <p className="lead text-body-secondary mb-4">
                         {profile.introduction}
                     </p>
+                    <p className="text-body-secondary mb-4">
+                        From early Java desktop applications and database-backed tools to
+                        modern React, TypeScript, and Node.js projects, my work reflects a
+                        steady focus on practical full-stack development.
+                    </p>
+                    <p className="text-body-secondary mb-4">
+                        <i className="bi bi-geo-alt me-2" aria-hidden="true" />
+                        {profile.location}
+                    </p>
                     <div className="d-flex flex-wrap gap-3">
                         <a className="btn btn-primary btn-lg" href="#projects">
-                            Explore my work
+                            View selected work
                             <i className="bi bi-arrow-down-right ms-2" aria-hidden="true" />
+                        </a>
+                        <a
+                            className="btn btn-outline-secondary btn-lg"
+                            href={profile.linkedin}
+                            target="_blank"
+                            rel="noreferrer"
+                        >
+                            <i className="bi bi-linkedin me-2" aria-hidden="true" />
+                            Connect on LinkedIn
                         </a>
                         <a
                             className="btn btn-outline-secondary btn-lg"
@@ -33,7 +51,7 @@ const Hero = () => {
                             rel="noreferrer"
                         >
                             <i className="bi bi-github me-2" aria-hidden="true" />
-                            GitHub profile
+                            GitHub
                         </a>
                     </div>
                 </div>
