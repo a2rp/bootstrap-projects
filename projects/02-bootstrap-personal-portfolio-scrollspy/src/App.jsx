@@ -1,46 +1,22 @@
 import styles from "./App.module.css";
 import { portfolioData } from "./data/portfolioData.js";
 import { useScrollSpy } from "./hooks/useScrollSpy.js";
+import Navigation from "./components/navigation/index.jsx";
 
 const App = () => {
     useScrollSpy("#portfolio-navigation");
 
     return (
         <div className={styles.portfolioApp}>
-            <nav
-                id="portfolio-navigation"
-                className={`navbar navbar-expand-lg navbar-dark sticky-top border-bottom ${styles.navigation}`}
-                aria-label="Main navigation"
-            >
-                <div className="container">
-                    <a className="navbar-brand fw-bold" href="#home">
-                        <span className={styles.brandMark}>{portfolioData.profile.initials}</span>
-                        <span className="ms-2">{portfolioData.profile.name}</span>
-                    </a>
-                    <button
-                        className="navbar-toggler"
-                        type="button"
-                        data-bs-toggle="collapse"
-                        data-bs-target="#portfolio-menu"
-                        aria-controls="portfolio-menu"
-                        aria-expanded="false"
-                        aria-label="Toggle navigation"
-                    >
-                        <span className="navbar-toggler-icon" />
-                    </button>
-                    <div className="collapse navbar-collapse" id="portfolio-menu">
-                        <ul className="navbar-nav ms-auto">
-                            {portfolioData.navigation.map(({ id, label }) => (
-                                <li className="nav-item" key={id}>
-                                    <a className={`nav-link ${styles.navLink}`} href={`#${id}`}>
-                                        {label}
-                                    </a>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-                </div>
-            </nav>
+            <Navigation
+                profile={portfolioData.profile}
+                items={portfolioData.navigation}
+                styles={{
+                    navigation: styles.navigation,
+                    brandMark: styles.brandMark,
+                    navLink: styles.navLink,
+                }}
+            />
 
             <main>
                 <section
