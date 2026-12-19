@@ -1,0 +1,47 @@
+.sectionHeading {
+    max-width: 46rem;
+}
+
+.eyebrow {
+    margin-bottom: 0.65rem;
+    color: var(--color-accent);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    line-height: 1.5;
+    text-transform: uppercase;
+
+    span {
+        color: var(--color-muted);
+    }
+}
+
+.title {
+    margin-bottom: 0;
+    color: var(--color-text);
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    letter-spacing: -0.055em;
+    line-height: 1.05;
+    text-wrap: balance;
+}
+
+.description {
+    max-width: 42rem;
+    margin: 1rem 0 0;
+    color: var(--color-muted);
+    font-size: clamp(1rem, 2vw, 1.15rem);
+    line-height: 1.7;
+}
+
+@media (max-width: 575.98px) {
+    .eyebrow {
+        font-size: 0.7rem;
+        letter-spacing: 0.11em;
+    }
+
+    .description {
+        margin-top: 0.75rem;
+    }
+}
