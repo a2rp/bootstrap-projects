@@ -47,14 +47,21 @@ The production output is written to `dist/`.
 
 ## Screenshots
 
-Screenshots will be added after the completed interface is checked at desktop and mobile widths.
+### Hero and restaurant story
 
-Planned views:
+![Restaurant landing page hero and story section](docs/screenshots/hero.png)
 
-- Hero and restaurant story: `docs/screenshots/hero.png`
-- Menu categories and dish cards: `docs/screenshots/menu.png`
-- Gallery and image lightbox: `docs/screenshots/gallery.png`
-- Reservation form: `docs/screenshots/reservation.png`
+### Menu categories and dish cards
+
+![Restaurant menu tabs with dish descriptions and prices](docs/screenshots/menu.png)
+
+### Restaurant gallery
+
+![Responsive restaurant photo gallery](docs/screenshots/gallery.png)
+
+### Reservation form
+
+![Reservation demo modal with validated sample details](docs/screenshots/reservation.png)
 
 ## Sample image credits
 
