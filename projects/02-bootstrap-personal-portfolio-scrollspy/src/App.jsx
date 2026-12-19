@@ -1,17 +1,9 @@
-import { useEffect } from "react";
-import ScrollSpy from "bootstrap/js/dist/scrollspy";
 import styles from "./App.module.css";
 import { portfolioData } from "./data/portfolioData.js";
+import { useScrollSpy } from "./hooks/useScrollSpy.js";
 
 const App = () => {
-    useEffect(() => {
-        const scrollSpy = new ScrollSpy(document.body, {
-            target: "#portfolio-navigation",
-            rootMargin: "0px 0px -25%",
-        });
-
-        return () => scrollSpy.dispose();
-    }, []);
+    useScrollSpy("#portfolio-navigation");
 
     return (
         <div className={styles.portfolioApp}>
