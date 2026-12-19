@@ -1,6 +1,6 @@
 # Bootstrap Projects
 
-This repository contains two Bootstrap learning projects: a guided tutorial site and a complete interactive showcase of Bootstrap components and utilities.
+This repository contains Bootstrap learning projects, component references, and frontend demos. Projects range from guided lessons and component showcases to complete React pages built with Bootstrap.
 
 ## Projects
 
@@ -34,17 +34,26 @@ A responsive single-page portfolio built with React and Bootstrap. It demonstrat
 
 ![Bootstrap personal portfolio hero section](projects/02-bootstrap-personal-portfolio-scrollspy/docs/screenshots/home.png)
 
+### 03 - Bootstrap SaaS Pricing Page
+
+A polished, single-page pricing site for a fictional team workspace product. It demonstrates responsive Bootstrap navigation, monthly and yearly pricing, plan cards, feature comparison, and an FAQ accordion. The yearly toggle updates prices in React. The page is a frontend demo and does not process payments.
+
+- **Source:** [Browse the SaaS pricing project on GitHub](https://github.com/a2rp/bootstrap-projects/tree/main/projects/03-bootstrap-saas-pricing-page)
+- **Project README:** [Read setup, features, and screenshots](projects/03-bootstrap-saas-pricing-page/README.md)
+
+![Flowbase SaaS pricing page hero](projects/03-bootstrap-saas-pricing-page/docs/screenshots/hero.png)
+
 ## Run a project locally
 
-Each project is a separate Vite app. Open its directory, install dependencies, and start the development server:
+Each app is maintained in its own project directory. Open the directory for the project you want to run, install dependencies, and start its development server. For example, to run the SaaS pricing page:
 
 ```bash
-cd projects/00-bootstrap-learning-lab
+cd projects/03-bootstrap-saas-pricing-page
 npm install
 npm run dev
 ```
 
-Use `projects/01-bootstrap-only-complete-project` instead to run the complete showcase. In either app directory, run `npm run lint` and `npm run build` to check the project and create a production build.
+Run `npm run lint` and `npm run build` from an app's directory to check it and create a production build. Each project README includes its features, setup instructions, and available screenshots.
 
 ## License
 
