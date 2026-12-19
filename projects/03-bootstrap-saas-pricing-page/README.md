@@ -71,6 +71,7 @@ Vite writes generated production files to `dist/`. This directory is excluded fr
 ├── public/
 │   ├── favicon.ico
 │   ├── logo.png
+│   ├── profile.png
 │   └── preview.png
 ├── src/
 │   ├── components/
@@ -98,4 +99,18 @@ Vite writes generated production files to `dist/`. This directory is excluded fr
 
 ## Screenshots
 
-Section screenshots will be added after the page is captured from the running app.
+### Hero
+
+![Flowbase pricing page hero](docs/screenshots/hero.png)
+
+### Pricing plans
+
+![Flowbase pricing plans and billing selector](docs/screenshots/pricing.png)
+
+### Feature comparison
+
+![Flowbase plan feature comparison](docs/screenshots/comparison.png)
+
+### Frequently asked questions
+
+![Flowbase pricing FAQ accordion](docs/screenshots/faq.png)
