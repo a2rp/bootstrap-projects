@@ -1,23 +1,22 @@
+import styles from "./style.module.css";
+
 function TimelineGroup({ title, entries }) {
     if (entries.length === 0) {
         return null;
     }
 
     return (
-        <div className="col-lg-6">
-            <h3 className="h4 fw-bold mb-4">{title}</h3>
-            <ol className="list-unstyled border-start border-secondary-subtle ps-4 mb-0">
+        <div className={styles.group}>
+            <h3 className={styles.groupTitle}>{title}</h3>
+            <ol className={styles.timeline}>
                 {entries.map(({ title: entryTitle, organization, period, description }) => (
-                    <li className="position-relative pb-4" key={`${entryTitle}-${organization}`}>
-                        <span
-                            className="position-absolute top-0 start-0 translate-middle p-2 rounded-circle bg-warning border border-dark"
-                            aria-hidden="true"
-                        />
-                        <article className="rounded-4 border border-secondary-subtle bg-dark p-4">
-                            <p className="small text-warning fw-semibold mb-2">{period}</p>
-                            <h4 className="h5 fw-bold">{entryTitle}</h4>
-                            <p className="text-light mb-2">{organization}</p>
-                            <p className="text-secondary mb-0">{description}</p>
+                    <li className={styles.item} key={`${entryTitle}-${organization}`}>
+                        <span className={styles.marker} aria-hidden="true" />
+                        <article className={styles.entry}>
+                            <p className={styles.period}>{period}</p>
+                            <h4 className={styles.entryTitle}>{entryTitle}</h4>
+                            <p className={styles.organization}>{organization}</p>
+                            <p className={styles.entryDescription}>{description}</p>
                         </article>
                     </li>
                 ))}
@@ -43,24 +42,24 @@ function Experience({ experience, education = [], section }) {
 
     return (
         <section
-            className="py-5 border-top"
+            className={styles.experience}
             id={section.id}
             aria-labelledby={`${section.id}-title`}
         >
-            <div className="container py-lg-5">
-                <header className="mb-5">
-                    <p className="text-uppercase fw-semibold small mb-2 text-warning">
+            <div className={styles.container}>
+                <header className={styles.heading}>
+                    <p className={styles.eyebrow}>
                         {section.number} / {section.eyebrow}
                     </p>
-                    <h2 className="display-5 fw-bold" id={`${section.id}-title`}>
+                    <h2 className={styles.title} id={`${section.id}-title`}>
                         {section.title}
                     </h2>
-                    <p className="lead mt-3 text-secondary mb-0">
+                    <p className={styles.description}>
                         {section.description}
                     </p>
                 </header>
 
-                <div className="row g-5">
+                <div className={styles.groups}>
                     <TimelineGroup title="Experience" entries={experienceEntries} />
                     <TimelineGroup title="Education" entries={educationEntries} />
                 </div>
