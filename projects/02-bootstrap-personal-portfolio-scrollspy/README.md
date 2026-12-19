@@ -14,7 +14,7 @@ A responsive, single-page portfolio built with React, Vite, Bootstrap 5, and Boo
 - Favicon and Open Graph and Twitter sharing metadata
 - Keyboard skip link for the main content
 
-The contact form is a frontend demonstration. It validates the fields in the browser but does not send messages because no backend is configured. Experience and education entries are stored in `src/data/portfolioData.js`; add verified details there to populate the timeline.
+The contact form is a frontend demonstration. It validates the fields in the browser but does not send messages because no backend is configured. The background section currently displays the education details listed in `src/data/portfolioData.js`. Add professional experience only when verified details are available.
 
 ## Technology
 
@@ -93,8 +93,8 @@ Vite writes production files to `dist/`. This generated directory is excluded fr
 
 ## Deployment
 
-The project has a Vercel production deployment at:
+The project has a Vercel deployment at:
 
 https://02-bootstrap-personal-portfolio-scr.vercel.app
 
-Deployment protection is enabled for the Vercel project. Adjust the protection settings before sharing the URL publicly. GitHub automatic deployment is not connected, so deploy new commits from the Vercel CLI or connect the repository in Vercel project settings.
+Automatic Git deployments depend on this specific Vercel project being connected to the `a2rp/bootstrap-projects` repository under **Project Settings > Git**, with deployments enabled. Connecting a GitHub account to a Vercel team alone does not connect every repository. If deployment protection is enabled, visitors and social-preview crawlers may need authentication to access the site and its preview image.
