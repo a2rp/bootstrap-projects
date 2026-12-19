@@ -33,6 +33,7 @@ A responsive single-page portfolio built with React and Bootstrap. It demonstrat
 - **Project README:** [Read setup and project details](projects/02-bootstrap-personal-portfolio-scrollspy/README.md)
 
 ![Bootstrap personal portfolio hero section](projects/02-bootstrap-personal-portfolio-scrollspy/docs/screenshots/home.png)
+
 ## Run a project locally
 
 Each project is a separate Vite app. Open its directory, install dependencies, and start the development server:
