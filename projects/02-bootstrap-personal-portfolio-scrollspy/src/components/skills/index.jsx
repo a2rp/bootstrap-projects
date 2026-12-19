@@ -6,17 +6,20 @@ const Skills = () => {
         <section id="skills" className="container py-5" aria-label="Skills">
             <SectionHeading
                 eyebrow="Skills"
-                title="Tools I work with"
-                description="A selection of technologies I use to build and ship web projects."
+                title="Skills across the stack"
+                description="A practical toolkit for building interfaces, connecting APIs, and working with application data."
             />
             <div className="row g-4">
                 {portfolioData.skills.map((group) => (
-                    <div className="col-12 col-md-6" key={group.category}>
+                    <div className="col-12 col-md-6 col-xl-3" key={group.category}>
                         <article className="card border-0 shadow-sm h-100">
                             <div className="card-body p-4">
                                 <h3 className="h5 card-title fw-semibold mb-3">
                                     {group.category}
                                 </h3>
+                                <p className="card-text text-body-secondary mb-3">
+                                    {group.description}
+                                </p>
                                 <ul className="list-unstyled d-flex flex-wrap gap-2 mb-0">
                                     {group.items.map((skill) => (
                                         <li key={skill}>
