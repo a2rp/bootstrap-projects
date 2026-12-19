@@ -17,6 +17,37 @@ A responsive, single-page portfolio built with React, Vite, Bootstrap 5, and Boo
 
 The profile content is based on verified details from the public LinkedIn profile and the listed projects. The contact form is a frontend demonstration. It validates the fields in the browser but does not send messages because no backend is configured. Profile content and project details are maintained in `src/data/portfolioData.js`.
 
+## Portfolio section screenshots
+
+The screenshots below show the portfolio as it renders in the browser. Each image focuses on one section of the page.
+
+### Home
+
+![Home section with profile introduction and links](docs/screenshots/home.png)
+
+### About
+
+![About section describing development background and areas of work](docs/screenshots/about.png)
+
+### Skills
+
+![Skills section grouped by frontend, backend, databases, and tools](docs/screenshots/skills.png)
+
+### Projects
+
+![Projects section with project descriptions and technology badges](docs/screenshots/projects.png)
+
+### Background
+
+![Education, certification, and languages section](docs/screenshots/background.png)
+
+### Contact
+
+![Contact form and profile links section](docs/screenshots/contact.png)
+
+### Footer
+
+![Footer with copyright and profile links](docs/screenshots/footer.png)
 ## Technology
 
 - **React** provides reusable interface components.
