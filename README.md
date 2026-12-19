@@ -44,6 +44,16 @@ A polished, single-page pricing site for a fictional team workspace product. It 
 
 ![Flowbase SaaS pricing page hero](projects/03-bootstrap-saas-pricing-page/docs/screenshots/hero.png)
 
+### 04 - Bootstrap Restaurant Landing Page
+
+A single-page restaurant website concept built with React and Bootstrap. It demonstrates a responsive navigation menu, hero carousel, tabbed sample menu, local photo gallery with lightbox, sample guest reviews, venue information, and a browser-validated reservation form.
+
+- **Source:** [Browse the restaurant project on GitHub](https://github.com/a2rp/bootstrap-projects/tree/main/projects/04-bootstrap-restaurant-landing-page)
+- **Live site:** [Open Saffron & Ember](https://04-bootstrap-restaurant-landing-pag.vercel.app)
+- **Project README:** [Read setup, features, and screenshots](projects/04-bootstrap-restaurant-landing-page/README.md)
+
+![Saffron & Ember restaurant landing page](projects/04-bootstrap-restaurant-landing-page/docs/screenshots/hero.png)
+
 ## Run a project locally
 
 Each app is maintained in its own project directory. Open the directory for the project you want to run, install dependencies, and start its development server. For example, to run the SaaS pricing page:
