@@ -6,42 +6,6 @@
         var(--color-background);
 }
 
-.navigation {
-    min-height: var(--nav-height);
-    border-color: var(--color-border) !important;
-    background-color: rgb(11 11 11 / 92%);
-    backdrop-filter: blur(1rem);
-}
-
-.brandMark {
-    color: var(--color-accent) !important;
-    font-size: 0.9rem;
-    letter-spacing: 0.08em;
-}
-
-.navLink {
-    position: relative;
-    margin-inline: 0.25rem;
-    color: var(--color-muted) !important;
-    transition: color 180ms ease;
-
-    &:hover,
-    &:focus-visible,
-    &:global(.active) {
-        color: var(--color-text) !important;
-    }
-
-    &:global(.active)::after {
-        position: absolute;
-        right: 0.5rem;
-        bottom: 0.15rem;
-        left: 0.5rem;
-        height: 2px;
-        background-color: var(--color-accent);
-        content: "";
-    }
-}
-
 .hero {
     position: relative;
     min-height: calc(100svh - var(--nav-height));
@@ -147,19 +111,6 @@
 }
 
 @media (max-width: 991.98px) {
-    .navigation {
-        background-color: rgb(11 11 11 / 98%);
-    }
-
-    .navLink {
-        padding-block: 0.75rem;
-
-        &:global(.active)::after {
-            right: auto;
-            width: 2rem;
-        }
-    }
-
     .hero {
         min-height: auto;
         padding-block: 6rem !important;
@@ -194,7 +145,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .navLink,
     .primaryAction {
         transition: none;
     }
