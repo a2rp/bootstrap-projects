@@ -2,6 +2,7 @@ import styles from "./App.module.css";
 import { portfolioData } from "./data/portfolioData.js";
 import { useScrollSpy } from "./hooks/useScrollSpy.js";
 import Navigation from "./components/navigation/index.jsx";
+import Hero from "./components/hero/index.jsx";
 
 const App = () => {
     useScrollSpy("#portfolio-navigation");
@@ -14,40 +15,19 @@ const App = () => {
             />
 
             <main>
-                <section
-                    id="home"
-                    className={`min-vh-100 d-flex align-items-center py-5 ${styles.hero}`}
-                    aria-labelledby="home-title"
-                >
-                    <div className="container">
-                        <div className="row align-items-center gy-5">
-                            <div className={`col-lg-7 ${styles.heroContent}`}>
-                                <p className={`text-uppercase fw-semibold small mb-3 ${styles.eyebrow}`}>
-                                    {portfolioData.profile.role}
-                                </p>
-                                <h1 className={`display-2 fw-bold ${styles.heroTitle}`} id="home-title">
-                                    Hello, I&apos;m {portfolioData.profile.name}.
-                                </h1>
-                                <p className={`lead mt-4 ${styles.heroLead}`}>
-                                    {portfolioData.profile.introduction}
-                                </p>
-                                <a className={`btn btn-lg mt-3 ${styles.primaryAction}`} href="#projects">
-                                    Explore my work
-                                    <i className="bi bi-arrow-down-right ms-2" aria-hidden="true" />
-                                </a>
-                            </div>
-                            <div className={`col-lg-5 text-center ${styles.heroVisual}`}>
-                                <img
-                                    className={`img-fluid rounded-circle ${styles.profileImage}`}
-                                    src={portfolioData.profile.image}
-                                    alt={`Portrait of ${portfolioData.profile.name}`}
-                                    width="360"
-                                    height="360"
-                                />
-                            </div>
-                        </div>
-                    </div>
-                </section>
+                <Hero
+                    profile={portfolioData.profile}
+                    styles={{
+                        hero: styles.hero,
+                        content: styles.heroContent,
+                        eyebrow: styles.eyebrow,
+                        title: styles.heroTitle,
+                        introduction: styles.heroLead,
+                        action: styles.primaryAction,
+                        visual: styles.heroVisual,
+                        profileImage: styles.profileImage,
+                    }}
+                />
 
                 {portfolioData.sections.map(({ id, number, eyebrow, title, description }) => (
                     <section
