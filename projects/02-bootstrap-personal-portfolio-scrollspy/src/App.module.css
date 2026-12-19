@@ -6,75 +6,6 @@
         var(--color-background);
 }
 
-.hero {
-    position: relative;
-    min-height: calc(100svh - var(--nav-height));
-    isolation: isolate;
-}
-
-.heroContent {
-    max-width: 48rem;
-}
-
-.eyebrow {
-    color: var(--color-accent);
-    letter-spacing: 0.16em;
-}
-
-.heroTitle {
-    max-width: 12ch;
-    color: var(--color-text);
-    font-family: var(--font-heading);
-    font-size: clamp(3rem, 8vw, 6.25rem);
-    line-height: 0.98;
-    letter-spacing: -0.065em;
-    text-wrap: balance;
-}
-
-.heroLead {
-    max-width: 34rem;
-    color: var(--color-muted) !important;
-    font-size: clamp(1.05rem, 2vw, 1.3rem);
-}
-
-.primaryAction {
-    border-color: var(--color-accent) !important;
-    background-color: var(--color-accent) !important;
-    color: #111 !important;
-    font-weight: 700;
-
-    &:hover {
-        border-color: var(--color-accent-strong) !important;
-        background-color: var(--color-accent-strong) !important;
-        transform: translateY(-2px);
-    }
-}
-
-.heroVisual {
-    position: relative;
-    display: grid;
-    min-height: 22rem;
-    place-items: center;
-
-    &::before {
-        position: absolute;
-        width: min(85%, 22rem);
-        aspect-ratio: 1;
-        border: 1px solid rgb(255 87 34 / 30%);
-        border-radius: 50%;
-        content: "";
-    }
-}
-
-.profileImage {
-    position: relative;
-    width: min(76%, 18rem);
-    aspect-ratio: 1;
-    border: 0.5rem solid rgb(255 255 255 / 5%);
-    box-shadow: var(--shadow-card), 0 0 4rem rgb(255 87 34 / 12%);
-    object-fit: cover;
-}
-
 .section {
     position: relative;
     min-height: 60vh;
@@ -111,41 +42,14 @@
 }
 
 @media (max-width: 991.98px) {
-    .hero {
-        min-height: auto;
-        padding-block: 6rem !important;
-    }
-
-    .heroVisual {
-        min-height: 18rem;
-    }
-
     .section {
         min-height: auto;
     }
 }
 
 @media (max-width: 575.98px) {
-    .heroTitle {
-        font-size: clamp(2.8rem, 15vw, 4.25rem);
-    }
-
-    .heroVisual {
-        min-height: 15rem;
-    }
-
-    .profileImage {
-        width: min(68%, 14rem);
-    }
-
     .sectionPlaceholder {
         min-height: 5.5rem;
         padding: 1.25rem !important;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .primaryAction {
-        transition: none;
     }
 }
