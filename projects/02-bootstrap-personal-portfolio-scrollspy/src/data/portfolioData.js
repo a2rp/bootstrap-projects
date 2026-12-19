@@ -47,7 +47,8 @@ const portfolioData = {
             description:
                 "A small full-stack contacts app demonstrating a React interface connected to a Fastify API and PostgreSQL.",
             technologies: ["React", "TypeScript", "Fastify", "PostgreSQL"],
-            repository: "https://github.com/a2rp/full-stack-apps",
+            repository:
+                "https://github.com/a2rp/demo-apps/tree/main/projects/ts-react-vite-fastify-postgres-crm-demo",
         },
     ],
     experience: [],
