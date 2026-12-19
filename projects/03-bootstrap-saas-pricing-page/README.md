@@ -64,6 +64,18 @@ npm run preview
 
 Vite writes generated production files to `dist/`. This directory is excluded from Git.
 
+## Deployment
+
+The production deployment is available at [03-bootstrap-saas-pricing-page.vercel.app](https://03-bootstrap-saas-pricing-page.vercel.app). Vercel Authentication is currently enabled, so visitors must sign in to view it.
+
+The Vercel project is linked to this app directory. Deploy a production update from this directory with:
+
+```bash
+npx vercel --prod
+```
+
+The GitHub repository connection was not completed by Vercel, so pushing to GitHub will not automatically trigger a deployment yet.
+
 ## Project structure
 
 ```text
