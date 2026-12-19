@@ -1,43 +1,45 @@
+import styles from "./style.module.css";
+
 function About({ profile, section }) {
     return (
         <section
-            className="py-5"
+            className={styles.about}
             id={section.id}
             aria-labelledby={`${section.id}-title`}
         >
-            <div className="container py-lg-5">
-                <div className="row align-items-start gy-4">
-                    <div className="col-lg-5">
-                        <p className="text-uppercase fw-semibold small mb-2 text-warning">
+            <div className={styles.container}>
+                <div className={styles.layout}>
+                    <div className={styles.heading}>
+                        <p className={styles.eyebrow}>
                             {section.number} / {section.eyebrow}
                         </p>
-                        <h2 className="display-5 fw-bold" id={`${section.id}-title`}>
+                        <h2 className={styles.title} id={`${section.id}-title`}>
                             {section.title}
                         </h2>
-                        <p className="lead mt-3 text-secondary">
+                        <p className={styles.description}>
                             {section.description}
                         </p>
                     </div>
-                    <div className="col-lg-7">
-                        <p className="fs-4 fw-semibold">{profile.introduction}</p>
-                        <p className="text-secondary">{profile.summary}</p>
-                        <div className="d-flex flex-wrap gap-3 mt-4">
+                    <div className={styles.details}>
+                        <p className={styles.introduction}>{profile.introduction}</p>
+                        <p className={styles.summary}>{profile.summary}</p>
+                        <div className={styles.actions}>
                             <a
-                                className="btn btn-outline-light"
+                                className={`${styles.action} ${styles.actionPrimary}`}
                                 href={profile.website}
                                 target="_blank"
                                 rel="noreferrer"
                             >
                                 Visit my website
-                                <i className="bi bi-arrow-up-right ms-2" aria-hidden="true" />
+                                <i className="bi bi-arrow-up-right" aria-hidden="true" />
                             </a>
                             <a
-                                className="btn btn-outline-light"
+                                className={styles.action}
                                 href={profile.github}
                                 target="_blank"
                                 rel="noreferrer"
                             >
-                                <i className="bi bi-github me-2" aria-hidden="true" />
+                                <i className="bi bi-github" aria-hidden="true" />
                                 GitHub
                             </a>
                         </div>
