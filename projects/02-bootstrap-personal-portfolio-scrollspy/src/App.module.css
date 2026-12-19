@@ -1,0 +1,201 @@
+.portfolioApp {
+    min-height: 100vh;
+    overflow-x: clip;
+    background:
+        radial-gradient(ellipse at 82% 10%, rgb(255 87 34 / 8%), transparent 34rem),
+        var(--color-background);
+}
+
+.navigation {
+    min-height: var(--nav-height);
+    border-color: var(--color-border) !important;
+    background-color: rgb(11 11 11 / 92%);
+    backdrop-filter: blur(1rem);
+}
+
+.brandMark {
+    color: var(--color-accent) !important;
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+}
+
+.navLink {
+    position: relative;
+    margin-inline: 0.25rem;
+    color: var(--color-muted) !important;
+    transition: color 180ms ease;
+
+    &:hover,
+    &:focus-visible,
+    &:global(.active) {
+        color: var(--color-text) !important;
+    }
+
+    &:global(.active)::after {
+        position: absolute;
+        right: 0.5rem;
+        bottom: 0.15rem;
+        left: 0.5rem;
+        height: 2px;
+        background-color: var(--color-accent);
+        content: "";
+    }
+}
+
+.hero {
+    position: relative;
+    min-height: calc(100svh - var(--nav-height));
+    isolation: isolate;
+}
+
+.heroContent {
+    max-width: 48rem;
+}
+
+.eyebrow {
+    color: var(--color-accent);
+    letter-spacing: 0.16em;
+}
+
+.heroTitle {
+    max-width: 12ch;
+    color: var(--color-text);
+    font-family: var(--font-heading);
+    font-size: clamp(3rem, 8vw, 6.25rem);
+    line-height: 0.98;
+    letter-spacing: -0.065em;
+    text-wrap: balance;
+}
+
+.heroLead {
+    max-width: 34rem;
+    color: var(--color-muted) !important;
+    font-size: clamp(1.05rem, 2vw, 1.3rem);
+}
+
+.primaryAction {
+    border-color: var(--color-accent) !important;
+    background-color: var(--color-accent) !important;
+    color: #111 !important;
+    font-weight: 700;
+
+    &:hover {
+        border-color: var(--color-accent-strong) !important;
+        background-color: var(--color-accent-strong) !important;
+        transform: translateY(-2px);
+    }
+}
+
+.heroVisual {
+    position: relative;
+    display: grid;
+    min-height: 22rem;
+    place-items: center;
+
+    &::before {
+        position: absolute;
+        width: min(85%, 22rem);
+        aspect-ratio: 1;
+        border: 1px solid rgb(255 87 34 / 30%);
+        border-radius: 50%;
+        content: "";
+    }
+}
+
+.profileImage {
+    position: relative;
+    width: min(76%, 18rem);
+    aspect-ratio: 1;
+    border: 0.5rem solid rgb(255 255 255 / 5%);
+    box-shadow: var(--shadow-card), 0 0 4rem rgb(255 87 34 / 12%);
+    object-fit: cover;
+}
+
+.section {
+    position: relative;
+    min-height: 60vh;
+    scroll-margin-top: calc(var(--nav-height) + 1rem);
+    border-top: 1px solid var(--color-border);
+}
+
+.sectionContent {
+    max-width: var(--container-width);
+}
+
+.sectionEyebrow {
+    color: var(--color-accent);
+    letter-spacing: 0.12em;
+}
+
+.sectionTitle {
+    color: var(--color-text);
+    font-family: var(--font-heading);
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+}
+
+.sectionDescription {
+    max-width: 42rem;
+    color: var(--color-muted) !important;
+}
+
+.sectionPlaceholder {
+    min-height: 7rem;
+    border-color: var(--color-border) !important;
+    background: linear-gradient(135deg, var(--color-surface), var(--color-surface-raised));
+    box-shadow: var(--shadow-card);
+}
+
+@media (max-width: 991.98px) {
+    .navigation {
+        background-color: rgb(11 11 11 / 98%);
+    }
+
+    .navLink {
+        padding-block: 0.75rem;
+
+        &:global(.active)::after {
+            right: auto;
+            width: 2rem;
+        }
+    }
+
+    .hero {
+        min-height: auto;
+        padding-block: 6rem !important;
+    }
+
+    .heroVisual {
+        min-height: 18rem;
+    }
+
+    .section {
+        min-height: auto;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .heroTitle {
+        font-size: clamp(2.8rem, 15vw, 4.25rem);
+    }
+
+    .heroVisual {
+        min-height: 15rem;
+    }
+
+    .profileImage {
+        width: min(68%, 14rem);
+    }
+
+    .sectionPlaceholder {
+        min-height: 5.5rem;
+        padding: 1.25rem !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .navLink,
+    .primaryAction {
+        transition: none;
+    }
+}
