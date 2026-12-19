@@ -14,7 +14,7 @@ A responsive, single-page portfolio built with React, Vite, Bootstrap 5, and Boo
 - Favicon and Open Graph and Twitter sharing metadata
 - Keyboard skip link for the main content
 
-The contact form is a frontend demonstration. It validates the fields in the browser but does not send messages because no backend is configured. Experience and education entries are stored in `src/data/portfolioData.js`; add verified details there to populate the timeline.
+The contact form is a frontend demonstration. It validates the fields in the browser but does not send messages because no backend is configured. The background section currently displays the education details listed in `src/data/portfolioData.js`. Add professional experience only when verified details are available.
 
 ## Technology
 
