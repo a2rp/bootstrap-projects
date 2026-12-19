@@ -11,11 +11,6 @@ const App = () => {
             <Navigation
                 profile={portfolioData.profile}
                 items={portfolioData.navigation}
-                styles={{
-                    navigation: styles.navigation,
-                    brandMark: styles.brandMark,
-                    navLink: styles.navLink,
-                }}
             />
 
             <main>
