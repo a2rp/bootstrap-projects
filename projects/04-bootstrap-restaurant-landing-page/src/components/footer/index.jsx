@@ -5,7 +5,7 @@ function Footer() {
         <footer className="bg-dark text-light border-top mt-5" aria-label="Site footer">
             <div className="container py-5">
                 <div className="row g-4">
-                    <div className="col-lg-5">
+                    <div className="col-12 col-lg-5">
                         <a className="navbar-brand fw-bold text-light" href="#home">
                             <i className="bi bi-fire text-danger me-2" aria-hidden="true" />
                             {siteData.brand}
@@ -24,7 +24,7 @@ function Footer() {
                             ))}
                         </ul>
                     </div>
-                    <div className="col-6 col-lg-4">
+                    <div className="col-12 col-sm-6 col-lg-4">
                         <h2 className="h6 text-uppercase">Get in touch</h2>
                         <ul className="list-unstyled d-grid gap-2 mb-0">
                             <li>
@@ -34,7 +34,7 @@ function Footer() {
                                 </a>
                             </li>
                             <li>
-                                <a className="link-light link-underline-opacity-0" href={`mailto:${siteData.venue.email}`}>
+                                <a className="link-light link-underline-opacity-0 text-break" href={`mailto:${siteData.venue.email}`}>
                                     <i className="bi bi-envelope me-2" aria-hidden="true" />
                                     {siteData.venue.email}
                                 </a>
