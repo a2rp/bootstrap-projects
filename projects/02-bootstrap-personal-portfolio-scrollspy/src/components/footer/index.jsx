@@ -30,6 +30,16 @@ const Footer = () => {
                                 GitHub
                             </a>
                         </li>
+                        <li className="list-inline-item ms-3">
+                            <a
+                                className="link-body-emphasis"
+                                href={portfolioData.profile.linkedin}
+                                target="_blank"
+                                rel="noreferrer"
+                            >
+                                LinkedIn
+                            </a>
+                        </li>
                     </ul>
                 </nav>
             </div>
