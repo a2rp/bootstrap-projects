@@ -1,12 +1,14 @@
 const portfolioData = {
     profile: {
         name: "Ashish Ranjan",
-        role: "Frontend Developer",
+        role: "MERN Full Stack Developer",
         introduction:
-            "I build responsive web experiences with a focus on clear interfaces and practical details.",
+            "I build scalable, responsive web applications, bringing ideas to life across the frontend and backend.",
+        location: "Bengaluru, Karnataka, India",
         image: "/profile.png",
         website: "https://www.ashishranjan.net",
         github: "https://github.com/a2rp",
+        linkedin: "https://www.linkedin.com/in/aashishranjan",
         email: "",
     },
     navigation: [
@@ -25,6 +27,10 @@ const portfolioData = {
         {
             category: "Development tools",
             items: ["Vite", "npm", "Git", "GitHub"],
+        },
+        {
+            category: "MERN stack",
+            items: ["MongoDB", "Express.js", "React", "Node.js"],
         },
     ],
     projects: [
@@ -45,7 +51,14 @@ const portfolioData = {
         },
     ],
     experience: [],
-    education: [],
+    education: [
+        {
+            title: "Bachelor of Computer Applications and Master of Computer Applications",
+            organization: "Birla Institute of Technology, Mesra",
+            period: "2010 - 2013",
+            description: "Activities and societies: Coding, Networking, Sports",
+        },
+    ],
 };
 
 export default portfolioData;
