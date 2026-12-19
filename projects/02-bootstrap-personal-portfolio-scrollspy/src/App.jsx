@@ -1,53 +1,7 @@
 import { useEffect } from "react";
 import ScrollSpy from "bootstrap/js/dist/scrollspy";
 import styles from "./App.module.css";
-
-const navigationItems = [
-    { id: "home", label: "Home" },
-    { id: "about", label: "About" },
-    { id: "skills", label: "Skills" },
-    { id: "projects", label: "Projects" },
-    { id: "experience", label: "Experience" },
-    { id: "contact", label: "Contact" },
-];
-
-const portfolioSections = [
-    {
-        id: "about",
-        number: "01",
-        eyebrow: "A little introduction",
-        title: "About me",
-        description: "A short introduction and the kind of work I enjoy doing.",
-    },
-    {
-        id: "skills",
-        number: "02",
-        eyebrow: "What I work with",
-        title: "Skills",
-        description: "The tools and technologies I use to bring ideas to life.",
-    },
-    {
-        id: "projects",
-        number: "03",
-        eyebrow: "Selected work",
-        title: "Projects",
-        description: "A selection of projects, experiments, and things I have built.",
-    },
-    {
-        id: "experience",
-        number: "04",
-        eyebrow: "My journey so far",
-        title: "Experience",
-        description: "A brief timeline of experience, learning, and milestones.",
-    },
-    {
-        id: "contact",
-        number: "05",
-        eyebrow: "Have a project in mind?",
-        title: "Let's connect",
-        description: "Get in touch to discuss an idea or say hello.",
-    },
-];
+import { portfolioData } from "./data/portfolioData.js";
 
 const App = () => {
     useEffect(() => {
@@ -68,8 +22,8 @@ const App = () => {
             >
                 <div className="container">
                     <a className="navbar-brand fw-bold" href="#home">
-                        <span className={styles.brandMark}>AR</span>
-                        <span className="ms-2">Ashish Ranjan</span>
+                        <span className={styles.brandMark}>{portfolioData.profile.initials}</span>
+                        <span className="ms-2">{portfolioData.profile.name}</span>
                     </a>
                     <button
                         className="navbar-toggler"
@@ -84,7 +38,7 @@ const App = () => {
                     </button>
                     <div className="collapse navbar-collapse" id="portfolio-menu">
                         <ul className="navbar-nav ms-auto">
-                            {navigationItems.map(({ id, label }) => (
+                            {portfolioData.navigation.map(({ id, label }) => (
                                 <li className="nav-item" key={id}>
                                     <a className={`nav-link ${styles.navLink}`} href={`#${id}`}>
                                         {label}
@@ -106,13 +60,13 @@ const App = () => {
                         <div className="row align-items-center gy-5">
                             <div className={`col-lg-7 ${styles.heroContent}`}>
                                 <p className={`text-uppercase fw-semibold small mb-3 ${styles.eyebrow}`}>
-                                    Personal portfolio
+                                    {portfolioData.profile.role}
                                 </p>
                                 <h1 className={`display-2 fw-bold ${styles.heroTitle}`} id="home-title">
-                                    Hello, I&apos;m Ashish Ranjan.
+                                    Hello, I&apos;m {portfolioData.profile.name}.
                                 </h1>
                                 <p className={`lead mt-4 ${styles.heroLead}`}>
-                                    A space for my work, skills, experience, and ideas.
+                                    {portfolioData.profile.introduction}
                                 </p>
                                 <a className={`btn btn-lg mt-3 ${styles.primaryAction}`} href="#projects">
                                     Explore my work
@@ -122,8 +76,8 @@ const App = () => {
                             <div className={`col-lg-5 text-center ${styles.heroVisual}`}>
                                 <img
                                     className={`img-fluid rounded-circle ${styles.profileImage}`}
-                                    src="/profile.png"
-                                    alt="Portrait of Ashish Ranjan"
+                                    src={portfolioData.profile.image}
+                                    alt={`Portrait of ${portfolioData.profile.name}`}
                                     width="360"
                                     height="360"
                                 />
@@ -132,7 +86,7 @@ const App = () => {
                     </div>
                 </section>
 
-                {portfolioSections.map(({ id, number, eyebrow, title, description }) => (
+                {portfolioData.sections.map(({ id, number, eyebrow, title, description }) => (
                     <section
                         className={`py-5 ${styles.section}`}
                         id={id}
