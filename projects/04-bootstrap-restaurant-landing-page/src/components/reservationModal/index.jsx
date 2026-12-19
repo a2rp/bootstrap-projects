@@ -89,8 +89,8 @@ function ReservationModal() {
                                     type="tel"
                                     autoComplete="tel"
                                     inputMode="tel"
-                                    pattern="[0-9+() .-]{7,20}"
-                                    title="Enter a phone number with 7 to 20 digits or common phone characters."
+                                    pattern="\+?[0-9]{7,15}"
+                                    title="Enter 7 to 15 digits, with an optional leading plus sign."
                                     required
                                 />
                             </div>
