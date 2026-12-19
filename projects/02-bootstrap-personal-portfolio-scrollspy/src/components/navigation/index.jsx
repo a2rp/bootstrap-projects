@@ -1,8 +1,10 @@
-function Navigation({ profile, items, styles = {} }) {
+import styles from "./style.module.css";
+
+function Navigation({ profile, items }) {
     return (
         <nav
             id="portfolio-navigation"
-            className={`navbar navbar-expand-lg navbar-dark sticky-top border-bottom ${styles.navigation ?? ""}`.trim()}
+            className={`navbar navbar-expand-lg navbar-dark sticky-top border-bottom ${styles.navigation}`}
             aria-label="Main navigation"
         >
             <div className="container">
@@ -11,7 +13,7 @@ function Navigation({ profile, items, styles = {} }) {
                     <span className="ms-2">{profile.name}</span>
                 </a>
                 <button
-                    className="navbar-toggler"
+                    className={`navbar-toggler ${styles.toggle}`}
                     type="button"
                     data-bs-toggle="collapse"
                     data-bs-target="#portfolio-menu"
@@ -26,7 +28,7 @@ function Navigation({ profile, items, styles = {} }) {
                         {items.map(({ id, label }) => (
                             <li className="nav-item" key={id}>
                                 <a
-                                    className={`nav-link ${styles.navLink ?? ""}`.trim()}
+                                    className={`nav-link ${styles.navLink}`}
                                     href={`#${id}`}
                                     data-bs-toggle="collapse"
                                     data-bs-target="#portfolio-menu"
