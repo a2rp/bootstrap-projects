@@ -1,34 +1,31 @@
 # Bootstrap Personal Portfolio with Scrollspy
 
-A responsive personal portfolio project built with React, Vite, Bootstrap, and Bootstrap Icons. The goal is to practice Bootstrap's layout utilities and components while building a single-page portfolio with section navigation and Scrollspy.
+A responsive, single-page portfolio built with React, Vite, Bootstrap 5, and Bootstrap Icons. It demonstrates Bootstrap layout utilities and components, responsive navigation, and Scrollspy section tracking without custom component stylesheets.
 
-## Project status
+## Features
 
-This project is in progress. The Vite and React starter app is set up, Bootstrap dependencies are installed, and a Vercel production deployment exists. Portfolio sections, Bootstrap styling, and Scrollspy behavior are still to be implemented.
-
-## Planned sections
-
-- Responsive navigation with links to page sections
-- Hero introduction with profile image and action links
-- About section
-- Skills grouped by category
-- Project cards with technology badges and links
-- Experience and education timeline
-- Contact form with browser-side validation
+- Responsive Bootstrap navigation with links to each portfolio section
+- Bootstrap Scrollspy highlights the section currently in view
+- Hero section with profile image and profile links
+- About, skills, projects, experience, and education sections
+- Responsive project cards with technology badges and source links
+- Contact form with browser-side validation and accessible feedback
 - Footer with copyright and profile links
+- Favicon and Open Graph and Twitter sharing metadata
+- Keyboard skip link for the main content
 
-The contact form will be a frontend demonstration. No message delivery backend is configured.
+The contact form is a frontend demonstration. It validates the fields in the browser but does not send messages because no backend is configured. Experience and education entries are stored in `src/data/portfolioData.js`; add verified details there to populate the timeline.
 
 ## Technology
 
-- React for building reusable UI components
-- Vite for local development and production builds
-- Bootstrap 5 for responsive layout, components, and utility classes
-- Bootstrap Icons for interface icons
-- Bootstrap Scrollspy for highlighting the section currently in view
-- ESLint for code quality checks
+- **React** provides reusable interface components.
+- **Vite** runs the development server and creates the production build.
+- **Bootstrap 5** provides the responsive grid, navbar, cards, form controls, badges, and utility classes.
+- **Bootstrap Icons** provides icons used in the interface.
+- **Bootstrap JavaScript bundle** powers the responsive navbar and Scrollspy behavior.
+- **ESLint** checks the JavaScript and JSX source files.
 
-This project is intended to use Bootstrap classes for styling. It does not use custom CSS modules or standalone component stylesheets.
+Styling is done with Bootstrap classes. There are no custom CSS modules or standalone component stylesheets.
 
 ## Requirements
 
@@ -37,45 +34,62 @@ This project is intended to use Bootstrap classes for styling. It does not use c
 
 ## Run locally
 
-From this project directory, install dependencies and start the Vite development server:
+Open a terminal in this project directory and install dependencies:
 
 ```bash
 npm install
+```
+
+Start the development server:
+
+```bash
 npm run dev
 ```
 
-Open the local URL printed by Vite in your browser.
+Open the local URL printed by Vite.
 
 ## Quality checks
 
 ```bash
 npm run lint
 npm run build
+```
+
+To serve the production build locally, run `npm run build` and then:
+
+```bash
 npm run preview
 ```
 
-`npm run preview` serves the generated production build locally. Run `npm run build` first.
+Vite writes production files to `dist/`. This generated directory is excluded from Git.
 
-## Build output
-
-Vite writes production files to `dist/`. The `dist/` directory is generated and should not be committed.
-
-## Deployment
-https://02-bootstrap-personal-portfolio-scr.vercel.app
 ## Project structure
 
 ```text
 .
 ├── public/
-│   ├── favicon.svg
-│   └── icons.svg
+│   ├── favicon.ico
+│   ├── logo.png
+│   ├── preview.png
+│   └── profile.png
 ├── src/
+│   ├── components/
+│   │   ├── about/index.jsx
+│   │   ├── contact/index.jsx
+│   │   ├── experience/index.jsx
+│   │   ├── footer/index.jsx
+│   │   ├── hero/index.jsx
+│   │   ├── navigation/index.jsx
+│   │   ├── projects/index.jsx
+│   │   └── skills/index.jsx
+│   ├── data/portfolioData.js
+│   ├── hooks/useScrollSpy.js
 │   ├── App.jsx
-│   ├── index.css
 │   └── main.jsx
 ├── index.html
 ├── package.json
 └── vite.config.js
 ```
 
-As implementation continues, reusable components, portfolio data, and the Scrollspy hook will be added under `src/`.
+## Deployment
+https://02-bootstrap-personal-portfolio-scr.vercel.app
