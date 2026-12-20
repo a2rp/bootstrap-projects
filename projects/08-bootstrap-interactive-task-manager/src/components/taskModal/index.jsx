@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { Modal } from "bootstrap";
 import TaskForm from "../taskForm/index.jsx";
 
-function TaskModal({ task, onSubmit, onClose }) {
+function TaskModal({ isOpen, task, onSubmit, onClose }) {
     const modalElementRef = useRef(null);
     const modalInstanceRef = useRef(null);
 
@@ -18,7 +18,6 @@ function TaskModal({ task, onSubmit, onClose }) {
         }
 
         modalElement.addEventListener("hidden.bs.modal", handleHidden);
-        modalInstance.show();
 
         return () => {
             modalElement.removeEventListener("hidden.bs.modal", handleHidden);
@@ -26,6 +25,14 @@ function TaskModal({ task, onSubmit, onClose }) {
             modalInstanceRef.current = null;
         };
     }, [onClose]);
+
+    useEffect(() => {
+        const modalInstance = modalInstanceRef.current;
+        if (!modalInstance) return;
+
+        if (isOpen) modalInstance.show();
+        else modalInstance.hide();
+    }, [isOpen]);
 
     function handleSubmit(taskDetails) {
         onSubmit(taskDetails);
@@ -58,7 +65,12 @@ function TaskModal({ task, onSubmit, onClose }) {
                             aria-label="Close task form"
                         />
                     </div>
-                    <TaskForm task={task} onSubmit={handleSubmit} onCancel={() => modalInstanceRef.current?.hide()} />
+                    <TaskForm
+                        key={`${task?.id ?? "new-task"}-${isOpen}`}
+                        task={task}
+                        onSubmit={handleSubmit}
+                        onCancel={() => modalInstanceRef.current?.hide()}
+                    />
                 </div>
             </div>
         </div>
