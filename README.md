@@ -64,6 +64,16 @@ A responsive, single-page media gallery built with React and Bootstrap. It inclu
 
 ![Frame & Field photo and video gallery](projects/05-bootstrap-photo-video-gallery/docs/screenshots/hero.png)
 
+### 06 - Bootstrap Marketing Page with Light and Dark Mode
+
+A single-page marketing site concept for the fictional Daymark workspace product. It demonstrates Bootstrap 5.3 color modes, a theme switcher that saves the visitor's choice in local storage, responsive page sections, and an accessible FAQ accordion. The app uses locally stored project assets and illustrative sample content.
+
+- **Source:** [Browse the Daymark marketing project on GitHub](https://github.com/a2rp/bootstrap-projects/tree/main/projects/06-bootstrap-marketing-light-dark-mode)
+- **Live site:** [Open Daymark](https://06-bootstrap-marketing-light-d-ashish-ranjans-projects-07143906.vercel.app/)
+- **Project README:** [Read setup, theme behavior, and screenshots](projects/06-bootstrap-marketing-light-dark-mode/README.md)
+
+![Daymark marketing page hero and workspace preview](projects/06-bootstrap-marketing-light-dark-mode/docs/screenshots/hero.png)
+
 ## Run a project locally
 
 Each app is maintained in its own project directory. Open the directory for the project you want to run, install dependencies, and start its development server. For example, to run the SaaS pricing page:
