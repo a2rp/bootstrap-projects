@@ -44,7 +44,9 @@ export default function ReportsPage() {
                     </div></div>
                 </div>
             </div>
-            <RevenueChart />
+            <div className="mb-4">
+                <RevenueChart chartHeight={220} />
+            </div>
         </>
     );
 }
