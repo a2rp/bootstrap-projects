@@ -40,7 +40,7 @@ export default function Topbar({ onMenuClick, searchValue = "", onSearchChange }
                 </button>
                 <div className="vr d-none d-sm-block" />
                 <button type="button" className="btn btn-link text-decoration-none text-start d-flex align-items-center gap-2 p-0">
-                    <img src={siteData.profile.image} alt="" width="38" height="38" className="rounded-circle object-fit-cover" />
+                    <img src={siteData.profile.image} alt="" width="48" height="32" className="rounded-1 object-fit-contain" />
                     <span className="d-none d-sm-block">
                         <span className="d-block small fw-semibold text-dark">{siteData.profile.name}</span>
                         <span className="d-block small text-secondary">{siteData.profile.role}</span>
