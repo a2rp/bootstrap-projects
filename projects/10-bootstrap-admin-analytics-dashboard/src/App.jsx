@@ -5,7 +5,7 @@ import Sidebar from "./components/sidebar/index.jsx";
 import Topbar from "./components/topbar/index.jsx";
 import { dateRanges } from "./data/dashboardData.js";
 import AnalyticsPage from "./pages/AnalyticsPage.jsx";
-import HelpPage from "./pages/helpPage.jsx";
+import HelpPage from "./pages/HelpPage.jsx";
 import OverviewPage from "./pages/OverviewPage.jsx";
 import ReportsPage from "./pages/ReportsPage.jsx";
 import SettingsPage from "./pages/SettingsPage.jsx";
