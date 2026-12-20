@@ -9,14 +9,14 @@ export const siteData = {
         image: "/profile.png",
     },
     navigation: [
-        { label: "Overview", icon: "bi-grid-1x2-fill", href: "#overview" },
-        { label: "Analytics", icon: "bi-bar-chart-line", href: "#analytics" },
-        { label: "Transactions", icon: "bi-receipt", href: "#transactions" },
-        { label: "Reports", icon: "bi-file-earmark-bar-graph", href: "#reports" },
+        { label: "Overview", icon: "bi-grid-1x2-fill", href: "/" },
+        { label: "Analytics", icon: "bi-bar-chart-line", href: "/analytics" },
+        { label: "Transactions", icon: "bi-receipt", href: "/transactions" },
+        { label: "Reports", icon: "bi-file-earmark-bar-graph", href: "/reports" },
     ],
     accountNavigation: [
-        { label: "Settings", icon: "bi-gear", href: "#settings" },
-        { label: "Help center", icon: "bi-question-circle", href: "#help" },
+        { label: "Settings", icon: "bi-gear", href: "/settings" },
+        { label: "Help center", icon: "bi-question-circle", href: "/help" },
     ],
     notifications: 3,
     footer: {
