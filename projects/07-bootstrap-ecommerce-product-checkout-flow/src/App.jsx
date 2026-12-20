@@ -29,6 +29,10 @@ function App() {
         }
     }
 
+    function closeCart() {
+        cartRef.current?.hide();
+    }
+
     function addProductToCart() {
         const bundle = productData.bundleOptions.find((option) => option.id === bundleId);
         cart.addItem(productData, bundleId, quantity);
@@ -80,6 +84,7 @@ function App() {
                 subtotal={cart.subtotal}
                 onQuantityChange={cart.updateQuantity}
                 onRemove={cart.removeItem}
+                onClose={closeCart}
             />
             <CartToast notice={notice?.message} key={notice?.key} onOpenCart={openCart} />
         </div>
