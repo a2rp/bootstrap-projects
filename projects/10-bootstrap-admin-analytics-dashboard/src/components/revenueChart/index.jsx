@@ -32,7 +32,7 @@ const chartOptions = {
     },
 };
 
-export default function RevenueChart() {
+export default function RevenueChart({ chartHeight = 280 }) {
     const data = {
         labels: revenueChartData.labels,
         datasets: [
@@ -75,7 +75,7 @@ export default function RevenueChart() {
                     </div>
                 </div>
                 <div role="img" aria-label="Line chart comparing monthly revenue and expenses from January to December">
-                    <div style={{ height: "280px" }}><Line data={data} options={chartOptions} /></div>
+                    <div style={{ height: `${chartHeight}px` }}><Line data={data} options={chartOptions} /></div>
                 </div>
             </div>
         </section>
