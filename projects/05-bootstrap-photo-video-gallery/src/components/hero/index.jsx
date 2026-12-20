@@ -10,7 +10,11 @@ function Hero() {
                         {siteData.hero.eyebrow}
                     </p>
                     <h1 className="display-2 fw-semibold lh-1 mb-4" id="gallery-hero-title">
-                        Stories worth looking closer at.
+                        {siteData.hero.title.split("\n").map((line) => (
+                            <span className="d-block" key={line}>
+                                {line}
+                            </span>
+                        ))}
                     </h1>
                     <p className="lead text-body-secondary mb-4">{siteData.hero.description}</p>
                     <div className="d-flex flex-wrap gap-3">
