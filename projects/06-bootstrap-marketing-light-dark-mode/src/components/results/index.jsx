@@ -7,7 +7,7 @@ function Results() {
     return (
         <section className="bg-body-tertiary border-top border-bottom py-5 py-lg-6" id="how-it-works" aria-labelledby="results-title">
             <div className="container">
-                <div className="row align-items-center g-5">
+                <div className="row align-items-center g-3 g-lg-5">
                     <div className="col-lg-5">
                         <SectionHeading
                             eyebrow={results.eyebrow}
