@@ -1,0 +1,41 @@
+import { siteData } from "../../data/siteData.js";
+
+export default function Topbar({ onMenuClick, searchValue = "", onSearchChange }) {
+    return (
+        <header className="d-flex align-items-center justify-content-between gap-3 border-bottom bg-white px-3 px-xl-4 py-3">
+            <div className="d-flex align-items-center gap-3 flex-grow-1">
+                <button
+                    type="button"
+                    className="btn btn-light d-lg-none"
+                    data-bs-toggle="offcanvas"
+                    data-bs-target="#dashboardSidebar"
+                    aria-controls="dashboardSidebar"
+                    aria-label="Open navigation"
+                    onClick={onMenuClick}
+                >
+                    <i className="bi bi-list fs-5" aria-hidden="true" />
+                </button>
+                <label className="input-group input-group-sm d-none d-md-flex" style={{ maxWidth: "340px" }}>
+                    <span className="input-group-text bg-body-tertiary border-end-0"><i className="bi bi-search" aria-hidden="true" /></span>
+                    <input className="form-control bg-body-tertiary border-start-0" type="search" value={searchValue} onChange={(event) => onSearchChange?.(event.target.value)} placeholder="Search transactions..." aria-label="Search transactions" />
+                    <span className="input-group-text bg-body-tertiary small text-secondary">⌘ K</span>
+                </label>
+            </div>
+            <div className="d-flex align-items-center gap-2 gap-md-3">
+                <button type="button" className="btn btn-light position-relative" aria-label={`${siteData.notifications} notifications`}>
+                    <i className="bi bi-bell" aria-hidden="true" />
+                    <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">{siteData.notifications}</span>
+                </button>
+                <div className="vr d-none d-sm-block" />
+                <button type="button" className="btn btn-link text-decoration-none text-start d-flex align-items-center gap-2 p-0">
+                    <img src={siteData.profile.image} alt="" width="38" height="38" className="rounded-circle object-fit-cover" />
+                    <span className="d-none d-sm-block">
+                        <span className="d-block small fw-semibold text-dark">{siteData.profile.name}</span>
+                        <span className="d-block small text-secondary">{siteData.profile.role}</span>
+                    </span>
+                    <i className="bi bi-chevron-down small text-secondary d-none d-sm-block" aria-hidden="true" />
+                </button>
+            </div>
+        </header>
+    );
+}
