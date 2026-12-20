@@ -57,7 +57,7 @@ npm run lint
 
 Screenshots captured from the running local interface:
 
-### Dashboard overview
+### Overview page
 
 ![Dashboard overview](docs/screenshots/dashboard.png)
 
@@ -69,9 +69,29 @@ Screenshots captured from the running local interface:
 
 ![Transaction table](docs/screenshots/transactions.png)
 
+### Reports page
+
+![Reports page](docs/screenshots/reports.png)
+
+### Settings page
+
+![Settings page](docs/screenshots/settings.png)
+
+### Help page
+
+![Help page](docs/screenshots/help.png)
+
+### Notifications dropdown
+
+![Open notifications dropdown](docs/screenshots/notifications.png)
+
+### Profile dropdown
+
+![Open profile dropdown](docs/screenshots/profile-menu.png)
+
 ### Mobile layout
 
-![Mobile dashboard layout](docs/screenshots/mobile.png)
+![Mobile dashboard with navigation open](docs/screenshots/mobile.png)
 
 ## Pages
 
