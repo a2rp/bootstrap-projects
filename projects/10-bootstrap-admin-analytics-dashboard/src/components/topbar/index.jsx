@@ -1,3 +1,4 @@
+import { Dropdown } from "bootstrap";
 import { siteData } from "../../data/siteData.js";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { alertData } from "../../data/dashboardData.js";
@@ -43,6 +44,10 @@ export default function Topbar({ onMenuClick, searchValue = "", onSearchChange }
                         data-bs-toggle="dropdown"
                         aria-expanded="false"
                         aria-label={`${siteData.notifications} notifications`}
+                        onClick={(event) => {
+                            event.stopPropagation();
+                            Dropdown.getOrCreateInstance(event.currentTarget).toggle();
+                        }}
                     >
                         <i className="bi bi-bell" aria-hidden="true" />
                         <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">{siteData.notifications}</span>
