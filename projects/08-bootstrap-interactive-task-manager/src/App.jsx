@@ -161,12 +161,18 @@ function App() {
                 </section>
             </main>
             <Footer />
-            {isTaskModalOpen && (
-                <TaskModal task={editingTask} onSubmit={handleTaskSubmit} onClose={closeTaskModal} />
-            )}
-            {taskToDelete && (
-                <DeleteTaskModal task={taskToDelete} onConfirm={deleteTask} onClose={closeDeleteModal} />
-            )}
+            <TaskModal
+                isOpen={isTaskModalOpen}
+                task={editingTask}
+                onSubmit={handleTaskSubmit}
+                onClose={closeTaskModal}
+            />
+            <DeleteTaskModal
+                isOpen={Boolean(taskToDelete)}
+                task={taskToDelete}
+                onConfirm={deleteTask}
+                onClose={closeDeleteModal}
+            />
         </div>
     );
 }
