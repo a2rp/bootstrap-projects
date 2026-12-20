@@ -3,7 +3,7 @@ import { siteData } from "../../data/siteData.js";
 function Hero() {
     return (
         <section className="container py-5 py-lg-5" id="top" aria-labelledby="gallery-hero-title">
-            <div className="row align-items-center g-5 py-lg-4">
+            <div className="row align-items-center gx-4 gy-5 py-lg-4">
                 <div className="col-lg-6">
                     <p className="small fw-semibold text-uppercase text-primary mb-3">
                         <i className="bi bi-stars me-2" aria-hidden="true" />
