@@ -28,7 +28,7 @@ export default function SettingsPage() {
                         <div className="card-body p-4">
                             <h2 id="profile-settings-title" className="h5 fw-bold mb-4">Workspace profile</h2>
                             <div className="d-flex align-items-center gap-3 mb-4">
-                                <img src={siteData.profile.image} alt="" width="64" height="64" className="rounded-circle object-fit-cover" />
+                                <img src={siteData.profile.image} alt="" width="96" height="64" className="rounded-2 object-fit-contain" />
                                 <div><div className="fw-semibold">{siteData.profile.name}</div><div className="small text-secondary">{siteData.profile.role}</div></div>
                             </div>
                             <dl className="row mb-0 small">
