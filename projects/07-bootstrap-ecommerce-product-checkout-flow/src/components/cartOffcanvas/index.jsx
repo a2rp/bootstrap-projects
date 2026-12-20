@@ -45,7 +45,6 @@ function CartOffcanvas({ items, subtotal, onQuantityChange, onRemove, onClose })
                             <a
                                 className="btn btn-primary btn-lg w-100 rounded-pill"
                                 href="#checkout"
-                                data-bs-dismiss="offcanvas"
                                 onClick={onClose}
                             >
                                 {siteData.actions.checkout}
