@@ -54,6 +54,16 @@ A single-page restaurant website concept built with React and Bootstrap. It demo
 
 ![Saffron & Ember restaurant landing page](projects/04-bootstrap-restaurant-landing-page/docs/screenshots/hero.png)
 
+### 05 - Bootstrap Photo and Video Gallery
+
+A responsive, single-page media gallery built with React and Bootstrap. It includes category filters, photo and video cards, an accessible Bootstrap lightbox, and locally bundled images, video, and poster assets.
+
+- **Source:** [Browse the Photo and Video Gallery on GitHub](https://github.com/a2rp/bootstrap-projects/tree/main/projects/05-bootstrap-photo-video-gallery)
+- **Live site:** [Open Frame & Field](https://05-bootstrap-photo-video-gallery.vercel.app)
+- **Project README:** [Read setup, features, and screenshots](projects/05-bootstrap-photo-video-gallery/README.md)
+
+![Frame & Field photo and video gallery](projects/05-bootstrap-photo-video-gallery/docs/screenshots/hero.png)
+
 ## Run a project locally
 
 Each app is maintained in its own project directory. Open the directory for the project you want to run, install dependencies, and start its development server. For example, to run the SaaS pricing page:
