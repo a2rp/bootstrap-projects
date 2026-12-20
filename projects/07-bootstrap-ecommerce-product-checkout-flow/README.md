@@ -72,3 +72,6 @@ The product, review count, inventory, support details, and checkout are sample c
 ## Author
 
 Built by [Ashish Ranjan](https://ashishranjan.net).
+
+## Source and deployment
+- **Live site:** [Open Northline Audio](https://07-bootstrap-product-chec.vercel.app/)
