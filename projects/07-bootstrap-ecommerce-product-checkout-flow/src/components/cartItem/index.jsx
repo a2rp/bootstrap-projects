@@ -11,7 +11,7 @@ function CartItem({ item, onQuantityChange, onRemove }) {
                 width="88"
                 height="88"
             />
-            <div className="flex-grow-1 min-w-0">
+            <div className="flex-grow-1">
                 <div className="d-flex justify-content-between gap-2">
                     <div>
                         <h3 className="h6 fw-semibold mb-1">{item.name}</h3>
