@@ -89,7 +89,7 @@ docs/screenshots/   UI screenshots used in this README
 ```
 
 ## Deployment
-[Open the Daymark marketing page](https://06-bootstrap-marketing-light-d-ashish-ranjans-projects-07143906.vercel.app/)
+[Open the Daymark marketing page](https://06-bootstrap-marketing-light-dark-m.vercel.app/)
 ## License
 
 This demo is part of the Bootstrap Projects repository. See the repository's [MIT License](../../LICENSE) for the terms.
