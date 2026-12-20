@@ -32,7 +32,14 @@ const Footer = () => {
                     <p className="mb-0">
                         &copy; {new Date().getFullYear()} {siteData.brand}. All rights reserved.
                     </p>
-                    <p className="mb-0">Sample product and pricing for demonstration.</p>
+                    <a
+                        className="link-body-emphasis text-decoration-none"
+                        href="https://www.ashishranjan.net/"
+                        target="_blank"
+                        rel="noreferrer"
+                    >
+                        Built by Ashish Ranjan
+                    </a>
                 </div>
             </div>
         </footer>
