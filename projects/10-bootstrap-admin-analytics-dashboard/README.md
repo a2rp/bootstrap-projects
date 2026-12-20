@@ -1,0 +1,73 @@
+# Northstar Admin Analytics Dashboard
+
+A responsive, frontend-only admin dashboard demo built with React, Vite, Bootstrap, and Chart.js. It brings business overview metrics, analytics charts, alerts, recent activity, and a searchable transaction table into one screen.
+
+> All figures and transaction records are sample data for UI demonstration. The app is not connected to a live business, database, or API.
+
+## Features
+
+- Responsive Bootstrap layout with a desktop sidebar and mobile offcanvas navigation
+- KPI cards for revenue, active customers, completed orders, and refund rate
+- Revenue and expense trend chart built with Chart.js
+- Traffic source doughnut chart with a readable legend
+- Sample alerts and recent workspace activity
+- Transaction search by customer, email, or order ID
+- Transaction status filtering and pagination with selectable page size
+- Date range selector and sample report export action
+- Existing local logo, profile, and favicon assets
+- Footer credit linking to Ashish Ranjan's profile website
+
+## Technology
+
+- React for the interface and interactive state
+- Vite for local development and production builds
+- Bootstrap for responsive layout, controls, cards, tables, and offcanvas navigation
+- Bootstrap Icons for interface icons
+- Chart.js with `react-chartjs-2` for the analytics charts
+
+## Run locally
+
+From this project directory:
+
+```bash
+npm install
+npm run dev
+```
+
+Open the local URL printed by Vite. To create and preview a production build:
+
+```bash
+npm run build
+npm run preview
+```
+
+Run the linter with:
+
+```bash
+npm run lint
+```
+
+## Screenshots
+
+Screenshots will be added under `docs/screenshots/` after capturing the completed interface:
+
+- Dashboard overview: `docs/screenshots/dashboard.png`
+- Analytics and alerts: `docs/screenshots/analytics.png`
+- Filtered transaction table: `docs/screenshots/transactions.png`
+- Mobile navigation: `docs/screenshots/mobile.png`
+
+## Project structure
+
+```text
+src/
+  components/       Reusable dashboard UI
+  data/             Sample analytics and transaction records
+  App.jsx           Page layout and shared search/date state
+  main.jsx          Bootstrap imports and React entry point
+public/             Local favicon, logo, profile, and social preview assets
+docs/screenshots/   UI screenshots
+```
+
+## Demo limitations
+
+This project is a UI and interaction demo. Search, status filters, and pagination work against local sample records. The date range selector records the selected display range, and the report button opens the browser print dialog. There is no authentication, server-side data, export service, or real analytics integration.
