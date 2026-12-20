@@ -8,7 +8,7 @@ import AnalyticsPage from "./pages/AnalyticsPage.jsx";
 import HelpPage from "./pages/helpPage.jsx";
 import OverviewPage from "./pages/OverviewPage.jsx";
 import ReportsPage from "./pages/ReportsPage.jsx";
-import SettingsPage from "./pages/settingsPage.jsx";
+import SettingsPage from "./pages/SettingsPage.jsx";
 import TransactionsPage from "./pages/TransactionsPage.jsx";
 
 function NotFoundPage() {
