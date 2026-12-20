@@ -12,7 +12,7 @@ function SidebarLinks({ onNavigate }) {
     return (
         <>
             <div className="d-flex align-items-center gap-2 mb-5 px-2">
-                <img src={siteData.logo} alt="" width="38" height="38" className="rounded-3 object-fit-cover" />
+                <img src={siteData.logo} alt="" width="38" height="38" className="rounded-3 object-fit-contain" />
                 <span className="fs-5 fw-bold text-dark">{siteData.name}<span className="text-primary">.</span></span>
             </div>
             <div className="small text-uppercase fw-semibold text-secondary px-2 mb-2">Workspace</div>
