@@ -17,7 +17,7 @@ function Features() {
                     />
                 </div>
                 <div className="col-lg-auto">
-                    <span className="badge rounded-pill text-bg-primary-subtle border border-primary-subtle px-3 py-2">
+                    <span className="badge rounded-pill bg-primary-subtle text-primary-emphasis border border-primary-subtle px-3 py-2">
                         <i className="bi bi-stars me-2" aria-hidden="true" />
                         A concept for focused teams
                     </span>
