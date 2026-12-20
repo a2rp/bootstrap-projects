@@ -7,7 +7,7 @@ function CompletionMessage({ onRestart }) {
                 <i className="bi bi-check-lg fs-1" aria-hidden="true" />
             </div>
             <p className="small text-success fw-semibold text-uppercase mb-2">Demo complete</p>
-            <h2 className="h3 fw-bold mb-3">{completionMessage.title}</h2>
+            <h2 className="h3 fw-bold mb-3" id="onboarding-title">{completionMessage.title}</h2>
             <p className="text-body-secondary mx-auto mb-4" style={{ maxWidth: "34rem" }}>
                 {completionMessage.description}
             </p>
