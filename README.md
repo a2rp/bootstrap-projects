@@ -79,7 +79,7 @@ A single-page marketing site concept for the fictional Daymark workspace product
 A responsive single-page storefront demo for fictional Northline Audio. It demonstrates a local product image gallery, bundle and quantity selection, a persistent shopping bag with Bootstrap Offcanvas and Toast feedback, and a browser-validated frontend-only checkout. It does not process real orders or payments.
 
 - **Source:** [Browse the ecommerce product and checkout project on GitHub](https://github.com/a2rp/bootstrap-projects/tree/main/projects/07-bootstrap-ecommerce-product-checkout-flow)
-- **Live site:** [Open Northline Audio](https://07-bootstrap-product-chec.vercel.app/)
+- **Live site:** [Open Northline Audio](https://07-bootstrap-ecommerce-product-chec.vercel.app/)
 - **Project README:** [Read setup, features, screenshots, and deployment notes](projects/07-bootstrap-ecommerce-product-checkout-flow/README.md)
 
 ![Northline Audio product and checkout demo](projects/07-bootstrap-ecommerce-product-checkout-flow/docs/screenshots/product.png)
