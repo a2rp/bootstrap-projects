@@ -104,6 +104,16 @@ A responsive, single-page onboarding demo built with React and Bootstrap. It gui
 
 ![Northstar onboarding account details step](projects/09-bootstrap-multi-step-onboarding-form/docs/screenshots/account-step.png)
 
+### 10 - Bootstrap Admin Analytics Dashboard
+
+A responsive, single-page analytics dashboard built with React and Bootstrap. It includes a desktop sidebar with mobile offcanvas navigation, KPI cards, Chart.js revenue and traffic charts, sample alerts, and a searchable, status-filtered, paginated transactions table. All metrics and records are local demo data, with no live business or API connection.
+
+- **Source:** [Browse the Admin Analytics Dashboard on GitHub](https://github.com/a2rp/bootstrap-projects/tree/main/projects/10-bootstrap-admin-analytics-dashboard)
+- **Live site:** [Open Northstar Admin](https://10-bootstrap-admin-analytics-dashbo.vercel.app/)
+- **Project README:** [Read setup, demo details, and screenshots](projects/10-bootstrap-admin-analytics-dashboard/README.md)
+
+![Northstar Admin analytics dashboard overview](projects/10-bootstrap-admin-analytics-dashboard/docs/screenshots/dashboard.png)
+
 ## Run a project locally
 
 Each app is maintained in its own project directory. Open the directory for the project you want to run, install dependencies, and start its development server. For example, to run the SaaS pricing page:
