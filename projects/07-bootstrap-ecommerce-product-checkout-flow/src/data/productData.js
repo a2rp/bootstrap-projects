@@ -1,0 +1,55 @@
+export const productData = {
+    id: "northline-studio-one",
+    name: "Studio One Wireless Headphones",
+    category: "Everyday listening",
+    eyebrow: "Meet your new everyday headphones",
+    description:
+        "A considered listening companion with warm, detailed sound, soft-touch comfort, and controls that stay out of your way.",
+    price: 249,
+    compareAtPrice: 299,
+    currency: "USD",
+    rating: 4.9,
+    reviewCount: 128,
+    ratingIsSample: true,
+    stockCount: 18,
+    finish: "Midnight navy",
+    images: [
+        {
+            id: "front",
+            src: "/products/northline-headphones-front.webp",
+            alt: "Studio One wireless headphones in midnight navy, shown from the front",
+            label: "Front view",
+        },
+        {
+            id: "detail",
+            src: "/products/northline-headphones-detail.webp",
+            alt: "Close detail of the Studio One leather ear cushion and metal hinge",
+            label: "Material detail",
+        },
+        {
+            id: "lifestyle",
+            src: "/products/northline-headphones-lifestyle.webp",
+            alt: "Studio One headphones resting on a light oak desk beside a notebook and coffee",
+            label: "On your desk",
+        },
+        {
+            id: "accessories",
+            src: "/products/northline-headphones-accessories.webp",
+            alt: "Studio One headphones with the travel case and USB-C charging cable",
+            label: "In the box",
+        },
+    ],
+    bundleOptions: [
+        { id: "headphones-only", label: "Headphones only", price: 0 },
+        { id: "travel-set", label: "Travel set with case", price: 35 },
+    ],
+    features: [
+        "Balanced, full-range wireless sound",
+        "Soft memory-foam ear cushions",
+        "Up to 40 hours of battery life",
+        "USB-C charging and built-in microphone",
+    ],
+    shipping: "Complimentary delivery on orders over $150",
+    returns: "Try them at home with 30-day demo returns",
+    warranty: "One-year limited demo warranty",
+};
