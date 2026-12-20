@@ -1,4 +1,5 @@
 import { Offcanvas } from "bootstrap";
+import { NavLink } from "react-router-dom";
 import { siteData } from "../../data/siteData.js";
 
 function SidebarLinks({ onNavigate }) {
@@ -16,33 +17,33 @@ function SidebarLinks({ onNavigate }) {
             </div>
             <div className="small text-uppercase fw-semibold text-secondary px-2 mb-2">Workspace</div>
             <nav className="nav nav-pills flex-column gap-1" aria-label="Workspace navigation">
-                {siteData.navigation.map((item, index) => (
-                    <a
+                {siteData.navigation.map((item) => (
+                    <NavLink
                         key={item.label}
-                        href={item.href}
+                        to={item.href}
+                        end={item.href === "/"}
                         onClick={handleNavigate}
-                        className={`nav-link d-flex align-items-center gap-3 ${index === 0 ? "active" : "text-secondary"}`}
-                        aria-current={index === 0 ? "page" : undefined}
+                        className={({ isActive }) => `nav-link d-flex align-items-center gap-3 ${isActive ? "active" : "text-secondary"}`}
                     >
                         <i className={`bi ${item.icon}`} aria-hidden="true" />
                         {item.label}
-                    </a>
+                    </NavLink>
                 ))}
             </nav>
             <div className="small text-uppercase fw-semibold text-secondary px-2 mt-4 mb-2">Support</div>
             <nav className="nav nav-pills flex-column gap-1" aria-label="Support navigation">
                 {siteData.accountNavigation.map((item) => (
-                    <a key={item.label} href={item.href} onClick={handleNavigate} className="nav-link text-secondary d-flex align-items-center gap-3">
+                    <NavLink key={item.label} to={item.href} end className={({ isActive }) => `nav-link d-flex align-items-center gap-3 ${isActive ? "active" : "text-secondary"}`} onClick={handleNavigate}>
                         <i className={`bi ${item.icon}`} aria-hidden="true" />
                         {item.label}
-                    </a>
+                    </NavLink>
                 ))}
             </nav>
             <div className="mt-auto pt-5">
                 <div className="rounded-4 bg-primary-subtle p-3">
                     <div className="fw-semibold text-primary mb-1">Need a hand?</div>
                     <p className="small text-secondary mb-3">Visit the help center for tips and answers.</p>
-                    <a href="#help" className="btn btn-sm btn-primary w-100" onClick={handleNavigate}>Open help center</a>
+                    <NavLink to="/help" className="btn btn-sm btn-primary w-100" onClick={handleNavigate}>Open help center</NavLink>
                 </div>
             </div>
         </>
