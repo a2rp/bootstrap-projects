@@ -12,6 +12,7 @@ function formatDate(dateValue) {
 export default function TaskCard({ task, onEdit, onDelete, onToggleComplete }) {
     const { ref, handleRef, isDragging } = useDraggable({ id: task.id });
     const actionsButtonRef = useRef(null);
+    const closeActionsMenu = () => Dropdown.getOrCreateInstance(actionsButtonRef.current).hide();
     const assignee = assignees.find((person) => person.id === task.assigneeId);
     const priority = priorities.find((item) => item.value === task.priority) || priorities[2];
     const date = task.dueDate ? new Date(`${task.dueDate}T00:00:00`) : null;
@@ -44,10 +45,10 @@ export default function TaskCard({ task, onEdit, onDelete, onToggleComplete }) {
                                 <i className="bi bi-three-dots" aria-hidden="true" />
                             </button>
                             <ul className="dropdown-menu dropdown-menu-end">
-                                <li><button type="button" className="dropdown-item" onClick={() => onEdit(task)}><i className="bi bi-pencil me-2" aria-hidden="true" />Edit task</button></li>
-                                <li><button type="button" className="dropdown-item" onClick={() => onToggleComplete(task)}><i className={`bi ${task.status === "done" ? "bi-arrow-counterclockwise" : "bi-check2-circle"} me-2`} aria-hidden="true" />{task.status === "done" ? "Reopen task" : "Mark complete"}</button></li>
+                                <li><button type="button" className="dropdown-item" onClick={() => { closeActionsMenu(); onEdit(task); }}><i className="bi bi-pencil me-2" aria-hidden="true" />Edit task</button></li>
+                                <li><button type="button" className="dropdown-item" onClick={() => { closeActionsMenu(); onToggleComplete(task); }}><i className={`bi ${task.status === "done" ? "bi-arrow-counterclockwise" : "bi-check2-circle"} me-2`} aria-hidden="true" />{task.status === "done" ? "Reopen task" : "Mark complete"}</button></li>
                                 <li><hr className="dropdown-divider" /></li>
-                                <li><button type="button" className="dropdown-item text-danger" onClick={() => onDelete(task)}><i className="bi bi-trash me-2" aria-hidden="true" />Delete task</button></li>
+                                <li><button type="button" className="dropdown-item text-danger" onClick={() => { closeActionsMenu(); onDelete(task); }}><i className="bi bi-trash me-2" aria-hidden="true" />Delete task</button></li>
                             </ul>
                         </div>
                     </div>
