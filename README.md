@@ -114,6 +114,16 @@ A responsive, multi-page analytics dashboard built with React, React Router, and
 
 ![Northstar Admin analytics dashboard overview](projects/10-bootstrap-admin-analytics-dashboard/docs/screenshots/dashboard.png)
 
+### 11 - Bootstrap Project Management Kanban Board
+
+A responsive, frontend-only project board built with React, Bootstrap, and dnd-kit. Organize sample work across four workflow columns, add or edit tasks, search and filter by priority or assignee, and drag cards between statuses. Task changes persist in browser `localStorage`; there is no account or cloud sync.
+
+- **Source:** [Browse the Kanban board on GitHub](https://github.com/a2rp/bootstrap-projects/tree/main/projects/11-bootstrap-project-management-kanban-board)
+- **Live site:** [Open Northstar Board](https://11-bootstrap-project-management-kan.vercel.app/)
+- **Project README:** [Read setup, features, screenshots, and deployment notes](projects/11-bootstrap-project-management-kanban-board/README.md)
+
+![Northstar Board project management Kanban overview](projects/11-bootstrap-project-management-kanban-board/docs/screenshots/board.png)
+
 ## Run a project locally
 
 Each app is maintained in its own project directory. Open the directory for the project you want to run, install dependencies, and start its development server. For example, to run the SaaS pricing page:
