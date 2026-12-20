@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <link rel="icon" href="/favicon.ico" sizes="any" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            name="description"
+            content="Plan focused work, bring your team together, and make room for better workdays with Daymark."
+        />
+        <meta name="theme-color" content="#ffffff" />
+        <title>Daymark - Make room for better work</title>
+        <script>
+            try {
+                const savedTheme = localStorage.getItem("daymark-theme");
+                const preferredTheme = window.matchMedia("(prefers-color-scheme: dark)").matches
+                    ? "dark"
+                    : "light";
+                const theme = savedTheme === "light" || savedTheme === "dark" ? savedTheme : preferredTheme;
+                document.documentElement.setAttribute("data-bs-theme", theme);
+                document.querySelector('meta[name="theme-color"]').setAttribute(
+                    "content",
+                    theme === "dark" ? "#212529" : "#ffffff",
+                );
+            } catch {
+                document.documentElement.setAttribute("data-bs-theme", "light");
+            }
+        </script>
+    </head>
+    <body>
+        <div id="root"></div>
+        <script type="module" src="/src/main.jsx"></script>
+    </body>
+</html>
