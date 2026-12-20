@@ -24,7 +24,14 @@ function Footer() {
                         Source
                     </a>
                 </div>
-                <p className="small text-body-secondary mb-0">{siteData.footer.creditLabel}</p>
+                <a
+                    className="small text-body-secondary text-decoration-none"
+                    href="https://www.ashishranjan.net/"
+                    target="_blank"
+                    rel="noreferrer"
+                >
+                    Built by Ashish Ranjan
+                </a>
             </div>
         </footer>
     );
