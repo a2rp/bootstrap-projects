@@ -45,14 +45,31 @@ npm run build
 
 ## Screenshots
 
-Screenshots from the running app will be stored in `docs/screenshots/`:
+Screenshots below show the main workspace and the key task flows.
 
-- Main task list and summary: `docs/screenshots/task-list.png`
-- Add task modal: `docs/screenshots/add-task.png`
-- Edit task modal: `docs/screenshots/edit-task.png`
-- Filtered and completed tasks: `docs/screenshots/filtered-tasks.png`
-- Delete confirmation: `docs/screenshots/delete-confirmation.png`
-- Mobile layout: `docs/screenshots/mobile.png`
+### Main task list and summary
+
+![Taskflow main task list, progress summary, filters, and footer](docs/screenshots/task-list.png)
+
+### Add a task
+
+![Bootstrap modal for creating a task](docs/screenshots/add-task.png)
+
+### Edit a task
+
+![Bootstrap modal for editing a task](docs/screenshots/edit-task.png)
+
+### Filtered and completed tasks
+
+![Task list filtered to completed tasks](docs/screenshots/filtered-tasks.png)
+
+### Delete confirmation
+
+![Confirmation modal shown before removing a task](docs/screenshots/delete-confirmation.png)
+
+### Mobile layout
+
+![Taskflow responsive mobile layout with navigation expanded](docs/screenshots/mobile.png)
 
 ## Project structure
 
