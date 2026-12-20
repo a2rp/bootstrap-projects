@@ -93,6 +93,4 @@ The first visit shows a few example tasks. Task changes are saved in the browser
 Built by [Ashish Ranjan](https://ashishranjan.net).
 
 ## Source and deployment
-
-- **Source:** [Browse this project on GitHub](https://github.com/a2rp/bootstrap-projects/tree/main/projects/08-bootstrap-interactive-task-manager)
-- **Production:** Deployment URL will be added after Vercel deployment is verified.
+- **Live site:** [Open Taskflow](https://08-bootstrap-interactive-task-manag.vercel.app/)
