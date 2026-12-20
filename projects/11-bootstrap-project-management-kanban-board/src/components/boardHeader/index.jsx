@@ -9,7 +9,7 @@ export default function BoardHeader({ taskCount, onAddTask }) {
                 </p>
                 <div className="small text-body-secondary mt-3">
                     <i className="bi bi-people me-2" aria-hidden="true" />
-                    {taskCount} sample tasks across four stages
+                    {taskCount} tasks across four stages
                 </div>
             </div>
             <div className="d-flex flex-wrap gap-2">
