@@ -46,7 +46,14 @@ export default function TaskModal({ isOpen, task, defaultStatus, onClose, onSubm
                         <button type="button" className="btn-close" data-bs-dismiss="modal" aria-label="Close task form" />
                     </div>
                     <div className="modal-body">
-                        <TaskForm initialTask={task} defaultStatus={defaultStatus} isOpen={isOpen} onSubmit={onSubmit} />
+                        {isOpen && (
+                            <TaskForm
+                                key={`${task?.id || "new"}-${defaultStatus}`}
+                                initialTask={task}
+                                defaultStatus={defaultStatus}
+                                onSubmit={onSubmit}
+                            />
+                        )}
                     </div>
                     <div className="modal-footer">
                         <button type="button" className="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
