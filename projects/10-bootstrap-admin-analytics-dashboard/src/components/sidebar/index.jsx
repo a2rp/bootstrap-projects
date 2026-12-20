@@ -1,6 +1,13 @@
+import { Offcanvas } from "bootstrap";
 import { siteData } from "../../data/siteData.js";
 
 function SidebarLinks({ onNavigate }) {
+    const handleNavigate = () => {
+        if (onNavigate) {
+            Offcanvas.getOrCreateInstance(document.getElementById("dashboardSidebar")).hide();
+        }
+    };
+
     return (
         <>
             <div className="d-flex align-items-center gap-2 mb-5 px-2">
@@ -13,10 +20,9 @@ function SidebarLinks({ onNavigate }) {
                     <a
                         key={item.label}
                         href={item.href}
-                        onClick={onNavigate}
+                        onClick={handleNavigate}
                         className={`nav-link d-flex align-items-center gap-3 ${index === 0 ? "active" : "text-secondary"}`}
                         aria-current={index === 0 ? "page" : undefined}
-                        data-bs-dismiss={onNavigate ? "offcanvas" : undefined}
                     >
                         <i className={`bi ${item.icon}`} aria-hidden="true" />
                         {item.label}
@@ -26,7 +32,7 @@ function SidebarLinks({ onNavigate }) {
             <div className="small text-uppercase fw-semibold text-secondary px-2 mt-4 mb-2">Support</div>
             <nav className="nav nav-pills flex-column gap-1" aria-label="Support navigation">
                 {siteData.accountNavigation.map((item) => (
-                    <a key={item.label} href={item.href} onClick={onNavigate} className="nav-link text-secondary d-flex align-items-center gap-3" data-bs-dismiss={onNavigate ? "offcanvas" : undefined}>
+                    <a key={item.label} href={item.href} onClick={handleNavigate} className="nav-link text-secondary d-flex align-items-center gap-3">
                         <i className={`bi ${item.icon}`} aria-hidden="true" />
                         {item.label}
                     </a>
@@ -36,7 +42,7 @@ function SidebarLinks({ onNavigate }) {
                 <div className="rounded-4 bg-primary-subtle p-3">
                     <div className="fw-semibold text-primary mb-1">Need a hand?</div>
                     <p className="small text-secondary mb-3">Visit the help center for tips and answers.</p>
-                    <a href="#help" className="btn btn-sm btn-primary w-100" onClick={onNavigate} data-bs-dismiss={onNavigate ? "offcanvas" : undefined}>Open help center</a>
+                    <a href="#help" className="btn btn-sm btn-primary w-100" onClick={handleNavigate}>Open help center</a>
                 </div>
             </div>
         </>
