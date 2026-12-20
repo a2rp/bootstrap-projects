@@ -1,5 +1,6 @@
 import { siteData } from "../../data/siteData.js";
-import { useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { alertData } from "../../data/dashboardData.js";
 
 export default function Topbar({ onMenuClick, searchValue = "", onSearchChange }) {
     const location = useLocation();
@@ -34,10 +35,42 @@ export default function Topbar({ onMenuClick, searchValue = "", onSearchChange }
                 </label>
             </div>
             <div className="d-flex align-items-center gap-2 gap-md-3">
-                <button type="button" className="btn btn-light position-relative" aria-label={`${siteData.notifications} notifications`}>
-                    <i className="bi bi-bell" aria-hidden="true" />
-                    <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">{siteData.notifications}</span>
-                </button>
+                <div className="dropdown">
+                    <button
+                        id="notificationsDropdown"
+                        type="button"
+                        className="btn btn-light position-relative"
+                        data-bs-toggle="dropdown"
+                        aria-expanded="false"
+                        aria-label={`${siteData.notifications} notifications`}
+                    >
+                        <i className="bi bi-bell" aria-hidden="true" />
+                        <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">{siteData.notifications}</span>
+                    </button>
+                    <div className="dropdown-menu dropdown-menu-end p-0 mt-2 shadow border-0" aria-labelledby="notificationsDropdown" style={{ width: "320px", maxWidth: "calc(100vw - 2rem)" }}>
+                        <div className="d-flex align-items-center justify-content-between px-3 py-2 border-bottom">
+                            <span className="fw-semibold">Notifications</span>
+                            <span className="badge text-bg-primary">{siteData.notifications} new</span>
+                        </div>
+                        <div className="list-group list-group-flush">
+                            {alertData.map((alert) => (
+                                <div className="list-group-item px-3 py-3" key={alert.title}>
+                                    <div className="d-flex align-items-start gap-2">
+                                        <span className={`rounded-2 bg-${alert.tone}-subtle text-${alert.tone} p-2`}>
+                                            <i className={`bi ${alert.icon}`} aria-hidden="true" />
+                                        </span>
+                                        <div className="min-w-0">
+                                            <div className="small fw-semibold">{alert.title}</div>
+                                            <div className="small text-secondary">{alert.detail}</div>
+                                            <div className="small text-secondary mt-1">{alert.time}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                        <Link className="dropdown-item text-center text-primary py-2" to="/analytics">View all updates</Link>
+                    </div>
+                </div>
                 <div className="vr d-none d-sm-block" />
                 <button type="button" className="btn btn-link text-decoration-none text-start d-flex align-items-center gap-2 p-0">
                     <img src={siteData.profile.image} alt="" width="48" height="32" className="rounded-1 object-fit-contain" />
