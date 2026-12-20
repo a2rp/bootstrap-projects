@@ -60,10 +60,10 @@ npm run lint
 
 Screenshots will be captured from the running app and added here:
 
-- Product page: `docs/screenshots/product.png`
-- Shopping bag Offcanvas: `docs/screenshots/cart.png`
-- Checkout form: `docs/screenshots/checkout.png`
-- Mobile layout: `docs/screenshots/mobile.png`
+- Product page: [view screenshot](docs/screenshots/product.png)
+- Shopping bag Offcanvas: [view screenshot](docs/screenshots/cart.png)
+- Checkout form: [view screenshot](docs/screenshots/checkout.png)
+- Mobile layout: [view screenshot](docs/screenshots/mobile.png)
 
 ## Demo limitations
 
