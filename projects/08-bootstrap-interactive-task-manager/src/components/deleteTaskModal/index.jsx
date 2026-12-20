@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Modal } from "bootstrap";
 
-function DeleteTaskModal({ task, onConfirm, onClose }) {
+function DeleteTaskModal({ isOpen, task, onConfirm, onClose }) {
     const modalElementRef = useRef(null);
     const modalInstanceRef = useRef(null);
 
@@ -17,7 +17,6 @@ function DeleteTaskModal({ task, onConfirm, onClose }) {
         }
 
         modalElement.addEventListener("hidden.bs.modal", handleHidden);
-        modalInstance.show();
 
         return () => {
             modalElement.removeEventListener("hidden.bs.modal", handleHidden);
@@ -26,7 +25,16 @@ function DeleteTaskModal({ task, onConfirm, onClose }) {
         };
     }, [onClose]);
 
+    useEffect(() => {
+        const modalInstance = modalInstanceRef.current;
+        if (!modalInstance) return;
+
+        if (isOpen) modalInstance.show();
+        else modalInstance.hide();
+    }, [isOpen]);
+
     function confirmDelete() {
+        if (!task) return;
         onConfirm(task.id);
         modalInstanceRef.current?.hide();
     }
@@ -50,12 +58,12 @@ function DeleteTaskModal({ task, onConfirm, onClose }) {
                     <div className="modal-body pt-3">
                         <h2 className="h5" id="delete-task-title">Delete this task?</h2>
                         <p className="text-body-secondary mb-0">
-                            <span className="fw-semibold text-body">{task.title}</span> will be removed from this browser. This cannot be undone.
+                            <span className="fw-semibold text-body">{task?.title}</span> will be removed from this browser. This cannot be undone.
                         </p>
                     </div>
                     <div className="modal-footer border-0 pt-0">
                         <button className="btn btn-outline-secondary" type="button" data-bs-dismiss="modal">Keep task</button>
-                        <button className="btn btn-danger" type="button" onClick={confirmDelete}>
+                        <button className="btn btn-danger" type="button" onClick={confirmDelete} disabled={!task}>
                             Delete task
                         </button>
                     </div>
