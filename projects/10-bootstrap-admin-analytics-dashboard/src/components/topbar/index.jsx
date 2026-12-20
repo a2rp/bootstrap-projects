@@ -77,14 +77,36 @@ export default function Topbar({ onMenuClick, searchValue = "", onSearchChange }
                     </div>
                 </div>
                 <div className="vr d-none d-sm-block" />
-                <button type="button" className="btn btn-link text-decoration-none text-start d-flex align-items-center gap-2 p-0">
-                    <img src={siteData.profile.image} alt="" width="48" height="32" className="rounded-1 object-fit-contain" />
-                    <span className="d-none d-sm-block">
-                        <span className="d-block small fw-semibold text-dark">{siteData.profile.name}</span>
-                        <span className="d-block small text-secondary">{siteData.profile.role}</span>
-                    </span>
-                    <i className="bi bi-chevron-down small text-secondary d-none d-sm-block" aria-hidden="true" />
-                </button>
+                <div className="dropdown">
+                    <button
+                        id="profileDropdown"
+                        type="button"
+                        className="btn btn-link dropdown-toggle text-decoration-none text-start d-flex align-items-center gap-2 p-0"
+                        data-bs-toggle="dropdown"
+                        aria-expanded="false"
+                        aria-label={`Open ${siteData.profile.name} account menu`}
+                        onClick={(event) => {
+                            event.stopPropagation();
+                            Dropdown.getOrCreateInstance(event.currentTarget).toggle();
+                        }}
+                    >
+                        <img src={siteData.profile.image} alt="" width="48" height="32" className="rounded-1 object-fit-contain" />
+                        <span className="d-none d-sm-block">
+                            <span className="d-block small fw-semibold text-dark">{siteData.profile.name}</span>
+                            <span className="d-block small text-secondary">{siteData.profile.role}</span>
+                        </span>
+                        <i className="bi bi-chevron-down small text-secondary d-none d-sm-block" aria-hidden="true" />
+                    </button>
+                    <div className="dropdown-menu dropdown-menu-end mt-2 shadow border-0" aria-labelledby="profileDropdown" style={{ minWidth: "220px" }}>
+                        <div className="px-3 py-2 border-bottom">
+                            <div className="small fw-semibold">{siteData.profile.name}</div>
+                            <div className="small text-secondary">{siteData.profile.role}</div>
+                        </div>
+                        <Link className="dropdown-item py-2" to="/settings"><i className="bi bi-gear me-2" aria-hidden="true" />Workspace settings</Link>
+                        <Link className="dropdown-item py-2" to="/help"><i className="bi bi-question-circle me-2" aria-hidden="true" />Help center</Link>
+                        <a className="dropdown-item py-2" href={siteData.footer.profileUrl} target="_blank" rel="noreferrer"><i className="bi bi-box-arrow-up-right me-2" aria-hidden="true" />Visit profile website</a>
+                    </div>
+                </div>
             </div>
         </header>
     );
