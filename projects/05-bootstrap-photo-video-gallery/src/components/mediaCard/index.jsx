@@ -10,9 +10,9 @@ function MediaCard({ media, onSelect }) {
                 onClick={() => onSelect(media)}
                 aria-label={`Open ${mediaKind.toLowerCase()}: ${media.title}`}
             >
-                <span className="ratio ratio-4x3">
+                <div className="ratio ratio-4x3">
                     <img className="object-fit-cover" src={imageSource} alt={media.alt} loading="lazy" />
-                </span>
+                </div>
                 <span className="position-absolute top-0 start-0 m-3 badge rounded-pill text-bg-light">
                     <i className={`bi ${media.type === "video" ? "bi-play-fill" : "bi-camera"} me-1`} aria-hidden="true" />
                     {mediaKind}
