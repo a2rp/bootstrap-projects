@@ -8,7 +8,7 @@ function Hero() {
         <section className="container py-5" id="top" aria-labelledby="hero-title">
             <div className="row align-items-center g-5 py-lg-4">
                 <div className="col-lg-6">
-                    <p className="badge rounded-pill text-bg-primary-subtle border border-primary-subtle px-3 py-2 mb-4">
+                    <p className="badge rounded-pill bg-primary-subtle text-primary-emphasis border border-primary-subtle px-3 py-2 mb-4">
                         <i className="bi bi-stars me-2" aria-hidden="true" />
                         {hero.eyebrow}
                     </p>
@@ -43,7 +43,7 @@ function Hero() {
                                         <h2 className="h5 fw-semibold mb-0">A steady start to Monday</h2>
                                     </div>
                                 </div>
-                                <span className="badge rounded-pill text-bg-success-subtle border border-success-subtle">On track</span>
+                                <span className="badge rounded-pill bg-success-subtle text-success-emphasis border border-success-subtle">On track</span>
                             </div>
                         </div>
                         <div className="card-body px-4 pb-4">
@@ -74,17 +74,17 @@ function Hero() {
                                 <li className="list-group-item bg-transparent px-0 d-flex align-items-center gap-3">
                                     <i className="bi bi-check-circle-fill text-success" aria-hidden="true" />
                                     <span className="flex-grow-1">Set the launch priorities</span>
-                                    <span className="badge text-bg-success-subtle">Done</span>
+                                    <span className="badge bg-success-subtle text-success-emphasis">Done</span>
                                 </li>
                                 <li className="list-group-item bg-transparent px-0 d-flex align-items-center gap-3">
                                     <i className="bi bi-circle text-primary" aria-hidden="true" />
                                     <span className="flex-grow-1">Review the first draft</span>
-                                    <span className="badge text-bg-primary-subtle">Today</span>
+                                    <span className="badge bg-primary-subtle text-primary-emphasis">Today</span>
                                 </li>
                                 <li className="list-group-item bg-transparent px-0 d-flex align-items-center gap-3">
                                     <i className="bi bi-circle text-body-secondary" aria-hidden="true" />
                                     <span className="flex-grow-1">Share a short team update</span>
-                                    <span className="badge text-bg-body-secondary border">Next</span>
+                                    <span className="badge bg-body-secondary text-body-emphasis border">Next</span>
                                 </li>
                             </ul>
                         </div>
