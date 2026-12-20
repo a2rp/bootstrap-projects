@@ -8,40 +8,50 @@ const Footer = () => {
                     &copy; {new Date().getFullYear()} {portfolioData.profile.name}. All rights
                     reserved.
                 </p>
-                <nav aria-label="Social links">
-                    <ul className="list-inline mb-0">
-                        <li className="list-inline-item">
-                            <a
-                                className="link-body-emphasis"
-                                href={portfolioData.profile.website}
-                                target="_blank"
-                                rel="noreferrer"
-                            >
-                                Website
-                            </a>
-                        </li>
-                        <li className="list-inline-item ms-3">
-                            <a
-                                className="link-body-emphasis"
-                                href={portfolioData.profile.github}
-                                target="_blank"
-                                rel="noreferrer"
-                            >
-                                GitHub
-                            </a>
-                        </li>
-                        <li className="list-inline-item ms-3">
-                            <a
-                                className="link-body-emphasis"
-                                href={portfolioData.profile.linkedin}
-                                target="_blank"
-                                rel="noreferrer"
-                            >
-                                LinkedIn
-                            </a>
-                        </li>
-                    </ul>
-                </nav>
+                <div className="d-flex flex-column align-items-sm-end gap-2">
+                    <nav aria-label="Social links">
+                        <ul className="list-inline mb-0">
+                            <li className="list-inline-item">
+                                <a
+                                    className="link-body-emphasis"
+                                    href={portfolioData.profile.website}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                >
+                                    Website
+                                </a>
+                            </li>
+                            <li className="list-inline-item ms-3">
+                                <a
+                                    className="link-body-emphasis"
+                                    href={portfolioData.profile.github}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                >
+                                    GitHub
+                                </a>
+                            </li>
+                            <li className="list-inline-item ms-3">
+                                <a
+                                    className="link-body-emphasis"
+                                    href={portfolioData.profile.linkedin}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                >
+                                    LinkedIn
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                    <a
+                        className="small link-body-emphasis text-decoration-none"
+                        href={portfolioData.profile.website}
+                        target="_blank"
+                        rel="noreferrer"
+                    >
+                        Built by Ashish Ranjan
+                    </a>
+                </div>
             </div>
         </footer>
     );
