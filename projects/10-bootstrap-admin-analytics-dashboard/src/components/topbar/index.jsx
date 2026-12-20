@@ -15,7 +15,7 @@ export default function Topbar({ onMenuClick, searchValue = "", onSearchChange }
     };
 
     return (
-        <header className="d-flex align-items-center justify-content-between gap-3 border-bottom bg-white px-3 px-xl-4 py-3">
+        <header className="sticky-top d-flex align-items-center justify-content-between gap-3 border-bottom bg-white px-3 px-xl-4 py-3">
             <div className="d-flex align-items-center gap-3 flex-grow-1">
                 <button
                     type="button"
