@@ -28,7 +28,6 @@ export default function AppRoutes({ range, onRangeChange, search, onSearchChange
             fallback={(
                 <div className="min-vh-100 d-flex align-items-center justify-content-center" role="status" aria-label="Loading page">
                     <span className="spinner-border text-primary" aria-hidden="true" />
-                    <span className="visually-hidden">Loading page</span>
                 </div>
             )}
         >
