@@ -84,6 +84,16 @@ A responsive single-page storefront demo for fictional Northline Audio. It demon
 
 ![Northline Audio product and checkout demo](projects/07-bootstrap-ecommerce-product-checkout-flow/docs/screenshots/product.png)
 
+### 08 - Bootstrap Interactive Task Manager
+
+A responsive, single-page task manager built with React and Bootstrap. It supports creating, editing, completing, searching, filtering, and confirming task deletion. Task data persists in browser `localStorage`; there is no account, server, or cloud sync.
+
+- **Source:** [Browse the Taskflow project on GitHub](https://github.com/a2rp/bootstrap-projects/tree/main/projects/08-bootstrap-interactive-task-manager)
+- **Live site:** [Open Taskflow](https://08-bootstrap-interactive-task-manag.vercel.app/)
+- **Project README:** [Read setup, features, and screenshots](projects/08-bootstrap-interactive-task-manager/README.md)
+
+![Taskflow task manager overview](projects/08-bootstrap-interactive-task-manager/docs/screenshots/task-list.png)
+
 ## Run a project locally
 
 Each app is maintained in its own project directory. Open the directory for the project you want to run, install dependencies, and start its development server. For example, to run the SaaS pricing page:
