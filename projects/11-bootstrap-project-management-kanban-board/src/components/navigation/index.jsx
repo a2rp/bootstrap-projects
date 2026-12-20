@@ -35,7 +35,7 @@ export default function Navigation() {
                         ))}
                     </div>
                     <div className="d-flex align-items-center gap-2 border-top mt-2 pt-3 d-lg-none">
-                        <img src="/profile.png" alt="" width="34" height="34" className="rounded-circle object-fit-cover" />
+                        <img src={siteData.logo} alt="" width="40" height="30" className="rounded-2 object-fit-contain bg-dark flex-shrink-0" />
                         <div className="small">
                             <div className="fw-semibold">Ashish Ranjan</div>
                             <div className="text-body-secondary">Workspace owner</div>
@@ -43,7 +43,7 @@ export default function Navigation() {
                     </div>
                 </div>
                 <div className="d-none d-lg-flex align-items-center gap-2 ms-4 border-start ps-4">
-                    <img src="/profile.png" alt="" width="36" height="36" className="rounded-circle object-fit-cover" />
+                    <img src={siteData.logo} alt="" width="40" height="30" className="rounded-2 object-fit-contain bg-dark flex-shrink-0" />
                     <div className="small lh-sm">
                         <div className="fw-semibold">Ashish Ranjan</div>
                         <div className="text-body-secondary">Workspace owner</div>

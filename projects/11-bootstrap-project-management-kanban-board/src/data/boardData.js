@@ -15,7 +15,7 @@ export const priorities = [
 export const labelOptions = ["Design", "Engineering", "Content", "Research", "Marketing"];
 
 export const assignees = [
-    { id: "ashish", name: "Ashish Ranjan", initials: "AR", avatar: "/profile.png" },
+    { id: "ashish", name: "Ashish Ranjan", initials: "AR", avatar: "/logo.png" },
     { id: "maya", name: "Maya Patel", initials: "MP" },
     { id: "jordan", name: "Jordan Lee", initials: "JL" },
     { id: "sam", name: "Sam Rivera", initials: "SR" },

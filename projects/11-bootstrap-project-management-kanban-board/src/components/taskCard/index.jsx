@@ -63,7 +63,7 @@ export default function TaskCard({ task, onEdit, onDelete, onToggleComplete }) {
                 <div className="d-flex align-items-center justify-content-between gap-2 border-top pt-3">
                     <div className="d-flex align-items-center gap-2">
                         {assignee?.avatar ? (
-                            <img src={assignee.avatar} alt="" width="30" height="30" className="rounded-circle object-fit-cover" />
+                            <img src={assignee.avatar} alt="" width="34" height="24" className="rounded-2 object-fit-contain bg-dark flex-shrink-0" />
                         ) : (
                             <span className="rounded-circle bg-primary-subtle text-primary d-inline-flex align-items-center justify-content-center fw-semibold small" style={{ width: 30, height: 30 }}>{assignee?.initials || "--"}</span>
                         )}
