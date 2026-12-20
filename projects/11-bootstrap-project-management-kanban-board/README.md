@@ -67,3 +67,6 @@ src/
 ## Source
 
 [Browse this project in the Bootstrap projects repository](https://github.com/a2rp/bootstrap-projects/tree/main/projects/11-bootstrap-project-management-kanban-board)
+
+## Deployment
+[Open Northstar Board](https://11-bootstrap-project-management-kan.vercel.app/)
