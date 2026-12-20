@@ -2,6 +2,9 @@
 
 A single-page onboarding interface built with React, Vite, and Bootstrap. It guides a visitor through account details, a profile, preferences, and a final review screen.
 
+- **Live site:** [Open the Northstar onboarding demo](https://09-bootstrap-multi-step-onboarding.vercel.app/)
+- **Social preview:** [`public/preview.png`](public/preview.png)
+
 This is a frontend demonstration. It does not create an account, call an API, send form data, or save entries to browser storage. Entries remain in React state and are cleared when the page is refreshed or closed.
 
 ## Features
