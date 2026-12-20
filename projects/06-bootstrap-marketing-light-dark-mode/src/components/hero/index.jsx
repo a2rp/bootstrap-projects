@@ -6,7 +6,7 @@ function Hero() {
 
     return (
         <section className="container py-5" id="top" aria-labelledby="hero-title">
-            <div className="row align-items-center g-5 py-lg-4">
+            <div className="row align-items-center g-3 g-lg-5 py-lg-4">
                 <div className="col-lg-6">
                     <p className="badge rounded-pill bg-primary-subtle text-primary-emphasis border border-primary-subtle px-3 py-2 mb-4">
                         <i className="bi bi-stars me-2" aria-hidden="true" />
