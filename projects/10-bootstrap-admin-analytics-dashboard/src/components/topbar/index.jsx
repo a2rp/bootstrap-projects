@@ -14,6 +14,12 @@ export default function Topbar({ onMenuClick, searchValue = "", onSearchChange }
         if (value && location.pathname !== "/transactions") navigate("/transactions");
     };
 
+    const toggleExclusiveDropdown = (event, otherDropdownId) => {
+        event.stopPropagation();
+        Dropdown.getInstance(document.getElementById(otherDropdownId))?.hide();
+        Dropdown.getOrCreateInstance(event.currentTarget).toggle();
+    };
+
     return (
         <header className="sticky-top d-flex align-items-center justify-content-between gap-3 border-bottom bg-white px-3 px-xl-4 py-3">
             <div className="d-flex align-items-center gap-3 flex-grow-1">
@@ -43,10 +49,7 @@ export default function Topbar({ onMenuClick, searchValue = "", onSearchChange }
                         data-bs-toggle="dropdown"
                         aria-expanded="false"
                         aria-label={`${siteData.notifications} notifications`}
-                        onClick={(event) => {
-                            event.stopPropagation();
-                            Dropdown.getOrCreateInstance(event.currentTarget).toggle();
-                        }}
+                        onClick={(event) => toggleExclusiveDropdown(event, "profileDropdown")}
                     >
                         <i className="bi bi-bell" aria-hidden="true" />
                         <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">{siteData.notifications}</span>
@@ -84,10 +87,7 @@ export default function Topbar({ onMenuClick, searchValue = "", onSearchChange }
                         data-bs-toggle="dropdown"
                         aria-expanded="false"
                         aria-label={`Open ${siteData.profile.name} account menu`}
-                        onClick={(event) => {
-                            event.stopPropagation();
-                            Dropdown.getOrCreateInstance(event.currentTarget).toggle();
-                        }}
+                        onClick={(event) => toggleExclusiveDropdown(event, "notificationsDropdown")}
                     >
                         <img src={siteData.profile.image} alt="" width="48" height="32" className="rounded-1 object-fit-contain" />
                         <span className="d-none d-sm-block">
