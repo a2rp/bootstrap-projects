@@ -69,7 +69,7 @@ A responsive, single-page media gallery built with React and Bootstrap. It inclu
 A single-page marketing site concept for the fictional Daymark workspace product. It demonstrates Bootstrap 5.3 color modes, a theme switcher that saves the visitor's choice in local storage, responsive page sections, and an accessible FAQ accordion. The app uses locally stored project assets and illustrative sample content.
 
 - **Source:** [Browse the Daymark marketing project on GitHub](https://github.com/a2rp/bootstrap-projects/tree/main/projects/06-bootstrap-marketing-light-dark-mode)
-- **Live site:** [Open Daymark](https://06-bootstrap-marketing-light-d-ashish-ranjans-projects-07143906.vercel.app/)
+- **Live site:** [Open Daymark](https://06-bootstrap-marketing-light-dark-m.vercel.app/)
 - **Project README:** [Read setup, theme behavior, and screenshots](projects/06-bootstrap-marketing-light-dark-mode/README.md)
 
 ![Daymark marketing page hero and workspace preview](projects/06-bootstrap-marketing-light-dark-mode/docs/screenshots/hero.png)
