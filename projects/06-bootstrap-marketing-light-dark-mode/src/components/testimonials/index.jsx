@@ -16,7 +16,7 @@ function Testimonials() {
                     />
                 </div>
                 <div className="col-lg-auto">
-                    <span className="badge rounded-pill bg-warning-subtle text-warning-emphasis border border-warning-subtle px-3 py-2">
+                    <span className="badge rounded-3 d-inline-block text-wrap text-start bg-warning-subtle text-warning-emphasis border border-warning-subtle px-3 py-2">
                         <i className="bi bi-info-circle me-2" aria-hidden="true" />
                         {testimonials.note}
                     </span>
