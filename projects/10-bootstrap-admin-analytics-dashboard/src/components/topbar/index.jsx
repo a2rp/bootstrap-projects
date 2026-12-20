@@ -81,7 +81,7 @@ export default function Topbar({ onMenuClick, searchValue = "", onSearchChange }
                     <button
                         id="profileDropdown"
                         type="button"
-                        className="btn btn-link dropdown-toggle text-decoration-none text-start d-flex align-items-center gap-2 p-0"
+                        className="btn btn-link text-decoration-none text-start d-flex align-items-center gap-2 p-0"
                         data-bs-toggle="dropdown"
                         aria-expanded="false"
                         aria-label={`Open ${siteData.profile.name} account menu`}
