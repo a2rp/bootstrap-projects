@@ -106,7 +106,7 @@ A responsive, single-page onboarding demo built with React and Bootstrap. It gui
 
 ### 10 - Bootstrap Admin Analytics Dashboard
 
-A responsive, single-page analytics dashboard built with React and Bootstrap. It includes a desktop sidebar with mobile offcanvas navigation, KPI cards, Chart.js revenue and traffic charts, sample alerts, and a searchable, status-filtered, paginated transactions table. All metrics and records are local demo data, with no live business or API connection.
+A responsive, multi-page analytics dashboard built with React, React Router, and Bootstrap. Active sidebar links open dedicated Overview, Analytics, Transactions, Reports, Settings, and Help pages. It includes KPI cards, Chart.js revenue and traffic charts, sample alerts, and a searchable, status-filtered, paginated transactions table. All metrics and records are local demo data, with no live business or API connection.
 
 - **Source:** [Browse the Admin Analytics Dashboard on GitHub](https://github.com/a2rp/bootstrap-projects/tree/main/projects/10-bootstrap-admin-analytics-dashboard)
 - **Live site:** [Open Northstar Admin](https://10-bootstrap-admin-analytics-dashbo.vercel.app/)
