@@ -1,6 +1,17 @@
 import { siteData } from "../../data/siteData.js";
+import { useLocation, useNavigate } from "react-router-dom";
 
 export default function Topbar({ onMenuClick, searchValue = "", onSearchChange }) {
+    const location = useLocation();
+    const navigate = useNavigate();
+    const currentItem = [...siteData.navigation, ...siteData.accountNavigation].find((item) => item.href === location.pathname);
+    const pageTitle = currentItem?.label ?? "Overview";
+
+    const handleSearch = (value) => {
+        onSearchChange?.(value);
+        if (value && location.pathname !== "/transactions") navigate("/transactions");
+    };
+
     return (
         <header className="d-flex align-items-center justify-content-between gap-3 border-bottom bg-white px-3 px-xl-4 py-3">
             <div className="d-flex align-items-center gap-3 flex-grow-1">
@@ -15,9 +26,10 @@ export default function Topbar({ onMenuClick, searchValue = "", onSearchChange }
                 >
                     <i className="bi bi-list fs-5" aria-hidden="true" />
                 </button>
-                <label className="input-group input-group-sm d-none d-md-flex" style={{ maxWidth: "340px" }}>
+                <span className="fw-semibold d-none d-md-inline">{pageTitle}</span>
+                <label className="input-group input-group-sm d-none d-md-flex ms-auto" style={{ maxWidth: "340px" }}>
                     <span className="input-group-text bg-body-tertiary border-end-0"><i className="bi bi-search" aria-hidden="true" /></span>
-                    <input className="form-control bg-body-tertiary border-start-0" type="search" value={searchValue} onChange={(event) => onSearchChange?.(event.target.value)} placeholder="Search transactions..." aria-label="Search transactions" />
+                    <input className="form-control bg-body-tertiary border-start-0" type="search" value={searchValue} onChange={(event) => handleSearch(event.target.value)} placeholder="Search transactions..." aria-label="Search transactions" />
                     <span className="input-group-text bg-body-tertiary small text-secondary">⌘ K</span>
                 </label>
             </div>
