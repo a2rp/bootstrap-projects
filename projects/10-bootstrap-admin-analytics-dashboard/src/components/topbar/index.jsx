@@ -30,7 +30,7 @@ export default function Topbar({ onMenuClick, searchValue = "", onSearchChange }
                 <label className="input-group input-group-sm d-none d-md-flex ms-auto" style={{ maxWidth: "340px" }}>
                     <span className="input-group-text bg-body-tertiary border-end-0"><i className="bi bi-search" aria-hidden="true" /></span>
                     <input className="form-control bg-body-tertiary border-start-0" type="search" value={searchValue} onChange={(event) => handleSearch(event.target.value)} placeholder="Search transactions..." aria-label="Search transactions" />
-                    <span className="input-group-text bg-body-tertiary small text-secondary">⌘ K</span>
+                    <span className="input-group-text bg-body-tertiary small text-secondary text-nowrap">Ctrl K</span>
                 </label>
             </div>
             <div className="d-flex align-items-center gap-2 gap-md-3">
