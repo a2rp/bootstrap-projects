@@ -47,6 +47,8 @@ Run the linter with:
 npm run lint
 ```
 
+## Deployment
+- **Live site:** [Open Northstar Admin](https://10-bootstrap-admin-analytics-dashbo.vercel.app/)
 ## Screenshots
 
 Screenshots captured from the running local interface:
