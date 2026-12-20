@@ -58,12 +58,31 @@ npm run lint
 
 ## Screenshots
 
-Screenshots will be captured from the running app and added here:
+Screenshots captured from the running app show the product gallery, bag, checkout flow, and responsive layout.
 
-- Product page: [view screenshot](docs/screenshots/product.png)
-- Shopping bag Offcanvas: [view screenshot](docs/screenshots/cart.png)
-- Checkout form: [view screenshot](docs/screenshots/checkout.png)
-- Mobile layout: [view screenshot](docs/screenshots/mobile.png)
+### Product and image gallery
+
+![Product page with local product images, selectable gallery thumbnails, and product options](docs/screenshots/product.png)
+
+### Product benefits
+
+![Responsive product highlights for shipping, returns, warranty, and product details](docs/screenshots/highlights.png)
+
+### Shopping bag
+
+![Shopping bag Offcanvas with a selected product and checkout action](docs/screenshots/cart.png)
+
+### Checkout form
+
+![Demo checkout form with delivery fields and an order summary](docs/screenshots/checkout.png)
+
+### Footer
+
+![Store footer with support details, navigation, copyright, and creator profile link](docs/screenshots/footer.png)
+
+### Mobile navigation
+
+![Responsive mobile storefront with the navigation menu expanded](docs/screenshots/mobile.png)
 
 ## Demo limitations
 
