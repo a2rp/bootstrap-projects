@@ -8,6 +8,7 @@ A responsive, frontend-only admin dashboard demo built with React, Vite, Bootstr
 
 - Responsive Bootstrap layout with a desktop sidebar and mobile offcanvas navigation
 - Six focused pages with React Router and active sidebar `NavLink` states
+- Page components lazy-loaded by route with a centered Bootstrap loading spinner
 - KPI cards for revenue, active customers, completed orders, and refund rate
 - Revenue and expense trend chart built with Chart.js
 - Traffic source doughnut chart with a readable legend
@@ -88,7 +89,8 @@ src/
   components/       Reusable dashboard UI
   data/             Sample analytics and transaction records
   pages/            Route-level dashboard pages
-  App.jsx           Shared shell, route definitions, and page state
+  AppRoutes.jsx     Lazy-loaded page routes and not-found screen
+  App.jsx           Shared shell and page state
   main.jsx          Bootstrap imports and React entry point
 public/             Local favicon, logo, profile, and social preview assets
 docs/screenshots/   UI screenshots
