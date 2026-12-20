@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { assignees, boardColumns, labelOptions, priorities } from "../../data/boardData.js";
 
 function emptyTask(defaultStatus) {
@@ -13,12 +13,8 @@ function emptyTask(defaultStatus) {
     };
 }
 
-export default function TaskForm({ initialTask, defaultStatus, isOpen, onSubmit }) {
+export default function TaskForm({ initialTask, defaultStatus, onSubmit }) {
     const [formData, setFormData] = useState(() => initialTask || emptyTask(defaultStatus));
-
-    useEffect(() => {
-        if (isOpen) setFormData(initialTask ? { ...initialTask, labels: [...(initialTask.labels || [])] } : emptyTask(defaultStatus));
-    }, [defaultStatus, initialTask, isOpen]);
 
     const updateField = (event) => {
         const { name, value } = event.target;
