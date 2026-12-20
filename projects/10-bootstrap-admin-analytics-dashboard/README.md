@@ -49,12 +49,23 @@ npm run lint
 
 ## Screenshots
 
-Screenshots will be added under `docs/screenshots/` after capturing the completed interface:
+Screenshots captured from the running local interface:
 
-- Dashboard overview: `docs/screenshots/dashboard.png`
-- Analytics and alerts: `docs/screenshots/analytics.png`
-- Filtered transaction table: `docs/screenshots/transactions.png`
-- Mobile navigation: `docs/screenshots/mobile.png`
+### Dashboard overview
+
+![Dashboard overview](docs/screenshots/dashboard.png)
+
+### Analytics charts
+
+![Analytics charts](docs/screenshots/analytics.png)
+
+### Transaction table
+
+![Transaction table](docs/screenshots/transactions.png)
+
+### Mobile layout
+
+![Mobile dashboard layout](docs/screenshots/mobile.png)
 
 ## Project structure
 
