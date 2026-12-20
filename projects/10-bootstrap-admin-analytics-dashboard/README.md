@@ -1,25 +1,28 @@
 # Northstar Admin Analytics Dashboard
 
-A responsive, frontend-only admin dashboard demo built with React, Vite, Bootstrap, and Chart.js. It brings business overview metrics, analytics charts, alerts, recent activity, and a searchable transaction table into one screen.
+A responsive, frontend-only admin dashboard demo built with React, Vite, Bootstrap, and Chart.js. Its routed workspace separates the overview, analytics, transactions, reports, settings, and help pages while keeping the sidebar and topbar available throughout.
 
 > All figures and transaction records are sample data for UI demonstration. The app is not connected to a live business, database, or API.
 
 ## Features
 
 - Responsive Bootstrap layout with a desktop sidebar and mobile offcanvas navigation
+- Six focused pages with React Router and active sidebar `NavLink` states
 - KPI cards for revenue, active customers, completed orders, and refund rate
 - Revenue and expense trend chart built with Chart.js
 - Traffic source doughnut chart with a readable legend
 - Sample alerts and recent workspace activity
 - Transaction search by customer, email, or order ID
 - Transaction status filtering and pagination with selectable page size
-- Date range selector and sample report export action
+- Overview date range selector and a print action on the sample reports page
+- Demo workspace preferences and a help page with common questions
 - Existing local logo, profile, and favicon assets
 - Footer credit linking to Ashish Ranjan's profile website
 
 ## Technology
 
 - React for the interface and interactive state
+- React Router for page routes and client-side navigation
 - Vite for local development and production builds
 - Bootstrap for responsive layout, controls, cards, tables, and offcanvas navigation
 - Bootstrap Icons for interface icons
@@ -69,13 +72,23 @@ Screenshots captured from the running local interface:
 
 ![Mobile dashboard layout](docs/screenshots/mobile.png)
 
+## Pages
+
+- `/` - Overview KPIs, alerts, and recent activity
+- `/analytics` - Revenue and traffic charts with dashboard updates
+- `/transactions` - Searchable, filterable, paginated sample payments
+- `/reports` - Sample financial summary with a browser print action
+- `/settings` - Workspace profile and interactive demo preferences
+- `/help` - FAQ and shortcuts to other dashboard pages
+
 ## Project structure
 
 ```text
 src/
   components/       Reusable dashboard UI
   data/             Sample analytics and transaction records
-  App.jsx           Page layout and shared search/date state
+  pages/            Route-level dashboard pages
+  App.jsx           Shared shell, route definitions, and page state
   main.jsx          Bootstrap imports and React entry point
 public/             Local favicon, logo, profile, and social preview assets
 docs/screenshots/   UI screenshots
