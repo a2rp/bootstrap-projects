@@ -78,7 +78,7 @@ function App() {
 
                 <section className="bg-body-tertiary py-5" id="about" aria-labelledby="about-title">
                     <div className="container">
-                        <div className="row align-items-center g-5">
+                        <div className="row align-items-center gx-4 gy-5">
                             <div className="col-lg-6">
                                 <SectionHeading
                                     eyebrow={siteData.about.eyebrow}
