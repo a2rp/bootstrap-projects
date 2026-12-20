@@ -84,6 +84,8 @@ When adding media, put the file in the matching folder and add its local path, t
 
 ![Responsive mobile navigation menu](docs/screenshots/mobile-menu.png)
 
+## Deployment
+- **Live site:** [Open Frame & Field](https://05-bootstrap-photo-video-gallery.vercel.app)
 ## Sample media credits
 
 The bundled photographs and video poster were downloaded from [Unsplash](https://unsplash.com/license) and are kept as local project files. The short `wildflowers.mp4` demo clip comes from the [MDN CC0 video example](https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4). These assets demonstrate a local-media workflow and are not user uploads.
