@@ -94,6 +94,16 @@ A responsive, single-page task manager built with React and Bootstrap. It suppor
 
 ![Taskflow task manager overview](projects/08-bootstrap-interactive-task-manager/docs/screenshots/task-list.png)
 
+### 09 - Bootstrap Multi-Step Onboarding Form
+
+A responsive, single-page onboarding demo built with React and Bootstrap. It guides visitors through account details, profile information, preferences, and a final review. Each step includes validation, back navigation, and review shortcuts. It does not create an account or send or store form data.
+
+- **Source:** [Browse the Northstar onboarding project on GitHub](https://github.com/a2rp/bootstrap-projects/tree/main/projects/09-bootstrap-multi-step-onboarding-form)
+- **Live site:** [Open Northstar onboarding](https://09-bootstrap-multi-step-onboarding.vercel.app/)
+- **Project README:** [Read setup, features, and screenshots](projects/09-bootstrap-multi-step-onboarding-form/README.md)
+
+![Northstar onboarding account details step](projects/09-bootstrap-multi-step-onboarding-form/docs/screenshots/account-step.png)
+
 ## Run a project locally
 
 Each app is maintained in its own project directory. Open the directory for the project you want to run, install dependencies, and start its development server. For example, to run the SaaS pricing page:
