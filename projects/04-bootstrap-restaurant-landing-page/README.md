@@ -46,7 +46,9 @@ npm run build
 The production output is written to `dist/`.
 
 ## Deployment
-- **Live site:** [Open Saffron & Ember](https://04-bootstrap-restaurant-landing-pag.vercel.app)
+
+- **Production URL:** [Open Saffron & Ember](https://04-bootstrap-restaurant-landing-pag.vercel.app)
+
 ## Screenshots
 
 ### Hero and restaurant story

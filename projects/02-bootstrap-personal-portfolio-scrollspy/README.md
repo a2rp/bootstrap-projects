@@ -124,4 +124,5 @@ Vite writes production files to `dist/`. This generated directory is excluded fr
 ```
 
 ## Deployment
-https://02-bootstrap-personal-portfolio-scr.vercel.app
+
+[Open the personal portfolio](https://02-bootstrap-personal-portfolio-scr.vercel.app)

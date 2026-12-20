@@ -65,7 +65,9 @@ npm run preview
 Vite writes generated production files to `dist/`. This directory is excluded from Git.
 
 ## Deployment
-[03-bootstrap-saas-pricing-page.vercel.app](https://03-bootstrap-saas-pricing-page.vercel.app)
+
+[Open the SaaS Pricing Page](https://03-bootstrap-saas-pricing-page.vercel.app)
+
 ## Project structure
 
 ```text

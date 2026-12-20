@@ -93,4 +93,6 @@ The product, review count, inventory, support details, and checkout are sample c
 Built by [Ashish Ranjan](https://ashishranjan.net).
 
 ## Source and deployment
-- **Live site:** [Open Northline Audio](https://07-bootstrap-ecommerce-product-chec.vercel.app/)
+
+- **Source:** [View this project on GitHub](https://github.com/a2rp/bootstrap-projects/tree/main/projects/07-bootstrap-ecommerce-product-checkout-flow)
+- **Production:** [Open Northline Audio](https://07-bootstrap-ecommerce-product-chec.vercel.app/)
