@@ -58,7 +58,14 @@ function Footer() {
                     <span>
                         © {new Date().getFullYear()} {siteData.footer.copyright}. All rights reserved.
                     </span>
-                    <span>Sample restaurant concept for frontend demonstration.</span>
+                    <a
+                        className="link-light text-decoration-none"
+                        href="https://www.ashishranjan.net/"
+                        target="_blank"
+                        rel="noreferrer"
+                    >
+                        Built by Ashish Ranjan
+                    </a>
                 </div>
             </div>
         </footer>
