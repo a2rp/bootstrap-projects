@@ -1,3 +1,5 @@
+import { useRef } from "react";
+import { Dropdown } from "bootstrap";
 import { useDraggable } from "@dnd-kit/react";
 import { assignees, priorities } from "../../data/boardData.js";
 
@@ -9,6 +11,7 @@ function formatDate(dateValue) {
 
 export default function TaskCard({ task, onEdit, onDelete, onToggleComplete }) {
     const { ref, handleRef, isDragging } = useDraggable({ id: task.id });
+    const actionsButtonRef = useRef(null);
     const assignee = assignees.find((person) => person.id === task.assigneeId);
     const priority = priorities.find((item) => item.value === task.priority) || priorities[2];
     const date = task.dueDate ? new Date(`${task.dueDate}T00:00:00`) : null;
@@ -30,7 +33,14 @@ export default function TaskCard({ task, onEdit, onDelete, onToggleComplete }) {
                             <i className="bi bi-grip-vertical" aria-hidden="true" />
                         </button>
                         <div className="dropdown">
-                            <button className="btn btn-sm btn-light text-body-secondary" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label={`Actions for ${task.title}`}>
+                            <button
+                                className="btn btn-sm btn-light text-body-secondary"
+                                type="button"
+                                ref={actionsButtonRef}
+                                aria-expanded="false"
+                                aria-label={`Actions for ${task.title}`}
+                                onClick={() => Dropdown.getOrCreateInstance(actionsButtonRef.current).toggle()}
+                            >
                                 <i className="bi bi-three-dots" aria-hidden="true" />
                             </button>
                             <ul className="dropdown-menu dropdown-menu-end">
