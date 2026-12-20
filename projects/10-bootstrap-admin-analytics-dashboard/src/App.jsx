@@ -1,13 +1,26 @@
 import { useState } from "react";
-import { dateRanges, kpiData } from "./data/dashboardData.js";
-import AlertsPanel from "./components/alertsPanel/index.jsx";
-import AnalyticsPanel from "./components/analyticsPanel/index.jsx";
+import { Link, Route, Routes } from "react-router-dom";
 import Footer from "./components/footer/index.jsx";
-import KpiGrid from "./components/kpiGrid/index.jsx";
-import PageHeader from "./components/pageHeader/index.jsx";
 import Sidebar from "./components/sidebar/index.jsx";
 import Topbar from "./components/topbar/index.jsx";
-import Transactions from "./components/transactions/index.jsx";
+import { dateRanges } from "./data/dashboardData.js";
+import AnalyticsPage from "./pages/analyticsPage.jsx";
+import HelpPage from "./pages/helpPage.jsx";
+import OverviewPage from "./pages/overviewPage.jsx";
+import ReportsPage from "./pages/reportsPage.jsx";
+import SettingsPage from "./pages/settingsPage.jsx";
+import TransactionsPage from "./pages/transactionsPage.jsx";
+
+function NotFoundPage() {
+    return (
+        <section className="text-center py-5" aria-labelledby="not-found-title">
+            <div className="display-4 text-primary mb-3"><i className="bi bi-compass" aria-hidden="true" /></div>
+            <h1 id="not-found-title" className="h3 fw-bold">Page not found</h1>
+            <p className="text-secondary">The dashboard page you requested is not available.</p>
+            <Link className="btn btn-primary" to="/">Return to overview</Link>
+        </section>
+    );
+}
 
 export default function App() {
     const [range, setRange] = useState(dateRanges[1]);
@@ -24,11 +37,15 @@ export default function App() {
                             <i className="bi bi-info-circle-fill" aria-hidden="true" />
                             <span>Sample dashboard data for demonstration. Metrics do not represent a live business.</span>
                         </div>
-                        <PageHeader range={range} onRangeChange={setRange} />
-                        <KpiGrid metrics={kpiData} />
-                        <AnalyticsPanel />
-                        <AlertsPanel />
-                        <Transactions search={search} onSearchChange={setSearch} />
+                        <Routes>
+                            <Route path="/" element={<OverviewPage range={range} onRangeChange={setRange} />} />
+                            <Route path="/analytics" element={<AnalyticsPage />} />
+                            <Route path="/transactions" element={<TransactionsPage search={search} onSearchChange={setSearch} />} />
+                            <Route path="/reports" element={<ReportsPage />} />
+                            <Route path="/settings" element={<SettingsPage />} />
+                            <Route path="/help" element={<HelpPage />} />
+                            <Route path="*" element={<NotFoundPage />} />
+                        </Routes>
                     </main>
                     <div className="container-fluid px-3 px-xl-4"><Footer /></div>
                 </div>
