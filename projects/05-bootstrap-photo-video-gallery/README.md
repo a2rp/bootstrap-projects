@@ -84,6 +84,10 @@ When adding media, put the file in the matching folder and add its local path, t
 
 ![Responsive mobile navigation menu](docs/screenshots/mobile-menu.png)
 
+### Footer and author credit
+
+![Current footer with the Ashish Ranjan profile link](docs/screenshots/footer.png)
+
 ## Deployment
 - **Live site:** [Open Frame & Field](https://05-bootstrap-photo-video-gallery.vercel.app)
 ## Sample media credits
