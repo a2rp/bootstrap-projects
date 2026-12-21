@@ -1,0 +1,24 @@
+.u-surface {
+  color: var(--forma-ink);
+  background: var(--forma-surface);
+}
+
+.u-brand-text {
+  color: var(--forma-brand) !important;
+}
+
+.u-brand-border {
+  border-color: var(--forma-brand) !important;
+}
+
+.u-radius-card {
+  border-radius: var(--forma-radius-lg) !important;
+}
+
+.u-shadow-card {
+  box-shadow: var(--forma-shadow-card) !important;
+}
+
+.u-section-space {
+  padding-block: var(--forma-space-section);
+}
