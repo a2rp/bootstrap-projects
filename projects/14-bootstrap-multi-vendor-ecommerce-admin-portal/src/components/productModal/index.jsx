@@ -3,10 +3,7 @@ import { useEffect, useState } from "react";
 const blankProduct = { name: "", sku: "", vendor: "", category: "Home & Living", price: "", stock: "", reorderAt: "8", status: "Active", icon: "bi-box-seam" };
 
 export default function ProductModal({ show, product, categories, vendors, onClose, onSave }) {
-    const [form, setForm] = useState(blankProduct);
-    useEffect(() => {
-        if (show) setForm(product ? { ...product } : { ...blankProduct, vendor: vendors[0] || "" });
-    }, [show, product, vendors]);
+    const [form, setForm] = useState(() => product ? { ...product } : { ...blankProduct, vendor: vendors[0] || "" });
     useEffect(() => {
         if (!show) return undefined;
         const closeOnEscape = (event) => { if (event.key === "Escape") onClose(); };
