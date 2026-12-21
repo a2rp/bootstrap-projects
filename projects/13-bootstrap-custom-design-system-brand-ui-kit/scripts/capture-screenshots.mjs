@@ -47,7 +47,7 @@ try {
     await page.setViewportSize({ width: 1200, height: 630 });
     await page.evaluate(() => window.localStorage.setItem("forma-theme", "light"));
     await page.goto(baseUrl + "/", { waitUntil: "networkidle" });
-    await page.addStyleTag({ content: "#root > .vh-100 > aside, #root > .vh-100 > div > header { display: none !important; } #root > .vh-100 { height: auto !important; min-height: 100vh; overflow: visible !important; } #root > .vh-100 > div, #root main { overflow: visible !important; } #root main { height: auto !important; }" });
+    await page.addStyleTag({ content: "#root > .vh-100 > aside, #root > .vh-100 > div > header { display: none !important; } #root > .vh-100 { height: auto !important; min-height: 100vh; overflow: visible !important; } #root > .vh-100 > div, #root main { overflow: visible !important; } #root main { height: auto !important; } #main-content .container-fluid { padding-top: 1.25rem !important; } #main-content .lead { display: none !important; } #main-content section.rounded-4 { padding: 2rem !important; margin-bottom: 1.5rem !important; } #main-content .display-5 { font-size: 2.6rem !important; }" });
     await page.screenshot({ path: resolve("public/preview.png") });
     console.log("Captured 6 route screenshots and the social preview, and verified form validation, theme switching, and mobile navigation.");
 } finally {
