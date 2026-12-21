@@ -939,10 +939,7 @@
             }
         }
     }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .page {
+    @media (prefers-reduced-motion: reduce) {
         .content {
             .hero {
                 .primaryButton,
