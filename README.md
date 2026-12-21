@@ -144,6 +144,16 @@ A multi-page, frontend-only design system built with React, React Router, Bootst
 
 ![Forma Design System overview](projects/13-bootstrap-custom-design-system-brand-ui-kit/docs/screenshots/overview.png)
 
+### 14 - Bootstrap Multi-Vendor Ecommerce and Inventory Admin Portal
+
+A responsive, multi-page marketplace operations dashboard built with React, React Router, Bootstrap, and Chart.js. Review sample sales, orders, inventory, vendor accounts, and analytics across dedicated routes, with searchable tables, status controls, charts, and browser-local demo updates.
+
+- **Source:** [Browse the Multi-Vendor Ecommerce Admin Portal on GitHub](https://github.com/a2rp/bootstrap-projects/tree/main/projects/14-bootstrap-multi-vendor-ecommerce-admin-portal)
+- **Live site:** [Open Marketlane Admin](https://14-bootstrap-multi-vendor-ecommerce.vercel.app/)
+- **Project README:** [Read project details and screenshots](projects/14-bootstrap-multi-vendor-ecommerce-admin-portal/README.md)
+
+![Marketlane Admin marketplace overview](projects/14-bootstrap-multi-vendor-ecommerce-admin-portal/docs/screenshots/overview.png)
+
 ## Run a project locally
 
 Each app is maintained in its own project directory. Open the directory for the project you want to run, install dependencies, and start its development server. For example, to run the SaaS pricing page:
