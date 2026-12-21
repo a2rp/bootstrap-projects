@@ -1,16 +1,56 @@
-# React + Vite
+# Marketlane Admin
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Marketlane Admin is a responsive multi-vendor commerce operations dashboard built with React, Vite, React Router, Bootstrap, Bootstrap Icons, and Chart.js. It demonstrates how a marketplace team can review sales, orders, seller accounts, and product availability from one workspace.
 
-Currently, two official plugins are available:
+This is a frontend-only demo. The dashboard uses illustrative sample data. Order and vendor status changes, inventory edits, and workspace preferences are saved in the current browser with `localStorage`; they do not update a live store or backend.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Pages
 
-## React Compiler
+| Route | What it shows |
+| --- | --- |
+| `/overview` | Marketplace KPIs, revenue and sales channel charts, alerts, activity, and recent orders |
+| `/orders` | Searchable and filterable orders, status updates, bulk actions, and pagination |
+| `/inventory` | Catalog search and filters, stock summaries, inline stock editing, and an add/edit product modal |
+| `/vendors` | Vendor directory, seller metrics, status filters, and local approval updates |
+| `/analytics` | Selectable reporting period, revenue trends, channel share, and vendor comparisons |
+| `/settings` | Local workspace profile and notification preferences |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Unknown routes show a not-found page. Route pages are lazy-loaded, and the mobile sidebar closes after navigation.
 
-## Expanding the Oxlint configuration
+## Features
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- Responsive Bootstrap sidebar that becomes a mobile navigation drawer
+- Fixed topbar with global order search, notifications, and a profile menu
+- Search, status and date filters, row selection, bulk status changes, and pagination
+- Inventory stock updates and validated product add/edit form
+- Vendor search, approval status updates, and sample performance figures
+- Responsive Chart.js visualizations with accessible text summaries
+- Browser persistence for demo order, inventory, vendor, and settings changes
+- Local logo, favicon, and profile images
+- Clear sample-data labels and no external image or data service dependencies
+
+## Setup
+
+```bash
+npm install
+npm run dev
+```
+
+Run the quality checks from this folder:
+
+```bash
+npm run lint
+npm run build
+```
+
+## Screenshots
+
+Screenshots will be saved under [`docs/screenshots/`](docs/screenshots/) after the CLI capture step.
+
+## Technology
+
+- React and Vite for the client application
+- React Router for page routes
+- Bootstrap and Bootstrap Icons for responsive UI patterns
+- Chart.js and `react-chartjs-2` for dashboard charts
+- `localStorage` for browser-only demo state
