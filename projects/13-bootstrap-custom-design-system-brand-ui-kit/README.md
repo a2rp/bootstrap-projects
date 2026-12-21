@@ -1,6 +1,10 @@
 # Forma Design System
 
-Forma is a multi-page, frontend-only design system and branded Bootstrap UI kit. It uses React, Vite, React Router, Bootstrap Sass, and Bootstrap Icons to show how a familiar toolkit can become a coherent product interface.
+Forma is a multi-page, frontend-only design system and branded Bootstrap UI kit built with React, Vite, React Router, Bootstrap Sass, and Bootstrap Icons. It brings reusable design tokens, interactive component examples, accessible form patterns, and three persistent color modes together in a polished workspace for product teams and frontend learners.
+
+## Live site
+
+[Open Forma Design System](https://13-bootstrap-custom-design-system-b.vercel.app/)
 
 ## Pages
 
