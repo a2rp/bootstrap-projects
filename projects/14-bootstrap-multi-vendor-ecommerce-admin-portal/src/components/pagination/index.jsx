@@ -1,10 +1,10 @@
-export default function Pagination({ currentPage, pageSize, totalItems, onPageChange, onPageSizeChange }) {
+export default function Pagination({ currentPage, pageSize, totalItems, onPageChange, onPageSizeChange, itemLabel = "orders" }) {
     const pageCount = Math.max(1, Math.ceil(totalItems / pageSize));
     const first = totalItems === 0 ? 0 : (currentPage - 1) * pageSize + 1;
     const last = Math.min(currentPage * pageSize, totalItems);
 
     return <div className="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 px-3 px-xl-4 py-3 border-top">
-        <span className="small text-body-secondary">Showing <strong className="text-body">{first}-{last}</strong> of <strong className="text-body">{totalItems}</strong> orders</span>
+        <span className="small text-body-secondary">Showing <strong className="text-body">{first}-{last}</strong> of <strong className="text-body">{totalItems}</strong> {itemLabel}</span>
         <div className="d-flex flex-wrap align-items-center gap-3">
             <label className="small text-body-secondary d-flex align-items-center gap-2">Rows per page<select className="form-select form-select-sm" style={{ width: 76 }} aria-label="Rows per page" value={pageSize} onChange={(event) => onPageSizeChange(Number(event.target.value))}><option value={5}>5</option><option value={10}>10</option><option value={20}>20</option></select></label>
             <nav aria-label="Table pagination"><ul className="pagination pagination-sm mb-0">
