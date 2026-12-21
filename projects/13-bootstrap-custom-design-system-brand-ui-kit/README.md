@@ -46,12 +46,29 @@ This is an interface showcase. The sample workspace form does not send or store 
 
 Screenshots are stored locally in [`docs/screenshots/`](docs/screenshots/):
 
-- [Overview](docs/screenshots/overview.png)
-- [Foundations](docs/screenshots/foundations.png)
-- [Components](docs/screenshots/components.png)
-- [Forms](docs/screenshots/forms.png)
-- [Themes](docs/screenshots/themes.png)
-- [Mobile navigation](docs/screenshots/mobile-navigation.png)
+### Overview
+
+![Forma overview](docs/screenshots/overview.png)
+
+### Foundations
+
+![Forma foundations](docs/screenshots/foundations.png)
+
+### Components
+
+![Forma component library](docs/screenshots/components.png)
+
+### Forms
+
+![Forma form patterns](docs/screenshots/forms.png)
+
+### Themes
+
+![Forma color modes](docs/screenshots/themes.png)
+
+### Mobile navigation
+
+![Forma mobile navigation](docs/screenshots/mobile-navigation.png)
 
 ## Preview
 
