@@ -8,7 +8,14 @@ export default function ScrollToTop() {
         const mainContent = document.getElementById("main-content");
 
         if (mainContent) {
-            mainContent.scrollTop = 0;
+            const prefersReducedMotion = window.matchMedia(
+                "(prefers-reduced-motion: reduce)",
+            ).matches;
+
+            mainContent.scrollTo({
+                top: 0,
+                behavior: prefersReducedMotion ? "auto" : "smooth",
+            });
         }
     }, [pathname]);
 
