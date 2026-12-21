@@ -1,0 +1,50 @@
+# Forma Design System
+
+Forma is a multi-page, frontend-only design system and branded Bootstrap UI kit. It uses React, Vite, React Router, Bootstrap Sass, and Bootstrap Icons to show how a familiar toolkit can become a coherent product interface.
+
+## Pages
+
+- **Overview** introduces the system and links to its main sections.
+- **Foundations** documents the color palette, typography, spacing, shape, and elevation tokens.
+- **Components** includes live Bootstrap examples with a preview/code switch and copyable markup.
+- **Forms** demonstrates labeled controls, helper text, switches, and browser-based validation.
+- **Themes** previews Light, Dark, and High Contrast modes. The selected mode is applied through `data-bs-theme` and saved in browser `localStorage`.
+
+The sidebar is responsive, route pages are lazy-loaded, keyboard users can skip to the main content, and the right content area scrolls independently from the desktop sidebar and topbar.
+
+## Local setup
+
+```bash
+npm install
+npm run dev
+```
+
+Run the checks from this project folder:
+
+```bash
+npm run lint
+npm run build
+```
+
+## Theme and styling
+
+Bootstrap is compiled from its Sass source with Forma's variable overrides and custom CSS properties. Bootstrap utility and component classes handle most layout and interaction styling; the custom Sass files define brand tokens, theme modes, focused helper utilities, and accessibility defaults. Bootstrap's source files remain unchanged.
+
+## Demo behavior
+
+This is an interface showcase. The sample workspace form does not send or store data. Theme preference is stored locally in the current browser only. There is no backend, account, or cloud synchronization.
+
+## Screenshots
+
+Screenshots are stored locally in [`docs/screenshots/`](docs/screenshots/):
+
+- [Overview](docs/screenshots/overview.png)
+- [Foundations](docs/screenshots/foundations.png)
+- [Components](docs/screenshots/components.png)
+- [Forms](docs/screenshots/forms.png)
+- [Themes](docs/screenshots/themes.png)
+- [Mobile navigation](docs/screenshots/mobile-navigation.png)
+
+## Preview
+
+The social sharing preview is available at [`public/preview.png`](public/preview.png).
