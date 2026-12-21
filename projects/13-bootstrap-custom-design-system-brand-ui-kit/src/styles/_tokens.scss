@@ -1,0 +1,29 @@
+$primary: #5b4bdb;
+$secondary: #0f766e;
+$success: #15803d;
+$info: #087e8b;
+$warning: #b45309;
+$danger: #b42318;
+$body-bg: #f5f7fb;
+$body-color: #172033;
+$font-family-sans-serif: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+$border-radius: 0.75rem;
+$border-radius-lg: 1rem;
+$box-shadow: 0 0.5rem 1.5rem rgba(23, 32, 51, 0.08);
+$box-shadow-sm: 0 0.125rem 0.5rem rgba(23, 32, 51, 0.06);
+
+:root {
+  --forma-brand: #5b4bdb;
+  --forma-brand-strong: #4434bf;
+  --forma-accent: #0f766e;
+  --forma-canvas: #f5f7fb;
+  --forma-surface: #ffffff;
+  --forma-ink: #172033;
+  --forma-muted: #65718a;
+  --forma-line: #dfe4ee;
+  --forma-radius-sm: 0.5rem;
+  --forma-radius-md: 0.75rem;
+  --forma-radius-lg: 1rem;
+  --forma-shadow-card: 0 0.5rem 1.5rem rgba(23, 32, 51, 0.08);
+  --forma-space-section: clamp(2rem, 5vw, 4.5rem);
+}
