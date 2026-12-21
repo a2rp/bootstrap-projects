@@ -1,3 +1,4 @@
+import styles from "./App.styles.module.css";
 import { onboardingSteps } from "./data/onboardingData.js";
 import { siteData } from "./data/siteData.js";
 import useOnboardingForm from "./hooks/useOnboardingForm.js";
@@ -45,7 +46,7 @@ function App() {
             <nav className="navbar navbar-expand-md bg-body border-bottom sticky-top" aria-label="Main navigation">
                 <div className="container">
                     <a className="navbar-brand fw-bold d-flex align-items-center gap-2" href="#overview">
-                        <span className="rounded-3 bg-primary text-white d-inline-flex align-items-center justify-content-center" style={{ width: "2rem", height: "2rem" }}>
+                                <span className={`${styles.brandMark} rounded-3 bg-primary text-white d-inline-flex align-items-center justify-content-center`}>
                             <i className="bi bi-compass-fill" aria-hidden="true" />
                         </span>
                         {siteData.name}
@@ -93,7 +94,7 @@ function App() {
                         <div className="col-lg-7">
                             <p className="small text-primary fw-semibold text-uppercase mb-2">A calmer first step</p>
                             <h1 className="display-5 fw-bold mb-3" id="page-title">Start with a little direction.</h1>
-                            <p className="lead text-body-secondary mb-4" style={{ maxWidth: "42rem" }}>
+                    <p className={`${styles.introCopy} lead text-body-secondary mb-4`}>
                                 A good workspace starts by understanding the people and priorities behind it. Take a few guided steps, then review everything in one place.
                             </p>
                             <a className="btn btn-primary btn-lg" href="#onboarding">

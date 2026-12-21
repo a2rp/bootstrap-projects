@@ -1,3 +1,4 @@
+import styles from "./App.styles.module.css";
 import { useState } from "react";
 import { useLocation } from "react-router-dom";
 import AppRoutes from "./AppRoutes.jsx";
@@ -17,7 +18,7 @@ export default function App() {
     return <div className="d-flex vh-100 overflow-hidden bg-body" data-bs-theme={theme}>
         <SkipLink />
         <Sidebar open={menuOpen} onClose={() => setMenuOpen(false)} />
-        <div className="flex-grow-1 d-flex flex-column overflow-hidden" style={{ minWidth: 0, minHeight: 0 }}>
+        <div className={`${styles.workspaceMain} flex-grow-1 d-flex flex-column overflow-hidden`}>
             <Topbar title={pageTitle} theme={theme} onThemeChange={setTheme} onMenuOpen={() => setMenuOpen(true)} />
             <main id="main-content" className="flex-grow-1 overflow-auto" tabIndex="-1">
                 <AppRoutes theme={theme} onThemeChange={setTheme} />

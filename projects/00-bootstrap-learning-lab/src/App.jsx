@@ -6,7 +6,7 @@ import AppRoutes from "./AppRoutes";
 import Footer from "./components/footer";
 import GoToTop from "./components/goToTop";
 import Header from "./components/header";
-import styles from "./App.module.css";
+import styles from "./App.styles.module.css";
 
 const App = () => {
     const scrollbarsRef = useRef(null);
