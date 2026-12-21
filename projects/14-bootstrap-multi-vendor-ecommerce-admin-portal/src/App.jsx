@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useLocation } from "react-router-dom";
 import AppRoutes from "./AppRoutes.jsx";
 import Sidebar from "./components/sidebar/index.jsx";
+import ScrollToTop from "./components/scrollToTop/index.jsx";
 import Topbar from "./components/topbar/index.jsx";
 import { siteData } from "./data/siteData.js";
 import { useOrders } from "./hooks/useOrders.js";
@@ -16,6 +17,7 @@ export default function App() {
     const title = currentPage?.label || "Marketplace workspace";
 
     return <div className="admin-shell overflow-hidden">
+        <ScrollToTop />
         <a className="visually-hidden-focusable position-absolute top-0 start-0 z-3 bg-white text-primary p-2" href="#main-content">Skip to content</a>
         <Sidebar open={mobileMenuOpen} onClose={() => setMobileMenuOpen(false)} />
         <div className="app-main">
