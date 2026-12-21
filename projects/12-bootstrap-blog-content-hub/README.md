@@ -4,6 +4,10 @@ The Margins is a responsive editorial website demo built with React, React Route
 
 This is a frontend-only project. Articles are local demo content, and the newsletter form only displays a confirmation in the browser. It does not send or store email addresses.
 
+## Live site
+
+[Open The Margins](https://12-bootstrap-blog-content-hub.vercel.app/)
+
 ## Features
 
 - Responsive Bootstrap navigation with links to story categories
@@ -41,8 +45,8 @@ public/
 └── media/
     ├── 01-design-studio.png
     ├── 02-modern-architecture.png
-    ├── 03-reading-culture.png
-    ├── 04-slow-travel.png
+    ├── 03-slow-travel.png
+    ├── 04-reading-culture.png
     └── 05-modern-work.png
 ```
 
@@ -74,13 +78,27 @@ The page styling uses Bootstrap classes. There is no custom stylesheet in the ap
 
 ## Screenshots
 
-Screenshots will be captured after the UI is ready:
+The screenshots below show the implemented responsive pages and interactions:
 
-- Home and featured story: [`docs/screenshots/home.png`](docs/screenshots/home.png)
-- Category-filtered stories: [`docs/screenshots/category-filter.png`](docs/screenshots/category-filter.png)
-- Article detail: [`docs/screenshots/article-detail.png`](docs/screenshots/article-detail.png)
-- Newsletter confirmation: [`docs/screenshots/newsletter.png`](docs/screenshots/newsletter.png)
-- Mobile layout: [`docs/screenshots/mobile.png`](docs/screenshots/mobile.png)
+### Home and featured story
+
+![The Margins home and featured story](docs/screenshots/home.png)
+
+### Category-filtered stories
+
+![The Margins category-filtered story list](docs/screenshots/category-filter.png)
+
+### Article detail
+
+![The Margins article detail page](docs/screenshots/article-detail.png)
+
+### Newsletter confirmation
+
+![The Margins newsletter demo confirmation](docs/screenshots/newsletter.png)
+
+### Mobile layout
+
+![The Margins mobile layout](docs/screenshots/mobile.png)
 
 ## Demo limitations
 
