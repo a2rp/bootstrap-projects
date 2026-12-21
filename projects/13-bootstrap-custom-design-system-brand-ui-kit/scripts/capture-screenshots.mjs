@@ -13,6 +13,22 @@ page.on("pageerror", (error) => console.error("Page error:", error.message));
 const captureRoute = async (path, file, heading) => {
     await page.goto(baseUrl + path, { waitUntil: "networkidle" });
     await page.getByRole("heading", { level: 1, name: heading }).waitFor();
+    await page.evaluate(() => {
+        const app = document.querySelector(".vh-100.overflow-hidden");
+        const workspace = document.querySelector("main")?.parentElement;
+        const main = document.querySelector("main");
+        if (app) {
+            app.style.height = "auto";
+            app.style.minHeight = "100vh";
+            app.style.overflow = "visible";
+        }
+        if (workspace) workspace.style.overflow = "visible";
+        if (main) {
+            main.style.flex = "none";
+            main.style.height = "auto";
+            main.style.overflow = "visible";
+        }
+    });
     await page.screenshot({ path: resolve(outputDir, file), fullPage: true });
 };
 
