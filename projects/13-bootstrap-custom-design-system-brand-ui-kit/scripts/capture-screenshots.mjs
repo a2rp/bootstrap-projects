@@ -2,7 +2,7 @@ import { chromium } from "playwright";
 import { mkdir } from "node:fs/promises";
 import { resolve } from "node:path";
 
-const baseUrl = process.env.SCREENSHOT_BASE_URL ?? "http://localhost:5174";
+const baseUrl = process.env.SCREENSHOT_BASE_URL ?? "http://localhost:5173";
 const outputDir = resolve("docs/screenshots");
 await mkdir(outputDir, { recursive: true });
 

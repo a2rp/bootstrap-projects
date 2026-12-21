@@ -26,6 +26,14 @@ npm run lint
 npm run build
 ```
 
+With the Vite server running, capture the route screenshots and run the UI smoke checks from a second terminal:
+
+```bash
+npm run capture:screenshots
+```
+
+Set `SCREENSHOT_BASE_URL` if Vite is using a different local port.
+
 ## Theme and styling
 
 Bootstrap is compiled from its Sass source with Forma's variable overrides and custom CSS properties. Bootstrap utility and component classes handle most layout and interaction styling; the custom Sass files define brand tokens, theme modes, focused helper utilities, and accessibility defaults. Bootstrap's source files remain unchanged.
