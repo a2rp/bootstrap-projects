@@ -38,7 +38,7 @@ try {
     await page.getByRole("button", { name: "Open navigation" }).click();
     await page.getByRole("navigation", { name: "Design system sections" }).waitFor();
     await page.screenshot({ path: resolve(outputDir, "mobile-navigation.png"), fullPage: true });
-    await page.getByRole("link", { name: "Foundations" }).last().click();
+    await page.locator('aside[aria-label="Mobile navigation"] a[href="/foundations"]').click();
     await page.getByRole("heading", { level: 1, name: "The details that make a system." }).waitFor();
     const mobileMenuClosed = await page.getByRole("navigation", { name: "Design system sections" }).count() === 0;
     if (!mobileMenuClosed) throw new Error("The mobile navigation stayed open after selecting a route.");
