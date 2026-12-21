@@ -1,0 +1,46 @@
+[data-bs-theme="light"] {
+  color-scheme: light;
+  --forma-canvas: #f5f7fb;
+  --forma-surface: #ffffff;
+  --forma-ink: #172033;
+  --forma-muted: #65718a;
+  --forma-line: #dfe4ee;
+}
+
+[data-bs-theme="dark"] {
+  color-scheme: dark;
+  --bs-body-bg: #111522;
+  --bs-body-color: #edf0f7;
+  --bs-emphasis-color: #ffffff;
+  --bs-secondary-color: #aab3c5;
+  --bs-tertiary-bg: #1a2030;
+  --bs-border-color: #343c50;
+  --bs-primary: #a79aff;
+  --bs-primary-rgb: 167, 154, 255;
+  --forma-canvas: #111522;
+  --forma-surface: #1a2030;
+  --forma-ink: #edf0f7;
+  --forma-muted: #aab3c5;
+  --forma-line: #343c50;
+  --forma-shadow-card: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.2);
+}
+
+[data-bs-theme="contrast"] {
+  color-scheme: dark;
+  --bs-body-bg: #000000;
+  --bs-body-color: #ffffff;
+  --bs-emphasis-color: #ffffff;
+  --bs-secondary-color: #eeeeee;
+  --bs-tertiary-bg: #141414;
+  --bs-border-color: #ffffff;
+  --bs-primary: #ffff00;
+  --bs-primary-rgb: 255, 255, 0;
+  --bs-link-color: #ffff00;
+  --bs-link-hover-color: #ffffff;
+  --forma-canvas: #000000;
+  --forma-surface: #141414;
+  --forma-ink: #ffffff;
+  --forma-muted: #eeeeee;
+  --forma-line: #ffffff;
+  --forma-brand: #ffff00;
+}
