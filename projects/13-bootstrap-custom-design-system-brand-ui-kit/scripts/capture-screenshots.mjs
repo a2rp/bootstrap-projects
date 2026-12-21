@@ -13,22 +13,8 @@ page.on("pageerror", (error) => console.error("Page error:", error.message));
 const captureRoute = async (path, file, heading) => {
     await page.goto(baseUrl + path, { waitUntil: "networkidle" });
     await page.getByRole("heading", { level: 1, name: heading }).waitFor();
-    await page.evaluate(() => {
-        const app = document.querySelector(".vh-100.overflow-hidden");
-        const workspace = document.querySelector("main")?.parentElement;
-        const main = document.querySelector("main");
-        if (app) {
-            app.style.height = "auto";
-            app.style.minHeight = "100vh";
-            app.style.overflow = "visible";
-        }
-        if (workspace) workspace.style.overflow = "visible";
-        if (main) {
-            main.style.flex = "none";
-            main.style.height = "auto";
-            main.style.overflow = "visible";
-        }
-    });
+    const pageHeight = await page.locator("main").evaluate((main) => Math.ceil(main.scrollHeight + main.parentElement.firstElementChild.getBoundingClientRect().height));
+    await page.setViewportSize({ width: 1440, height: Math.max(1000, Math.min(2400, pageHeight)) });
     await page.screenshot({ path: resolve(outputDir, file), fullPage: true });
 };
 
@@ -58,7 +44,10 @@ try {
     await page.getByRole("heading", { level: 1, name: "The details that make a system." }).waitFor();
     const mobileMenuClosed = await page.getByRole("navigation", { name: "Design system sections" }).count() === 0;
     if (!mobileMenuClosed) throw new Error("The mobile navigation stayed open after selecting a route.");
-    console.log("Captured 6 route screenshots and verified form validation, theme switching, and mobile navigation.");
+    await page.setViewportSize({ width: 1200, height: 630 });
+    await page.goto(baseUrl + "/", { waitUntil: "networkidle" });
+    await page.screenshot({ path: resolve("public/preview.png") });
+    console.log("Captured 6 route screenshots and the social preview, and verified form validation, theme switching, and mobile navigation.");
 } finally {
     await browser.close();
 }
