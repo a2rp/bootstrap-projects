@@ -9,12 +9,12 @@ const Analytics = lazy(() => import("./pages/analytics/index.jsx"));
 const Settings = lazy(() => import("./pages/settings/index.jsx"));
 const NotFound = lazy(() => import("./pages/notFound/index.jsx"));
 
-export default function AppRoutes({ orders }) {
+export default function AppRoutes({ orders, updateOrderStatus, updateManyOrderStatuses }) {
     return <Suspense fallback={<div className="d-flex min-vh-100 align-items-center justify-content-center" role="status" aria-label="Loading page"><span className="spinner-border text-primary" aria-hidden="true" /></div>}>
         <Routes>
             <Route path="/" element={<Navigate to="/overview" replace />} />
             <Route path="/overview" element={<Overview orders={orders} />} />
-            <Route path="/orders" element={<Orders />} />
+            <Route path="/orders" element={<Orders orders={orders} updateOrderStatus={updateOrderStatus} updateManyOrderStatuses={updateManyOrderStatuses} />} />
             <Route path="/inventory" element={<Inventory />} />
             <Route path="/vendors" element={<Vendors />} />
             <Route path="/analytics" element={<Analytics />} />
