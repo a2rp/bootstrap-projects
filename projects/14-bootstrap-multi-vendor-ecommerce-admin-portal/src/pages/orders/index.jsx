@@ -5,11 +5,9 @@ import OrdersTable from "../../components/ordersTable/index.jsx";
 import PageHeader from "../../components/pageHeader/index.jsx";
 import Pagination from "../../components/pagination/index.jsx";
 import { orderStatuses } from "../../data/ordersData.js";
-import { useOrders } from "../../hooks/useOrders.js";
 
-export default function Orders() {
+export default function Orders({ orders, updateOrderStatus, updateManyOrderStatuses }) {
     const [searchParams, setSearchParams] = useSearchParams();
-    const { orders, updateOrderStatus, updateManyOrderStatuses } = useOrders();
     const [search, setSearch] = useState(searchParams.get("q") || "");
     const [status, setStatus] = useState("All");
     const [period, setPeriod] = useState("all");
