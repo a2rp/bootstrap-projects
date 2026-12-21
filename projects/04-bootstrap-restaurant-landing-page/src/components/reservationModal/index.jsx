@@ -144,11 +144,13 @@ function ReservationModal() {
                                     <option value="" disabled>
                                         Choose the number of guests
                                     </option>
-                                    {Array.from({ length: 12 }, (_, index) => index + 1).map((size) => (
-                                        <option key={size} value={size}>
-                                            {size} {size === 1 ? "guest" : "guests"}
-                                        </option>
-                                    ))}
+                                    {Array.from({ length: 12 }, (_, index) => index + 1).map(
+                                        (size) => (
+                                            <option key={size} value={size}>
+                                                {size} {size === 1 ? "guest" : "guests"}
+                                            </option>
+                                        ),
+                                    )}
                                 </select>
                             </div>
                             <div className="alert alert-warning small mb-0" role="note">
@@ -156,7 +158,11 @@ function ReservationModal() {
                             </div>
                         </div>
                         <div className="modal-footer">
-                            <button type="button" className="btn btn-secondary" data-bs-dismiss="modal">
+                            <button
+                                type="button"
+                                className="btn btn-secondary"
+                                data-bs-dismiss="modal"
+                            >
                                 Close
                             </button>
                             <button type="submit" className="btn btn-danger">

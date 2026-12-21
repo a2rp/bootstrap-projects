@@ -25,7 +25,10 @@ function TaskForm({ task, onSubmit, onCancel }) {
             <div className="modal-body">
                 <div className="mb-3">
                     <label className="form-label fw-semibold" htmlFor="task-title">
-                        Task name <span className="text-danger" aria-hidden="true">*</span>
+                        Task name{" "}
+                        <span className="text-danger" aria-hidden="true">
+                            *
+                        </span>
                     </label>
                     <input
                         className="form-control form-control-lg"
@@ -42,7 +45,9 @@ function TaskForm({ task, onSubmit, onCancel }) {
                     <div className="form-text">Keep it clear and easy to act on.</div>
                 </div>
                 <div className="mb-3">
-                    <label className="form-label fw-semibold" htmlFor="task-description">Notes</label>
+                    <label className="form-label fw-semibold" htmlFor="task-description">
+                        Notes
+                    </label>
                     <textarea
                         className="form-control"
                         id="task-description"
@@ -56,7 +61,9 @@ function TaskForm({ task, onSubmit, onCancel }) {
                 </div>
                 <div className="row g-3">
                     <div className="col-sm-6">
-                        <label className="form-label fw-semibold" htmlFor="task-category">Category</label>
+                        <label className="form-label fw-semibold" htmlFor="task-category">
+                            Category
+                        </label>
                         <select
                             className="form-select"
                             id="task-category"
@@ -65,12 +72,16 @@ function TaskForm({ task, onSubmit, onCancel }) {
                             onChange={updateField}
                         >
                             {taskCategories.map((category) => (
-                                <option value={category} key={category}>{category}</option>
+                                <option value={category} key={category}>
+                                    {category}
+                                </option>
                             ))}
                         </select>
                     </div>
                     <div className="col-sm-6">
-                        <label className="form-label fw-semibold" htmlFor="task-priority">Priority</label>
+                        <label className="form-label fw-semibold" htmlFor="task-priority">
+                            Priority
+                        </label>
                         <select
                             className="form-select"
                             id="task-priority"
@@ -79,12 +90,17 @@ function TaskForm({ task, onSubmit, onCancel }) {
                             onChange={updateField}
                         >
                             {taskPriorities.map((priority) => (
-                                <option value={priority} key={priority}>{priority}</option>
+                                <option value={priority} key={priority}>
+                                    {priority}
+                                </option>
                             ))}
                         </select>
                     </div>
                     <div className="col-12">
-                        <label className="form-label fw-semibold" htmlFor="task-due-date">Due date <span className="text-body-secondary fw-normal">(optional)</span></label>
+                        <label className="form-label fw-semibold" htmlFor="task-due-date">
+                            Due date{" "}
+                            <span className="text-body-secondary fw-normal">(optional)</span>
+                        </label>
                         <input
                             className="form-control"
                             id="task-due-date"
@@ -97,7 +113,9 @@ function TaskForm({ task, onSubmit, onCancel }) {
                 </div>
             </div>
             <div className="modal-footer">
-                <button className="btn btn-outline-secondary" type="button" onClick={onCancel}>Cancel</button>
+                <button className="btn btn-outline-secondary" type="button" onClick={onCancel}>
+                    Cancel
+                </button>
                 <button className="btn btn-primary" type="submit">
                     <i className="bi bi-check2 me-2" aria-hidden="true" />
                     {task ? "Save changes" : "Create task"}

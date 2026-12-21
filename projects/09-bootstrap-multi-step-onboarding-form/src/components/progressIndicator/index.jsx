@@ -5,8 +5,12 @@ function ProgressIndicator({ steps, currentStep }) {
     return (
         <section className="mb-4" aria-label="Onboarding progress">
             <div className="d-flex justify-content-between align-items-center gap-3 mb-2">
-                <p className="small fw-semibold mb-0">Step {currentStep + 1} of {steps.length}</p>
-                <p className="small text-body-secondary mb-0" aria-live="polite">{active.label}</p>
+                <p className="small fw-semibold mb-0">
+                    Step {currentStep + 1} of {steps.length}
+                </p>
+                <p className="small text-body-secondary mb-0" aria-live="polite">
+                    {active.label}
+                </p>
             </div>
             <div
                 className="progress"
@@ -29,7 +33,13 @@ function ProgressIndicator({ steps, currentStep }) {
                             key={step.id}
                         >
                             <span className="me-2" aria-hidden="true">
-                                {isComplete ? <i className="bi bi-check-circle-fill" /> : <i className={`bi ${isCurrent ? "bi-record-circle" : "bi-circle"}`} />}
+                                {isComplete ? (
+                                    <i className="bi bi-check-circle-fill" />
+                                ) : (
+                                    <i
+                                        className={`bi ${isCurrent ? "bi-record-circle" : "bi-circle"}`}
+                                    />
+                                )}
                             </span>
                             {step.shortLabel}
                         </li>

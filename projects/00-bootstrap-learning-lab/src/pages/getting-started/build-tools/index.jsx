@@ -22,7 +22,9 @@ const CodeBlock = ({ label, children }) => (
             <span>{label}</span>
             <FiCode aria-hidden="true" />
         </div>
-        <pre><code>{children}</code></pre>
+        <pre>
+            <code>{children}</code>
+        </pre>
     </div>
 );
 
@@ -70,10 +72,22 @@ const pipeline = [
 ];
 
 const toolCards = [
-    [FiPackage, "Node and npm", "Install project dependencies and run the commands defined in package.json."],
-    [FiSettings, "Sass", "Compile Sass source and optionally customize Bootstrap before generating CSS."],
+    [
+        FiPackage,
+        "Node and npm",
+        "Install project dependencies and run the commands defined in package.json.",
+    ],
+    [
+        FiSettings,
+        "Sass",
+        "Compile Sass source and optionally customize Bootstrap before generating CSS.",
+    ],
     [FiCpu, "A bundler", "Vite, Webpack, or Parcel connects your modules, styles, and assets."],
-    [FiRefreshCw, "Autoprefixer", "Add CSS vendor prefixes based on the browser targets configured for the project."],
+    [
+        FiRefreshCw,
+        "Autoprefixer",
+        "Add CSS vendor prefixes based on the browser targets configured for the project.",
+    ],
 ];
 
 const BuildTools = () => (
@@ -89,7 +103,9 @@ const BuildTools = () => (
 
             <header className={styles.hero}>
                 <div className={styles.heroCopy}>
-                    <p className={styles.eyebrow}><FiTool aria-hidden="true" /> GETTING STARTED / 06</p>
+                    <p className={styles.eyebrow}>
+                        <FiTool aria-hidden="true" /> GETTING STARTED / 06
+                    </p>
                     <h1>Turn source files into a working app.</h1>
                     <p className={styles.heroText}>
                         Build tools help install Bootstrap, compile Sass, bundle your application,
@@ -110,30 +126,66 @@ const BuildTools = () => (
                         </a>
                     </div>
                 </div>
-                <div aria-label="Source files becoming a production build" className={styles.heroVisual}>
-                    <div className={styles.visualTopline}><span>FROM SOURCE</span><span>TO WEBSITE</span></div>
-                    <div className={styles.buildFlow}>
-                        <div className={styles.sourceStack}><i /><i /><i /><span>SCSS + JS</span></div>
-                        <div className={styles.flowLine}><FiZap aria-hidden="true" /></div>
-                        <div className={styles.outputBox}><FiPackage aria-hidden="true" /><strong>dist/</strong><small>optimized files</small></div>
+                <div
+                    aria-label="Source files becoming a production build"
+                    className={styles.heroVisual}
+                >
+                    <div className={styles.visualTopline}>
+                        <span>FROM SOURCE</span>
+                        <span>TO WEBSITE</span>
                     </div>
-                    <div className={styles.visualFooter}><FiSettings aria-hidden="true" /> repeatable commands, predictable builds</div>
+                    <div className={styles.buildFlow}>
+                        <div className={styles.sourceStack}>
+                            <i />
+                            <i />
+                            <i />
+                            <span>SCSS + JS</span>
+                        </div>
+                        <div className={styles.flowLine}>
+                            <FiZap aria-hidden="true" />
+                        </div>
+                        <div className={styles.outputBox}>
+                            <FiPackage aria-hidden="true" />
+                            <strong>dist/</strong>
+                            <small>optimized files</small>
+                        </div>
+                    </div>
+                    <div className={styles.visualFooter}>
+                        <FiSettings aria-hidden="true" /> repeatable commands, predictable builds
+                    </div>
                 </div>
             </header>
 
             <div className={styles.quickFacts}>
-                <div><FiSettings aria-hidden="true" /><span><strong>Automate</strong> Run repeatable project tasks</span></div>
-                <div><FiCode aria-hidden="true" /><span><strong>Customize</strong> Compile Sass when needed</span></div>
-                <div><FiZap aria-hidden="true" /><span><strong>Prepare</strong> Create production assets</span></div>
+                <div>
+                    <FiSettings aria-hidden="true" />
+                    <span>
+                        <strong>Automate</strong> Run repeatable project tasks
+                    </span>
+                </div>
+                <div>
+                    <FiCode aria-hidden="true" />
+                    <span>
+                        <strong>Customize</strong> Compile Sass when needed
+                    </span>
+                </div>
+                <div>
+                    <FiZap aria-hidden="true" />
+                    <span>
+                        <strong>Prepare</strong> Create production assets
+                    </span>
+                </div>
             </div>
 
             <section aria-labelledby="what-build-tools-do" className={styles.section}>
                 <div className={styles.sectionHeading}>
                     <p className={styles.sectionIndex}>01 / WHY BUILD TOOLS?</p>
-                    <h2 id="what-build-tools-do">Tools automate the work between code and browser</h2>
+                    <h2 id="what-build-tools-do">
+                        Tools automate the work between code and browser
+                    </h2>
                     <p>
-                        A simple HTML page can use Bootstrap’s compiled files directly. A modern
-                        app often uses a build process to compile Sass, resolve JavaScript imports,
+                        A simple HTML page can use Bootstrap’s compiled files directly. A modern app
+                        often uses a build process to compile Sass, resolve JavaScript imports,
                         process assets, and create smaller files for deployment. Choose tools based
                         on your project needs; you do not need Bootstrap’s own internal build setup
                         just to use Bootstrap in an app.
@@ -142,7 +194,9 @@ const BuildTools = () => (
                 <div className={styles.toolGrid}>
                     {toolCards.map(([Icon, title, description]) => (
                         <article className={styles.toolCard} key={title}>
-                            <span><Icon aria-hidden="true" /></span>
+                            <span>
+                                <Icon aria-hidden="true" />
+                            </span>
                             <h3>{title}</h3>
                             <p>{description}</p>
                         </article>
@@ -154,14 +208,26 @@ const BuildTools = () => (
                 <div className={styles.sectionHeading}>
                     <p className={styles.sectionIndex}>02 / THE PIPELINE</p>
                     <h2 id="build-pipeline">A build pipeline, one step at a time</h2>
-                    <p>Each tool has one job. Together, they turn editable source code into files the browser can load.</p>
+                    <p>
+                        Each tool has one job. Together, they turn editable source code into files
+                        the browser can load.
+                    </p>
                 </div>
                 <ol className={styles.pipeline}>
                     {pipeline.map(([number, title, description]) => (
                         <li key={number}>
                             <span className={styles.pipelineNumber}>{number}</span>
-                            <span className={styles.pipelineIcon}>{number === "05" ? <FiPackage aria-hidden="true" /> : <FiCheck aria-hidden="true" />}</span>
-                            <div><h3>{title}</h3><p>{description}</p></div>
+                            <span className={styles.pipelineIcon}>
+                                {number === "05" ? (
+                                    <FiPackage aria-hidden="true" />
+                                ) : (
+                                    <FiCheck aria-hidden="true" />
+                                )}
+                            </span>
+                            <div>
+                                <h3>{title}</h3>
+                                <p>{description}</p>
+                            </div>
                             {number !== "05" && <FiArrowRight aria-hidden="true" />}
                         </li>
                     ))}
@@ -183,9 +249,18 @@ const BuildTools = () => (
                     <CodeBlock label="package.json / common scripts">{scriptsExample}</CodeBlock>
                 </div>
                 <div className={styles.commandCards}>
-                    <article><code>npm run dev</code><span>Start the local development server.</span></article>
-                    <article><code>npm run build</code><span>Compile and optimize the production app.</span></article>
-                    <article><code>npm run preview</code><span>Inspect the production build locally.</span></article>
+                    <article>
+                        <code>npm run dev</code>
+                        <span>Start the local development server.</span>
+                    </article>
+                    <article>
+                        <code>npm run build</code>
+                        <span>Compile and optimize the production app.</span>
+                    </article>
+                    <article>
+                        <code>npm run preview</code>
+                        <span>Inspect the production build locally.</span>
+                    </article>
                 </div>
             </section>
 
@@ -207,19 +282,28 @@ const BuildTools = () => (
                 </div>
                 <details className={styles.optionalDetails}>
                     <summary>Optional: configure Autoprefixer with PostCSS</summary>
-                    <p>Install Autoprefixer as a development dependency. Vite can load the PostCSS configuration from the project root.</p>
+                    <p>
+                        Install Autoprefixer as a development dependency. Vite can load the PostCSS
+                        configuration from the project root.
+                    </p>
                     <CodeBlock label="postcss.config.js">{postcssConfig}</CodeBlock>
                 </details>
                 <aside className={styles.noteCard}>
                     <FiAlertCircle aria-hidden="true" />
-                    <p><strong>When to skip Sass:</strong> If Bootstrap’s default compiled CSS is enough, import <code>bootstrap/dist/css/bootstrap.min.css</code> and leave Sass out of the setup. Add a compiler only when your project needs it.</p>
+                    <p>
+                        <strong>When to skip Sass:</strong> If Bootstrap’s default compiled CSS is
+                        enough, import <code>bootstrap/dist/css/bootstrap.min.css</code> and leave
+                        Sass out of the setup. Add a compiler only when your project needs it.
+                    </p>
                 </aside>
             </section>
 
             <section aria-labelledby="bootstrap-project-tools" className={styles.section}>
                 <div className={styles.sectionHeading}>
                     <p className={styles.sectionIndex}>05 / APP TOOLS VS FRAMEWORK TOOLS</p>
-                    <h2 id="bootstrap-project-tools">Do not confuse using Bootstrap with building Bootstrap</h2>
+                    <h2 id="bootstrap-project-tools">
+                        Do not confuse using Bootstrap with building Bootstrap
+                    </h2>
                     <p>
                         Bootstrap’s repository has scripts for compiling the framework, running its
                         tests, and building its documentation. Those scripts serve Bootstrap
@@ -231,12 +315,35 @@ const BuildTools = () => (
                     <article>
                         <span className={styles.compareTag}>YOUR APP</span>
                         <h3>Consume Bootstrap</h3>
-                        <ul><li><FiCheck aria-hidden="true" /> Install the Bootstrap package</li><li><FiCheck aria-hidden="true" /> Use Vite, Webpack, or Parcel for your app</li><li><FiCheck aria-hidden="true" /> Import compiled CSS or customize with Sass</li></ul>
+                        <ul>
+                            <li>
+                                <FiCheck aria-hidden="true" /> Install the Bootstrap package
+                            </li>
+                            <li>
+                                <FiCheck aria-hidden="true" /> Use Vite, Webpack, or Parcel for your
+                                app
+                            </li>
+                            <li>
+                                <FiCheck aria-hidden="true" /> Import compiled CSS or customize with
+                                Sass
+                            </li>
+                        </ul>
                     </article>
                     <article className={styles.frameworkCard}>
                         <span className={styles.compareTag}>BOOTSTRAP SOURCE REPO</span>
                         <h3>Develop Bootstrap itself</h3>
-                        <ul><li><FiTool aria-hidden="true" /> Compile framework source and docs</li><li><FiTool aria-hidden="true" /> Run framework tests and repository scripts</li><li><FiTool aria-hidden="true" /> Intended for framework contributors</li></ul>
+                        <ul>
+                            <li>
+                                <FiTool aria-hidden="true" /> Compile framework source and docs
+                            </li>
+                            <li>
+                                <FiTool aria-hidden="true" /> Run framework tests and repository
+                                scripts
+                            </li>
+                            <li>
+                                <FiTool aria-hidden="true" /> Intended for framework contributors
+                            </li>
+                        </ul>
                     </article>
                 </div>
             </section>
@@ -245,14 +352,40 @@ const BuildTools = () => (
                 <div className={styles.sectionHeading}>
                     <p className={styles.sectionIndex}>06 / BUILD CHECKLIST</p>
                     <h2 id="build-recap">Check your app before deployment</h2>
-                    <p>A successful local development server is useful, but production builds can reveal different issues.</p>
+                    <p>
+                        A successful local development server is useful, but production builds can
+                        reveal different issues.
+                    </p>
                 </div>
                 <div className={styles.checkGrid}>
-                    <div><span>01</span><p>Dependencies are listed in package.json and installed from the project root.</p></div>
-                    <div><span>02</span><p>Bootstrap CSS is imported once; JavaScript is included only when needed.</p></div>
-                    <div><span>03</span><p>Sass compiler and PostCSS plugins are installed only when the project uses them.</p></div>
-                    <div><span>04</span><p>The production build completes without errors.</p></div>
-                    <div><span>05</span><p>Preview the built app and check layout, routes, and assets.</p></div>
+                    <div>
+                        <span>01</span>
+                        <p>
+                            Dependencies are listed in package.json and installed from the project
+                            root.
+                        </p>
+                    </div>
+                    <div>
+                        <span>02</span>
+                        <p>
+                            Bootstrap CSS is imported once; JavaScript is included only when needed.
+                        </p>
+                    </div>
+                    <div>
+                        <span>03</span>
+                        <p>
+                            Sass compiler and PostCSS plugins are installed only when the project
+                            uses them.
+                        </p>
+                    </div>
+                    <div>
+                        <span>04</span>
+                        <p>The production build completes without errors.</p>
+                    </div>
+                    <div>
+                        <span>05</span>
+                        <p>Preview the built app and check layout, routes, and assets.</p>
+                    </div>
                 </div>
             </section>
 
@@ -265,18 +398,42 @@ const BuildTools = () => (
                 <div className={styles.exerciseGrid}>
                     <article className={styles.exerciseCard}>
                         <span>CHALLENGE 01</span>
-                        <h3>You only use Bootstrap’s ready-made CSS in a simple app. Must you add Sass?</h3>
-                        <details><summary>Show answer</summary><p>No. Import the compiled CSS from the Bootstrap package. Add Sass only if you need to compile source styles or customize Sass variables.</p></details>
+                        <h3>
+                            You only use Bootstrap’s ready-made CSS in a simple app. Must you add
+                            Sass?
+                        </h3>
+                        <details>
+                            <summary>Show answer</summary>
+                            <p>
+                                No. Import the compiled CSS from the Bootstrap package. Add Sass
+                                only if you need to compile source styles or customize Sass
+                                variables.
+                            </p>
+                        </details>
                     </article>
                     <article className={styles.exerciseCard}>
                         <span>CHALLENGE 02</span>
                         <h3>Which tool compiles a .scss file into CSS?</h3>
-                        <details><summary>Show answer</summary><p>A Sass compiler, such as Dart Sass. A bundler can invoke it as part of the app’s build pipeline.</p></details>
+                        <details>
+                            <summary>Show answer</summary>
+                            <p>
+                                A Sass compiler, such as Dart Sass. A bundler can invoke it as part
+                                of the app’s build pipeline.
+                            </p>
+                        </details>
                     </article>
                     <article className={styles.exerciseCard}>
                         <span>CHALLENGE 03</span>
-                        <h3>Do you need Bootstrap’s own repository scripts to build your Vite app?</h3>
-                        <details><summary>Show answer</summary><p>No. Those scripts build and test Bootstrap itself. Use your application’s Vite scripts and install Bootstrap as a dependency.</p></details>
+                        <h3>
+                            Do you need Bootstrap’s own repository scripts to build your Vite app?
+                        </h3>
+                        <details>
+                            <summary>Show answer</summary>
+                            <p>
+                                No. Those scripts build and test Bootstrap itself. Use your
+                                application’s Vite scripts and install Bootstrap as a dependency.
+                            </p>
+                        </details>
                     </article>
                 </div>
             </section>
@@ -284,10 +441,14 @@ const BuildTools = () => (
             <nav aria-label="Getting started lessons" className={styles.lessonFooter}>
                 <NavLink className={styles.previousLink} to="/getting-started/javascript">
                     <FiArrowLeft aria-hidden="true" />
-                    <span><small>PREVIOUS LESSON</small>JavaScript</span>
+                    <span>
+                        <small>PREVIOUS LESSON</small>JavaScript
+                    </span>
                 </NavLink>
                 <NavLink className={styles.nextLink} to="/getting-started/webpack">
-                    <span><small>NEXT LESSON</small>Webpack</span>
+                    <span>
+                        <small>NEXT LESSON</small>Webpack
+                    </span>
                     <FiArrowRight aria-hidden="true" />
                 </NavLink>
             </nav>

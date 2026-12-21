@@ -18,13 +18,11 @@ const Hero = () => {
                         Hi, I&apos;m {profile.name}.
                     </h1>
                     <p className="fs-3 fw-semibold mb-3">{profile.role}</p>
-                    <p className="lead text-body-secondary mb-4">
-                        {profile.introduction}
-                    </p>
+                    <p className="lead text-body-secondary mb-4">{profile.introduction}</p>
                     <p className="text-body-secondary mb-4">
-                        From early Java desktop applications and database-backed tools to
-                        modern React, TypeScript, and Node.js projects, my work reflects a
-                        steady focus on practical full-stack development.
+                        From early Java desktop applications and database-backed tools to modern
+                        React, TypeScript, and Node.js projects, my work reflects a steady focus on
+                        practical full-stack development.
                     </p>
                     <p className="text-body-secondary mb-4">
                         <i className="bi bi-geo-alt me-2" aria-hidden="true" />

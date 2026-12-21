@@ -22,7 +22,10 @@ function Hero() {
                             {siteData.hero.actionLabel}
                             <i className="bi bi-arrow-down-right ms-2" aria-hidden="true" />
                         </a>
-                        <a className="btn btn-outline-secondary btn-lg rounded-pill px-4" href="#about">
+                        <a
+                            className="btn btn-outline-secondary btn-lg rounded-pill px-4"
+                            href="#about"
+                        >
                             About the journal
                         </a>
                     </div>
@@ -57,7 +60,9 @@ function Hero() {
                                 Notes from the field
                             </span>
                         </div>
-                        <p className="small text-body-secondary text-end mt-3 mb-0">A visual journal in stills and motion</p>
+                        <p className="small text-body-secondary text-end mt-3 mb-0">
+                            A visual journal in stills and motion
+                        </p>
                     </div>
                 </div>
             </div>

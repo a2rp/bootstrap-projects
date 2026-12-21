@@ -27,10 +27,9 @@ function useTheme() {
 
     useEffect(() => {
         document.documentElement.setAttribute("data-bs-theme", theme);
-        document.querySelector('meta[name="theme-color"]')?.setAttribute(
-            "content",
-            theme === "dark" ? "#212529" : "#ffffff",
-        );
+        document
+            .querySelector('meta[name="theme-color"]')
+            ?.setAttribute("content", theme === "dark" ? "#212529" : "#ffffff");
 
         try {
             window.localStorage.setItem(storageKey, theme);

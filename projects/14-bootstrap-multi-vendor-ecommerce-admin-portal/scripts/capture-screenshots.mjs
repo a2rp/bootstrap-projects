@@ -7,18 +7,24 @@ const outputDir = resolve("docs/screenshots");
 await mkdir(outputDir, { recursive: true });
 
 const browser = await chromium.launch({ channel: "msedge", headless: true });
-const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1 });
+const page = await browser.newPage({
+    viewport: { width: 1440, height: 1000 },
+    deviceScaleFactor: 1,
+});
 const errors = [];
 page.on("pageerror", (error) => errors.push(error.message));
 
-const expandPageForCapture = async () => page.addStyleTag({ content: `
+const expandPageForCapture = async () =>
+    page.addStyleTag({
+        content: `
     html, body, #root { height: auto !important; min-height: 100% !important; overflow: visible !important; }
     .admin-shell { height: auto !important; min-height: 100vh !important; overflow: visible !important; }
     .app-sidebar { position: static !important; height: auto !important; min-height: 100vh !important; }
     .app-main { height: auto !important; min-height: 100vh !important; overflow: visible !important; }
     .app-content { height: auto !important; overflow: visible !important; }
     .app-topbar { position: static !important; }
-` });
+`,
+    });
 
 const capture = async (path, file, heading) => {
     await page.goto(`${baseUrl}${path}`, { waitUntil: "networkidle" });
@@ -58,7 +64,9 @@ try {
     await page.screenshot({ path: resolve(outputDir, "mobile-sidebar.png"), fullPage: true });
 
     if (errors.length) throw new Error(`Browser errors: ${errors.join("; ")}`);
-    console.log("Captured overview, filtered orders, inventory, analytics, product modal, and mobile sidebar screenshots.");
+    console.log(
+        "Captured overview, filtered orders, inventory, analytics, product modal, and mobile sidebar screenshots.",
+    );
 } finally {
     await browser.close();
 }

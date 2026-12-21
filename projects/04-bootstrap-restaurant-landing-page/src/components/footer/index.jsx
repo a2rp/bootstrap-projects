@@ -17,7 +17,10 @@ function Footer() {
                         <ul className="list-unstyled d-grid gap-2 mb-0">
                             {siteData.footer.links.map((link) => (
                                 <li key={link.href}>
-                                    <a className="link-light link-underline-opacity-0" href={link.href}>
+                                    <a
+                                        className="link-light link-underline-opacity-0"
+                                        href={link.href}
+                                    >
                                         {link.label}
                                     </a>
                                 </li>
@@ -28,13 +31,19 @@ function Footer() {
                         <h2 className="h6 text-uppercase">Get in touch</h2>
                         <ul className="list-unstyled d-grid gap-2 mb-0">
                             <li>
-                                <a className="link-light link-underline-opacity-0" href={`tel:${siteData.venue.phoneHref}`}>
+                                <a
+                                    className="link-light link-underline-opacity-0"
+                                    href={`tel:${siteData.venue.phoneHref}`}
+                                >
                                     <i className="bi bi-telephone me-2" aria-hidden="true" />
                                     {siteData.venue.phoneDisplay}
                                 </a>
                             </li>
                             <li>
-                                <a className="link-light link-underline-opacity-0 text-break" href={`mailto:${siteData.venue.email}`}>
+                                <a
+                                    className="link-light link-underline-opacity-0 text-break"
+                                    href={`mailto:${siteData.venue.email}`}
+                                >
                                     <i className="bi bi-envelope me-2" aria-hidden="true" />
                                     {siteData.venue.email}
                                 </a>
@@ -56,7 +65,8 @@ function Footer() {
                 <hr className="border-light border-opacity-25 my-4" />
                 <div className="d-flex flex-column flex-md-row justify-content-between gap-2 small text-white-50">
                     <span>
-                        © {new Date().getFullYear()} {siteData.footer.copyright}. All rights reserved.
+                        © {new Date().getFullYear()} {siteData.footer.copyright}. All rights
+                        reserved.
                     </span>
                     <a
                         className="link-light text-decoration-none"

@@ -6,11 +6,17 @@ function UpdateList({ items, kind }) {
             {items.map((item) => (
                 <div className="list-group-item px-0 py-3" key={item.title}>
                     <div className="d-flex align-items-start gap-3">
-                        <span className={`rounded-3 bg-${item.tone}-subtle text-${item.tone} p-2`}><i className={`bi ${item.icon}`} aria-hidden="true" /></span>
+                        <span className={`rounded-3 bg-${item.tone}-subtle text-${item.tone} p-2`}>
+                            <i className={`bi ${item.icon}`} aria-hidden="true" />
+                        </span>
                         <div className="flex-grow-1 min-w-0">
                             <div className="d-flex justify-content-between align-items-start gap-2">
                                 <span className="small fw-semibold">{item.title}</span>
-                                {kind === "alert" && <span className="small text-secondary text-nowrap">{item.time}</span>}
+                                {kind === "alert" && (
+                                    <span className="small text-secondary text-nowrap">
+                                        {item.time}
+                                    </span>
+                                )}
                             </div>
                             <p className="small text-secondary mb-0 mt-1">{item.detail}</p>
                         </div>
@@ -29,7 +35,9 @@ export default function AlertsPanel() {
                     <div className="card-body p-3 p-xl-4">
                         <div className="d-flex align-items-center justify-content-between mb-1">
                             <h2 className="h5 fw-bold mb-0">Alerts & updates</h2>
-                            <a href="#alerts" className="small text-decoration-none">View all <i className="bi bi-arrow-right ms-1" aria-hidden="true" /></a>
+                            <a href="#alerts" className="small text-decoration-none">
+                                View all <i className="bi bi-arrow-right ms-1" aria-hidden="true" />
+                            </a>
                         </div>
                         <UpdateList items={alertData} kind="alert" />
                     </div>
@@ -40,7 +48,13 @@ export default function AlertsPanel() {
                     <div className="card-body p-3 p-xl-4">
                         <div className="d-flex align-items-center justify-content-between mb-1">
                             <h2 className="h5 fw-bold mb-0">Recent activity</h2>
-                            <button type="button" className="btn btn-sm btn-light" aria-label="More activity options"><i className="bi bi-three-dots" aria-hidden="true" /></button>
+                            <button
+                                type="button"
+                                className="btn btn-sm btn-light"
+                                aria-label="More activity options"
+                            >
+                                <i className="bi bi-three-dots" aria-hidden="true" />
+                            </button>
                         </div>
                         <UpdateList items={activityData} kind="activity" />
                     </div>

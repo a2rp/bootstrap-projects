@@ -11,8 +11,7 @@
     padding: 34px 24px 76px;
     color: var(--card-ink);
     background:
-        radial-gradient(ellipse at 89% 1%, rgb(185 138 66 / 11%), transparent 28rem),
-        #faf8f3;
+        radial-gradient(ellipse at 89% 1%, rgb(185 138 66 / 11%), transparent 28rem), #faf8f3;
 
     .content {
         display: grid;

@@ -6,7 +6,11 @@ const ArticlePage = lazy(() => import("./pages/article/index.jsx"));
 const NotFound = lazy(() => import("./pages/notFound/index.jsx"));
 
 const RouteSpinner = () => (
-    <div className="min-vh-100 d-flex align-items-center justify-content-center" role="status" aria-label="Loading page">
+    <div
+        className="min-vh-100 d-flex align-items-center justify-content-center"
+        role="status"
+        aria-label="Loading page"
+    >
         <span className="spinner-border text-secondary" aria-hidden="true" />
     </div>
 );

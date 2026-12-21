@@ -43,7 +43,11 @@ const sectionIcons = {
 const profileLinks = [
     { label: "Portfolio", href: "https://www.ashishranjan.net/", icon: FiGlobe },
     { label: "GitHub", href: "https://github.com/a2rp", icon: FiGithub },
-    { label: "Public repositories", href: "https://github.com/a2rp?tab=repositories", icon: FiFolder },
+    {
+        label: "Public repositories",
+        href: "https://github.com/a2rp?tab=repositories",
+        icon: FiFolder,
+    },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/aashishranjan", icon: FiLinkedin },
     { label: "Facebook", href: "https://www.facebook.com/theash.ashish/", icon: FiFacebook },
     { label: "YouTube", href: "https://www.youtube.com/@ashishranjan-ashz", icon: FiYoutube },
@@ -119,16 +123,18 @@ const Header = () => {
         }
 
         const menuContent = menuContentRef.current;
-        const activeLink = Array.from(menuContent.querySelectorAll("a[href]"))
-            .find((link) => new URL(link.href).pathname === pathname);
+        const activeLink = Array.from(menuContent.querySelectorAll("a[href]")).find(
+            (link) => new URL(link.href).pathname === pathname,
+        );
 
         if (!activeLink) {
             return;
         }
 
-        const itemTop = activeLink.getBoundingClientRect().top
-            - menuContent.getBoundingClientRect().top
-            + menuContent.scrollTop;
+        const itemTop =
+            activeLink.getBoundingClientRect().top -
+            menuContent.getBoundingClientRect().top +
+            menuContent.scrollTop;
         const centeredTop = itemTop - (menuContent.clientHeight - activeLink.offsetHeight) / 2;
         const maxScrollTop = menuContent.scrollHeight - menuContent.clientHeight;
 
@@ -223,11 +229,13 @@ const Header = () => {
                     {filteredSections.length > 0 ? (
                         filteredSections.map((section) => {
                             const SectionIcon = section.icon;
-                            const isActiveSection = section.to === pathname
-                                || section.items.some((item) => item.to === pathname);
-                            const isExpanded = isActiveSection
-                                || expandedSections.has(section.slug)
-                                || Boolean(searchTerm.trim());
+                            const isActiveSection =
+                                section.to === pathname ||
+                                section.items.some((item) => item.to === pathname);
+                            const isExpanded =
+                                isActiveSection ||
+                                expandedSections.has(section.slug) ||
+                                Boolean(searchTerm.trim());
                             const subtopicId = `subtopics-${section.slug}`;
 
                             return (
@@ -255,8 +263,11 @@ const Header = () => {
                                             aria-label={`${isExpanded ? "Collapse" : "Expand"} ${section.title.toLowerCase()} topics`}
                                             className={styles.sectionToggle}
                                             onClick={() => {
-                                                const containsCurrentPage = section.to === pathname
-                                                    || section.items.some((item) => item.to === pathname);
+                                                const containsCurrentPage =
+                                                    section.to === pathname ||
+                                                    section.items.some(
+                                                        (item) => item.to === pathname,
+                                                    );
 
                                                 setExpandedSections((current) => {
                                                     if (containsCurrentPage) {

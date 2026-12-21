@@ -21,8 +21,29 @@ export const siteData = {
     ],
     footerText: "Sample marketplace workspace for demonstration.",
     notifications: [
-        { id: "low-stock", title: "Low-stock review", detail: "4 products need attention.", time: "12 min ago", tone: "warning", icon: "bi-exclamation-triangle" },
-        { id: "payout", title: "Vendor payout ready", detail: "The weekly payout batch is prepared.", time: "1 hour ago", tone: "success", icon: "bi-check2-circle" },
-        { id: "vendor", title: "Vendor application received", detail: "A new seller is awaiting review.", time: "3 hours ago", tone: "primary", icon: "bi-person-plus" },
+        {
+            id: "low-stock",
+            title: "Low-stock review",
+            detail: "4 products need attention.",
+            time: "12 min ago",
+            tone: "warning",
+            icon: "bi-exclamation-triangle",
+        },
+        {
+            id: "payout",
+            title: "Vendor payout ready",
+            detail: "The weekly payout batch is prepared.",
+            time: "1 hour ago",
+            tone: "success",
+            icon: "bi-check2-circle",
+        },
+        {
+            id: "vendor",
+            title: "Vendor application received",
+            detail: "A new seller is awaiting review.",
+            time: "3 hours ago",
+            tone: "primary",
+            icon: "bi-person-plus",
+        },
     ],
 };

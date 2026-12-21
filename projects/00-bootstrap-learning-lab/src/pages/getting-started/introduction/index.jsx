@@ -60,7 +60,9 @@ const CodeBlock = ({ label, children }) => (
             <span>{label}</span>
             <FiCode aria-hidden="true" />
         </div>
-        <pre><code>{children}</code></pre>
+        <pre>
+            <code>{children}</code>
+        </pre>
     </div>
 );
 
@@ -77,7 +79,9 @@ const Introduction = () => (
 
             <header className={styles.hero}>
                 <div className={styles.heroCopy}>
-                    <p className={styles.eyebrow}><FiZap aria-hidden="true" /> GETTING STARTED / 01</p>
+                    <p className={styles.eyebrow}>
+                        <FiZap aria-hidden="true" /> GETTING STARTED / 01
+                    </p>
                     <h1>Meet Bootstrap, one useful class at a time.</h1>
                     <p className={styles.heroText}>
                         Bootstrap is a front-end toolkit for building responsive websites. It
@@ -107,15 +111,37 @@ const Introduction = () => (
                     </div>
                     <span className={`${styles.floatingChip} ${styles.chipTop}`}>.container</span>
                     <span className={`${styles.floatingChip} ${styles.chipSide}`}>.row</span>
-                    <span className={`${styles.floatingChip} ${styles.chipBottom}`}>.btn .btn-primary</span>
+                    <span className={`${styles.floatingChip} ${styles.chipBottom}`}>
+                        .btn .btn-primary
+                    </span>
                 </div>
             </header>
 
             <section aria-label="What you will learn" className={styles.learningStrip}>
-                <div><FiGrid aria-hidden="true" /><span><strong>Layout</strong> Arrange content</span></div>
-                <div><FiSliders aria-hidden="true" /><span><strong>Utilities</strong> Tune common styles</span></div>
-                <div><FiLayers aria-hidden="true" /><span><strong>Components</strong> Reuse interface patterns</span></div>
-                <div><FiSmartphone aria-hidden="true" /><span><strong>Responsive</strong> Adapt to screen sizes</span></div>
+                <div>
+                    <FiGrid aria-hidden="true" />
+                    <span>
+                        <strong>Layout</strong> Arrange content
+                    </span>
+                </div>
+                <div>
+                    <FiSliders aria-hidden="true" />
+                    <span>
+                        <strong>Utilities</strong> Tune common styles
+                    </span>
+                </div>
+                <div>
+                    <FiLayers aria-hidden="true" />
+                    <span>
+                        <strong>Components</strong> Reuse interface patterns
+                    </span>
+                </div>
+                <div>
+                    <FiSmartphone aria-hidden="true" />
+                    <span>
+                        <strong>Responsive</strong> Adapt to screen sizes
+                    </span>
+                </div>
             </section>
 
             <section aria-labelledby="definition" className={styles.section} id="how-it-works">
@@ -123,15 +149,16 @@ const Introduction = () => (
                     <p className={styles.sectionIndex}>01 / A PLAIN-LANGUAGE DEFINITION</p>
                     <h2 id="definition">What is Bootstrap?</h2>
                     <p>
-                        Bootstrap is a collection of ready-to-use CSS rules and optional
-                        JavaScript behaviors. You write the HTML structure, then add Bootstrap
-                        class names to describe how elements should look and respond to different
-                        screen sizes.
+                        Bootstrap is a collection of ready-to-use CSS rules and optional JavaScript
+                        behaviors. You write the HTML structure, then add Bootstrap class names to
+                        describe how elements should look and respond to different screen sizes.
                     </p>
                 </div>
                 <div className={styles.definitionGrid}>
                     <article className={styles.definitionCard}>
-                        <span className={styles.definitionIcon}><FiCode aria-hidden="true" /></span>
+                        <span className={styles.definitionIcon}>
+                            <FiCode aria-hidden="true" />
+                        </span>
                         <h3>You provide the meaning</h3>
                         <p>
                             Use semantic HTML such as <code>main</code>, <code>nav</code>,
@@ -139,7 +166,9 @@ const Introduction = () => (
                         </p>
                     </article>
                     <article className={styles.definitionCard}>
-                        <span className={styles.definitionIcon}><FiSliders aria-hidden="true" /></span>
+                        <span className={styles.definitionIcon}>
+                            <FiSliders aria-hidden="true" />
+                        </span>
                         <h3>Bootstrap provides the styling</h3>
                         <p>
                             Add classes like <code>text-center</code>, <code>p-3</code>, and
@@ -148,11 +177,13 @@ const Introduction = () => (
                         </p>
                     </article>
                     <article className={styles.definitionCard}>
-                        <span className={styles.definitionIcon}><FiSmartphone aria-hidden="true" /></span>
+                        <span className={styles.definitionIcon}>
+                            <FiSmartphone aria-hidden="true" />
+                        </span>
                         <h3>You choose the content</h3>
                         <p>
-                            Bootstrap does not decide what your website should say or do. You
-                            choose the content, page structure, behavior, and visual direction.
+                            Bootstrap does not decide what your website should say or do. You choose
+                            the content, page structure, behavior, and visual direction.
                         </p>
                     </article>
                 </div>
@@ -187,10 +218,30 @@ const Introduction = () => (
                     <div className={styles.explanation}>
                         <h3>Read the example</h3>
                         <ol>
-                            <li><span>1</span><p><code>button</code> is the semantic HTML element.</p></li>
-                            <li><span>2</span><p><code>btn</code> gives it the base Bootstrap button styling.</p></li>
-                            <li><span>3</span><p><code>btn-primary</code> chooses the primary button color.</p></li>
-                            <li><span>4</span><p><code>type="button"</code> makes its form behavior explicit.</p></li>
+                            <li>
+                                <span>1</span>
+                                <p>
+                                    <code>button</code> is the semantic HTML element.
+                                </p>
+                            </li>
+                            <li>
+                                <span>2</span>
+                                <p>
+                                    <code>btn</code> gives it the base Bootstrap button styling.
+                                </p>
+                            </li>
+                            <li>
+                                <span>3</span>
+                                <p>
+                                    <code>btn-primary</code> chooses the primary button color.
+                                </p>
+                            </li>
+                            <li>
+                                <span>4</span>
+                                <p>
+                                    <code>type="button"</code> makes its form behavior explicit.
+                                </p>
+                            </li>
                         </ol>
                         <p className={styles.tip}>
                             In ordinary HTML, write <code>class</code>. In React JSX, write
@@ -212,22 +263,26 @@ const Introduction = () => (
                 </div>
                 <div className={styles.familyGrid}>
                     <article className={styles.familyCard}>
-                        <span>01</span><h3>Layout</h3>
+                        <span>01</span>
+                        <h3>Layout</h3>
                         <p>Containers and grid classes organize page structure.</p>
                         <code>container row col-md-6</code>
                     </article>
                     <article className={styles.familyCard}>
-                        <span>02</span><h3>Utilities</h3>
+                        <span>02</span>
+                        <h3>Utilities</h3>
                         <p>Small classes adjust one common style at a time.</p>
                         <code>p-3 mt-4 d-flex</code>
                     </article>
                     <article className={styles.familyCard}>
-                        <span>03</span><h3>Components</h3>
+                        <span>03</span>
+                        <h3>Components</h3>
                         <p>Several classes combine to form a recognizable interface pattern.</p>
                         <code>card card-body btn</code>
                     </article>
                     <article className={styles.familyCard}>
-                        <span>04</span><h3>Helpers</h3>
+                        <span>04</span>
+                        <h3>Helpers</h3>
                         <p>Focused classes solve a specific presentation or accessibility need.</p>
                         <code>visually-hidden focus-ring</code>
                     </article>
@@ -263,20 +318,36 @@ const Introduction = () => (
                         <p className={styles.demoLabel}>SAME MARKUP, DIFFERENT WIDTHS</p>
                         <div className={styles.phoneFrame}>
                             <span>Small screen</span>
-                            <div>Card 1</div><div>Card 2</div><div>Card 3</div>
+                            <div>Card 1</div>
+                            <div>Card 2</div>
+                            <div>Card 3</div>
                         </div>
                         <div className={styles.desktopFrame}>
                             <span>Large screen</span>
-                            <div>Card 1</div><div>Card 2</div><div>Card 3</div>
+                            <div>Card 1</div>
+                            <div>Card 2</div>
+                            <div>Card 3</div>
                         </div>
                     </div>
                     <div className={styles.responsiveCode}>
                         <CodeBlock label="Responsive card column">{responsiveExample}</CodeBlock>
                         <ul className={styles.classBreakdown}>
-                            <li><code>col-12</code><span>Full width by default</span></li>
-                            <li><code>col-md-6</code><span>Half width from medium screens</span></li>
-                            <li><code>col-xl-4</code><span>One third width from extra-large screens</span></li>
-                            <li><code>g-3</code><span>Consistent gap between grid items</span></li>
+                            <li>
+                                <code>col-12</code>
+                                <span>Full width by default</span>
+                            </li>
+                            <li>
+                                <code>col-md-6</code>
+                                <span>Half width from medium screens</span>
+                            </li>
+                            <li>
+                                <code>col-xl-4</code>
+                                <span>One third width from extra-large screens</span>
+                            </li>
+                            <li>
+                                <code>g-3</code>
+                                <span>Consistent gap between grid items</span>
+                            </li>
                         </ul>
                     </div>
                 </div>
@@ -286,7 +357,10 @@ const Introduction = () => (
                 <div className={styles.sectionIntro}>
                     <p className={styles.sectionIndex}>05 / GOOD TO KNOW</p>
                     <h2 id="bootstrap-not">What Bootstrap does not do for you</h2>
-                    <p>Bootstrap speeds up common interface work, but your project still needs thoughtful choices.</p>
+                    <p>
+                        Bootstrap speeds up common interface work, but your project still needs
+                        thoughtful choices.
+                    </p>
                 </div>
                 <div className={styles.responsibilityGrid}>
                     <article>
@@ -327,7 +401,10 @@ const Introduction = () => (
                         <h3>Create one lesson card</h3>
                         <ol>
                             <li>Put the card in a Bootstrap container and row.</li>
-                            <li>Make it full width on small screens and half width from medium screens.</li>
+                            <li>
+                                Make it full width on small screens and half width from medium
+                                screens.
+                            </li>
                             <li>Add a heading, short explanation, and link-style button.</li>
                             <li>Use padding and a gutter to create comfortable spacing.</li>
                         </ol>
@@ -342,7 +419,9 @@ const Introduction = () => (
                         </details>
                     </article>
                     <aside className={styles.challengeCard}>
-                        <span className={styles.challengeIcon}><FiZap aria-hidden="true" /></span>
+                        <span className={styles.challengeIcon}>
+                            <FiZap aria-hidden="true" />
+                        </span>
                         <p className={styles.exerciseLabel}>CHALLENGE 01</p>
                         <h3>Extend the card</h3>
                         <p>
@@ -350,8 +429,9 @@ const Introduction = () => (
                             badge above each title and make the buttons line up along the bottom.
                         </p>
                         <p className={styles.challengeHint}>
-                            Try <code>col-12 col-md-6 col-xl-4</code>, <code>badge text-bg-success</code>,
-                            and <code>mt-auto</code> on each button.
+                            Try <code>col-12 col-md-6 col-xl-4</code>,{" "}
+                            <code>badge text-bg-success</code>, and <code>mt-auto</code> on each
+                            button.
                         </p>
                     </aside>
                 </div>
@@ -363,21 +443,42 @@ const Introduction = () => (
                     <h2 id="remember">Remember these ideas</h2>
                 </div>
                 <div className={styles.recapGrid}>
-                    <div><span>01</span><p>Bootstrap classes are labels that activate CSS rules.</p></div>
-                    <div><span>02</span><p>HTML gives content meaning. Classes add presentation.</p></div>
-                    <div><span>03</span><p>Layout, utilities, components, and helpers solve different jobs.</p></div>
-                    <div><span>04</span><p>Responsive classes make layout choices at breakpoints.</p></div>
-                    <div><span>05</span><p>Bootstrap JavaScript is only needed for interactive plugins.</p></div>
+                    <div>
+                        <span>01</span>
+                        <p>Bootstrap classes are labels that activate CSS rules.</p>
+                    </div>
+                    <div>
+                        <span>02</span>
+                        <p>HTML gives content meaning. Classes add presentation.</p>
+                    </div>
+                    <div>
+                        <span>03</span>
+                        <p>Layout, utilities, components, and helpers solve different jobs.</p>
+                    </div>
+                    <div>
+                        <span>04</span>
+                        <p>Responsive classes make layout choices at breakpoints.</p>
+                    </div>
+                    <div>
+                        <span>05</span>
+                        <p>Bootstrap JavaScript is only needed for interactive plugins.</p>
+                    </div>
                 </div>
             </section>
 
             <footer className={styles.lessonFooter}>
                 <NavLink className={styles.previousLink} to="/getting-started">
                     <FiArrowLeft aria-hidden="true" />
-                    <span><small>BACK TO</small><strong>Getting started</strong></span>
+                    <span>
+                        <small>BACK TO</small>
+                        <strong>Getting started</strong>
+                    </span>
                 </NavLink>
                 <NavLink className={styles.nextLink} to="/getting-started/download">
-                    <span><small>NEXT LESSON</small><strong>Download Bootstrap</strong></span>
+                    <span>
+                        <small>NEXT LESSON</small>
+                        <strong>Download Bootstrap</strong>
+                    </span>
                     <FiArrowRight aria-hidden="true" />
                 </NavLink>
             </footer>

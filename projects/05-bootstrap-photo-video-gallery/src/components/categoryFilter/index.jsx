@@ -21,9 +21,14 @@ function CategoryFilter({ categories, activeCategory, onCategoryChange, getCount
                         aria-pressed={selected}
                         onClick={() => onCategoryChange(category)}
                     >
-                        <i className={`bi ${categoryIcons[category] || "bi-tag"} me-2`} aria-hidden="true" />
+                        <i
+                            className={`bi ${categoryIcons[category] || "bi-tag"} me-2`}
+                            aria-hidden="true"
+                        />
                         {category}
-                        <span className={`badge rounded-pill ms-2 ${selected ? "text-bg-light" : "text-bg-secondary"}`}>
+                        <span
+                            className={`badge rounded-pill ms-2 ${selected ? "text-bg-light" : "text-bg-secondary"}`}
+                        >
                             {getCount(category)}
                         </span>
                     </button>

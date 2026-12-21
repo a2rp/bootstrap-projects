@@ -3,11 +3,7 @@ import SectionHeading from "../sectionHeading/index.jsx";
 
 const Experience = () => {
     return (
-        <section
-            id="experience"
-            className="container py-5"
-            aria-label="Education and credentials"
-        >
+        <section id="experience" className="container py-5" aria-label="Education and credentials">
             <SectionHeading
                 eyebrow="Background"
                 title="Education, certification, and languages"
@@ -23,7 +19,9 @@ const Experience = () => {
                                 <p className="text-body-secondary mb-2">
                                     {entry.organization} {entry.period && `| ${entry.period}`}
                                 </p>
-                                {entry.description && <p className="card-text mb-0">{entry.description}</p>}
+                                {entry.description && (
+                                    <p className="card-text mb-0">{entry.description}</p>
+                                )}
                             </div>
                         </article>
                     </div>
@@ -33,7 +31,10 @@ const Experience = () => {
                         <div className="card-body p-4">
                             <h3 className="h5 fw-semibold mb-3">Certification</h3>
                             {portfolioData.certifications.map((certification) => (
-                                <div className="border-start border-3 border-primary ps-3" key={certification.name}>
+                                <div
+                                    className="border-start border-3 border-primary ps-3"
+                                    key={certification.name}
+                                >
                                     <h4 className="h6 fw-semibold mb-1">{certification.name}</h4>
                                     <p className="text-body-secondary mb-0">
                                         {certification.organization} | {certification.period}
@@ -54,7 +55,9 @@ const Experience = () => {
                                         key={language.name}
                                     >
                                         <span className="fw-semibold">{language.name}</span>
-                                        <span className="text-body-secondary">{language.proficiency}</span>
+                                        <span className="text-body-secondary">
+                                            {language.proficiency}
+                                        </span>
                                     </li>
                                 ))}
                             </ul>

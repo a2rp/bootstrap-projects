@@ -23,7 +23,8 @@ const slides = [
         alt: "A warm restaurant dining room set for an evening gathering",
         eyebrow: "Your table is waiting",
         title: "Make room for a good evening.",
-        description: "Settle in with friends, order a few plates, and stay for one more conversation.",
+        description:
+            "Settle in with friends, order a few plates, and stay for one more conversation.",
     },
 ];
 
@@ -69,15 +70,23 @@ function HeroCarousel() {
                                     <h1 className="display-3 fw-bold mb-3">{slide.title}</h1>
                                     <p className="lead mb-4">{slide.description}</p>
                                     <div className="d-flex flex-wrap gap-3">
-                                        <a className="btn btn-danger btn-lg" href={siteData.hero.primaryAction.href}>
+                                        <a
+                                            className="btn btn-danger btn-lg"
+                                            href={siteData.hero.primaryAction.href}
+                                        >
                                             {siteData.hero.primaryAction.label}
-                                            <i className="bi bi-arrow-down-right ms-2" aria-hidden="true" />
+                                            <i
+                                                className="bi bi-arrow-down-right ms-2"
+                                                aria-hidden="true"
+                                            />
                                         </a>
                                         <button
                                             className="btn btn-outline-light btn-lg"
                                             type="button"
                                             data-bs-toggle="modal"
-                                            data-bs-target={siteData.hero.secondaryAction.modalTarget}
+                                            data-bs-target={
+                                                siteData.hero.secondaryAction.modalTarget
+                                            }
                                         >
                                             {siteData.hero.secondaryAction.label}
                                         </button>

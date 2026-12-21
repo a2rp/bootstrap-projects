@@ -15,12 +15,7 @@ const pricingData = {
             billingNote: "Free forever",
             popular: false,
             ctaLabel: "Start with Starter",
-            features: [
-                "1 member",
-                "3 active projects",
-                "Core project boards",
-                "Community support",
-            ],
+            features: ["1 member", "3 active projects", "Core project boards", "Community support"],
         },
         {
             id: "pro",
@@ -71,33 +66,27 @@ const pricingData = {
     faqs: [
         {
             question: "Can I start without a paid plan?",
-            answer:
-                "Yes. The sample Starter plan is free and is designed to demonstrate the core workspace experience.",
+            answer: "Yes. The sample Starter plan is free and is designed to demonstrate the core workspace experience.",
         },
         {
             question: "How does yearly billing work?",
-            answer:
-                "The yearly price shows the effective monthly rate when a member is billed for twelve months upfront. The sample paid plans are 25% lower than their monthly rates.",
+            answer: "The yearly price shows the effective monthly rate when a member is billed for twelve months upfront. The sample paid plans are 25% lower than their monthly rates.",
         },
         {
             question: "Can I change plans later?",
-            answer:
-                "The page demonstrates plan options only. A real subscription system would let an account owner change plans from billing settings.",
+            answer: "The page demonstrates plan options only. A real subscription system would let an account owner change plans from billing settings.",
         },
         {
             question: "Are prices shown per person or per team?",
-            answer:
-                "Paid plan prices are sample rates per member, per month. The Starter plan is free for one member.",
+            answer: "Paid plan prices are sample rates per member, per month. The Starter plan is free for one member.",
         },
         {
             question: "Does choosing a plan start a subscription?",
-            answer:
-                "No. This is a frontend demonstration. The buttons do not create accounts, collect payment details, or start a subscription.",
+            answer: "No. This is a frontend demonstration. The buttons do not create accounts, collect payment details, or start a subscription.",
         },
         {
             question: "Can I compare plan features before choosing?",
-            answer:
-                "Yes. Use the comparison table below the plan cards to review the included features side by side.",
+            answer: "Yes. Use the comparison table below the plan cards to review the included features side by side.",
         },
     ],
 };

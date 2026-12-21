@@ -107,8 +107,12 @@ export function useTasks() {
             return indexes;
         }, []);
 
-        const safeIndex = Math.max(0, Math.min(targetIndex ?? targetTaskIndexes.length, targetTaskIndexes.length));
-        const insertAt = targetTaskIndexes[safeIndex] ?? (targetTaskIndexes.at(-1) ?? nextTasks.length - 1) + 1;
+        const safeIndex = Math.max(
+            0,
+            Math.min(targetIndex ?? targetTaskIndexes.length, targetTaskIndexes.length),
+        );
+        const insertAt =
+            targetTaskIndexes[safeIndex] ?? (targetTaskIndexes.at(-1) ?? nextTasks.length - 1) + 1;
         nextTasks.splice(Math.max(0, insertAt), 0, movedTask);
         commitTasks(nextTasks);
     };

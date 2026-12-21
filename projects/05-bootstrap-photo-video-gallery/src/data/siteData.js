@@ -22,6 +22,7 @@ export const siteData = {
     footer: {
         copyrightName: "Frame & Field",
         creditLabel: "Built with React and Bootstrap",
-        repositoryUrl: "https://github.com/a2rp/bootstrap-projects/tree/main/projects/05-bootstrap-photo-video-gallery",
+        repositoryUrl:
+            "https://github.com/a2rp/bootstrap-projects/tree/main/projects/05-bootstrap-photo-video-gallery",
     },
 };

@@ -8,9 +8,15 @@ function Navigation() {
     }
 
     return (
-        <nav className="navbar navbar-expand-lg bg-body border-bottom sticky-top" aria-label="Main navigation">
+        <nav
+            className="navbar navbar-expand-lg bg-body border-bottom sticky-top"
+            aria-label="Main navigation"
+        >
             <div className="container py-2">
-                <a className="navbar-brand d-flex align-items-center gap-2 fw-bold" href="#overview">
+                <a
+                    className="navbar-brand d-flex align-items-center gap-2 fw-bold"
+                    href="#overview"
+                >
                     <span className="d-inline-flex align-items-center justify-content-center rounded-3 bg-primary text-white p-2">
                         <i className="bi bi-check2-square" aria-hidden="true" />
                     </span>
@@ -31,13 +37,21 @@ function Navigation() {
                     <ul className="navbar-nav ms-auto align-items-lg-center gap-lg-3 py-3 py-lg-0">
                         {siteData.navigation.map((item) => (
                             <li className="nav-item" key={item.href}>
-                                <a className="nav-link" href={item.href} onClick={closeMobileNavigation}>
+                                <a
+                                    className="nav-link"
+                                    href={item.href}
+                                    onClick={closeMobileNavigation}
+                                >
                                     {item.label}
                                 </a>
                             </li>
                         ))}
                         <li className="nav-item">
-                            <a className="btn btn-primary" href="#task-board" onClick={closeMobileNavigation}>
+                            <a
+                                className="btn btn-primary"
+                                href="#task-board"
+                                onClick={closeMobileNavigation}
+                            >
                                 <i className="bi bi-plus-lg me-2" aria-hidden="true" />
                                 Add a task
                             </a>

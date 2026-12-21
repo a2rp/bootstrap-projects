@@ -27,15 +27,26 @@ function Testimonials() {
                     <div className="col" key={item.name}>
                         <figure className="card h-100 rounded-4 shadow-sm mb-0">
                             <div className="card-body p-4 d-flex flex-column">
-                                <i className="bi bi-quote display-5 text-primary lh-1 mb-3" aria-hidden="true" />
-                                <blockquote className="fs-5 flex-grow-1 mb-4">“{item.quote}”</blockquote>
+                                <i
+                                    className="bi bi-quote display-5 text-primary lh-1 mb-3"
+                                    aria-hidden="true"
+                                />
+                                <blockquote className="fs-5 flex-grow-1 mb-4">
+                                    “{item.quote}”
+                                </blockquote>
                                 <figcaption className="d-flex align-items-center gap-3 border-top pt-3">
-                                    <span className="d-inline-flex align-items-center justify-content-center rounded-circle bg-primary-subtle text-primary fw-semibold" style={{ width: "2.75rem", height: "2.75rem" }} aria-hidden="true">
+                                    <span
+                                        className="d-inline-flex align-items-center justify-content-center rounded-circle bg-primary-subtle text-primary fw-semibold"
+                                        style={{ width: "2.75rem", height: "2.75rem" }}
+                                        aria-hidden="true"
+                                    >
                                         {item.initials}
                                     </span>
                                     <span>
                                         <span className="d-block fw-semibold">{item.name}</span>
-                                        <span className="d-block small text-body-secondary">{item.role}</span>
+                                        <span className="d-block small text-body-secondary">
+                                            {item.role}
+                                        </span>
                                     </span>
                                 </figcaption>
                             </div>

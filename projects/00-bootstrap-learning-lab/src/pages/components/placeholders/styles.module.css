@@ -139,8 +139,7 @@
         border: 1px solid #dcebe6;
         border-radius: 22px;
         background:
-            radial-gradient(ellipse at 90% 8%, rgb(103 183 161 / 18%), transparent 55%),
-            #fbfffd;
+            radial-gradient(ellipse at 90% 8%, rgb(103 183 161 / 18%), transparent 55%), #fbfffd;
         box-shadow: 0 24px 60px rgb(32 87 77 / 9%);
     }
 
@@ -374,8 +373,7 @@
         padding: 22px;
         background:
             linear-gradient(90deg, rgb(239 246 242 / 55%) 1px, transparent 1px),
-            linear-gradient(rgb(239 246 242 / 55%) 1px, transparent 1px),
-            #fbfdfc;
+            linear-gradient(rgb(239 246 242 / 55%) 1px, transparent 1px), #fbfdfc;
         background-size: 24px 24px;
     }
 
@@ -450,7 +448,12 @@
 
     .wave .skeletonText i,
     .wave .skeletonImage span {
-        background-image: linear-gradient(105deg, transparent 38%, rgb(255 255 255 / 62%) 50%, transparent 62%);
+        background-image: linear-gradient(
+            105deg,
+            transparent 38%,
+            rgb(255 255 255 / 62%) 50%,
+            transparent 62%
+        );
         background-size: 220% 100%;
         animation: placeholderWave 1.8s linear infinite;
     }
@@ -602,7 +605,6 @@
         font-size: 0.72rem;
         font-weight: 760;
         cursor: pointer;
-
     }
 
     .loadButton:hover {

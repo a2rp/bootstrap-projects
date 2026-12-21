@@ -22,7 +22,10 @@ const ArticleCard = ({ article }) => (
                 <span className="small text-secondary">{article.readingTime} min read</span>
             </div>
             <h3 className="h4 fw-semibold mb-2">
-                <Link className="link-body-emphasis link-underline link-underline-opacity-0" to={`/articles/${article.slug}`}>
+                <Link
+                    className="link-body-emphasis link-underline link-underline-opacity-0"
+                    to={`/articles/${article.slug}`}
+                >
                     {article.title}
                 </Link>
             </h3>

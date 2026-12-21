@@ -9,7 +9,9 @@
     min-height: 100vh;
     padding: 34px 24px 82px;
     color: var(--ratio-ink);
-    background: radial-gradient(ellipse at 92% 1%, rgb(49 140 131 / 13%), transparent 34rem), var(--ratio-paper);
+    background:
+        radial-gradient(ellipse at 92% 1%, rgb(49 140 131 / 13%), transparent 34rem),
+        var(--ratio-paper);
 
     .content {
         display: grid;
@@ -577,7 +579,9 @@
     }
 
     .frameVideo {
-        background: radial-gradient(ellipse at 70% 25%, rgb(112 206 181 / 32%), transparent 35%), linear-gradient(135deg, #173434, #215f59 58%, #2e776b);
+        background:
+            radial-gradient(ellipse at 70% 25%, rgb(112 206 181 / 32%), transparent 35%),
+            linear-gradient(135deg, #173434, #215f59 58%, #2e776b);
     }
 
     .videoContent {
@@ -1012,7 +1016,13 @@
         aspect-ratio: auto;
         border-color: #d49c75;
         color: #875331;
-        background: repeating-linear-gradient(135deg, #fff2e8, #fff2e8 8px, #f8e2d1 8px, #f8e2d1 16px);
+        background: repeating-linear-gradient(
+            135deg,
+            #fff2e8,
+            #fff2e8 8px,
+            #f8e2d1 8px,
+            #f8e2d1 16px
+        );
     }
 
     .exerciseList {

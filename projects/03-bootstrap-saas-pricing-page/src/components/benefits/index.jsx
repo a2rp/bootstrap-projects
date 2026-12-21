@@ -17,7 +17,10 @@ const Benefits = () => {
                             <article className="card border-0 shadow-sm h-100">
                                 <div className="card-body p-4 p-xl-5">
                                     <span className="d-inline-flex align-items-center justify-content-center rounded-3 bg-primary-subtle text-primary p-3 mb-4">
-                                        <i className={`bi ${benefit.icon} fs-4`} aria-hidden="true" />
+                                        <i
+                                            className={`bi ${benefit.icon} fs-4`}
+                                            aria-hidden="true"
+                                        />
                                     </span>
                                     <h3 className="h4 fw-bold">{benefit.title}</h3>
                                     <p className="text-body-secondary mb-0">

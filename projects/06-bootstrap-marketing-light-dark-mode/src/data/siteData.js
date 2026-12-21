@@ -26,6 +26,7 @@
             { label: "FAQ", href: "#faq" },
         ],
         profileUrl: "https://www.ashishranjan.net/",
-        repositoryUrl: "https://github.com/a2rp/bootstrap-projects/tree/main/projects/06-bootstrap-marketing-light-dark-mode",
+        repositoryUrl:
+            "https://github.com/a2rp/bootstrap-projects/tree/main/projects/06-bootstrap-marketing-light-dark-mode",
     },
 };

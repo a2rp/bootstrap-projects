@@ -104,7 +104,10 @@
                 font-size: 0.88rem;
                 font-weight: 700;
                 text-decoration: none;
-                transition: color 160ms ease, background 160ms ease, transform 160ms ease;
+                transition:
+                    color 160ms ease,
+                    background 160ms ease,
+                    transform 160ms ease;
             }
 
             a:hover {
@@ -376,7 +379,10 @@
             border: 1px solid #eee3d9;
             border-radius: 16px;
             background: #fffdfb;
-            transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+            transition:
+                border-color 160ms ease,
+                transform 160ms ease,
+                box-shadow 160ms ease;
         }
 
         article:hover {
@@ -443,7 +449,10 @@
             font-size: 0.71rem;
             font-weight: 700;
             text-decoration: none;
-            transition: color 160ms ease, border-color 160ms ease, background 160ms ease;
+            transition:
+                color 160ms ease,
+                border-color 160ms ease,
+                background 160ms ease;
         }
 
         a:hover {
@@ -529,7 +538,9 @@
             font-size: 0.78rem;
             font-weight: 800;
             cursor: pointer;
-            transition: background 160ms ease, transform 160ms ease;
+            transition:
+                background 160ms ease,
+                transform 160ms ease;
         }
 
         button:hover {
@@ -961,8 +972,7 @@
         border-radius: 24px;
         color: #fff8f1;
         background:
-            radial-gradient(ellipse at 91% 0%, rgb(189 95 45 / 25%), transparent 22rem),
-            #28231f;
+            radial-gradient(ellipse at 91% 0%, rgb(189 95 45 / 25%), transparent 22rem), #28231f;
 
         .challengeHeader {
             display: flex;
@@ -1077,7 +1087,10 @@
             color: var(--form-ink);
             background: #fffdfa;
             text-decoration: none;
-            transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
+            transition:
+                border-color 160ms ease,
+                background 160ms ease,
+                transform 160ms ease;
         }
 
         a:hover {
@@ -1158,7 +1171,10 @@
             font-size: 0.69rem;
             font-weight: 700;
             text-decoration: none;
-            transition: color 160ms ease, border-color 160ms ease, background 160ms ease;
+            transition:
+                color 160ms ease,
+                border-color 160ms ease,
+                background 160ms ease;
         }
 
         a:hover {
@@ -1183,7 +1199,9 @@
             color: var(--form-ink);
             background: #fff;
             text-decoration: none;
-            transition: border-color 160ms ease, transform 160ms ease;
+            transition:
+                border-color 160ms ease,
+                transform 160ms ease;
         }
 
         a:hover {
@@ -1430,7 +1448,6 @@
             }
         }
     }
-
 
     .hero {
         .heroVisual {

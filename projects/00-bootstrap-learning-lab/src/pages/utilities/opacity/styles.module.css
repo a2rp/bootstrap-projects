@@ -10,7 +10,8 @@
     min-height: 100vh;
     padding: 34px 28px 90px;
     color: var(--opacity-ink);
-    background: radial-gradient(ellipse at 80% 2%, #e4def9 0, transparent 30%), var(--opacity-paper);
+    background:
+        radial-gradient(ellipse at 80% 2%, #e4def9 0, transparent 30%), var(--opacity-paper);
 
     .content {
         width: min(100%, 1240px);
@@ -188,8 +189,16 @@
         position: absolute;
         inset: 0;
         background-color: #ebe8f4;
-        background-image: linear-gradient(45deg, #d7d2e4 25%, transparent 25%), linear-gradient(-45deg, #d7d2e4 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #d7d2e4 75%), linear-gradient(-45deg, transparent 75%, #d7d2e4 75%);
-        background-position: 0 0, 0 9px, 9px -9px, -9px 0;
+        background-image:
+            linear-gradient(45deg, #d7d2e4 25%, transparent 25%),
+            linear-gradient(-45deg, #d7d2e4 25%, transparent 25%),
+            linear-gradient(45deg, transparent 75%, #d7d2e4 75%),
+            linear-gradient(-45deg, transparent 75%, #d7d2e4 75%);
+        background-position:
+            0 0,
+            0 9px,
+            9px -9px,
+            -9px 0;
         background-size: 18px 18px;
     }
 

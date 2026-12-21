@@ -39,7 +39,9 @@ function useCart() {
 
             if (existingItem) {
                 return currentItems.map((item) =>
-                    item.id === itemId ? { ...item, quantity: Math.min(99, item.quantity + amount) } : item,
+                    item.id === itemId
+                        ? { ...item, quantity: Math.min(99, item.quantity + amount) }
+                        : item,
                 );
             }
 
@@ -71,7 +73,9 @@ function useCart() {
 
         setItems((currentItems) =>
             currentItems.map((item) =>
-                item.id === itemId ? { ...item, quantity: Math.min(99, Math.max(1, Math.floor(amount))) } : item,
+                item.id === itemId
+                    ? { ...item, quantity: Math.min(99, Math.max(1, Math.floor(amount))) }
+                    : item,
             ),
         );
     }

@@ -20,7 +20,9 @@ const CodeBlock = ({ label, children }) => (
             <span>{label}</span>
             <FiCode aria-hidden="true" />
         </div>
-        <pre><code>{children}</code></pre>
+        <pre>
+            <code>{children}</code>
+        </pre>
     </div>
 );
 
@@ -103,7 +105,9 @@ const JavaScript = () => (
 
             <header className={styles.hero}>
                 <div className={styles.heroCopy}>
-                    <p className={styles.eyebrow}><FiZap aria-hidden="true" /> GETTING STARTED / 05</p>
+                    <p className={styles.eyebrow}>
+                        <FiZap aria-hidden="true" /> GETTING STARTED / 05
+                    </p>
                     <h1>Give Bootstrap components behavior.</h1>
                     <p className={styles.heroText}>
                         Bootstrap’s JavaScript plugins add interactions such as collapses, menus,
@@ -125,20 +129,56 @@ const JavaScript = () => (
                     </div>
                 </div>
                 <div aria-label="Bootstrap interaction flow" className={styles.heroVisual}>
-                    <div className={styles.visualLabel}><span>USER ACTION</span><span>PLUGIN RESPONSE</span></div>
-                    <div className={styles.flowStage}>
-                        <div className={styles.flowNode}><FiMousePointer aria-hidden="true" /><strong>Click</strong><small>a trigger</small></div>
-                        <div className={styles.flowArrow}><i /><FiArrowRight aria-hidden="true" /></div>
-                        <div className={styles.flowNode}><FiLayers aria-hidden="true" /><strong>Toggle</strong><small>a component</small></div>
+                    <div className={styles.visualLabel}>
+                        <span>USER ACTION</span>
+                        <span>PLUGIN RESPONSE</span>
                     </div>
-                    <div className={styles.visualFooter}><span><FiCode aria-hidden="true" /> HTML attributes</span><span><FiZap aria-hidden="true" /> Plugin behavior</span></div>
+                    <div className={styles.flowStage}>
+                        <div className={styles.flowNode}>
+                            <FiMousePointer aria-hidden="true" />
+                            <strong>Click</strong>
+                            <small>a trigger</small>
+                        </div>
+                        <div className={styles.flowArrow}>
+                            <i />
+                            <FiArrowRight aria-hidden="true" />
+                        </div>
+                        <div className={styles.flowNode}>
+                            <FiLayers aria-hidden="true" />
+                            <strong>Toggle</strong>
+                            <small>a component</small>
+                        </div>
+                    </div>
+                    <div className={styles.visualFooter}>
+                        <span>
+                            <FiCode aria-hidden="true" /> HTML attributes
+                        </span>
+                        <span>
+                            <FiZap aria-hidden="true" /> Plugin behavior
+                        </span>
+                    </div>
                 </div>
             </header>
 
             <div className={styles.quickFacts}>
-                <div><FiPackage aria-hidden="true" /><span><strong>Optional</strong> CSS does not need the plugins</span></div>
-                <div><FiMousePointer aria-hidden="true" /><span><strong>Data API</strong> Start with markup attributes</span></div>
-                <div><FiCode aria-hidden="true" /><span><strong>Programmatic</strong> Use JavaScript when needed</span></div>
+                <div>
+                    <FiPackage aria-hidden="true" />
+                    <span>
+                        <strong>Optional</strong> CSS does not need the plugins
+                    </span>
+                </div>
+                <div>
+                    <FiMousePointer aria-hidden="true" />
+                    <span>
+                        <strong>Data API</strong> Start with markup attributes
+                    </span>
+                </div>
+                <div>
+                    <FiCode aria-hidden="true" />
+                    <span>
+                        <strong>Programmatic</strong> Use JavaScript when needed
+                    </span>
+                </div>
             </div>
 
             <section aria-labelledby="what-javascript-does" className={styles.section}>
@@ -154,16 +194,26 @@ const JavaScript = () => (
                 </div>
                 <div className={styles.roleGrid}>
                     <article>
-                        <span className={styles.roleIcon}><FiLayers aria-hidden="true" /></span>
+                        <span className={styles.roleIcon}>
+                            <FiLayers aria-hidden="true" />
+                        </span>
                         <p className={styles.roleLabel}>CSS ONLY</p>
                         <h3>Visual building blocks</h3>
-                        <p>Grid, typography, spacing utilities, buttons, cards, and many form styles work with Bootstrap CSS.</p>
+                        <p>
+                            Grid, typography, spacing utilities, buttons, cards, and many form
+                            styles work with Bootstrap CSS.
+                        </p>
                     </article>
                     <article className={styles.roleInteractive}>
-                        <span className={styles.roleIcon}><FiZap aria-hidden="true" /></span>
+                        <span className={styles.roleIcon}>
+                            <FiZap aria-hidden="true" />
+                        </span>
                         <p className={styles.roleLabel}>CSS + JAVASCRIPT</p>
                         <h3>Interactive plugins</h3>
-                        <p>Collapse, dropdown, modal, carousel, offcanvas, and other interactive behaviors need a plugin.</p>
+                        <p>
+                            Collapse, dropdown, modal, carousel, offcanvas, and other interactive
+                            behaviors need a plugin.
+                        </p>
                     </article>
                 </div>
             </section>
@@ -181,16 +231,32 @@ const JavaScript = () => (
                 </div>
                 <div className={styles.setupLayout}>
                     <div className={styles.setupSteps}>
-                        <div><span>01</span><p>Install Bootstrap in the app folder.</p></div>
-                        <div><span>02</span><p>Import the CSS once in the application entry.</p></div>
-                        <div><span>03</span><p>Import the JavaScript bundle only if needed.</p></div>
-                        <div><span>04</span><p>Use the matching Bootstrap markup and plugin attributes.</p></div>
+                        <div>
+                            <span>01</span>
+                            <p>Install Bootstrap in the app folder.</p>
+                        </div>
+                        <div>
+                            <span>02</span>
+                            <p>Import the CSS once in the application entry.</p>
+                        </div>
+                        <div>
+                            <span>03</span>
+                            <p>Import the JavaScript bundle only if needed.</p>
+                        </div>
+                        <div>
+                            <span>04</span>
+                            <p>Use the matching Bootstrap markup and plugin attributes.</p>
+                        </div>
                     </div>
                     <CodeBlock label="src/main.jsx">{viteImport}</CodeBlock>
                 </div>
                 <aside className={styles.noteCard}>
                     <FiAlertCircle aria-hidden="true" />
-                    <p><strong>Do not include both compiled builds.</strong> Choose one Bootstrap JavaScript bundle, or choose individual plugins. Loading both can initialize behavior more than once.</p>
+                    <p>
+                        <strong>Do not include both compiled builds.</strong> Choose one Bootstrap
+                        JavaScript bundle, or choose individual plugins. Loading both can initialize
+                        behavior more than once.
+                    </p>
                 </aside>
             </section>
 
@@ -206,14 +272,33 @@ const JavaScript = () => (
                     </p>
                 </div>
                 <div className={styles.exampleIntro}>
-                    <div><span className={styles.exampleBadge}>EXAMPLE 01</span><h3>Collapse a details panel</h3><p>The button identifies the Collapse plugin and targets the element with the matching ID.</p></div>
+                    <div>
+                        <span className={styles.exampleBadge}>EXAMPLE 01</span>
+                        <h3>Collapse a details panel</h3>
+                        <p>
+                            The button identifies the Collapse plugin and targets the element with
+                            the matching ID.
+                        </p>
+                    </div>
                     <CodeBlock label="HTML / Collapse plugin">{collapseExample}</CodeBlock>
                 </div>
                 <div className={styles.attributeMap}>
-                    <div><code>data-bs-toggle="collapse"</code><span>Chooses the plugin</span></div>
-                    <div><code>data-bs-target="#lessonDetails"</code><span>Finds the target element</span></div>
-                    <div><code>aria-controls="lessonDetails"</code><span>Describes the controlled region</span></div>
-                    <div><code>aria-expanded="false"</code><span>Reports the initial state</span></div>
+                    <div>
+                        <code>data-bs-toggle="collapse"</code>
+                        <span>Chooses the plugin</span>
+                    </div>
+                    <div>
+                        <code>data-bs-target="#lessonDetails"</code>
+                        <span>Finds the target element</span>
+                    </div>
+                    <div>
+                        <code>aria-controls="lessonDetails"</code>
+                        <span>Describes the controlled region</span>
+                    </div>
+                    <div>
+                        <code>aria-expanded="false"</code>
+                        <span>Reports the initial state</span>
+                    </div>
                 </div>
             </section>
 
@@ -221,7 +306,10 @@ const JavaScript = () => (
                 <div className={styles.sectionHeading}>
                     <p className={styles.sectionIndex}>04 / COMMON PLUGINS</p>
                     <h2 id="common-plugins">Know which interface behavior needs a plugin</h2>
-                    <p>These plugins provide interactive behavior. Their CSS classes define appearance; JavaScript manages state and transitions.</p>
+                    <p>
+                        These plugins provide interactive behavior. Their CSS classes define
+                        appearance; JavaScript manages state and transitions.
+                    </p>
                 </div>
                 <div className={styles.pluginGrid}>
                     {pluginCards.map(([name, description], index) => (
@@ -234,7 +322,12 @@ const JavaScript = () => (
                 </div>
                 <div className={styles.dependencyNote}>
                     <FiPackage aria-hidden="true" />
-                    <p><strong>Popper dependency:</strong> Dropdowns, tooltips, and popovers use Popper for positioning. The Bootstrap bundle already includes it. If you use individual plugins or the non-bundled JavaScript, install and load Popper where required.</p>
+                    <p>
+                        <strong>Popper dependency:</strong> Dropdowns, tooltips, and popovers use
+                        Popper for positioning. The Bootstrap bundle already includes it. If you use
+                        individual plugins or the non-bundled JavaScript, install and load Popper
+                        where required.
+                    </p>
                 </div>
             </section>
 
@@ -250,10 +343,18 @@ const JavaScript = () => (
                 </div>
                 <CodeBlock label="HTML / Modal trigger and dialog">{modalExample}</CodeBlock>
                 <div className={styles.modalChecklist}>
-                    <span><FiCheck aria-hidden="true" /> Unique ID</span>
-                    <span><FiCheck aria-hidden="true" /> Accessible title</span>
-                    <span><FiCheck aria-hidden="true" /> Close control</span>
-                    <span><FiCheck aria-hidden="true" /> Matching trigger target</span>
+                    <span>
+                        <FiCheck aria-hidden="true" /> Unique ID
+                    </span>
+                    <span>
+                        <FiCheck aria-hidden="true" /> Accessible title
+                    </span>
+                    <span>
+                        <FiCheck aria-hidden="true" /> Close control
+                    </span>
+                    <span>
+                        <FiCheck aria-hidden="true" /> Matching trigger target
+                    </span>
                 </div>
             </section>
 
@@ -263,16 +364,23 @@ const JavaScript = () => (
                     <h2 id="programmatic-api">Use JavaScript for custom control</h2>
                     <p>
                         When behavior must respond to application logic, import a plugin class and
-                        call its public methods. <code>getOrCreateInstance</code> reuses the existing
-                        instance or creates one. Plugin methods can begin an animation and return
-                        before that transition finishes, so listen for the corresponding event if
-                        later code depends on the completed state.
+                        call its public methods. <code>getOrCreateInstance</code> reuses the
+                        existing instance or creates one. Plugin methods can begin an animation and
+                        return before that transition finishes, so listen for the corresponding
+                        event if later code depends on the completed state.
                     </p>
                 </div>
-                <CodeBlock label="JavaScript / Control a modal and listen for completion">{programmaticExample}</CodeBlock>
+                <CodeBlock label="JavaScript / Control a modal and listen for completion">
+                    {programmaticExample}
+                </CodeBlock>
                 <aside className={styles.reactWarning}>
                     <FiAlertCircle aria-hidden="true" />
-                    <p><strong>Important in React:</strong> Bootstrap’s JavaScript plugins directly change DOM elements, while React also manages the DOM. Their state can get out of sync. Prefer React state and React-controlled components for interactive features in this app; use Bootstrap CSS classes freely.</p>
+                    <p>
+                        <strong>Important in React:</strong> Bootstrap’s JavaScript plugins directly
+                        change DOM elements, while React also manages the DOM. Their state can get
+                        out of sync. Prefer React state and React-controlled components for
+                        interactive features in this app; use Bootstrap CSS classes freely.
+                    </p>
                 </aside>
             </section>
 
@@ -285,18 +393,46 @@ const JavaScript = () => (
                 <div className={styles.exerciseGrid}>
                     <article className={styles.exerciseCard}>
                         <span>CHALLENGE 01</span>
-                        <h3>A card is only displaying text and an image. Does it need Bootstrap JavaScript?</h3>
-                        <details><summary>Show answer</summary><p>No. A static card uses Bootstrap CSS only. Add JavaScript only when you need an interactive plugin behavior.</p></details>
+                        <h3>
+                            A card is only displaying text and an image. Does it need Bootstrap
+                            JavaScript?
+                        </h3>
+                        <details>
+                            <summary>Show answer</summary>
+                            <p>
+                                No. A static card uses Bootstrap CSS only. Add JavaScript only when
+                                you need an interactive plugin behavior.
+                            </p>
+                        </details>
                     </article>
                     <article className={styles.exerciseCard}>
                         <span>CHALLENGE 02</span>
-                        <h3>You want a button to reveal a hidden panel without writing custom event code. What can you use?</h3>
-                        <details><summary>Show answer</summary><p>Use the Collapse plugin’s data API. Add <code>data-bs-toggle="collapse"</code> and point <code>data-bs-target</code> at the panel ID.</p></details>
+                        <h3>
+                            You want a button to reveal a hidden panel without writing custom event
+                            code. What can you use?
+                        </h3>
+                        <details>
+                            <summary>Show answer</summary>
+                            <p>
+                                Use the Collapse plugin’s data API. Add{" "}
+                                <code>data-bs-toggle="collapse"</code> and point{" "}
+                                <code>data-bs-target</code> at the panel ID.
+                            </p>
+                        </details>
                     </article>
                     <article className={styles.exerciseCard}>
                         <span>CHALLENGE 03</span>
-                        <h3>A dropdown does not position correctly with a plugin-only import. What dependency should you check?</h3>
-                        <details><summary>Show answer</summary><p>Check that Popper is installed and loaded. The Bootstrap bundle includes Popper; the non-bundled build does not.</p></details>
+                        <h3>
+                            A dropdown does not position correctly with a plugin-only import. What
+                            dependency should you check?
+                        </h3>
+                        <details>
+                            <summary>Show answer</summary>
+                            <p>
+                                Check that Popper is installed and loaded. The Bootstrap bundle
+                                includes Popper; the non-bundled build does not.
+                            </p>
+                        </details>
                     </article>
                 </div>
             </section>
@@ -304,10 +440,14 @@ const JavaScript = () => (
             <nav aria-label="Getting started lessons" className={styles.lessonFooter}>
                 <NavLink className={styles.previousLink} to="/getting-started/browsers-and-devices">
                     <FiArrowLeft aria-hidden="true" />
-                    <span><small>PREVIOUS LESSON</small>Browsers and devices</span>
+                    <span>
+                        <small>PREVIOUS LESSON</small>Browsers and devices
+                    </span>
                 </NavLink>
                 <NavLink className={styles.nextLink} to="/getting-started/build-tools">
-                    <span><small>NEXT LESSON</small>Build tools</span>
+                    <span>
+                        <small>NEXT LESSON</small>Build tools
+                    </span>
                     <FiArrowRight aria-hidden="true" />
                 </NavLink>
             </nav>

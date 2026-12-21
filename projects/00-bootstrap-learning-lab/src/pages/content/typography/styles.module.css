@@ -104,7 +104,10 @@
                 font-size: 0.88rem;
                 font-weight: 700;
                 text-decoration: none;
-                transition: color 160ms ease, background 160ms ease, transform 160ms ease;
+                transition:
+                    color 160ms ease,
+                    background 160ms ease,
+                    transform 160ms ease;
             }
 
             a:hover {
@@ -365,12 +368,24 @@
                 letter-spacing: -0.035em;
             }
 
-            h1 { font-size: 1.75rem; }
-            h2 { font-size: 1.48rem; }
-            h3 { font-size: 1.25rem; }
-            h4 { font-size: 1.08rem; }
-            h5 { font-size: 0.94rem; }
-            h6 { font-size: 0.82rem; }
+            h1 {
+                font-size: 1.75rem;
+            }
+            h2 {
+                font-size: 1.48rem;
+            }
+            h3 {
+                font-size: 1.25rem;
+            }
+            h4 {
+                font-size: 1.08rem;
+            }
+            h5 {
+                font-size: 0.94rem;
+            }
+            h6 {
+                font-size: 0.82rem;
+            }
         }
 
         .previewLabel {
@@ -1115,7 +1130,10 @@
                 font-size: 0.75rem;
                 font-weight: 750;
                 text-decoration: none;
-                transition: border-color 150ms ease, color 150ms ease, transform 150ms ease;
+                transition:
+                    border-color 150ms ease,
+                    color 150ms ease,
+                    transform 150ms ease;
             }
 
             a:hover {
@@ -1247,7 +1265,6 @@
             }
         }
     }
-
 
     .hero {
         .heroVisual {

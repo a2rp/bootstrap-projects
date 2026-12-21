@@ -4,7 +4,10 @@ function EmptyState({ hasAnyTasks, isFiltered, onAddTask, onClearFilters }) {
     return (
         <div className="card text-center" role="status">
             <div className="card-body py-5 px-4">
-                <span className="d-inline-flex align-items-center justify-content-center rounded-circle bg-primary-subtle text-primary p-4 mb-3" aria-hidden="true">
+                <span
+                    className="d-inline-flex align-items-center justify-content-center rounded-circle bg-primary-subtle text-primary p-4 mb-3"
+                    aria-hidden="true"
+                >
                     <i className={`bi ${showNoMatch ? "bi-search" : "bi-check2-square"} fs-3`} />
                 </span>
                 <h3 className="h5 mb-2">
@@ -16,7 +19,11 @@ function EmptyState({ hasAnyTasks, isFiltered, onAddTask, onClearFilters }) {
                         : "Capture a next step whenever you are ready to get started."}
                 </p>
                 {showNoMatch ? (
-                    <button className="btn btn-outline-primary" type="button" onClick={onClearFilters}>
+                    <button
+                        className="btn btn-outline-primary"
+                        type="button"
+                        onClick={onClearFilters}
+                    >
                         <i className="bi bi-arrow-counterclockwise me-2" aria-hidden="true" />
                         Clear filters
                     </button>

@@ -103,7 +103,10 @@
                 font-size: 0.88rem;
                 font-weight: 700;
                 text-decoration: none;
-                transition: color 160ms ease, background 160ms ease, transform 160ms ease;
+                transition:
+                    color 160ms ease,
+                    background 160ms ease,
+                    transform 160ms ease;
             }
 
             a:hover {
@@ -637,7 +640,14 @@
             }
 
             .swatchCompact {
-                background: linear-gradient(180deg, #e5ebf3 0 2px, transparent 2px 4px, #e5ebf3 4px 6px, transparent 6px 8px, #e5ebf3 8px 9px);
+                background: linear-gradient(
+                    180deg,
+                    #e5ebf3 0 2px,
+                    transparent 2px 4px,
+                    #e5ebf3 4px 6px,
+                    transparent 6px 8px,
+                    #e5ebf3 8px 9px
+                );
             }
         }
 
@@ -1202,7 +1212,10 @@
                 font-size: 0.75rem;
                 font-weight: 750;
                 text-decoration: none;
-                transition: border-color 150ms ease, color 150ms ease, transform 150ms ease;
+                transition:
+                    border-color 150ms ease,
+                    color 150ms ease,
+                    transform 150ms ease;
             }
 
             a:hover {
@@ -1334,7 +1347,6 @@
             }
         }
     }
-
 
     .hero {
         .heroVisual {

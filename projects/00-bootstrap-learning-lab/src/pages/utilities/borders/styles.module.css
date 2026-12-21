@@ -9,7 +9,9 @@
     min-height: 100vh;
     padding: 34px 24px 82px;
     color: var(--border-ink);
-    background: radial-gradient(ellipse at 92% 0%, rgb(185 117 62 / 12%), transparent 34rem), var(--border-paper);
+    background:
+        radial-gradient(ellipse at 92% 0%, rgb(185 117 62 / 12%), transparent 34rem),
+        var(--border-paper);
 
     .content {
         display: grid;
@@ -484,7 +486,10 @@
         border-radius: 0;
         color: #4d4034;
         background: #fffdfa;
-        transition: border-color 160ms ease, border-radius 160ms ease, border-width 160ms ease;
+        transition:
+            border-color 160ms ease,
+            border-radius 160ms ease,
+            border-width 160ms ease;
 
         b {
             font-size: 0.88rem;
@@ -525,7 +530,8 @@
 
     .sideStart {
         border: 0;
-        border-inline-start: var(--border-width) solid rgb(var(--border-rgb) / var(--border-opacity));
+        border-inline-start: var(--border-width) solid
+            rgb(var(--border-rgb) / var(--border-opacity));
     }
 
     .radius0 {

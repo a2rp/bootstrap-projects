@@ -134,7 +134,9 @@
         border-radius: 999px;
         color: #fff;
         background: var(--migration-olive);
-        transition: background 160ms ease, transform 160ms ease;
+        transition:
+            background 160ms ease,
+            transform 160ms ease;
     }
 
     .primaryButton:hover {
@@ -186,8 +188,7 @@
         border-radius: 20px;
         color: #f7f8e9;
         background:
-            radial-gradient(circle at 100% 0%, rgb(185 204 94 / 19%), transparent 43%),
-            #343d20;
+            radial-gradient(circle at 100% 0%, rgb(185 204 94 / 19%), transparent 43%), #343d20;
         box-shadow: 0 27px 58px rgb(49 57 27 / 22%);
         transform: rotate(1.2deg);
     }
@@ -611,7 +612,10 @@
             font-size: 9px;
             font-weight: 700;
             text-align: left;
-            transition: color 150ms ease, background 150ms ease, border-color 150ms ease;
+            transition:
+                color 150ms ease,
+                background 150ms ease,
+                border-color 150ms ease;
         }
 
         button:hover {
@@ -877,7 +881,9 @@
             border: 1px solid var(--migration-line);
             border-radius: 13px;
             background: rgb(255 255 255 / 76%);
-            transition: border-color 160ms ease, transform 160ms ease;
+            transition:
+                border-color 160ms ease,
+                transform 160ms ease;
         }
 
         a:hover {

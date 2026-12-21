@@ -157,10 +157,18 @@ const GettingStarted = () => (
                     </div>
                     <p className={styles.heroCardLabel}>A simple learning path</p>
                     <ol>
-                        <li><span>01</span> Add Bootstrap CSS</li>
-                        <li><span>02</span> Compose layout classes</li>
-                        <li><span>03</span> Add components and utilities</li>
-                        <li><span>04</span> Test at different widths</li>
+                        <li>
+                            <span>01</span> Add Bootstrap CSS
+                        </li>
+                        <li>
+                            <span>02</span> Compose layout classes
+                        </li>
+                        <li>
+                            <span>03</span> Add components and utilities
+                        </li>
+                        <li>
+                            <span>04</span> Test at different widths
+                        </li>
                     </ol>
                 </div>
             </header>
@@ -168,15 +176,21 @@ const GettingStarted = () => (
             <div className={styles.quickFacts}>
                 <div>
                     <FiPackage aria-hidden="true" />
-                    <span><strong>CSS first</strong> Classes style your HTML</span>
+                    <span>
+                        <strong>CSS first</strong> Classes style your HTML
+                    </span>
                 </div>
                 <div>
                     <FiSmartphone aria-hidden="true" />
-                    <span><strong>Mobile first</strong> Responsive by design</span>
+                    <span>
+                        <strong>Mobile first</strong> Responsive by design
+                    </span>
                 </div>
                 <div>
                     <FiBookOpen aria-hidden="true" />
-                    <span><strong>Learn by doing</strong> Build one section at a time</span>
+                    <span>
+                        <strong>Learn by doing</strong> Build one section at a time
+                    </span>
                 </div>
             </div>
 
@@ -185,15 +199,17 @@ const GettingStarted = () => (
                     <p className={styles.sectionIndex}>01 / THE BASICS</p>
                     <h2 id="bootstrap-basics">What Bootstrap does</h2>
                     <p>
-                        Bootstrap is a front-end toolkit. Its CSS gives you ready-made classes
-                        for layout, spacing, text, colors, forms, and components. You add those
-                        classes to normal HTML elements, so the page structure remains yours.
+                        Bootstrap is a front-end toolkit. Its CSS gives you ready-made classes for
+                        layout, spacing, text, colors, forms, and components. You add those classes
+                        to normal HTML elements, so the page structure remains yours.
                     </p>
                 </div>
 
                 <div className={styles.basicsGrid}>
                     <article className={styles.infoCard}>
-                        <span className={styles.infoIcon}><FiCode aria-hidden="true" /></span>
+                        <span className={styles.infoIcon}>
+                            <FiCode aria-hidden="true" />
+                        </span>
                         <h3>Classes describe the appearance</h3>
                         <p>
                             For example, <code>container</code> gives content a responsive width,
@@ -201,19 +217,24 @@ const GettingStarted = () => (
                         </p>
                     </article>
                     <article className={styles.infoCard}>
-                        <span className={styles.infoIcon}><FiZap aria-hidden="true" /></span>
+                        <span className={styles.infoIcon}>
+                            <FiZap aria-hidden="true" />
+                        </span>
                         <h3>CSS and JavaScript are separate</h3>
                         <p>
-                            Most styling classes work with Bootstrap CSS alone. Interactive
-                            features such as dropdowns and modals also need Bootstrap JavaScript.
+                            Most styling classes work with Bootstrap CSS alone. Interactive features
+                            such as dropdowns and modals also need Bootstrap JavaScript.
                         </p>
                     </article>
                     <article className={styles.infoCard}>
-                        <span className={styles.infoIcon}><FiSmartphone aria-hidden="true" /></span>
+                        <span className={styles.infoIcon}>
+                            <FiSmartphone aria-hidden="true" />
+                        </span>
                         <h3>Responsive behavior uses breakpoints</h3>
                         <p>
                             A class like <code>col-md-6</code> applies from the medium breakpoint
-                            upward. Combine it with <code>col-12</code> for full-width small screens.
+                            upward. Combine it with <code>col-12</code> for full-width small
+                            screens.
                         </p>
                     </article>
                 </div>
@@ -232,15 +253,17 @@ const GettingStarted = () => (
                 <div className={styles.setupGrid}>
                     <article className={styles.setupCard}>
                         <div className={styles.cardHeading}>
-                            <span className={styles.cardIcon}><FiExternalLink aria-hidden="true" /></span>
+                            <span className={styles.cardIcon}>
+                                <FiExternalLink aria-hidden="true" />
+                            </span>
                             <div>
                                 <p>OPTION A</p>
                                 <h3>Try a CDN</h3>
                             </div>
                         </div>
                         <p>
-                            A CDN loads Bootstrap files from a hosted address. It is convenient
-                            for a first HTML experiment because there is no install step.
+                            A CDN loads Bootstrap files from a hosted address. It is convenient for
+                            a first HTML experiment because there is no install step.
                         </p>
                         <CodeBlock label="index.html">{cdnExample}</CodeBlock>
                         <div className={styles.note}>
@@ -255,7 +278,9 @@ const GettingStarted = () => (
 
                     <article className={styles.setupCard}>
                         <div className={styles.cardHeading}>
-                            <span className={styles.cardIcon}><FiPackage aria-hidden="true" /></span>
+                            <span className={styles.cardIcon}>
+                                <FiPackage aria-hidden="true" />
+                            </span>
                             <div>
                                 <p>OPTION B</p>
                                 <h3>Install with npm</h3>
@@ -308,10 +333,14 @@ const GettingStarted = () => (
                             </button>
                         </div>
                         <div className={styles.previewCard}>
-                            <span className={styles.previewCardIcon}><FiCheck aria-hidden="true" /></span>
+                            <span className={styles.previewCardIcon}>
+                                <FiCheck aria-hidden="true" />
+                            </span>
                             <div>
                                 <strong>Responsive structure</strong>
-                                <span>One column on small screens, two columns on wide screens.</span>
+                                <span>
+                                    One column on small screens, two columns on wide screens.
+                                </span>
                             </div>
                         </div>
                     </div>
@@ -320,13 +349,14 @@ const GettingStarted = () => (
 
                 <div className={styles.breakpointExample}>
                     <div>
-                        <span className={styles.infoIcon}><FiSmartphone aria-hidden="true" /></span>
+                        <span className={styles.infoIcon}>
+                            <FiSmartphone aria-hidden="true" />
+                        </span>
                         <h3>Understand the responsive classes</h3>
                         <p>
-                            <code>col-12</code> means the item spans all 12 grid columns by
-                            default. <code>col-md-6</code> makes it half width from the medium
-                            breakpoint. <code>col-lg-4</code> makes it one third width on large
-                            screens.
+                            <code>col-12</code> means the item spans all 12 grid columns by default.{" "}
+                            <code>col-md-6</code> makes it half width from the medium breakpoint.{" "}
+                            <code>col-lg-4</code> makes it one third width on large screens.
                         </p>
                     </div>
                     <CodeBlock label="Three responsive cards">{responsiveExample}</CodeBlock>
@@ -347,25 +377,39 @@ const GettingStarted = () => (
                         <span className={styles.behaviorLabel}>CSS IS ENOUGH</span>
                         <h3>Static styles and layout</h3>
                         <ul>
-                            <li><FiCheck aria-hidden="true" /> Grid, containers, and breakpoints</li>
-                            <li><FiCheck aria-hidden="true" /> Colors, spacing, borders, and text</li>
-                            <li><FiCheck aria-hidden="true" /> Buttons, cards, and form appearance</li>
+                            <li>
+                                <FiCheck aria-hidden="true" /> Grid, containers, and breakpoints
+                            </li>
+                            <li>
+                                <FiCheck aria-hidden="true" /> Colors, spacing, borders, and text
+                            </li>
+                            <li>
+                                <FiCheck aria-hidden="true" /> Buttons, cards, and form appearance
+                            </li>
                         </ul>
                     </article>
                     <article className={styles.behaviorCard}>
                         <span className={styles.behaviorLabel}>JAVASCRIPT PLUGIN</span>
                         <h3>Behavior that changes state</h3>
                         <ul>
-                            <li><FiArrowRight aria-hidden="true" /> Open and close a dropdown or modal</li>
-                            <li><FiArrowRight aria-hidden="true" /> Expand a collapse panel or accordion</li>
-                            <li><FiArrowRight aria-hidden="true" /> Move a carousel between slides</li>
+                            <li>
+                                <FiArrowRight aria-hidden="true" /> Open and close a dropdown or
+                                modal
+                            </li>
+                            <li>
+                                <FiArrowRight aria-hidden="true" /> Expand a collapse panel or
+                                accordion
+                            </li>
+                            <li>
+                                <FiArrowRight aria-hidden="true" /> Move a carousel between slides
+                            </li>
                         </ul>
                     </article>
                 </div>
                 <p className={styles.callout}>
-                    <strong>React note:</strong> Bootstrap's CSS classes work naturally in JSX
-                    with <code>className</code>. For interactive behavior, prefer React state or a
-                    React component library when it gives your app clearer state ownership.
+                    <strong>React note:</strong> Bootstrap's CSS classes work naturally in JSX with{" "}
+                    <code>className</code>. For interactive behavior, prefer React state or a React
+                    component library when it gives your app clearer state ownership.
                 </p>
             </section>
 
@@ -399,17 +443,20 @@ const GettingStarted = () => (
                         </details>
                     </article>
                     <aside className={styles.challengeCard}>
-                        <span className={styles.challengeIcon}><FiZap aria-hidden="true" /></span>
+                        <span className={styles.challengeIcon}>
+                            <FiZap aria-hidden="true" />
+                        </span>
                         <p className={styles.exerciseNumber}>SMALL CHALLENGE</p>
                         <h3>Make it your own</h3>
                         <p>
                             Add a second card. Give one card a light background, add a badge, and
-                            make both buttons align at the bottom using <code>h-100</code> and
-                            flex utilities.
+                            make both buttons align at the bottom using <code>h-100</code> and flex
+                            utilities.
                         </p>
                         <p className={styles.challengeHint}>
-                            Hint: try <code>card h-100</code>, <code>card-body d-flex flex-column</code>,
-                            and <code>mt-auto</code> on the button.
+                            Hint: try <code>card h-100</code>,{" "}
+                            <code>card-body d-flex flex-column</code>, and <code>mt-auto</code> on
+                            the button.
                         </p>
                     </aside>
                 </div>
@@ -422,15 +469,48 @@ const GettingStarted = () => (
                     <p>Check these beginner mistakes before rewriting your markup.</p>
                 </div>
                 <div className={styles.checkList}>
-                    <div><FiCheck aria-hidden="true" /><p><strong>Confirm the CSS loaded.</strong> Check the stylesheet import or CDN link and inspect the browser console.</p></div>
-                    <div><FiCheck aria-hidden="true" /><p><strong>Use the right attribute.</strong> HTML uses <code>class</code>; JSX uses <code>className</code>.</p></div>
-                    <div><FiCheck aria-hidden="true" /><p><strong>Check the spelling.</strong> Bootstrap class names use exact names such as <code>text-bg-primary</code> and <code>mb-3</code>.</p></div>
-                    <div><FiCheck aria-hidden="true" /><p><strong>Remember the viewport.</strong> Responsive classes with a breakpoint apply at that width and larger.</p></div>
-                    <div><FiCheck aria-hidden="true" /><p><strong>Do not expect CSS to run a plugin.</strong> A modal needs a trigger and Bootstrap JavaScript behavior.</p></div>
+                    <div>
+                        <FiCheck aria-hidden="true" />
+                        <p>
+                            <strong>Confirm the CSS loaded.</strong> Check the stylesheet import or
+                            CDN link and inspect the browser console.
+                        </p>
+                    </div>
+                    <div>
+                        <FiCheck aria-hidden="true" />
+                        <p>
+                            <strong>Use the right attribute.</strong> HTML uses <code>class</code>;
+                            JSX uses <code>className</code>.
+                        </p>
+                    </div>
+                    <div>
+                        <FiCheck aria-hidden="true" />
+                        <p>
+                            <strong>Check the spelling.</strong> Bootstrap class names use exact
+                            names such as <code>text-bg-primary</code> and <code>mb-3</code>.
+                        </p>
+                    </div>
+                    <div>
+                        <FiCheck aria-hidden="true" />
+                        <p>
+                            <strong>Remember the viewport.</strong> Responsive classes with a
+                            breakpoint apply at that width and larger.
+                        </p>
+                    </div>
+                    <div>
+                        <FiCheck aria-hidden="true" />
+                        <p>
+                            <strong>Do not expect CSS to run a plugin.</strong> A modal needs a
+                            trigger and Bootstrap JavaScript behavior.
+                        </p>
+                    </div>
                 </div>
             </section>
 
-            <section aria-labelledby="next-lessons" className={`${styles.section} ${styles.nextSection}`}>
+            <section
+                aria-labelledby="next-lessons"
+                className={`${styles.section} ${styles.nextSection}`}
+            >
                 <div className={styles.sectionHeading}>
                     <p className={styles.sectionIndex}>07 / CONTINUE LEARNING</p>
                     <h2 id="next-lessons">Getting started topics</h2>
@@ -439,7 +519,9 @@ const GettingStarted = () => (
                 <div className={styles.topicGrid}>
                     {section.items.map((topic, index) => (
                         <NavLink className={styles.topicLink} key={topic.to} to={topic.to}>
-                            <span className={styles.topicNumber}>{String(index + 1).padStart(2, "0")}</span>
+                            <span className={styles.topicNumber}>
+                                {String(index + 1).padStart(2, "0")}
+                            </span>
                             <span className={styles.topicText}>
                                 <strong>{topic.label}</strong>
                                 <span>{topics[topic.slug]}</span>

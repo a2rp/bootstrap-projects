@@ -11,10 +11,18 @@ function MediaCard({ media, onSelect }) {
                 aria-label={`Open ${mediaKind.toLowerCase()}: ${media.title}`}
             >
                 <div className="ratio ratio-4x3">
-                    <img className="object-fit-cover" src={imageSource} alt={media.alt} loading="lazy" />
+                    <img
+                        className="object-fit-cover"
+                        src={imageSource}
+                        alt={media.alt}
+                        loading="lazy"
+                    />
                 </div>
                 <span className="position-absolute top-0 start-0 m-3 badge rounded-pill text-bg-light">
-                    <i className={`bi ${media.type === "video" ? "bi-play-fill" : "bi-camera"} me-1`} aria-hidden="true" />
+                    <i
+                        className={`bi ${media.type === "video" ? "bi-play-fill" : "bi-camera"} me-1`}
+                        aria-hidden="true"
+                    />
                     {mediaKind}
                 </span>
                 {media.type === "video" ? (
@@ -25,7 +33,9 @@ function MediaCard({ media, onSelect }) {
             </button>
             <div className="card-body d-flex flex-column p-3 p-lg-4">
                 <div className="d-flex justify-content-between align-items-center gap-2 mb-2">
-                    <span className="small text-uppercase fw-semibold text-primary">{media.category}</span>
+                    <span className="small text-uppercase fw-semibold text-primary">
+                        {media.category}
+                    </span>
                     <span className="small text-body-secondary">{mediaKind}</span>
                 </div>
                 <h3 className="h5 card-title fw-semibold mb-2">{media.title}</h3>

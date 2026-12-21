@@ -128,8 +128,7 @@
         border: 1px solid #ead9cc;
         border-radius: 22px;
         background:
-            radial-gradient(ellipse at 90% 10%, rgb(210 151 102 / 20%), transparent 60%),
-            #fffaf5;
+            radial-gradient(ellipse at 90% 10%, rgb(210 151 102 / 20%), transparent 60%), #fffaf5;
         box-shadow: 0 24px 60px rgb(91 56 33 / 9%);
 
         > p {

@@ -47,8 +47,8 @@ const BootstrapTopicPage = ({ section, topic }) => {
             ) : (
                 <>
                     <p className={styles.intro}>
-                        Explore the {section.title.toLowerCase()} part of Bootstrap. Choose a subtopic
-                        to open its dedicated lesson page.
+                        Explore the {section.title.toLowerCase()} part of Bootstrap. Choose a
+                        subtopic to open its dedicated lesson page.
                     </p>
                     <div className={styles.topicGrid}>
                         {section.items.map((item) => (

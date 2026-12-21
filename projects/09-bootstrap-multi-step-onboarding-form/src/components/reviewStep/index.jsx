@@ -46,19 +46,23 @@ function ReviewStep({ values, onEdit }) {
                     <dt className="col-sm-4 text-body-secondary">Organization</dt>
                     <dd className="col-sm-8 mb-1">{values.organization || "Not provided"}</dd>
                     <dt className="col-sm-4 text-body-secondary">Experience</dt>
-                    <dd className="col-sm-8 mb-0">{findLabel(experienceOptions, values.experience)}</dd>
+                    <dd className="col-sm-8 mb-0">
+                        {findLabel(experienceOptions, values.experience)}
+                    </dd>
                 </dl>
             </ReviewSection>
             <ReviewSection title="Preferences" stepIndex={2} onEdit={onEdit}>
                 <div className="d-flex flex-wrap gap-2 mb-2">
                     {selectedGoals.map((goal) => (
                         <span className="badge rounded-pill text-bg-light border" key={goal.value}>
-                            <i className={`bi ${goal.icon} me-1`} aria-hidden="true" />{goal.label}
+                            <i className={`bi ${goal.icon} me-1`} aria-hidden="true" />
+                            {goal.label}
                         </span>
                     ))}
                 </div>
                 <p className="small text-body-secondary mb-0">
-                    Product tips: {values.productUpdates ? "Included in this demo preference" : "Not selected"}
+                    Product tips:{" "}
+                    {values.productUpdates ? "Included in this demo preference" : "Not selected"}
                 </p>
             </ReviewSection>
         </div>

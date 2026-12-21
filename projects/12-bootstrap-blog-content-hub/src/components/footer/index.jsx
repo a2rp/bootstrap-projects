@@ -12,7 +12,11 @@ const Footer = () => (
             </div>
             <nav className="d-flex flex-wrap gap-3" aria-label="Footer navigation">
                 {siteData.navigation.slice(0, 3).map((item) => (
-                    <Link className="link-secondary text-decoration-none small" to={item.to} key={item.label}>
+                    <Link
+                        className="link-secondary text-decoration-none small"
+                        to={item.to}
+                        key={item.label}
+                    >
                         {item.label}
                     </Link>
                 ))}

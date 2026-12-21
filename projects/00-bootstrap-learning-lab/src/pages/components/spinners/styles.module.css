@@ -156,8 +156,7 @@
         border: 1px solid #dfebf2;
         border-radius: 22px;
         background:
-            radial-gradient(ellipse at 90% 8%, rgb(116 178 212 / 19%), transparent 58%),
-            #fcfeff;
+            radial-gradient(ellipse at 90% 8%, rgb(116 178 212 / 19%), transparent 58%), #fcfeff;
         box-shadow: 0 24px 60px rgb(36 74 108 / 9%);
     }
 
@@ -392,8 +391,7 @@
         padding: clamp(18px, 4vw, 34px);
         background:
             linear-gradient(90deg, rgb(238 244 248 / 55%) 1px, transparent 1px),
-            linear-gradient(rgb(238 244 248 / 55%) 1px, transparent 1px),
-            #fbfdff;
+            linear-gradient(rgb(238 244 248 / 55%) 1px, transparent 1px), #fbfdff;
         background-size: 23px 23px;
     }
 

@@ -117,7 +117,10 @@
                     font-size: 0.87rem;
                     font-weight: 750;
                     text-decoration: none;
-                    transition: color 160ms ease, background-color 160ms ease, transform 160ms ease;
+                    transition:
+                        color 160ms ease,
+                        background-color 160ms ease,
+                        transform 160ms ease;
 
                     svg {
                         width: 1rem;
@@ -204,9 +207,15 @@
                         }
                     }
 
-                    .layoutHalf { grid-template-columns: repeat(2, 1fr); }
-                    .layoutThird { grid-template-columns: repeat(3, 1fr); }
-                    .layoutWide { grid-template-columns: 2fr 1fr; }
+                    .layoutHalf {
+                        grid-template-columns: repeat(2, 1fr);
+                    }
+                    .layoutThird {
+                        grid-template-columns: repeat(3, 1fr);
+                    }
+                    .layoutWide {
+                        grid-template-columns: 2fr 1fr;
+                    }
                 }
 
                 > p {
@@ -1318,7 +1327,9 @@
                     font-size: 0.78rem;
                     font-weight: 800;
                     text-decoration: none;
-                    transition: border-color 160ms ease, background-color 160ms ease;
+                    transition:
+                        border-color 160ms ease,
+                        background-color 160ms ease;
 
                     svg {
                         width: 0.9rem;
@@ -1351,7 +1362,10 @@
                 background: #fff;
                 color: var(--grid-ink);
                 text-decoration: none;
-                transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+                transition:
+                    border-color 160ms ease,
+                    background-color 160ms ease,
+                    transform 160ms ease;
 
                 span {
                     color: var(--grid-muted);

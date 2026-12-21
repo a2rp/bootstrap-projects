@@ -137,7 +137,9 @@
         border-radius: 999px;
         color: #fff;
         background: var(--option-olive);
-        transition: background 160ms ease, transform 160ms ease;
+        transition:
+            background 160ms ease,
+            transform 160ms ease;
     }
 
     .primaryAction:hover {
@@ -210,12 +212,18 @@
 
     .configRow span {
         color: #e0e8d7;
-        font: 9px/1.5 "Cascadia Code", Consolas, monospace;
+        font:
+            9px/1.5 "Cascadia Code",
+            Consolas,
+            monospace;
     }
 
     .configRow b {
         color: var(--option-lime);
-        font: 850 9px/1.5 "Cascadia Code", Consolas, monospace;
+        font:
+            850 9px/1.5 "Cascadia Code",
+            Consolas,
+            monospace;
     }
 
     .configRow small {
@@ -243,7 +251,10 @@
     .compileLine b {
         margin-left: auto;
         color: #fff;
-        font: 9px "Cascadia Code", Consolas, monospace;
+        font:
+            9px "Cascadia Code",
+            Consolas,
+            monospace;
     }
 
     .visualFoot {
@@ -384,7 +395,10 @@
 
     .sandboxControls label b {
         color: var(--option-olive-dark);
-        font: 9px "Cascadia Code", Consolas, monospace;
+        font:
+            9px "Cascadia Code",
+            Consolas,
+            monospace;
     }
 
     .sandboxControls label small {
@@ -423,8 +437,7 @@
         padding: 20px;
         background:
             linear-gradient(90deg, transparent 49.7%, rgb(97 116 64 / 5%) 50%, transparent 50.3%),
-            linear-gradient(transparent 49.7%, rgb(97 116 64 / 5%) 50%, transparent 50.3%),
-            #f3f4ed;
+            linear-gradient(transparent 49.7%, rgb(97 116 64 / 5%) 50%, transparent 50.3%), #f3f4ed;
         background-size: 28px 28px;
     }
 
@@ -447,7 +460,10 @@
         border: 1px solid #d7ddcf;
         border-radius: 0;
         background: #fffefa;
-        transition: border-radius 180ms ease, box-shadow 180ms ease, background 180ms ease;
+        transition:
+            border-radius 180ms ease,
+            box-shadow 180ms ease,
+            background 180ms ease;
     }
 
     .previewRounded {
@@ -504,7 +520,10 @@
         border-radius: 6px;
         color: #fff;
         background: var(--option-olive);
-        font: 750 9px Inter, "Segoe UI", sans-serif;
+        font:
+            750 9px Inter,
+            "Segoe UI",
+            sans-serif;
     }
 
     .previewButton svg {
@@ -594,7 +613,10 @@
 
     .optionName code {
         color: var(--option-olive-dark);
-        font: 10px "Cascadia Code", Consolas, monospace;
+        font:
+            10px "Cascadia Code",
+            Consolas,
+            monospace;
     }
 
     .optionName > span {
@@ -730,7 +752,10 @@
         margin: 0;
         padding: 21px;
         color: #e7eee1;
-        font: 10px/1.8 "Cascadia Code", Consolas, monospace;
+        font:
+            10px/1.8 "Cascadia Code",
+            Consolas,
+            monospace;
         tab-size: 2;
     }
 
@@ -974,7 +999,9 @@
         border: 1px solid var(--option-line);
         border-radius: 13px;
         background: var(--option-card);
-        transition: border-color 160ms ease, transform 160ms ease;
+        transition:
+            border-color 160ms ease,
+            transform 160ms ease;
     }
 
     .topicNavigation > a:last-child {

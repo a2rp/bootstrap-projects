@@ -133,7 +133,9 @@
         border-radius: 999px;
         color: #fff;
         background: var(--helpers-green);
-        transition: background 160ms ease, transform 160ms ease;
+        transition:
+            background 160ms ease,
+            transform 160ms ease;
     }
 
     .primaryButton:hover {
@@ -185,8 +187,7 @@
         border-radius: 19px;
         color: #f2faf4;
         background:
-            radial-gradient(circle at 100% 0%, rgb(169 201 103 / 16%), transparent 42%),
-            #1c3f35;
+            radial-gradient(circle at 100% 0%, rgb(169 201 103 / 16%), transparent 42%), #1c3f35;
         box-shadow: 0 27px 58px rgb(27 64 52 / 22%);
         transform: rotate(0.8deg);
     }
@@ -240,7 +241,9 @@
             cursor: pointer;
             font-size: 8px;
             font-weight: 700;
-            transition: color 150ms ease, background 150ms ease;
+            transition:
+                color 150ms ease,
+                background 150ms ease;
         }
 
         button:hover {
@@ -297,7 +300,9 @@
         min-height: 225px;
         padding: 17px;
         place-items: center;
-        background-image: linear-gradient(#eaf0eb 1px, transparent 1px), linear-gradient(90deg, #eaf0eb 1px, transparent 1px);
+        background-image:
+            linear-gradient(#eaf0eb 1px, transparent 1px),
+            linear-gradient(90deg, #eaf0eb 1px, transparent 1px);
         background-size: 19px 19px;
     }
 
@@ -405,7 +410,9 @@
             border-radius: 9px;
             color: #fff;
             background: #2c7864;
-            box-shadow: 0 0 0 4px rgb(169 201 103 / 57%), 0 0 0 7px rgb(44 120 100 / 23%);
+            box-shadow:
+                0 0 0 4px rgb(169 201 103 / 57%),
+                0 0 0 7px rgb(44 120 100 / 23%);
             font-size: 10px;
             font-weight: 750;
         }
@@ -631,7 +638,10 @@
             cursor: pointer;
             font-size: 9px;
             font-weight: 700;
-            transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+            transition:
+                background 150ms ease,
+                color 150ms ease,
+                border-color 150ms ease;
         }
 
         button:hover {
@@ -667,7 +677,10 @@
         border: 1px solid #e0e9e1;
         border-radius: 13px;
         background: linear-gradient(145deg, #fff 0%, #f8fbf8 100%);
-        transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+        transition:
+            border-color 160ms ease,
+            box-shadow 160ms ease,
+            transform 160ms ease;
     }
 
     .lessonCard:hover {
@@ -748,8 +761,7 @@
         border: 1px solid #cbded0;
         border-radius: 20px;
         background:
-            radial-gradient(ellipse at 0% 100%, rgb(209 230 209 / 78%), transparent 44%),
-            #eaf2e9;
+            radial-gradient(ellipse at 0% 100%, rgb(209 230 209 / 78%), transparent 44%), #eaf2e9;
 
         h2 {
             max-width: 460px;
@@ -904,7 +916,9 @@
             border: 1px solid var(--helpers-line);
             border-radius: 13px;
             background: rgb(255 255 255 / 77%);
-            transition: border-color 160ms ease, transform 160ms ease;
+            transition:
+                border-color 160ms ease,
+                transform 160ms ease;
         }
 
         a:hover {

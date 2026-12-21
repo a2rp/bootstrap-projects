@@ -21,8 +21,8 @@ function Menu() {
                         />
                     </div>
                     <p className="col-lg-4 small text-body-secondary mb-lg-4">
-                        Sample menu and prices for this frontend demonstration. Please check with
-                        a restaurant for current ingredients and allergen information.
+                        Sample menu and prices for this frontend demonstration. Please check with a
+                        restaurant for current ingredients and allergen information.
                     </p>
                 </div>
 
@@ -73,9 +73,15 @@ function Menu() {
                                                 <p className="card-text text-body-secondary">
                                                     {dish.description}
                                                 </p>
-                                                <ul className="list-inline mt-auto mb-0" aria-label="Dietary labels">
+                                                <ul
+                                                    className="list-inline mt-auto mb-0"
+                                                    aria-label="Dietary labels"
+                                                >
                                                     {dish.dietary.map((label) => (
-                                                        <li className="list-inline-item" key={label}>
+                                                        <li
+                                                            className="list-inline-item"
+                                                            key={label}
+                                                        >
                                                             <span className="badge text-bg-light border">
                                                                 {label}
                                                             </span>

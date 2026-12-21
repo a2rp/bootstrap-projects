@@ -583,7 +583,6 @@
         color: var(--modal-ink);
         background: #ffffff;
         box-shadow: 0 28px 90px rgb(26 18 56 / 30%);
-
     }
 
     dialog.dialog::backdrop {

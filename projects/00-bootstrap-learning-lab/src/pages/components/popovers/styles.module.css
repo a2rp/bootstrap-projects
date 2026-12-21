@@ -127,8 +127,7 @@
         border: 1px solid #e4e0f1;
         border-radius: 22px;
         background:
-            radial-gradient(ellipse at 80% 5%, rgb(163 147 225 / 19%), transparent 58%),
-            #fdfcff;
+            radial-gradient(ellipse at 80% 5%, rgb(163 147 225 / 19%), transparent 58%), #fdfcff;
         box-shadow: 0 24px 60px rgb(62 51 114 / 9%);
     }
 
@@ -172,8 +171,7 @@
         border-radius: 16px;
         background:
             linear-gradient(90deg, rgb(238 236 247 / 50%) 1px, transparent 1px),
-            linear-gradient(rgb(238 236 247 / 50%) 1px, transparent 1px),
-            #fff;
+            linear-gradient(rgb(238 236 247 / 50%) 1px, transparent 1px), #fff;
         background-size: 20px 20px;
     }
 
@@ -377,8 +375,7 @@
         padding: 26px;
         background:
             linear-gradient(90deg, rgb(241 240 248 / 58%) 1px, transparent 1px),
-            linear-gradient(rgb(241 240 248 / 58%) 1px, transparent 1px),
-            #fbfaff;
+            linear-gradient(rgb(241 240 248 / 58%) 1px, transparent 1px), #fbfaff;
         background-size: 22px 22px;
     }
 
@@ -505,8 +502,7 @@
         border-radius: 13px;
         background:
             linear-gradient(90deg, rgb(239 237 248 / 65%) 1px, transparent 1px),
-            linear-gradient(rgb(239 237 248 / 65%) 1px, transparent 1px),
-            #fdfcff;
+            linear-gradient(rgb(239 237 248 / 65%) 1px, transparent 1px), #fdfcff;
         background-size: 18px 18px;
     }
 
@@ -522,7 +518,6 @@
         font-size: 0.75rem;
         font-weight: 760;
         cursor: pointer;
-
     }
 
     .triggerButton:hover {

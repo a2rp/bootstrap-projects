@@ -120,7 +120,10 @@
             color: var(--layout-accent-deep);
             font-size: 0.82rem;
             font-weight: 720;
-            transition: color 150ms ease, background-color 150ms ease, transform 150ms ease;
+            transition:
+                color 150ms ease,
+                background-color 150ms ease,
+                transform 150ms ease;
         }
 
         a:hover {
@@ -174,8 +177,7 @@
         border-radius: 20px;
         color: #fff8f1;
         background:
-            radial-gradient(circle at 96% 0%, rgb(224 155 118 / 19%), transparent 43%),
-            #382920;
+            radial-gradient(circle at 96% 0%, rgb(224 155 118 / 19%), transparent 43%), #382920;
         box-shadow: 0 24px 50px rgb(66 43 29 / 19%);
         transform: rotate(0.8deg);
     }
@@ -427,7 +429,10 @@
             background: transparent;
             cursor: pointer;
             text-align: left;
-            transition: border-color 150ms ease, background 150ms ease, color 150ms ease;
+            transition:
+                border-color 150ms ease,
+                background 150ms ease,
+                color 150ms ease;
         }
 
         button:hover {
@@ -469,8 +474,7 @@
         border-radius: 13px;
         background:
             linear-gradient(#f0e6dc 1px, transparent 1px),
-            linear-gradient(90deg, #f0e6dc 1px, transparent 1px),
-            #fcfaf7;
+            linear-gradient(90deg, #f0e6dc 1px, transparent 1px), #fcfaf7;
         background-size: 20px 20px;
         transition: padding 180ms ease;
     }
@@ -628,7 +632,10 @@
         border: 1px solid #eadfd4;
         border-radius: 12px;
         background: linear-gradient(145deg, #fff 0%, #fdfaf7 100%);
-        transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+        transition:
+            border-color 150ms ease,
+            box-shadow 150ms ease,
+            transform 150ms ease;
     }
 
     .lessonCard:hover {
@@ -709,8 +716,7 @@
         border: 1px solid #ead7c5;
         border-radius: 19px;
         background:
-            radial-gradient(ellipse at 0% 100%, rgb(240 226 213 / 78%), transparent 47%),
-            #f7eee5;
+            radial-gradient(ellipse at 0% 100%, rgb(240 226 213 / 78%), transparent 47%), #f7eee5;
 
         h2 {
             max-width: 440px;
@@ -844,7 +850,9 @@
             border: 1px solid #e6d9cd;
             border-radius: 12px;
             background: rgb(255 255 255 / 78%);
-            transition: border-color 150ms ease, transform 150ms ease;
+            transition:
+                border-color 150ms ease,
+                transform 150ms ease;
         }
 
         a:hover {

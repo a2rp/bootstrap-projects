@@ -10,9 +10,24 @@ function isOverdue(task) {
 export default function BoardSummary({ tasks }) {
     const items = [
         { label: "All tasks", value: tasks.length, icon: "bi-grid", tone: "primary" },
-        { label: "In progress", value: tasks.filter((task) => task.status === "in-progress").length, icon: "bi-arrow-repeat", tone: "info" },
-        { label: "Past due", value: tasks.filter(isOverdue).length, icon: "bi-calendar-x", tone: "danger" },
-        { label: "Completed", value: tasks.filter((task) => task.status === "done").length, icon: "bi-check2-circle", tone: "success" },
+        {
+            label: "In progress",
+            value: tasks.filter((task) => task.status === "in-progress").length,
+            icon: "bi-arrow-repeat",
+            tone: "info",
+        },
+        {
+            label: "Past due",
+            value: tasks.filter(isOverdue).length,
+            icon: "bi-calendar-x",
+            tone: "danger",
+        },
+        {
+            label: "Completed",
+            value: tasks.filter((task) => task.status === "done").length,
+            icon: "bi-check2-circle",
+            tone: "success",
+        },
     ];
 
     return (
@@ -21,7 +36,10 @@ export default function BoardSummary({ tasks }) {
                 <div className="col" key={item.label}>
                     <article className="card border-0 shadow-sm h-100">
                         <div className="card-body d-flex align-items-center gap-3">
-                            <span className={`d-inline-flex align-items-center justify-content-center rounded-3 bg-${item.tone}-subtle text-${item.tone} flex-shrink-0`} style={{ width: 46, height: 46 }}>
+                            <span
+                                className={`d-inline-flex align-items-center justify-content-center rounded-3 bg-${item.tone}-subtle text-${item.tone} flex-shrink-0`}
+                                style={{ width: 46, height: 46 }}
+                            >
                                 <i className={`bi ${item.icon} fs-5`} aria-hidden="true" />
                             </span>
                             <div>

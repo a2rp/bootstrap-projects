@@ -141,7 +141,9 @@
         border-radius: 999px;
         color: #fff !important;
         background: var(--color-accent);
-        transition: background 150ms ease, transform 150ms ease;
+        transition:
+            background 150ms ease,
+            transform 150ms ease;
     }
 
     .primaryAction:hover {
@@ -182,8 +184,7 @@
         border-radius: 20px;
         color: #f4faf6;
         background:
-            radial-gradient(circle at 100% 0%, rgb(168 199 180 / 17%), transparent 42%),
-            #243d35;
+            radial-gradient(circle at 100% 0%, rgb(168 199 180 / 17%), transparent 42%), #243d35;
         box-shadow: 0 24px 50px rgb(43 83 66 / 18%);
         transform: rotate(0.7deg);
     }
@@ -1097,7 +1098,9 @@
             border: 1px solid #dce6de;
             border-radius: 12px;
             background: rgb(255 255 255 / 80%);
-            transition: border-color 150ms ease, transform 150ms ease;
+            transition:
+                border-color 150ms ease,
+                transform 150ms ease;
         }
 
         a:hover {

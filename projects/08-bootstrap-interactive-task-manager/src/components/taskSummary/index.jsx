@@ -1,7 +1,8 @@
 function TaskSummary({ tasks }) {
     const completedCount = tasks.filter((task) => task.completed).length;
     const activeCount = tasks.length - completedCount;
-    const completionPercent = tasks.length === 0 ? 0 : Math.round((completedCount / tasks.length) * 100);
+    const completionPercent =
+        tasks.length === 0 ? 0 : Math.round((completedCount / tasks.length) * 100);
 
     const summaryItems = [
         { label: "All tasks", count: tasks.length, icon: "bi-list-task", tone: "primary" },
@@ -16,7 +17,10 @@ function TaskSummary({ tasks }) {
                     <div className="col-sm-6 col-lg-4" key={item.label}>
                         <article className="card h-100 shadow-sm">
                             <div className="card-body d-flex align-items-center gap-3 p-4">
-                                <span className={`rounded-3 bg-${item.tone}-subtle text-${item.tone} p-3`} aria-hidden="true">
+                                <span
+                                    className={`rounded-3 bg-${item.tone}-subtle text-${item.tone} p-3`}
+                                    aria-hidden="true"
+                                >
                                     <i className={`bi ${item.icon} fs-5`} />
                                 </span>
                                 <div>
@@ -40,7 +44,10 @@ function TaskSummary({ tasks }) {
                 aria-valuemin="0"
                 aria-valuemax="100"
             >
-                <div className="progress-bar bg-success" style={{ width: `${completionPercent}%` }} />
+                <div
+                    className="progress-bar bg-success"
+                    style={{ width: `${completionPercent}%` }}
+                />
             </div>
         </section>
     );

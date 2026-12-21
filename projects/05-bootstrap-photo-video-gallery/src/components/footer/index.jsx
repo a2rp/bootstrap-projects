@@ -7,7 +7,8 @@ function Footer() {
                 <div>
                     <p className="fw-semibold mb-1">{siteData.footer.copyrightName}</p>
                     <p className="small text-body-secondary mb-0">
-                        &copy; {new Date().getFullYear()} {siteData.footer.copyrightName}. All rights reserved.
+                        &copy; {new Date().getFullYear()} {siteData.footer.copyrightName}. All
+                        rights reserved.
                     </p>
                 </div>
                 <div className="d-flex align-items-center gap-3">

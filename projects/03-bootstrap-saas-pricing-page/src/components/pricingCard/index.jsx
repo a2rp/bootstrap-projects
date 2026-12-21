@@ -16,9 +16,7 @@ const PricingCard = ({ plan, billingPeriod }) => {
             <div className="card-body d-flex flex-column p-4 p-xl-5">
                 <div className="mb-3">
                     {plan.popular && (
-                        <span className="badge text-bg-primary text-uppercase">
-                            Most popular
-                        </span>
+                        <span className="badge text-bg-primary text-uppercase">Most popular</span>
                     )}
                     {!plan.popular && (
                         <span className="badge invisible" aria-hidden="true">
@@ -34,9 +32,7 @@ const PricingCard = ({ plan, billingPeriod }) => {
                     <span className="display-5 fw-bold">
                         {price === 0 ? "Free" : currency.format(price)}
                     </span>
-                    {price > 0 && (
-                        <span className="text-body-secondary"> / member / month</span>
-                    )}
+                    {price > 0 && <span className="text-body-secondary"> / member / month</span>}
                 </div>
                 <p className="small text-body-secondary mb-4">
                     {price === 0
@@ -58,7 +54,10 @@ const PricingCard = ({ plan, billingPeriod }) => {
                 <ul className="list-unstyled d-grid gap-3 mb-0">
                     {plan.features.map((feature) => (
                         <li className="d-flex gap-2" key={feature}>
-                            <i className="bi bi-check-circle-fill text-success mt-1" aria-hidden="true" />
+                            <i
+                                className="bi bi-check-circle-fill text-success mt-1"
+                                aria-hidden="true"
+                            />
                             <span>{feature}</span>
                         </li>
                     ))}

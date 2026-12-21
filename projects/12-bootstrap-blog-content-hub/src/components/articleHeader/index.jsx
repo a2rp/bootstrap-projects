@@ -10,7 +10,9 @@ const ArticleHeader = ({ article }) => (
         <nav aria-label="Breadcrumb" className="mb-4">
             <ol className="breadcrumb small mb-0">
                 <li className="breadcrumb-item">
-                    <Link className="link-secondary" to="/">Stories</Link>
+                    <Link className="link-secondary" to="/">
+                        Stories
+                    </Link>
                 </li>
                 <li className="breadcrumb-item active" aria-current="page">
                     {article.category}

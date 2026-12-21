@@ -19,7 +19,9 @@ const CodeBlock = ({ label, children }) => (
             <span>{label}</span>
             <FiCode aria-hidden="true" />
         </div>
-        <pre><code>{children}</code></pre>
+        <pre>
+            <code>{children}</code>
+        </pre>
     </div>
 );
 
@@ -66,12 +68,14 @@ const Download = () => (
 
             <header className={styles.hero}>
                 <div className={styles.heroCopy}>
-                    <p className={styles.eyebrow}><FiDownload aria-hidden="true" /> GETTING STARTED / 02</p>
+                    <p className={styles.eyebrow}>
+                        <FiDownload aria-hidden="true" /> GETTING STARTED / 02
+                    </p>
                     <h1>Add Bootstrap to your project.</h1>
                     <p className={styles.heroText}>
-                        Bootstrap can arrive through a CDN or through your project’s package manager.
-                        Pick the method that fits how you work, then include only the files and
-                        features your page needs.
+                        Bootstrap can arrive through a CDN or through your project’s package
+                        manager. Pick the method that fits how you work, then include only the files
+                        and features your page needs.
                     </p>
                     <div className={styles.heroActions}>
                         <a className={styles.primaryButton} href="#choose-method">
@@ -88,20 +92,42 @@ const Download = () => (
                     </div>
                 </div>
                 <div aria-label="Bootstrap setup choices" className={styles.heroVisual}>
-                    <div className={styles.visualTopline}><span>BOOTSTRAP 5.3</span><FiShield aria-hidden="true" /></div>
+                    <div className={styles.visualTopline}>
+                        <span>BOOTSTRAP 5.3</span>
+                        <FiShield aria-hidden="true" />
+                    </div>
                     <div className={styles.visualMark}>B</div>
                     <div className={styles.visualChoices}>
-                        <span><FiZap aria-hidden="true" /> CDN</span>
-                        <span><FiPackage aria-hidden="true" /> npm</span>
+                        <span>
+                            <FiZap aria-hidden="true" /> CDN
+                        </span>
+                        <span>
+                            <FiPackage aria-hidden="true" /> npm
+                        </span>
                     </div>
                     <p>One toolkit. Choose the setup that suits your workflow.</p>
                 </div>
             </header>
 
             <div className={styles.quickFacts}>
-                <div><FiZap aria-hidden="true" /><span><strong>Quick preview</strong> Use a CDN to try it fast</span></div>
-                <div><FiPackage aria-hidden="true" /><span><strong>Project workflow</strong> Install with npm for Vite</span></div>
-                <div><FiShield aria-hidden="true" /><span><strong>Safer delivery</strong> Keep versions and integrity aligned</span></div>
+                <div>
+                    <FiZap aria-hidden="true" />
+                    <span>
+                        <strong>Quick preview</strong> Use a CDN to try it fast
+                    </span>
+                </div>
+                <div>
+                    <FiPackage aria-hidden="true" />
+                    <span>
+                        <strong>Project workflow</strong> Install with npm for Vite
+                    </span>
+                </div>
+                <div>
+                    <FiShield aria-hidden="true" />
+                    <span>
+                        <strong>Safer delivery</strong> Keep versions and integrity aligned
+                    </span>
+                </div>
             </div>
 
             <section aria-labelledby="choose-method" className={styles.section}>
@@ -117,22 +143,33 @@ const Download = () => (
                 </div>
                 <div className={styles.methodGrid}>
                     <article className={styles.methodCard}>
-                        <span className={styles.cardIcon}><FiZap aria-hidden="true" /></span>
+                        <span className={styles.cardIcon}>
+                            <FiZap aria-hidden="true" />
+                        </span>
                         <p className={styles.cardKicker}>OPTION A / CDN</p>
                         <h3>Try it directly in HTML</h3>
                         <p>
                             Reference the hosted CSS in your document’s <code>&lt;head&gt;</code>.
-                            Add the JavaScript bundle just before the closing <code>&lt;/body&gt;</code>
+                            Add the JavaScript bundle just before the closing{" "}
+                            <code>&lt;/body&gt;</code>
                             only when you need Bootstrap’s interactive plugins.
                         </p>
                         <ul>
-                            <li><FiCheck aria-hidden="true" /> No install command</li>
-                            <li><FiCheck aria-hidden="true" /> Handy for a quick demo</li>
-                            <li><FiCheck aria-hidden="true" /> Requires a network connection</li>
+                            <li>
+                                <FiCheck aria-hidden="true" /> No install command
+                            </li>
+                            <li>
+                                <FiCheck aria-hidden="true" /> Handy for a quick demo
+                            </li>
+                            <li>
+                                <FiCheck aria-hidden="true" /> Requires a network connection
+                            </li>
                         </ul>
                     </article>
                     <article className={`${styles.methodCard} ${styles.featuredCard}`}>
-                        <span className={styles.cardIcon}><FiPackage aria-hidden="true" /></span>
+                        <span className={styles.cardIcon}>
+                            <FiPackage aria-hidden="true" />
+                        </span>
                         <p className={styles.cardKicker}>OPTION B / PACKAGE</p>
                         <h3>Install it in your app</h3>
                         <p>
@@ -141,9 +178,15 @@ const Download = () => (
                             projects that already use npm.
                         </p>
                         <ul>
-                            <li><FiCheck aria-hidden="true" /> Version recorded in package files</li>
-                            <li><FiCheck aria-hidden="true" /> Works with your local build</li>
-                            <li><FiCheck aria-hidden="true" /> Easy to update with npm</li>
+                            <li>
+                                <FiCheck aria-hidden="true" /> Version recorded in package files
+                            </li>
+                            <li>
+                                <FiCheck aria-hidden="true" /> Works with your local build
+                            </li>
+                            <li>
+                                <FiCheck aria-hidden="true" /> Easy to update with npm
+                            </li>
                         </ul>
                     </article>
                 </div>
@@ -156,8 +199,8 @@ const Download = () => (
                     <p>
                         Copy the matching Bootstrap CSS and JavaScript bundle tags from the official
                         guide. Subresource Integrity (SRI) lets the browser check that a downloaded
-                        file matches the expected content. Keep each integrity value paired with
-                        its exact file version.
+                        file matches the expected content. Keep each integrity value paired with its
+                        exact file version.
                     </p>
                 </div>
                 <div className={styles.codeGrid}>
@@ -165,13 +208,15 @@ const Download = () => (
                     <CodeBlock label="Before </body> / Optional JavaScript">{cdnJs}</CodeBlock>
                 </div>
                 <aside className={styles.noteCard}>
-                    <span className={styles.noteIcon}><FiShield aria-hidden="true" /></span>
+                    <span className={styles.noteIcon}>
+                        <FiShield aria-hidden="true" />
+                    </span>
                     <div>
                         <h3>Why is there a long integrity value?</h3>
                         <p>
                             It is an SRI hash. If you change the CDN version, copy the integrity
-                            value for that same version from Bootstrap’s official documentation.
-                            A mismatched hash can make the browser refuse the file.
+                            value for that same version from Bootstrap’s official documentation. A
+                            mismatched hash can make the browser refuse the file.
                         </p>
                     </div>
                 </aside>
@@ -189,10 +234,22 @@ const Download = () => (
                 </div>
                 <div className={styles.installLayout}>
                     <div className={styles.installSteps}>
-                        <div><span>01</span><p>Open a terminal in your project folder.</p></div>
-                        <div><span>02</span><p>Install Bootstrap with npm.</p></div>
-                        <div><span>03</span><p>Import Bootstrap CSS once in your entry file.</p></div>
-                        <div><span>04</span><p>Add the JavaScript bundle only for plugins you use.</p></div>
+                        <div>
+                            <span>01</span>
+                            <p>Open a terminal in your project folder.</p>
+                        </div>
+                        <div>
+                            <span>02</span>
+                            <p>Install Bootstrap with npm.</p>
+                        </div>
+                        <div>
+                            <span>03</span>
+                            <p>Import Bootstrap CSS once in your entry file.</p>
+                        </div>
+                        <div>
+                            <span>04</span>
+                            <p>Add the JavaScript bundle only for plugins you use.</p>
+                        </div>
                     </div>
                     <div className={styles.installCode}>
                         <CodeBlock label="Terminal">{installCommand}</CodeBlock>
@@ -223,7 +280,9 @@ const Download = () => (
                     <article className={styles.decisionCard}>
                         <p className={styles.decisionLabel}>CSS ONLY</p>
                         <h3>Static styling and layout</h3>
-                        <p>Use CSS for the grid, spacing utilities, typography, buttons, and cards.</p>
+                        <p>
+                            Use CSS for the grid, spacing utilities, typography, buttons, and cards.
+                        </p>
                         <code>import "bootstrap/dist/css/bootstrap.min.css";</code>
                     </article>
                     <article className={styles.decisionCard}>
@@ -246,7 +305,10 @@ const Download = () => (
                 </div>
                 <ol className={styles.checklist}>
                     {downloadChecklist.map((item, index) => (
-                        <li key={item}><span>{String(index + 1).padStart(2, "0")}</span>{item}</li>
+                        <li key={item}>
+                            <span>{String(index + 1).padStart(2, "0")}</span>
+                            {item}
+                        </li>
                     ))}
                 </ol>
             </section>
@@ -255,24 +317,31 @@ const Download = () => (
                 <div className={styles.exerciseHeader}>
                     <p className={styles.sectionIndex}>06 / PRACTICE</p>
                     <h2 id="practice-download">Choose the right setup</h2>
-                    <p>Try each question first, then open the answer notes to check your reasoning.</p>
+                    <p>
+                        Try each question first, then open the answer notes to check your reasoning.
+                    </p>
                 </div>
                 <div className={styles.exerciseGrid}>
                     <article className={styles.exerciseCard}>
                         <span className={styles.exerciseNumber}>01</span>
-                        <h3>You are making a one-file HTML experiment. Which method is quickest?</h3>
+                        <h3>
+                            You are making a one-file HTML experiment. Which method is quickest?
+                        </h3>
                         <details>
                             <summary>Show answer</summary>
                             <p>
                                 A CDN is a quick choice because you can reference the hosted CSS
-                                directly without installing a package. Add its JavaScript bundle only
-                                if the experiment uses interactive Bootstrap plugins.
+                                directly without installing a package. Add its JavaScript bundle
+                                only if the experiment uses interactive Bootstrap plugins.
                             </p>
                         </details>
                     </article>
                     <article className={styles.exerciseCard}>
                         <span className={styles.exerciseNumber}>02</span>
-                        <h3>Your Vite app already has package.json. Where should Bootstrap be installed?</h3>
+                        <h3>
+                            Your Vite app already has package.json. Where should Bootstrap be
+                            installed?
+                        </h3>
                         <details>
                             <summary>Show answer</summary>
                             <p>
@@ -284,7 +353,9 @@ const Download = () => (
                     </article>
                     <article className={styles.exerciseCard}>
                         <span className={styles.exerciseNumber}>03</span>
-                        <h3>A page uses only the grid and cards. Does it need Bootstrap JavaScript?</h3>
+                        <h3>
+                            A page uses only the grid and cards. Does it need Bootstrap JavaScript?
+                        </h3>
                         <details>
                             <summary>Show answer</summary>
                             <p>
@@ -300,10 +371,14 @@ const Download = () => (
             <nav aria-label="Getting started lessons" className={styles.lessonFooter}>
                 <NavLink className={styles.previousLink} to="/getting-started/introduction">
                     <FiArrowLeft aria-hidden="true" />
-                    <span><small>PREVIOUS LESSON</small>Introduction</span>
+                    <span>
+                        <small>PREVIOUS LESSON</small>Introduction
+                    </span>
                 </NavLink>
                 <NavLink className={styles.nextLink} to="/getting-started/contents">
-                    <span><small>NEXT LESSON</small>Contents</span>
+                    <span>
+                        <small>NEXT LESSON</small>Contents
+                    </span>
                     <FiArrowRight aria-hidden="true" />
                 </NavLink>
             </nav>

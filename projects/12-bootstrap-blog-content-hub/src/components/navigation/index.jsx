@@ -16,7 +16,10 @@ const Navigation = () => {
     }, [location.hash, location.pathname, location.search]);
 
     return (
-        <nav className="navbar navbar-expand-lg bg-body border-bottom sticky-top" aria-label="Main navigation">
+        <nav
+            className="navbar navbar-expand-lg bg-body border-bottom sticky-top"
+            aria-label="Main navigation"
+        >
             <div className="container py-2">
                 <Link className="navbar-brand d-flex align-items-center gap-2 fw-bold fs-4" to="/">
                     <img

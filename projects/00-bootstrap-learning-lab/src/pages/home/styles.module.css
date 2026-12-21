@@ -89,7 +89,9 @@
             border-radius: 999px;
             background: var(--home-accent-deep);
             color: #ffffff;
-            transition: background-color 160ms ease, transform 160ms ease;
+            transition:
+                background-color 160ms ease,
+                transform 160ms ease;
         }
 
         .primaryAction:hover {
@@ -365,7 +367,10 @@
         border-radius: 17px;
         background: var(--home-surface);
         box-shadow: 0 10px 28px rgb(33 52 44 / 4%);
-        transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+        transition:
+            border-color 160ms ease,
+            box-shadow 160ms ease,
+            transform 160ms ease;
 
         > b {
             color: var(--home-ink);
@@ -430,8 +435,10 @@
         border: 1px solid var(--home-line);
         border-radius: 13px;
         background: #ffffff;
-        transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
-
+        transition:
+            border-color 160ms ease,
+            background-color 160ms ease,
+            transform 160ms ease;
     }
 
     .topicCard:hover {

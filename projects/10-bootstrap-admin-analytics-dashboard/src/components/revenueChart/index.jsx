@@ -19,7 +19,12 @@ const chartOptions = {
     interaction: { mode: "index", intersect: false },
     plugins: {
         legend: { display: false },
-        tooltip: { callbacks: { label: (context) => `${context.dataset.label}: $${context.parsed.y.toLocaleString()}` } },
+        tooltip: {
+            callbacks: {
+                label: (context) =>
+                    `${context.dataset.label}: $${context.parsed.y.toLocaleString()}`,
+            },
+        },
     },
     scales: {
         x: { grid: { display: false }, border: { display: false }, ticks: { color: "#7c8495" } },
@@ -62,20 +67,38 @@ export default function RevenueChart({ chartHeight = 280 }) {
     };
 
     return (
-        <section className="card h-100 border-0 shadow-sm rounded-4" aria-labelledby="revenue-chart-title">
+        <section
+            className="card h-100 border-0 shadow-sm rounded-4"
+            aria-labelledby="revenue-chart-title"
+        >
             <div className="card-body p-3 p-xl-4">
                 <div className="d-flex flex-wrap align-items-start justify-content-between gap-3 mb-4">
                     <div>
-                        <h2 id="revenue-chart-title" className="h5 fw-bold mb-1">Revenue overview</h2>
-                        <p className="small text-secondary mb-0">Revenue and expenses throughout the year</p>
+                        <h2 id="revenue-chart-title" className="h5 fw-bold mb-1">
+                            Revenue overview
+                        </h2>
+                        <p className="small text-secondary mb-0">
+                            Revenue and expenses throughout the year
+                        </p>
                     </div>
                     <div className="d-flex gap-3 small text-secondary">
-                        <span><i className="bi bi-circle-fill text-primary me-1" aria-hidden="true" />Revenue</span>
-                        <span><i className="bi bi-circle-fill text-success me-1" aria-hidden="true" />Expenses</span>
+                        <span>
+                            <i className="bi bi-circle-fill text-primary me-1" aria-hidden="true" />
+                            Revenue
+                        </span>
+                        <span>
+                            <i className="bi bi-circle-fill text-success me-1" aria-hidden="true" />
+                            Expenses
+                        </span>
                     </div>
                 </div>
-                <div role="img" aria-label="Line chart comparing monthly revenue and expenses from January to December">
-                    <div style={{ height: `${chartHeight}px` }}><Line data={data} options={chartOptions} /></div>
+                <div
+                    role="img"
+                    aria-label="Line chart comparing monthly revenue and expenses from January to December"
+                >
+                    <div style={{ height: `${chartHeight}px` }}>
+                        <Line data={data} options={chartOptions} />
+                    </div>
                 </div>
             </div>
         </section>

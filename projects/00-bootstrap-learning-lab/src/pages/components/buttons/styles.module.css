@@ -11,8 +11,7 @@
     padding: 34px 24px 76px;
     color: var(--button-ink);
     background:
-        radial-gradient(ellipse at 89% 1%, rgb(211 103 64 / 10%), transparent 28rem),
-        #faf8f6;
+        radial-gradient(ellipse at 89% 1%, rgb(211 103 64 / 10%), transparent 28rem), #faf8f6;
 
     .content {
         display: grid;
@@ -410,8 +409,11 @@
         line-height: 1.2;
         white-space: nowrap;
         cursor: pointer;
-        transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
-
+        transition:
+            color 140ms ease,
+            background-color 140ms ease,
+            border-color 140ms ease,
+            box-shadow 140ms ease;
     }
 
     .demoButton:focus-visible {

@@ -11,8 +11,7 @@
     padding: 34px 24px 72px;
     color: var(--alert-ink);
     background:
-        radial-gradient(ellipse at 91% 3%, rgb(69 147 179 / 10%), transparent 28rem),
-        #f6f9fa;
+        radial-gradient(ellipse at 91% 3%, rgb(69 147 179 / 10%), transparent 28rem), #f6f9fa;
 
     .content {
         display: grid;
@@ -569,7 +568,9 @@
         font-size: 0.72rem;
         font-weight: 700;
         cursor: pointer;
-        transition: background 150ms ease, border-color 150ms ease;
+        transition:
+            background 150ms ease,
+            border-color 150ms ease;
     }
 
     .showAlertButton:hover,
@@ -905,8 +906,7 @@
         border-radius: 23px;
         color: #f2fafc;
         background:
-            radial-gradient(ellipse at 90% 0%, rgb(69 142 170 / 29%), transparent 22rem),
-            #263943;
+            radial-gradient(ellipse at 90% 0%, rgb(69 142 170 / 29%), transparent 22rem), #263943;
 
         .challengeHeader {
             display: flex;
@@ -1027,7 +1027,10 @@
             font-size: 0.67rem;
             font-weight: 700;
             text-decoration: none;
-            transition: color 160ms ease, border-color 160ms ease, background 160ms ease;
+            transition:
+                color 160ms ease,
+                border-color 160ms ease,
+                background 160ms ease;
         }
 
         a:hover {
@@ -1052,7 +1055,9 @@
             color: var(--alert-ink);
             background: #fff;
             text-decoration: none;
-            transition: border-color 160ms ease, transform 160ms ease;
+            transition:
+                border-color 160ms ease,
+                transform 160ms ease;
         }
 
         a:hover {

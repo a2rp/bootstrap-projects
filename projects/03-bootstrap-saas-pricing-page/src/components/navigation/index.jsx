@@ -37,11 +37,7 @@ const Navigation = () => {
                     <ul className="navbar-nav ms-auto align-items-lg-center gap-lg-2">
                         {siteData.navigation.map((item) => (
                             <li className="nav-item" key={item.href}>
-                                <a
-                                    className="nav-link"
-                                    href={item.href}
-                                    onClick={closeMobileMenu}
-                                >
+                                <a className="nav-link" href={item.href} onClick={closeMobileMenu}>
                                     {item.label}
                                 </a>
                             </li>

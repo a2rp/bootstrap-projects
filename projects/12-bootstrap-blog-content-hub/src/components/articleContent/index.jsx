@@ -11,7 +11,10 @@ const ArticleContent = ({ blocks }) => (
 
             if (block.type === "quote") {
                 return (
-                    <figure className="border-start border-3 border-dark ps-4 my-5" key={`${block.type}-${index}`}>
+                    <figure
+                        className="border-start border-3 border-dark ps-4 my-5"
+                        key={`${block.type}-${index}`}
+                    >
                         <blockquote className="blockquote fs-4 mb-0">
                             <p>{block.text}</p>
                         </blockquote>
@@ -23,13 +26,19 @@ const ArticleContent = ({ blocks }) => (
                 return (
                     <ul className="mb-4 ps-4" key={`${block.type}-${index}`}>
                         {block.items.map((item) => (
-                            <li className="mb-2" key={item}>{item}</li>
+                            <li className="mb-2" key={item}>
+                                {item}
+                            </li>
                         ))}
                     </ul>
                 );
             }
 
-            return <p className="mb-4" key={`${block.type}-${index}`}>{block.text}</p>;
+            return (
+                <p className="mb-4" key={`${block.type}-${index}`}>
+                    {block.text}
+                </p>
+            );
         })}
     </div>
 );

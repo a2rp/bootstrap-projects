@@ -109,7 +109,10 @@
             gap: 0.65rem;
             font-weight: 700;
             text-decoration: none;
-            transition: color 160ms ease, background-color 160ms ease, transform 160ms ease;
+            transition:
+                color 160ms ease,
+                background-color 160ms ease,
+                transform 160ms ease;
 
             svg {
                 flex: 0 0 auto;
@@ -263,7 +266,12 @@
                 height: 70%;
                 margin-bottom: 0.55rem;
                 border-radius: 0.2rem;
-                background: linear-gradient(#e4f0f0 0 20%, white 20% 48%, #d3e8e8 48% 52%, white 52%);
+                background: linear-gradient(
+                    #e4f0f0 0 20%,
+                    white 20% 48%,
+                    #d3e8e8 48% 52%,
+                    white 52%
+                );
             }
 
             svg {

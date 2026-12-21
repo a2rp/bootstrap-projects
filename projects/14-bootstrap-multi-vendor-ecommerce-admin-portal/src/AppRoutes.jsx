@@ -9,11 +9,7 @@ const Analytics = lazy(() => import("./pages/analytics/index.jsx"));
 const Settings = lazy(() => import("./pages/settings/index.jsx"));
 const NotFound = lazy(() => import("./pages/notFound/index.jsx"));
 
-export default function AppRoutes({
-    orders,
-    updateOrderStatus,
-    updateManyOrderStatuses,
-}) {
+export default function AppRoutes({ orders, updateOrderStatus, updateManyOrderStatuses }) {
     const location = useLocation();
 
     return (
@@ -25,19 +21,13 @@ export default function AppRoutes({
                     role="status"
                     aria-label="Loading page"
                 >
-                    <span
-                        className="spinner-border text-primary"
-                        aria-hidden="true"
-                    />
+                    <span className="spinner-border text-primary" aria-hidden="true" />
                 </div>
             }
         >
             <Routes>
                 <Route path="/" element={<Navigate to="/overview" replace />} />
-                <Route
-                    path="/overview"
-                    element={<Overview orders={orders} />}
-                />
+                <Route path="/overview" element={<Overview orders={orders} />} />
                 <Route
                     path="/orders"
                     element={

@@ -141,7 +141,9 @@
         border-radius: 999px;
         color: #fffdf7;
         background: var(--custom-green);
-        transition: background 160ms ease, transform 160ms ease;
+        transition:
+            background 160ms ease,
+            transform 160ms ease;
     }
 
     .primaryButton:hover {
@@ -339,7 +341,10 @@
         border: 1px solid var(--custom-line);
         border-radius: 16px;
         background: var(--custom-panel);
-        transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+        transition:
+            border-color 160ms ease,
+            box-shadow 160ms ease,
+            transform 160ms ease;
     }
 
     .lessonCard:hover {
@@ -591,7 +596,10 @@
         margin: 0;
         padding: 24px;
         color: #e7edd8;
-        font: 12px/1.8 "Cascadia Code", Consolas, monospace;
+        font:
+            12px/1.8 "Cascadia Code",
+            Consolas,
+            monospace;
         tab-size: 2;
     }
 
@@ -744,7 +752,9 @@
         border: 1px solid var(--custom-line);
         border-radius: 14px;
         background: var(--custom-panel);
-        transition: border-color 160ms ease, transform 160ms ease;
+        transition:
+            border-color 160ms ease,
+            transform 160ms ease;
     }
 
     .nextNavigation > a:hover {

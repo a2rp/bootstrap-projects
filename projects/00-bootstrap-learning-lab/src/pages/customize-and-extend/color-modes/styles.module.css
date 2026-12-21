@@ -138,7 +138,9 @@
         border-radius: 999px;
         color: #fff;
         background: var(--mode-cyan);
-        transition: background 160ms ease, transform 160ms ease;
+        transition:
+            background 160ms ease,
+            transform 160ms ease;
     }
 
     .primaryAction:hover {
@@ -238,7 +240,10 @@
 
     .modeDiagramRow code {
         color: #e7c7a5;
-        font: 7px "Cascadia Code", Consolas, monospace;
+        font:
+            7px "Cascadia Code",
+            Consolas,
+            monospace;
     }
 
     .visualFoot {
@@ -352,7 +357,9 @@
         border: 1px solid var(--mode-line);
         border-radius: 13px;
         background: var(--mode-card);
-        transition: border-color 160ms ease, transform 160ms ease;
+        transition:
+            border-color 160ms ease,
+            transform 160ms ease;
     }
 
     .attributeCards article:hover {
@@ -387,7 +394,10 @@
         margin-top: auto;
         padding-top: 15px;
         color: var(--mode-cyan);
-        font: 8px "Cascadia Code", Consolas, monospace;
+        font:
+            8px "Cascadia Code",
+            Consolas,
+            monospace;
     }
 
     .playground {
@@ -434,7 +444,10 @@
         border-radius: 6px;
         color: #627278;
         background: transparent;
-        font: 750 9px Inter, "Segoe UI", sans-serif;
+        font:
+            750 9px Inter,
+            "Segoe UI",
+            sans-serif;
         cursor: pointer;
     }
 
@@ -518,7 +531,9 @@
             linear-gradient(transparent 49.7%, rgb(22 127 142 / 5%) 50%, transparent 50.3%),
             var(--preview-bg);
         background-size: 26px 26px;
-        transition: color 180ms ease, background-color 180ms ease;
+        transition:
+            color 180ms ease,
+            background-color 180ms ease;
     }
 
     .modePreviewDark {
@@ -633,7 +648,10 @@
         border-radius: 6px;
         color: #fff;
         background: #167f8e;
-        font: 750 8px Inter, "Segoe UI", sans-serif;
+        font:
+            750 8px Inter,
+            "Segoe UI",
+            sans-serif;
     }
 
     .sampleActions span {
@@ -652,7 +670,10 @@
     .previewFooter {
         padding-top: 11px;
         border-top: 1px solid var(--preview-border);
-        font: 7px "Cascadia Code", Consolas, monospace;
+        font:
+            7px "Cascadia Code",
+            Consolas,
+            monospace;
         letter-spacing: 0;
     }
 
@@ -713,7 +734,10 @@
         margin: 0;
         padding: 20px;
         color: #e5eff0;
-        font: 9px/1.8 "Cascadia Code", Consolas, monospace;
+        font:
+            9px/1.8 "Cascadia Code",
+            Consolas,
+            monospace;
         tab-size: 2;
     }
 
@@ -988,7 +1012,9 @@
         border: 1px solid var(--mode-line);
         border-radius: 13px;
         background: var(--mode-card);
-        transition: border-color 160ms ease, transform 160ms ease;
+        transition:
+            border-color 160ms ease,
+            transform 160ms ease;
     }
 
     .topicNavigation > a:last-child {

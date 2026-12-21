@@ -29,7 +29,10 @@ function VisitUs() {
                             <i className="bi bi-geo-alt me-2" aria-hidden="true" />
                             Open map
                         </a>
-                        <a className="btn btn-outline-secondary" href={`tel:${siteData.venue.phoneHref}`}>
+                        <a
+                            className="btn btn-outline-secondary"
+                            href={`tel:${siteData.venue.phoneHref}`}
+                        >
                             <i className="bi bi-telephone me-2" aria-hidden="true" />
                             {siteData.venue.phoneDisplay}
                         </a>
@@ -53,12 +56,15 @@ function VisitUs() {
                                         key={schedule.days}
                                     >
                                         <span className="fw-semibold">{schedule.days}</span>
-                                        <span className="text-body-secondary">{schedule.hours}</span>
+                                        <span className="text-body-secondary">
+                                            {schedule.hours}
+                                        </span>
                                     </li>
                                 ))}
                             </ul>
                             <p className="small text-body-secondary mt-4 mb-0">
-                                Venue details and opening times are sample content for a frontend demo.
+                                Venue details and opening times are sample content for a frontend
+                                demo.
                             </p>
                         </div>
                     </div>

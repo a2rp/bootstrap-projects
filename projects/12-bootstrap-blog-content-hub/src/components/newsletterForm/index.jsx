@@ -13,7 +13,11 @@ const NewsletterForm = () => {
     };
 
     return (
-        <section className="bg-body-tertiary rounded-4 p-4 p-md-5" id="newsletter" aria-labelledby="newsletter-title">
+        <section
+            className="bg-body-tertiary rounded-4 p-4 p-md-5"
+            id="newsletter"
+            aria-labelledby="newsletter-title"
+        >
             <div className="row g-4 align-items-center">
                 <div className="col-lg-7">
                     <p className="small fw-semibold text-uppercase text-secondary mb-2">

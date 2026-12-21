@@ -3,15 +3,22 @@ function Hero({ onAddTask, totalTasks }) {
         <section className="container py-5" id="overview" aria-labelledby="hero-title">
             <div className="row align-items-center g-4 py-lg-4">
                 <div className="col-lg-8 col-xl-7">
-                    <p className="text-primary fw-semibold text-uppercase small mb-3">A calmer way to get things done</p>
+                    <p className="text-primary fw-semibold text-uppercase small mb-3">
+                        A calmer way to get things done
+                    </p>
                     <h1 className="display-4 fw-bold lh-sm mb-3" id="hero-title">
                         Make space for what matters.
                     </h1>
                     <p className="lead text-body-secondary mb-4">
-                        Keep work, personal plans, and small next steps in one thoughtful list. Add a task, make progress, and pick up where you left off.
+                        Keep work, personal plans, and small next steps in one thoughtful list. Add
+                        a task, make progress, and pick up where you left off.
                     </p>
                     <div className="d-flex flex-wrap align-items-center gap-3">
-                        <button className="btn btn-primary btn-lg" type="button" onClick={onAddTask}>
+                        <button
+                            className="btn btn-primary btn-lg"
+                            type="button"
+                            onClick={onAddTask}
+                        >
                             <i className="bi bi-plus-lg me-2" aria-hidden="true" />
                             Add a task
                         </button>
@@ -32,7 +39,10 @@ function Hero({ onAddTask, totalTasks }) {
                                     <p className="small text-body-secondary mb-1">Your workspace</p>
                                     <h2 className="h4 mb-0">One step at a time</h2>
                                 </div>
-                                <span className="rounded-circle bg-primary text-white p-3" aria-hidden="true">
+                                <span
+                                    className="rounded-circle bg-primary text-white p-3"
+                                    aria-hidden="true"
+                                >
                                     <i className="bi bi-check2-all fs-4" />
                                 </span>
                             </div>

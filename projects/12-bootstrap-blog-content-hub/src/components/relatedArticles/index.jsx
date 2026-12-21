@@ -4,7 +4,8 @@ import { articles } from "../../data/articleData.js";
 
 const RelatedArticles = ({ currentArticle }) => {
     const categoryMatches = articles.filter(
-        (article) => article.slug !== currentArticle.slug && article.category === currentArticle.category,
+        (article) =>
+            article.slug !== currentArticle.slug && article.category === currentArticle.category,
     );
     const fallbackStories = articles.filter((article) => article.slug !== currentArticle.slug);
     const related = (categoryMatches.length ? categoryMatches : fallbackStories).slice(0, 3);

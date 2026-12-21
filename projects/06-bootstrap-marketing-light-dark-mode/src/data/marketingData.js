@@ -25,12 +25,14 @@
             {
                 icon: "bi-compass",
                 title: "Know what matters",
-                description: "Keep the team’s most important priorities visible and easy to revisit.",
+                description:
+                    "Keep the team’s most important priorities visible and easy to revisit.",
             },
             {
                 icon: "bi-kanban",
                 title: "See work move",
-                description: "Give tasks a clear next step so handoffs feel understandable and calm.",
+                description:
+                    "Give tasks a clear next step so handoffs feel understandable and calm.",
             },
             {
                 icon: "bi-chat-square-text",
@@ -40,17 +42,20 @@
             {
                 icon: "bi-calendar2-check",
                 title: "Make space for focus",
-                description: "Shape a day around a few intentional blocks instead of a long list of interruptions.",
+                description:
+                    "Shape a day around a few intentional blocks instead of a long list of interruptions.",
             },
             {
                 icon: "bi-bar-chart-line",
                 title: "Share progress simply",
-                description: "Bring updates together in a format that is easy for teammates to scan.",
+                description:
+                    "Bring updates together in a format that is easy for teammates to scan.",
             },
             {
                 icon: "bi-sliders",
                 title: "Keep your rhythm",
-                description: "Adjust the workspace around the way your team plans and reviews its work.",
+                description:
+                    "Adjust the workspace around the way your team plans and reviews its work.",
             },
         ],
     },
@@ -60,9 +65,21 @@
         description:
             "Daymark brings a few everyday habits into one lightweight flow. These examples describe the demo concept, not measured product results.",
         steps: [
-            { number: "01", title: "Set the direction", description: "Agree on the priorities that deserve attention today." },
-            { number: "02", title: "Make the next step clear", description: "Turn a broad goal into work someone can move forward." },
-            { number: "03", title: "Close the loop", description: "Share what changed and carry useful context into tomorrow." },
+            {
+                number: "01",
+                title: "Set the direction",
+                description: "Agree on the priorities that deserve attention today.",
+            },
+            {
+                number: "02",
+                title: "Make the next step clear",
+                description: "Turn a broad goal into work someone can move forward.",
+            },
+            {
+                number: "03",
+                title: "Close the loop",
+                description: "Share what changed and carry useful context into tomorrow.",
+            },
         ],
     },
     testimonials: {

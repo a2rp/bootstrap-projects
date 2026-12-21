@@ -136,7 +136,9 @@
         border-radius: 999px;
         color: #fff;
         background: var(--overview-plum);
-        transition: background 160ms ease, transform 160ms ease;
+        transition:
+            background 160ms ease,
+            transform 160ms ease;
     }
 
     .primaryAction:hover {
@@ -334,7 +336,10 @@
         border: 1px solid var(--overview-line);
         border-radius: 15px;
         background: var(--overview-card);
-        transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+        transition:
+            border-color 160ms ease,
+            box-shadow 160ms ease,
+            transform 160ms ease;
     }
 
     .methodCard:hover {
@@ -399,7 +404,10 @@
         border-radius: 6px;
         color: #59436c;
         background: #f3edf7;
-        font: 9px/1.5 "Cascadia Code", Consolas, monospace;
+        font:
+            9px/1.5 "Cascadia Code",
+            Consolas,
+            monospace;
     }
 
     .methodAction {
@@ -592,7 +600,10 @@
         margin: 0;
         padding: 23px;
         color: #eee5f3;
-        font: 11px/1.85 "Cascadia Code", Consolas, monospace;
+        font:
+            11px/1.85 "Cascadia Code",
+            Consolas,
+            monospace;
         tab-size: 2;
     }
 
@@ -658,7 +669,10 @@
 
     .timeline article code {
         color: var(--overview-plum);
-        font: 9px/1.5 "Cascadia Code", Consolas, monospace;
+        font:
+            9px/1.5 "Cascadia Code",
+            Consolas,
+            monospace;
     }
 
     .guardrailGrid {
@@ -828,7 +842,9 @@
         border: 1px solid var(--overview-line);
         border-radius: 13px;
         background: var(--overview-card);
-        transition: border-color 160ms ease, transform 160ms ease;
+        transition:
+            border-color 160ms ease,
+            transform 160ms ease;
     }
 
     .lessonNavigation > a:last-child {

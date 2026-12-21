@@ -18,8 +18,8 @@ function Features() {
                 </div>
                 <div className="col-lg-auto">
                     <span className="badge rounded-pill bg-primary-subtle text-primary-emphasis border border-primary-subtle px-3 py-2">
-                        <i className="bi bi-stars me-2" aria-hidden="true" />
-                        A concept for focused teams
+                        <i className="bi bi-stars me-2" aria-hidden="true" />A concept for focused
+                        teams
                     </span>
                 </div>
             </div>
@@ -29,7 +29,10 @@ function Features() {
                         <article className="card h-100 border rounded-4 shadow-sm">
                             <div className="card-body p-4 p-xl-5">
                                 <div className="d-flex justify-content-between align-items-start mb-4">
-                                    <span className="d-inline-flex align-items-center justify-content-center rounded-3 bg-primary-subtle text-primary p-3" aria-hidden="true">
+                                    <span
+                                        className="d-inline-flex align-items-center justify-content-center rounded-3 bg-primary-subtle text-primary p-3"
+                                        aria-hidden="true"
+                                    >
                                         <i className={`bi ${feature.icon} fs-4`} />
                                     </span>
                                     <span className="small text-body-secondary">0{index + 1}</span>

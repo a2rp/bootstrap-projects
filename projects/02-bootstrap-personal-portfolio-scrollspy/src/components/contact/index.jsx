@@ -31,8 +31,8 @@ const Contact = () => {
                 <div className="col-12 col-lg-7">
                     <h3 className="h5 fw-semibold mb-2">Try the contact form</h3>
                     <p className="text-body-secondary mb-4">
-                        This frontend demo checks required fields in your browser. It
-                        does not send or store a message.
+                        This frontend demo checks required fields in your browser. It does not send
+                        or store a message.
                     </p>
                     <form
                         className={wasValidated ? "was-validated" : ""}
@@ -65,9 +65,7 @@ const Contact = () => {
                                 autoComplete="email"
                                 required
                             />
-                            <div className="invalid-feedback">
-                                Enter a valid email address.
-                            </div>
+                            <div className="invalid-feedback">Enter a valid email address.</div>
                         </div>
                         <div className="mb-3">
                             <label className="form-label" htmlFor="contact-message">
@@ -96,8 +94,8 @@ const Contact = () => {
                 <div className="col-12 col-lg-5">
                     <h3 className="h5 fw-semibold mb-2">Explore and connect</h3>
                     <p className="text-body-secondary mb-4">
-                        Visit my website for more about my work, or find my code and
-                        professional profile online.
+                        Visit my website for more about my work, or find my code and professional
+                        profile online.
                     </p>
                     <div className="list-group shadow-sm">
                         <a
@@ -109,7 +107,9 @@ const Contact = () => {
                             <i className="bi bi-globe2 fs-4 text-primary" aria-hidden="true" />
                             <span>
                                 <strong className="d-block">Personal website</strong>
-                                <span className="small text-body-secondary">More about my work and background</span>
+                                <span className="small text-body-secondary">
+                                    More about my work and background
+                                </span>
                             </span>
                         </a>
                         <a
@@ -121,7 +121,9 @@ const Contact = () => {
                             <i className="bi bi-github fs-4 text-primary" aria-hidden="true" />
                             <span>
                                 <strong className="d-block">GitHub</strong>
-                                <span className="small text-body-secondary">Browse code and project repositories</span>
+                                <span className="small text-body-secondary">
+                                    Browse code and project repositories
+                                </span>
                             </span>
                         </a>
                         <a
@@ -133,7 +135,9 @@ const Contact = () => {
                             <i className="bi bi-linkedin fs-4 text-primary" aria-hidden="true" />
                             <span>
                                 <strong className="d-block">LinkedIn</strong>
-                                <span className="small text-body-secondary">Connect and view my professional profile</span>
+                                <span className="small text-body-secondary">
+                                    Connect and view my professional profile
+                                </span>
                             </span>
                         </a>
                     </div>

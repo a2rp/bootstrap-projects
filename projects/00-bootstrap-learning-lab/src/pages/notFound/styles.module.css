@@ -113,7 +113,11 @@
             color: #494651;
             font-size: 0.78rem;
             font-weight: 760;
-            transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
+            transition:
+                background-color 160ms ease,
+                border-color 160ms ease,
+                color 160ms ease,
+                transform 160ms ease;
         }
 
         a:hover {
@@ -245,7 +249,10 @@
         border: 1px solid var(--missing-line);
         border-radius: 13px;
         background: #ffffff;
-        transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+        transition:
+            border-color 160ms ease,
+            background-color 160ms ease,
+            transform 160ms ease;
     }
 
     .destinationCard:hover {

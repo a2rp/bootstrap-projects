@@ -20,9 +20,7 @@ const Projects = () => {
                                         {project.period}
                                     </span>
                                 </p>
-                                <h3 className="h4 card-title fw-semibold">
-                                    {project.name}
-                                </h3>
+                                <h3 className="h4 card-title fw-semibold">{project.name}</h3>
                                 <p className="card-text text-body-secondary">
                                     {project.description}
                                 </p>
@@ -45,7 +43,10 @@ const Projects = () => {
                                         rel="noreferrer"
                                     >
                                         View source
-                                        <i className="bi bi-box-arrow-up-right ms-2" aria-hidden="true" />
+                                        <i
+                                            className="bi bi-box-arrow-up-right ms-2"
+                                            aria-hidden="true"
+                                        />
                                     </a>
                                 ) : (
                                     <p className="small text-body-secondary mt-auto mb-0">

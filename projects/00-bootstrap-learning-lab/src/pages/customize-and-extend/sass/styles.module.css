@@ -136,7 +136,9 @@
         border-radius: 999px;
         color: #fff;
         background: var(--sass-teal);
-        transition: background 160ms ease, transform 160ms ease;
+        transition:
+            background 160ms ease,
+            transform 160ms ease;
     }
 
     .primaryAction:hover {
@@ -358,7 +360,9 @@
         border: 1px solid var(--sass-line);
         border-radius: 14px;
         background: var(--sass-card);
-        transition: border-color 160ms ease, transform 160ms ease;
+        transition:
+            border-color 160ms ease,
+            transform 160ms ease;
     }
 
     .capabilityGrid article:hover {
@@ -437,7 +441,10 @@
         border-radius: 7px;
         color: #e8f1e9;
         background: var(--sass-code);
-        font: 9px/1.5 "Cascadia Code", Consolas, monospace;
+        font:
+            9px/1.5 "Cascadia Code",
+            Consolas,
+            monospace;
     }
 
     .fileMap {
@@ -461,7 +468,10 @@
         align-items: flex-start;
         gap: 12px;
         color: #4e625c;
-        font: 10px/1.5 "Cascadia Code", Consolas, monospace;
+        font:
+            10px/1.5 "Cascadia Code",
+            Consolas,
+            monospace;
     }
 
     .treeRoot {
@@ -485,7 +495,10 @@
     .treeFile small,
     .treePackage small {
         color: var(--sass-copper);
-        font: 8px Inter, "Segoe UI", sans-serif;
+        font:
+            8px Inter,
+            "Segoe UI",
+            sans-serif;
     }
 
     .fileExplanation .miniLabel {
@@ -512,7 +525,10 @@
 
     .fileExplanation code {
         color: var(--sass-teal);
-        font: 9px "Cascadia Code", Consolas, monospace;
+        font:
+            9px "Cascadia Code",
+            Consolas,
+            monospace;
     }
 
     .fileExplanation > div {
@@ -660,7 +676,10 @@
         margin: 0;
         padding: 21px;
         color: #e3eee5;
-        font: 10px/1.8 "Cascadia Code", Consolas, monospace;
+        font:
+            10px/1.8 "Cascadia Code",
+            Consolas,
+            monospace;
         tab-size: 2;
     }
 
@@ -752,7 +771,10 @@
         margin-top: auto;
         padding-top: 10px;
         color: var(--sass-teal);
-        font: 8px/1.5 "Cascadia Code", Consolas, monospace;
+        font:
+            8px/1.5 "Cascadia Code",
+            Consolas,
+            monospace;
     }
 
     .orderFlow > svg {
@@ -797,7 +819,10 @@
     .commandStack code {
         overflow-x: auto;
         color: #eef3eb;
-        font: 9px/1.6 "Cascadia Code", Consolas, monospace;
+        font:
+            9px/1.6 "Cascadia Code",
+            Consolas,
+            monospace;
         white-space: nowrap;
     }
 
@@ -957,7 +982,10 @@
 
     .challengeAnswer code {
         color: var(--sass-teal);
-        font: 9px "Cascadia Code", Consolas, monospace;
+        font:
+            9px "Cascadia Code",
+            Consolas,
+            monospace;
     }
 
     .challengeAnswer > p {
@@ -985,7 +1013,9 @@
         border: 1px solid var(--sass-line);
         border-radius: 13px;
         background: var(--sass-card);
-        transition: border-color 160ms ease, transform 160ms ease;
+        transition:
+            border-color 160ms ease,
+            transform 160ms ease;
     }
 
     .topicNavigation > a:last-child {

@@ -154,7 +154,9 @@
             width: 8px;
             border: 0;
             background: #d6a64f;
-            box-shadow: 55px -94px 0 #72a398, -78px 84px 0 #a7c0a0;
+            box-shadow:
+                55px -94px 0 #72a398,
+                -78px 84px 0 #a7c0a0;
         }
     }
 

@@ -11,7 +11,10 @@ const Faq = () => {
                     description="Learn how the sample plans and billing options on this demo work."
                     id="faq-title"
                 />
-                <div className="accordion accordion-flush bg-body rounded-4 shadow-sm mt-4" id="flowbase-faq">
+                <div
+                    className="accordion accordion-flush bg-body rounded-4 shadow-sm mt-4"
+                    id="flowbase-faq"
+                >
                     {pricingData.faqs.map((item, index) => {
                         const itemId = `flowbase-faq-item-${index + 1}`;
                         const headingId = `${itemId}-heading`;

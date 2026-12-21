@@ -186,8 +186,7 @@
         border-radius: 15px;
         background:
             linear-gradient(90deg, rgb(109 95 161 / 4%) 1px, transparent 1px),
-            linear-gradient(rgb(109 95 161 / 4%) 1px, transparent 1px),
-            #fbfaff;
+            linear-gradient(rgb(109 95 161 / 4%) 1px, transparent 1px), #fbfaff;
         background-size: 24px 24px;
 
         > button {
@@ -220,7 +219,9 @@
         height: 210px;
         border: 1px solid rgb(123 103 191 / 12%);
         border-radius: 50%;
-        box-shadow: 0 0 0 32px rgb(123 103 191 / 4%), 0 0 0 64px rgb(123 103 191 / 3%);
+        box-shadow:
+            0 0 0 32px rgb(123 103 191 / 4%),
+            0 0 0 64px rgb(123 103 191 / 3%);
     }
 
     .visualTooltip {
@@ -506,8 +507,7 @@
         gap: 15px;
         padding: 20px;
         background:
-            radial-gradient(ellipse at 90% 2%, rgb(139 120 205 / 10%), transparent 18rem),
-            #fff;
+            radial-gradient(ellipse at 90% 2%, rgb(139 120 205 / 10%), transparent 18rem), #fff;
     }
 
     .previewTop,
@@ -548,8 +548,7 @@
         border-radius: 14px;
         background:
             linear-gradient(90deg, rgb(109 95 161 / 4%) 1px, transparent 1px),
-            linear-gradient(rgb(109 95 161 / 4%) 1px, transparent 1px),
-            #fbfaff;
+            linear-gradient(rgb(109 95 161 / 4%) 1px, transparent 1px), #fbfaff;
         background-size: 24px 24px;
 
         > button {
@@ -591,7 +590,9 @@
         line-height: 1.4;
         opacity: 0;
         pointer-events: none;
-        transition: opacity 140ms ease, transform 140ms ease;
+        transition:
+            opacity 140ms ease,
+            transform 140ms ease;
 
         span {
             position: absolute;

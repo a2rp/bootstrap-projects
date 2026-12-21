@@ -10,7 +10,10 @@
             aria-pressed={theme === "dark"}
             title={`Switch to ${nextTheme} mode`}
         >
-            <i className={`bi ${theme === "light" ? "bi-moon-stars-fill" : "bi-sun-fill"}`} aria-hidden="true" />
+            <i
+                className={`bi ${theme === "light" ? "bi-moon-stars-fill" : "bi-sun-fill"}`}
+                aria-hidden="true"
+            />
             <span>{theme === "light" ? "Dark mode" : "Light mode"}</span>
         </button>
     );

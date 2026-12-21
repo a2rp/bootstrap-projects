@@ -8,9 +8,7 @@ const FinalCta = () => {
             <div className="bg-primary text-white rounded-4 p-4 p-md-5">
                 <div className="row align-items-center g-4">
                     <div className="col-12 col-lg-8">
-                        <p className="text-uppercase small fw-semibold mb-2">
-                            {finalCta.eyebrow}
-                        </p>
+                        <p className="text-uppercase small fw-semibold mb-2">{finalCta.eyebrow}</p>
                         <h2 className="display-6 fw-bold" id="final-cta-title">
                             {finalCta.title}
                         </h2>
@@ -21,7 +19,10 @@ const FinalCta = () => {
                             {finalCta.primaryCta.label}
                             <i className="bi bi-arrow-up-right ms-2" aria-hidden="true" />
                         </a>
-                        <a className="btn btn-outline-light btn-lg" href={finalCta.secondaryCta.href}>
+                        <a
+                            className="btn btn-outline-light btn-lg"
+                            href={finalCta.secondaryCta.href}
+                        >
                             {finalCta.secondaryCta.label}
                         </a>
                     </div>

@@ -4,11 +4,7 @@ const Hero = () => {
     const { hero } = siteData;
 
     return (
-        <section
-            id="home"
-            className="container py-5 py-lg-5"
-            aria-labelledby="hero-title"
-        >
+        <section id="home" className="container py-5 py-lg-5" aria-labelledby="hero-title">
             <div className="row align-items-center g-5 py-lg-5">
                 <div className="col-12 col-lg-6">
                     <p className="text-uppercase text-primary fw-semibold small mb-3">
@@ -17,9 +13,7 @@ const Hero = () => {
                     <h1 className="display-3 fw-bold lh-sm mb-4" id="hero-title">
                         {hero.title}
                     </h1>
-                    <p className="lead text-body-secondary mb-4">
-                        {hero.description}
-                    </p>
+                    <p className="lead text-body-secondary mb-4">{hero.description}</p>
                     <div className="d-flex flex-wrap gap-3 mb-4">
                         <a className="btn btn-primary btn-lg" href={hero.primaryCta.href}>
                             {hero.primaryCta.label}
@@ -33,7 +27,10 @@ const Hero = () => {
                         </a>
                     </div>
                     <p className="small text-body-secondary mb-0">
-                        <i className="bi bi-check-circle-fill text-success me-2" aria-hidden="true" />
+                        <i
+                            className="bi bi-check-circle-fill text-success me-2"
+                            aria-hidden="true"
+                        />
                         {hero.reassurance}
                     </p>
                 </div>
@@ -42,7 +39,9 @@ const Hero = () => {
                         <div className="card-header bg-body border-0 p-4 pb-0">
                             <div className="d-flex justify-content-between align-items-start gap-3">
                                 <div>
-                                    <p className="small text-body-secondary mb-1">SAMPLE WORKSPACE</p>
+                                    <p className="small text-body-secondary mb-1">
+                                        SAMPLE WORKSPACE
+                                    </p>
                                     <h2 className="h4 fw-bold mb-0">Product launch</h2>
                                 </div>
                                 <span className="badge rounded-pill text-bg-success-subtle text-success-emphasis">
@@ -68,25 +67,38 @@ const Hero = () => {
                             </div>
                             <ul className="list-group list-group-flush">
                                 <li className="list-group-item px-0 d-flex align-items-center gap-3">
-                                    <i className="bi bi-check-circle-fill text-success" aria-hidden="true" />
+                                    <i
+                                        className="bi bi-check-circle-fill text-success"
+                                        aria-hidden="true"
+                                    />
                                     <span className="flex-grow-1">Define launch goals</span>
                                     <span className="badge text-bg-light">Done</span>
                                 </li>
                                 <li className="list-group-item px-0 d-flex align-items-center gap-3">
-                                    <i className="bi bi-check-circle-fill text-success" aria-hidden="true" />
+                                    <i
+                                        className="bi bi-check-circle-fill text-success"
+                                        aria-hidden="true"
+                                    />
                                     <span className="flex-grow-1">Prepare product updates</span>
                                     <span className="badge text-bg-light">Done</span>
                                 </li>
                                 <li className="list-group-item px-0 d-flex align-items-center gap-3">
                                     <i className="bi bi-circle text-primary" aria-hidden="true" />
                                     <span className="flex-grow-1">Review the launch plan</span>
-                                    <span className="badge text-bg-primary-subtle text-primary-emphasis">In progress</span>
+                                    <span className="badge text-bg-primary-subtle text-primary-emphasis">
+                                        In progress
+                                    </span>
                                 </li>
                             </ul>
                             <div className="d-flex align-items-center justify-content-between border-top mt-3 pt-3">
-                                <span className="small text-body-secondary">Shared with the team</span>
+                                <span className="small text-body-secondary">
+                                    Shared with the team
+                                </span>
                                 <span className="d-flex align-items-center gap-2 small">
-                                    <i className="bi bi-people-fill text-primary" aria-hidden="true" />
+                                    <i
+                                        className="bi bi-people-fill text-primary"
+                                        aria-hidden="true"
+                                    />
                                     4 collaborators
                                 </span>
                             </div>

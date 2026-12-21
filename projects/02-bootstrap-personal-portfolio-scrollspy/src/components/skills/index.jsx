@@ -14,9 +14,7 @@ const Skills = () => {
                     <div className="col-12 col-md-6 col-xl-3" key={group.category}>
                         <article className="card border-0 shadow-sm h-100">
                             <div className="card-body p-4">
-                                <h3 className="h5 card-title fw-semibold mb-3">
-                                    {group.category}
-                                </h3>
+                                <h3 className="h5 card-title fw-semibold mb-3">{group.category}</h3>
                                 <p className="card-text text-body-secondary mb-3">
                                     {group.description}
                                 </p>

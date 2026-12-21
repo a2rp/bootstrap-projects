@@ -137,7 +137,9 @@
         border-radius: 999px;
         color: #fff;
         background: var(--color-violet);
-        transition: background 160ms ease, transform 160ms ease;
+        transition:
+            background 160ms ease,
+            transform 160ms ease;
     }
 
     .primaryAction:hover {
@@ -225,7 +227,10 @@
 
     .roleStack code {
         color: #e0c3f1;
-        font: 7px "Cascadia Code", Consolas, monospace;
+        font:
+            7px "Cascadia Code",
+            Consolas,
+            monospace;
     }
 
     .roleSwatchPrimary,
@@ -374,7 +379,10 @@
     }
 
     .colorSample code {
-        font: 8px "Cascadia Code", Consolas, monospace;
+        font:
+            8px "Cascadia Code",
+            Consolas,
+            monospace;
         opacity: 0.85;
     }
 
@@ -397,7 +405,10 @@
 
     .semanticCopy small {
         color: #887d96;
-        font: 7px "Cascadia Code", Consolas, monospace;
+        font:
+            7px "Cascadia Code",
+            Consolas,
+            monospace;
     }
 
     .semanticNote {
@@ -457,9 +468,14 @@
         border-radius: 8px;
         color: #575468;
         background: #fff;
-        font: 750 9px Inter, "Segoe UI", sans-serif;
+        font:
+            750 9px Inter,
+            "Segoe UI",
+            sans-serif;
         cursor: pointer;
-        transition: border-color 160ms ease, background 160ms ease;
+        transition:
+            border-color 160ms ease,
+            background 160ms ease;
     }
 
     .paletteChoices button:hover,
@@ -494,7 +510,10 @@
         border-radius: 6px;
         color: #696477;
         background: transparent;
-        font: 750 9px Inter, "Segoe UI", sans-serif;
+        font:
+            750 9px Inter,
+            "Segoe UI",
+            sans-serif;
         cursor: pointer;
     }
 
@@ -539,10 +558,11 @@
         color: #28283b;
         background:
             linear-gradient(90deg, transparent 49.7%, rgb(103 80 164 / 5%) 50%, transparent 50.3%),
-            linear-gradient(transparent 49.7%, rgb(103 80 164 / 5%) 50%, transparent 50.3%),
-            #f6f5f9;
+            linear-gradient(transparent 49.7%, rgb(103 80 164 / 5%) 50%, transparent 50.3%), #f6f5f9;
         background-size: 24px 24px;
-        transition: color 180ms ease, background-color 180ms ease;
+        transition:
+            color 180ms ease,
+            background-color 180ms ease;
     }
 
     .tokenPreviewDark {
@@ -608,7 +628,10 @@
     .tokenCards article > code {
         margin-top: auto;
         padding-top: 15px;
-        font: 7px "Cascadia Code", Consolas, monospace;
+        font:
+            7px "Cascadia Code",
+            Consolas,
+            monospace;
     }
 
     .solidToken {
@@ -626,7 +649,10 @@
         border-radius: 5px;
         color: #fff;
         background: rgb(0 0 0 / 10%);
-        font: 750 8px Inter, "Segoe UI", sans-serif;
+        font:
+            750 8px Inter,
+            "Segoe UI",
+            sans-serif;
     }
 
     .solidToken button svg {
@@ -651,7 +677,10 @@
         gap: 14px;
         padding-top: 12px;
         border-top: 1px solid rgb(112 105 130 / 20%);
-        font: 7px "Cascadia Code", Consolas, monospace;
+        font:
+            7px "Cascadia Code",
+            Consolas,
+            monospace;
         letter-spacing: 0;
         text-transform: none;
     }
@@ -704,7 +733,10 @@
 
     .tokenTable code {
         color: var(--color-violet);
-        font: 8px "Cascadia Code", Consolas, monospace;
+        font:
+            8px "Cascadia Code",
+            Consolas,
+            monospace;
         overflow-wrap: anywhere;
     }
 
@@ -761,7 +793,10 @@
         border: 1px solid #cdb9eb;
         border-radius: 5px;
         background: rgb(255 255 255 / 50%);
-        font: 7px "Cascadia Code", Consolas, monospace;
+        font:
+            7px "Cascadia Code",
+            Consolas,
+            monospace;
     }
 
     .utilitySwatch span {
@@ -789,7 +824,10 @@
 
     .mapsIntro code {
         color: var(--color-violet);
-        font: 9px "Cascadia Code", Consolas, monospace;
+        font:
+            9px "Cascadia Code",
+            Consolas,
+            monospace;
     }
 
     .mapsIntro > a {
@@ -858,7 +896,10 @@
         margin: 0;
         padding: 19px;
         color: #ece5f2;
-        font: 9px/1.75 "Cascadia Code", Consolas, monospace;
+        font:
+            9px/1.75 "Cascadia Code",
+            Consolas,
+            monospace;
     }
 
     .mapCaution {
@@ -1073,7 +1114,9 @@
         border: 1px solid var(--color-line);
         border-radius: 13px;
         background: var(--color-card);
-        transition: border-color 160ms ease, transform 160ms ease;
+        transition:
+            border-color 160ms ease,
+            transform 160ms ease;
     }
 
     .topicNavigation > a:last-child {

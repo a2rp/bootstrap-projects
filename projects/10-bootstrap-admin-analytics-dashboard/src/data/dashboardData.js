@@ -51,15 +51,48 @@ export const trafficChartData = [
 ];
 
 export const activityData = [
-    { title: "New order received", detail: "Order #NS-1048 · 8 minutes ago", icon: "bi-bag-plus", tone: "primary" },
-    { title: "Payment completed", detail: "Maya Patel · $284.00 · 34 minutes ago", icon: "bi-credit-card-2-front", tone: "success" },
-    { title: "Subscription renewed", detail: "Acme Studio · 1 hour ago", icon: "bi-arrow-repeat", tone: "info" },
+    {
+        title: "New order received",
+        detail: "Order #NS-1048 · 8 minutes ago",
+        icon: "bi-bag-plus",
+        tone: "primary",
+    },
+    {
+        title: "Payment completed",
+        detail: "Maya Patel · $284.00 · 34 minutes ago",
+        icon: "bi-credit-card-2-front",
+        tone: "success",
+    },
+    {
+        title: "Subscription renewed",
+        detail: "Acme Studio · 1 hour ago",
+        icon: "bi-arrow-repeat",
+        tone: "info",
+    },
 ];
 
 export const alertData = [
-    { title: "Inventory is running low", detail: "4 products need a restock review.", time: "12 min ago", icon: "bi-exclamation-triangle", tone: "warning" },
-    { title: "Weekly report is ready", detail: "Your performance summary is available.", time: "1 hour ago", icon: "bi-file-earmark-check", tone: "success" },
-    { title: "New team member invited", detail: "A workspace invitation is pending.", time: "3 hours ago", icon: "bi-person-plus", tone: "primary" },
+    {
+        title: "Inventory is running low",
+        detail: "4 products need a restock review.",
+        time: "12 min ago",
+        icon: "bi-exclamation-triangle",
+        tone: "warning",
+    },
+    {
+        title: "Weekly report is ready",
+        detail: "Your performance summary is available.",
+        time: "1 hour ago",
+        icon: "bi-file-earmark-check",
+        tone: "success",
+    },
+    {
+        title: "New team member invited",
+        detail: "A workspace invitation is pending.",
+        time: "3 hours ago",
+        icon: "bi-person-plus",
+        tone: "primary",
+    },
 ];
 
 export const dateRanges = ["Last 7 days", "Last 30 days", "Last 90 days", "This year"];

@@ -484,8 +484,7 @@
         gap: 15px;
         padding: 20px;
         background:
-            radial-gradient(ellipse at 90% 2%, rgb(96 142 194 / 10%), transparent 18rem),
-            #fff;
+            radial-gradient(ellipse at 90% 2%, rgb(96 142 194 / 10%), transparent 18rem), #fff;
     }
 
     .previewTop,
@@ -525,8 +524,7 @@
         border-radius: 14px;
         background:
             linear-gradient(90deg, rgb(105 126 154 / 4%) 1px, transparent 1px),
-            linear-gradient(rgb(105 126 154 / 4%) 1px, transparent 1px),
-            #fbfcfe;
+            linear-gradient(rgb(105 126 154 / 4%) 1px, transparent 1px), #fbfcfe;
         background-size: 24px 24px;
     }
 

@@ -21,14 +21,13 @@ function Story() {
                     />
                     <p className="text-body-secondary">
                         At {siteData.brand}, our kitchen follows the seasons and lets the
-                        ingredients lead. We bring together regional Indian flavours, freshly
-                        ground spices, and the gentle smokiness of the charcoal fire.
+                        ingredients lead. We bring together regional Indian flavours, freshly ground
+                        spices, and the gentle smokiness of the charcoal fire.
                     </p>
                     <p className="text-body-secondary">
                         The menu is designed for the middle of the table. Start with a few small
-                        plates, find a favourite from the grill, and leave room for something
-                        sweet. Come for a quick lunch or make an evening of it with people you
-                        love.
+                        plates, find a favourite from the grill, and leave room for something sweet.
+                        Come for a quick lunch or make an evening of it with people you love.
                     </p>
                     <div className="row g-3 mt-2">
                         <div className="col-sm-6">

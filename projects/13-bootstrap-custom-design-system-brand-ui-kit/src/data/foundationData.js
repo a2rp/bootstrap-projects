@@ -10,7 +10,12 @@ export const typeScale = [
     { label: "Display", sample: "Aa", className: "display-4", size: "clamp(2.5rem, 6vw, 4rem)" },
     { label: "Heading 1", sample: "Clear hierarchy", className: "h1", size: "2.5rem" },
     { label: "Heading 2", sample: "Helpful structure", className: "h2", size: "2rem" },
-    { label: "Body", sample: "Readable text supports every interface decision.", className: "fs-6", size: "1rem" },
+    {
+        label: "Body",
+        sample: "Readable text supports every interface decision.",
+        className: "fs-6",
+        size: "1rem",
+    },
 ];
 
 export const spacingScale = [

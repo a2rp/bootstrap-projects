@@ -584,7 +584,6 @@
         border-radius: 10px;
         background: #f4f8fa;
         outline-offset: 2px;
-
     }
 
     .horizontalDemo:focus-visible,
@@ -986,7 +985,6 @@
         color: var(--flow-ink);
         background: white;
         outline-offset: 2px;
-
     }
 
     .challengeTable:focus-visible {

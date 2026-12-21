@@ -29,7 +29,8 @@ const Pricing = () => {
                 ))}
             </div>
             <p className="small text-body-secondary text-center mt-4 mb-0">
-                Sample prices are in US dollars and shown per member. This demo does not process payments.
+                Sample prices are in US dollars and shown per member. This demo does not process
+                payments.
             </p>
         </section>
     );

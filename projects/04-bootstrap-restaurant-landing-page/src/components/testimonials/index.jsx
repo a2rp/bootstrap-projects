@@ -42,7 +42,8 @@ function Testimonials() {
                     ))}
                 </div>
                 <p className="small text-body-secondary mt-3 mb-0">
-                    These reviews and names are fictional sample content, not verified customer feedback.
+                    These reviews and names are fictional sample content, not verified customer
+                    feedback.
                 </p>
             </div>
         </section>

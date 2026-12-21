@@ -36,7 +36,10 @@ function App() {
     function addProductToCart() {
         const bundle = productData.bundleOptions.find((option) => option.id === bundleId);
         cart.addItem(productData, bundleId, quantity);
-        setNotice({ key: Date.now(), message: `${productData.name} · ${bundle.label} added to your bag.` });
+        setNotice({
+            key: Date.now(),
+            message: `${productData.name} · ${bundle.label} added to your bag.`,
+        });
     }
 
     function completeDemoOrder() {
@@ -51,8 +54,12 @@ function App() {
                 <section className="container py-5" id="product" aria-labelledby="product-title">
                     <nav aria-label="Breadcrumb" className="mb-4">
                         <ol className="breadcrumb small mb-0">
-                            <li className="breadcrumb-item"><a href="#top">Shop</a></li>
-                            <li className="breadcrumb-item active" aria-current="page">Headphones</li>
+                            <li className="breadcrumb-item">
+                                <a href="#top">Shop</a>
+                            </li>
+                            <li className="breadcrumb-item active" aria-current="page">
+                                Headphones
+                            </li>
                         </ol>
                     </nav>
                     <div className="row align-items-center g-4 g-lg-5">
@@ -76,7 +83,11 @@ function App() {
                     </div>
                 </section>
                 <ProductHighlights product={productData} />
-                <CheckoutForm items={cart.items} subtotal={cart.subtotal} onOrderComplete={completeDemoOrder} />
+                <CheckoutForm
+                    items={cart.items}
+                    subtotal={cart.subtotal}
+                    onOrderComplete={completeDemoOrder}
+                />
             </main>
             <Footer />
             <CartOffcanvas

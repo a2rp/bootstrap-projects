@@ -138,7 +138,9 @@
         border-radius: 999px;
         color: #fff;
         background: var(--variable-blue);
-        transition: background 160ms ease, transform 160ms ease;
+        transition:
+            background 160ms ease,
+            transform 160ms ease;
     }
 
     .primaryAction:hover {
@@ -393,7 +395,9 @@
         border: 1px solid var(--variable-line);
         border-radius: 15px;
         background: rgb(251 253 254 / 88%);
-        transition: transform 170ms ease, box-shadow 170ms ease;
+        transition:
+            transform 170ms ease,
+            box-shadow 170ms ease;
     }
 
     .scopeCards article:hover {
@@ -483,7 +487,9 @@
         font-size: 10px;
         text-align: left;
         cursor: pointer;
-        transition: border-color 150ms ease, background 150ms ease;
+        transition:
+            border-color 150ms ease,
+            background 150ms ease;
     }
 
     .themeChoices button:hover,
@@ -551,8 +557,7 @@
         padding: 21px;
         color: #dce9f0;
         background:
-            radial-gradient(circle at 100% 100%, rgb(51 125 171 / 13%), transparent 38%),
-            #18364d;
+            radial-gradient(circle at 100% 100%, rgb(51 125 171 / 13%), transparent 38%), #18364d;
     }
 
     .previewDark {
@@ -583,7 +588,9 @@
         background: var(--preview-surface);
         font-size: var(--demo-type);
         box-shadow: 0 16px 34px rgb(0 0 0 / 12%);
-        transition: background 180ms ease, color 180ms ease;
+        transition:
+            background 180ms ease,
+            color 180ms ease;
     }
 
     .previewTitle {
@@ -934,8 +941,7 @@
         padding: 20px;
         border: 1px solid var(--variable-line);
         border-radius: 14px;
-        background:
-            linear-gradient(135deg, #f9fcfe, #e6f0f6);
+        background: linear-gradient(135deg, #f9fcfe, #e6f0f6);
     }
 
     .demoOuter,
@@ -1201,7 +1207,9 @@
         border: 1px solid var(--variable-line);
         border-radius: 11px;
         background: #fbfdfe;
-        transition: border-color 150ms ease, transform 150ms ease;
+        transition:
+            border-color 150ms ease,
+            transform 150ms ease;
     }
 
     .topicNavigation a:last-child {

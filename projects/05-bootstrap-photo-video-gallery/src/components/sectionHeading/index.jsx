@@ -1,7 +1,9 @@
 function SectionHeading({ eyebrow, title, description, titleId, className = "" }) {
     return (
         <div className={`mb-4 ${className}`.trim()}>
-            {eyebrow ? <p className="small fw-semibold text-uppercase text-primary mb-2">{eyebrow}</p> : null}
+            {eyebrow ? (
+                <p className="small fw-semibold text-uppercase text-primary mb-2">{eyebrow}</p>
+            ) : null}
             <h2 className="display-6 fw-semibold mb-3" id={titleId}>
                 {title}
             </h2>

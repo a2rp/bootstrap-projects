@@ -408,8 +408,16 @@
         border: 1px solid #e1e4e9;
         border-radius: 10px;
         background-color: #eff1f4;
-        background-image: linear-gradient(45deg, #e1e4e9 25%, transparent 25%), linear-gradient(-45deg, #e1e4e9 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #e1e4e9 75%), linear-gradient(-45deg, transparent 75%, #e1e4e9 75%);
-        background-position: 0 0, 0 9px, 9px -9px, -9px 0;
+        background-image:
+            linear-gradient(45deg, #e1e4e9 25%, transparent 25%),
+            linear-gradient(-45deg, #e1e4e9 25%, transparent 25%),
+            linear-gradient(45deg, transparent 75%, #e1e4e9 75%),
+            linear-gradient(-45deg, transparent 75%, #e1e4e9 75%);
+        background-position:
+            0 0,
+            0 9px,
+            9px -9px,
+            -9px 0;
         background-size: 18px 18px;
     }
 
@@ -493,7 +501,11 @@
         .previewBackdrop {
             border-color: #555c65;
             background-color: #424850;
-            background-image: linear-gradient(45deg, #4b515a 25%, transparent 25%), linear-gradient(-45deg, #4b515a 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #4b515a 75%), linear-gradient(-45deg, transparent 75%, #4b515a 75%);
+            background-image:
+                linear-gradient(45deg, #4b515a 25%, transparent 25%),
+                linear-gradient(-45deg, #4b515a 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, #4b515a 75%),
+                linear-gradient(-45deg, transparent 75%, #4b515a 75%);
         }
 
         .previewCard {

@@ -117,7 +117,10 @@
                     font-size: 0.87rem;
                     font-weight: 750;
                     text-decoration: none;
-                    transition: color 160ms ease, background-color 160ms ease, transform 160ms ease;
+                    transition:
+                        color 160ms ease,
+                        background-color 160ms ease,
+                        transform 160ms ease;
 
                     svg {
                         width: 1rem;
@@ -169,7 +172,12 @@
                     border: 1px dashed #b6c8b7;
                     border-radius: 0.85rem;
                     background:
-                        linear-gradient(90deg, transparent 49.5%, rgb(56 110 72 / 6%) 49.5% 50.5%, transparent 50.5%),
+                        linear-gradient(
+                            90deg,
+                            transparent 49.5%,
+                            rgb(56 110 72 / 6%) 49.5% 50.5%,
+                            transparent 50.5%
+                        ),
                         #f8fbf6;
 
                     .gutterCard {
@@ -233,8 +241,12 @@
                         border-radius: 0.15rem;
                     }
 
-                    .spaceSwatch { background: #f7e8c8; }
-                    .contentSwatch { background: #c7dfc5; }
+                    .spaceSwatch {
+                        background: #f7e8c8;
+                    }
+                    .contentSwatch {
+                        background: #c7dfc5;
+                    }
                 }
             }
         }
@@ -433,7 +445,10 @@
                 border: 1px solid var(--gutter-line);
                 border-radius: 0.95rem;
                 background: #fff;
-                transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+                transition:
+                    transform 160ms ease,
+                    border-color 160ms ease,
+                    box-shadow 160ms ease;
 
                 .directionIcon {
                     display: grid;
@@ -600,12 +615,24 @@
                     background: var(--gutter-accent);
                 }
 
-                .scale0 { width: 0; }
-                .scale1 { width: 14%; }
-                .scale2 { width: 28%; }
-                .scale3 { width: 43%; }
-                .scale4 { width: 66%; }
-                .scale5 { width: 100%; }
+                .scale0 {
+                    width: 0;
+                }
+                .scale1 {
+                    width: 14%;
+                }
+                .scale2 {
+                    width: 28%;
+                }
+                .scale3 {
+                    width: 43%;
+                }
+                .scale4 {
+                    width: 66%;
+                }
+                .scale5 {
+                    width: 100%;
+                }
             }
 
             .scaleCard {
@@ -1378,7 +1405,9 @@
                     font-size: 0.78rem;
                     font-weight: 800;
                     text-decoration: none;
-                    transition: border-color 160ms ease, background-color 160ms ease;
+                    transition:
+                        border-color 160ms ease,
+                        background-color 160ms ease;
 
                     svg {
                         width: 0.9rem;
@@ -1411,7 +1440,10 @@
                 background: #fff;
                 color: var(--gutter-ink);
                 text-decoration: none;
-                transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+                transition:
+                    border-color 160ms ease,
+                    background-color 160ms ease,
+                    transform 160ms ease;
 
                 span {
                     color: var(--gutter-muted);

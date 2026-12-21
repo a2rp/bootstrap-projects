@@ -9,7 +9,9 @@
     min-height: 100vh;
     padding: 34px 24px 82px;
     color: var(--stretch-ink);
-    background: radial-gradient(ellipse at 92% 1%, rgb(64 148 171 / 13%), transparent 34rem), var(--stretch-paper);
+    background:
+        radial-gradient(ellipse at 92% 1%, rgb(64 148 171 / 13%), transparent 34rem),
+        var(--stretch-paper);
 
     .content {
         display: grid;
@@ -462,7 +464,9 @@
         border-radius: 14px;
         background: #fff;
         box-shadow: 0 14px 34px rgb(31 74 89 / 8%);
-        transition: transform 160ms ease, box-shadow 160ms ease;
+        transition:
+            transform 160ms ease,
+            box-shadow 160ms ease;
 
         .demoImage {
             display: grid;

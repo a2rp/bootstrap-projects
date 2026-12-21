@@ -110,7 +110,10 @@
             gap: 0.65rem;
             font-weight: 700;
             text-decoration: none;
-            transition: color 160ms ease, background-color 160ms ease, transform 160ms ease;
+            transition:
+                color 160ms ease,
+                background-color 160ms ease,
+                transform 160ms ease;
 
             svg {
                 flex: 0 0 auto;

@@ -32,7 +32,10 @@ const FeaturedArticle = ({ article }) => {
                     <span aria-hidden="true"> · </span>
                     {article.readingTime} min read
                 </p>
-                <Link className="btn btn-dark rounded-pill px-4 py-2" to={`/articles/${article.slug}`}>
+                <Link
+                    className="btn btn-dark rounded-pill px-4 py-2"
+                    to={`/articles/${article.slug}`}
+                >
                     Read the story <i className="bi bi-arrow-up-right ms-2" aria-hidden="true" />
                 </Link>
             </div>

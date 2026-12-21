@@ -127,8 +127,7 @@
         border: 1px solid #deebee;
         border-radius: 22px;
         background:
-            radial-gradient(ellipse at 90% 8%, rgb(103 178 196 / 18%), transparent 58%),
-            #fcfeff;
+            radial-gradient(ellipse at 90% 8%, rgb(103 178 196 / 18%), transparent 58%), #fcfeff;
         box-shadow: 0 24px 60px rgb(36 77 92 / 9%);
     }
 
@@ -420,7 +419,9 @@
             font-size: 0.64rem;
             font-weight: 700;
             text-decoration: none;
-            transition: background-color 140ms ease, color 140ms ease;
+            transition:
+                background-color 140ms ease,
+                color 140ms ease;
         }
 
         > a:hover {
@@ -468,7 +469,6 @@
         scroll-behavior: smooth;
         scrollbar-color: #9bbbc4 #edf3f4;
         scrollbar-width: thin;
-
     }
 
     .scrollPane:focus-visible {

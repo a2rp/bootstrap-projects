@@ -54,7 +54,9 @@ function GalleryModal({ media, onClose }) {
                     <div className="modal-header border-secondary">
                         <div>
                             <p className="small text-uppercase text-info fw-semibold mb-1">
-                                {media ? `${media.category} | ${media.type === "video" ? "Video" : "Photo"}` : "Gallery media"}
+                                {media
+                                    ? `${media.category} | ${media.type === "video" ? "Video" : "Photo"}`
+                                    : "Gallery media"}
                             </p>
                             <h2 className="modal-title h4" id="gallery-media-modal-title">
                                 {media?.title || "Selected media"}
@@ -82,15 +84,25 @@ function GalleryModal({ media, onClose }) {
                                     Your browser does not support HTML video.
                                 </video>
                             ) : (
-                                <img className="d-block img-fluid rounded mx-auto" src={media.src} alt={media.alt} />
+                                <img
+                                    className="d-block img-fluid rounded mx-auto"
+                                    src={media.src}
+                                    alt={media.alt}
+                                />
                             )
                         ) : (
-                            <p className="text-white-50 mb-0">Choose a photo or video to preview it.</p>
+                            <p className="text-white-50 mb-0">
+                                Choose a photo or video to preview it.
+                            </p>
                         )}
                         {media ? <p className="text-white-50 mt-3 mb-0">{media.caption}</p> : null}
                     </div>
                     <div className="modal-footer border-secondary">
-                        <button className="btn btn-outline-light rounded-pill px-4" type="button" data-bs-dismiss="modal">
+                        <button
+                            className="btn btn-outline-light rounded-pill px-4"
+                            type="button"
+                            data-bs-dismiss="modal"
+                        >
                             Close viewer
                         </button>
                     </div>

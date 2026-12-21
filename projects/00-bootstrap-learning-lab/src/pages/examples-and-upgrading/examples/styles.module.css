@@ -134,7 +134,9 @@
         border-radius: 999px;
         color: #fff;
         background: var(--example-violet);
-        transition: background 160ms ease, transform 160ms ease;
+        transition:
+            background 160ms ease,
+            transform 160ms ease;
     }
 
     .primaryButton:hover {
@@ -186,8 +188,7 @@
         border-radius: 20px;
         color: #f7effb;
         background:
-            radial-gradient(circle at 100% 0%, rgb(196 122 221 / 22%), transparent 41%),
-            #39264f;
+            radial-gradient(circle at 100% 0%, rgb(196 122 221 / 22%), transparent 41%), #39264f;
         box-shadow: 0 28px 60px rgb(53 32 73 / 22%);
         transform: rotate(1.3deg);
     }
@@ -468,7 +469,10 @@
             font-size: 10px;
             font-weight: 700;
             text-align: left;
-            transition: color 150ms ease, background 150ms ease, border-color 150ms ease;
+            transition:
+                color 150ms ease,
+                background 150ms ease,
+                border-color 150ms ease;
         }
 
         button:hover {
@@ -531,7 +535,10 @@
         border: 1px solid #e7ddec;
         border-radius: 13px;
         background: linear-gradient(145deg, #fff 0%, #fbf8fc 100%);
-        transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+        transition:
+            border-color 160ms ease,
+            transform 160ms ease,
+            box-shadow 160ms ease;
 
         h4 {
             margin: 18px 0 6px;
@@ -692,8 +699,7 @@
         border: 1px solid #d9c9e5;
         border-radius: 21px;
         background:
-            radial-gradient(ellipse at 0% 100%, rgb(234 223 244 / 75%), transparent 43%),
-            #f4eef8;
+            radial-gradient(ellipse at 0% 100%, rgb(234 223 244 / 75%), transparent 43%), #f4eef8;
     }
 
     .studyIntro {
@@ -871,7 +877,9 @@
             border: 1px solid var(--example-line);
             border-radius: 13px;
             background: rgb(255 255 255 / 75%);
-            transition: border-color 160ms ease, transform 160ms ease;
+            transition:
+                border-color 160ms ease,
+                transform 160ms ease;
         }
 
         a:hover {

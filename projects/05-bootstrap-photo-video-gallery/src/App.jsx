@@ -43,7 +43,10 @@ function App() {
 
     return (
         <div className="min-vh-100 bg-body text-body">
-            <a className="visually-hidden-focusable position-absolute top-0 start-0 p-3 bg-body" href="#gallery">
+            <a
+                className="visually-hidden-focusable position-absolute top-0 start-0 p-3 bg-body"
+                href="#gallery"
+            >
                 Skip to collection
             </a>
             <Navigation />
@@ -71,7 +74,9 @@ function App() {
                         </div>
                     </div>
                     <p className="small text-body-secondary mb-3" aria-live="polite">
-                        Showing <span className="fw-semibold text-body">{filteredMedia.length}</span> of {galleryData.length} frames
+                        Showing{" "}
+                        <span className="fw-semibold text-body">{filteredMedia.length}</span> of{" "}
+                        {galleryData.length} frames
                     </p>
                     <MediaGrid items={filteredMedia} onSelect={setSelectedMedia} />
                 </section>
@@ -91,29 +96,45 @@ function App() {
                             <div className="col-lg-6">
                                 <ul className="list-unstyled mb-0">
                                     <li className="d-flex gap-3 border-bottom py-3">
-                                        <i className="bi bi-folder2-open text-primary fs-4" aria-hidden="true" />
+                                        <i
+                                            className="bi bi-folder2-open text-primary fs-4"
+                                            aria-hidden="true"
+                                        />
                                         <div>
                                             <h3 className="h6 fw-semibold mb-1">Local by design</h3>
                                             <p className="small text-body-secondary mb-0">
-                                                Photos, video, and posters are bundled with the project.
+                                                Photos, video, and posters are bundled with the
+                                                project.
                                             </p>
                                         </div>
                                     </li>
                                     <li className="d-flex gap-3 border-bottom py-3">
-                                        <i className="bi bi-aspect-ratio text-primary fs-4" aria-hidden="true" />
+                                        <i
+                                            className="bi bi-aspect-ratio text-primary fs-4"
+                                            aria-hidden="true"
+                                        />
                                         <div>
-                                            <h3 className="h6 fw-semibold mb-1">One focused viewer</h3>
+                                            <h3 className="h6 fw-semibold mb-1">
+                                                One focused viewer
+                                            </h3>
                                             <p className="small text-body-secondary mb-0">
-                                                View photos at a larger size or play video with native controls.
+                                                View photos at a larger size or play video with
+                                                native controls.
                                             </p>
                                         </div>
                                     </li>
                                     <li className="d-flex gap-3 py-3">
-                                        <i className="bi bi-phone text-primary fs-4" aria-hidden="true" />
+                                        <i
+                                            className="bi bi-phone text-primary fs-4"
+                                            aria-hidden="true"
+                                        />
                                         <div>
-                                            <h3 className="h6 fw-semibold mb-1">Comfortable on every screen</h3>
+                                            <h3 className="h6 fw-semibold mb-1">
+                                                Comfortable on every screen
+                                            </h3>
                                             <p className="small text-body-secondary mb-0">
-                                                Bootstrap grid and responsive navigation adapt from phone to desktop.
+                                                Bootstrap grid and responsive navigation adapt from
+                                                phone to desktop.
                                             </p>
                                         </div>
                                     </li>

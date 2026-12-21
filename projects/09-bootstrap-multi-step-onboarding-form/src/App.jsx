@@ -18,10 +18,22 @@ function App() {
 
     function renderStep() {
         if (form.currentStep === 0) {
-            return <AccountStep values={form.values} errors={form.errors} onChange={form.updateField} />;
+            return (
+                <AccountStep
+                    values={form.values}
+                    errors={form.errors}
+                    onChange={form.updateField}
+                />
+            );
         }
         if (form.currentStep === 1) {
-            return <ProfileStep values={form.values} errors={form.errors} onChange={form.updateField} />;
+            return (
+                <ProfileStep
+                    values={form.values}
+                    errors={form.errors}
+                    onChange={form.updateField}
+                />
+            );
         }
         if (form.currentStep === 2) {
             return (
@@ -43,10 +55,18 @@ function App() {
                 {siteData.announcement}
             </div>
 
-            <nav className="navbar navbar-expand-md bg-body border-bottom sticky-top" aria-label="Main navigation">
+            <nav
+                className="navbar navbar-expand-md bg-body border-bottom sticky-top"
+                aria-label="Main navigation"
+            >
                 <div className="container">
-                    <a className="navbar-brand fw-bold d-flex align-items-center gap-2" href="#overview">
-                                <span className={`${styles.brandMark} rounded-3 bg-primary text-white d-inline-flex align-items-center justify-content-center`}>
+                    <a
+                        className="navbar-brand fw-bold d-flex align-items-center gap-2"
+                        href="#overview"
+                    >
+                        <span
+                            className={`${styles.brandMark} rounded-3 bg-primary text-white d-inline-flex align-items-center justify-content-center`}
+                        >
                             <i className="bi bi-compass-fill" aria-hidden="true" />
                         </span>
                         {siteData.name}
@@ -92,16 +112,24 @@ function App() {
                 <section className="container py-5" id="overview" aria-labelledby="page-title">
                     <div className="row align-items-center gy-4">
                         <div className="col-lg-7">
-                            <p className="small text-primary fw-semibold text-uppercase mb-2">A calmer first step</p>
-                            <h1 className="display-5 fw-bold mb-3" id="page-title">Start with a little direction.</h1>
-                    <p className={`${styles.introCopy} lead text-body-secondary mb-4`}>
-                                A good workspace starts by understanding the people and priorities behind it. Take a few guided steps, then review everything in one place.
+                            <p className="small text-primary fw-semibold text-uppercase mb-2">
+                                A calmer first step
+                            </p>
+                            <h1 className="display-5 fw-bold mb-3" id="page-title">
+                                Start with a little direction.
+                            </h1>
+                            <p className={`${styles.introCopy} lead text-body-secondary mb-4`}>
+                                A good workspace starts by understanding the people and priorities
+                                behind it. Take a few guided steps, then review everything in one
+                                place.
                             </p>
                             <a className="btn btn-primary btn-lg" href="#onboarding">
-                                {siteData.actions.start}<i className="bi bi-arrow-down-right ms-2" aria-hidden="true" />
+                                {siteData.actions.start}
+                                <i className="bi bi-arrow-down-right ms-2" aria-hidden="true" />
                             </a>
                             <span className="small text-body-secondary ms-3 d-inline-block mt-3 mt-sm-0">
-                                <i className="bi bi-clock me-1" aria-hidden="true" />About 2 minutes
+                                <i className="bi bi-clock me-1" aria-hidden="true" />
+                                About 2 minutes
                             </span>
                         </div>
                         <div className="col-lg-5">
@@ -109,17 +137,49 @@ function App() {
                                 <div className="card-body p-4">
                                     <div className="d-flex align-items-start gap-3 mb-3">
                                         <span className="rounded-3 bg-primary-subtle text-primary p-3">
-                                            <i className="bi bi-signpost-split fs-4" aria-hidden="true" />
+                                            <i
+                                                className="bi bi-signpost-split fs-4"
+                                                aria-hidden="true"
+                                            />
                                         </span>
                                         <div>
-                                            <h2 className="h5 fw-bold mb-1">A clear path through setup</h2>
-                                            <p className="small text-body-secondary mb-0">Four focused steps, with your choices visible before you finish.</p>
+                                            <h2 className="h5 fw-bold mb-1">
+                                                A clear path through setup
+                                            </h2>
+                                            <p className="small text-body-secondary mb-0">
+                                                Four focused steps, with your choices visible before
+                                                you finish.
+                                            </p>
                                         </div>
                                     </div>
                                     <ul className="list-unstyled d-grid gap-3 mb-0">
-                                        <li className="d-flex gap-2"><i className="bi bi-check-circle text-success" aria-hidden="true" /><span className="small">Move forward and back without losing your entries</span></li>
-                                        <li className="d-flex gap-2"><i className="bi bi-check-circle text-success" aria-hidden="true" /><span className="small">Get helpful validation before each next step</span></li>
-                                        <li className="d-flex gap-2"><i className="bi bi-check-circle text-success" aria-hidden="true" /><span className="small">Review or edit details before the demo finishes</span></li>
+                                        <li className="d-flex gap-2">
+                                            <i
+                                                className="bi bi-check-circle text-success"
+                                                aria-hidden="true"
+                                            />
+                                            <span className="small">
+                                                Move forward and back without losing your entries
+                                            </span>
+                                        </li>
+                                        <li className="d-flex gap-2">
+                                            <i
+                                                className="bi bi-check-circle text-success"
+                                                aria-hidden="true"
+                                            />
+                                            <span className="small">
+                                                Get helpful validation before each next step
+                                            </span>
+                                        </li>
+                                        <li className="d-flex gap-2">
+                                            <i
+                                                className="bi bi-check-circle text-success"
+                                                aria-hidden="true"
+                                            />
+                                            <span className="small">
+                                                Review or edit details before the demo finishes
+                                            </span>
+                                        </li>
                                     </ul>
                                 </div>
                             </div>
@@ -127,7 +187,11 @@ function App() {
                     </div>
                 </section>
 
-                <section className="container pb-5" id="onboarding" aria-labelledby="onboarding-title">
+                <section
+                    className="container pb-5"
+                    id="onboarding"
+                    aria-labelledby="onboarding-title"
+                >
                     <div className="row justify-content-center">
                         <div className="col-lg-9 col-xl-8">
                             <div className="card border-0 shadow-sm rounded-4">
@@ -138,24 +202,36 @@ function App() {
                                         <>
                                             <div className="d-flex justify-content-between align-items-start gap-3 mb-4">
                                                 <div>
-                                                    <p className="small fw-semibold text-primary text-uppercase mb-2">Your guided setup</p>
-                                                    <h2 className="h3 fw-bold mb-1" id="onboarding-title">Let’s get you started</h2>
-                                                    <p className="text-body-secondary mb-0">Share a few details to shape your sample workspace.</p>
+                                                    <p className="small fw-semibold text-primary text-uppercase mb-2">
+                                                        Your guided setup
+                                                    </p>
+                                                    <h2
+                                                        className="h3 fw-bold mb-1"
+                                                        id="onboarding-title"
+                                                    >
+                                                        Let’s get you started
+                                                    </h2>
+                                                    <p className="text-body-secondary mb-0">
+                                                        Share a few details to shape your sample
+                                                        workspace.
+                                                    </p>
                                                 </div>
                                                 <span className="badge rounded-pill text-bg-light border d-none d-sm-inline-flex align-items-center gap-2">
-                                                    <i className="bi bi-lock" aria-hidden="true" />Demo only
+                                                    <i className="bi bi-lock" aria-hidden="true" />
+                                                    Demo only
                                                 </span>
                                             </div>
 
-                                            <ProgressIndicator steps={onboardingSteps} currentStep={form.currentStep} />
+                                            <ProgressIndicator
+                                                steps={onboardingSteps}
+                                                currentStep={form.currentStep}
+                                            />
                                             <SectionHeading
                                                 eyebrow={`Step ${String(form.currentStep + 1).padStart(2, "0")}`}
                                                 title={activeStep.label}
                                                 description={activeStep.description}
                                             />
-                                            <div key={activeStep.id}>
-                                                {renderStep()}
-                                            </div>
+                                            <div key={activeStep.id}>{renderStep()}</div>
                                             <StepNavigation
                                                 currentStep={form.currentStep}
                                                 onBack={form.previousStep}
@@ -168,7 +244,8 @@ function App() {
                             </div>
                             <p className="text-center small text-body-secondary mt-3 mb-0">
                                 <i className="bi bi-shield-check me-1" aria-hidden="true" />
-                                Your entries stay in this page and are cleared when you leave or refresh.
+                                Your entries stay in this page and are cleared when you leave or
+                                refresh.
                             </p>
                         </div>
                     </div>

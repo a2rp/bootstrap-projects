@@ -29,16 +29,24 @@ function TaskItem({ task, onToggle, onEdit, onDelete }) {
                     />
                     <div className="flex-grow-1">
                         <div className="d-flex flex-wrap align-items-center gap-2 mb-1">
-                            <h3 className={`h6 fw-semibold mb-0 ${task.completed ? "text-decoration-line-through text-body-secondary" : ""}`}>
+                            <h3
+                                className={`h6 fw-semibold mb-0 ${task.completed ? "text-decoration-line-through text-body-secondary" : ""}`}
+                            >
                                 {task.title}
                             </h3>
-                            <span className={`badge rounded-pill ${priorityStyles[task.priority] ?? "text-bg-secondary"}`}>
+                            <span
+                                className={`badge rounded-pill ${priorityStyles[task.priority] ?? "text-bg-secondary"}`}
+                            >
                                 {task.priority} priority
                             </span>
                         </div>
-                        {task.description && <p className="text-body-secondary small mb-2">{task.description}</p>}
+                        {task.description && (
+                            <p className="text-body-secondary small mb-2">{task.description}</p>
+                        )}
                         <div className="d-flex flex-wrap align-items-center gap-2 small text-body-secondary">
-                            <span className="badge border text-body-secondary fw-normal">{task.category}</span>
+                            <span className="badge border text-body-secondary fw-normal">
+                                {task.category}
+                            </span>
                             {dueDateLabel && (
                                 <span>
                                     <i className="bi bi-calendar3 me-1" aria-hidden="true" />

@@ -116,7 +116,10 @@
                     font-size: 0.88rem;
                     font-weight: 750;
                     text-decoration: none;
-                    transition: color 160ms ease, background-color 160ms ease, transform 160ms ease;
+                    transition:
+                        color 160ms ease,
+                        background-color 160ms ease,
+                        transform 160ms ease;
 
                     svg {
                         width: 1rem;
@@ -352,7 +355,10 @@
                 border: 1px solid var(--breakpoint-line);
                 border-radius: 1rem;
                 background: #fff;
-                transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+                transition:
+                    border-color 180ms ease,
+                    transform 180ms ease,
+                    box-shadow 180ms ease;
 
                 .tierIndex {
                     position: absolute;
@@ -417,12 +423,24 @@
                         background: var(--breakpoint-accent);
                     }
 
-                    .tierXs { width: 16%; }
-                    .tierSm { width: 29%; }
-                    .tierMd { width: 43%; }
-                    .tierLg { width: 58%; }
-                    .tierXl { width: 76%; }
-                    .tierXxl { width: 100%; }
+                    .tierXs {
+                        width: 16%;
+                    }
+                    .tierSm {
+                        width: 29%;
+                    }
+                    .tierMd {
+                        width: 43%;
+                    }
+                    .tierLg {
+                        width: 58%;
+                    }
+                    .tierXl {
+                        width: 76%;
+                    }
+                    .tierXxl {
+                        width: 100%;
+                    }
                 }
             }
 
@@ -1173,7 +1191,10 @@
                 background: #fff;
                 color: var(--breakpoint-ink);
                 text-decoration: none;
-                transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+                transition:
+                    border-color 160ms ease,
+                    background-color 160ms ease,
+                    transform 160ms ease;
 
                 span {
                     color: var(--breakpoint-muted);

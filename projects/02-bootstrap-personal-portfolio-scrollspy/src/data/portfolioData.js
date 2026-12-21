@@ -4,8 +4,7 @@ const portfolioData = {
         role: "MERN Full Stack Developer",
         introduction:
             "I build responsive web applications across the frontend and backend, turning practical ideas into useful digital products.",
-        about:
-            "My work spans user interfaces, REST APIs, and data-driven applications. I enjoy learning by building, refining the details, and making each project clear and easy to use.",
+        about: "My work spans user interfaces, REST APIs, and data-driven applications. I enjoy learning by building, refining the details, and making each project clear and easy to use.",
         location: "Bengaluru, Karnataka, India",
         image: "/profile.png",
         website: "https://www.ashishranjan.net",
@@ -64,8 +63,7 @@ const portfolioData = {
         },
         {
             name: "Prativishwa Desktop Application",
-            description:
-                "An all-in-one desktop application built with Java and Apache Derby.",
+            description: "An all-in-one desktop application built with Java and Apache Derby.",
             period: "Jan 2014 - Jan 2015",
             technologies: ["Java", "Apache Derby"],
         },

@@ -117,7 +117,10 @@
                     font-size: 0.87rem;
                     font-weight: 750;
                     text-decoration: none;
-                    transition: color 160ms ease, background-color 160ms ease, transform 160ms ease;
+                    transition:
+                        color 160ms ease,
+                        background-color 160ms ease,
+                        transform 160ms ease;
 
                     svg {
                         width: 1rem;
@@ -583,10 +586,18 @@
                     background: var(--column-accent);
                 }
 
-                .fractionQuarter { width: 25%; }
-                .fractionThird { width: 33.333%; }
-                .fractionHalf { width: 50%; }
-                .fractionThreeQuarter { width: 75%; }
+                .fractionQuarter {
+                    width: 25%;
+                }
+                .fractionThird {
+                    width: 33.333%;
+                }
+                .fractionHalf {
+                    width: 50%;
+                }
+                .fractionThreeQuarter {
+                    width: 75%;
+                }
             }
         }
 
@@ -756,9 +767,15 @@
                         background: var(--column-accent);
                     }
 
-                    .demoFull { width: 100%; }
-                    .demoHalf { width: 50%; }
-                    .demoThird { width: 33.333%; }
+                    .demoFull {
+                        width: 100%;
+                    }
+                    .demoHalf {
+                        width: 50%;
+                    }
+                    .demoThird {
+                        width: 33.333%;
+                    }
                 }
 
                 > p {
@@ -950,7 +967,11 @@
 
                     .offsetSpace {
                         border-radius: 0.55rem;
-                        background: repeating-linear-gradient(135deg, #f2e6eb 0 0.35rem, #fff 0.35rem 0.7rem);
+                        background: repeating-linear-gradient(
+                            135deg,
+                            #f2e6eb 0 0.35rem,
+                            #fff 0.35rem 0.7rem
+                        );
                     }
 
                     b {
@@ -1396,7 +1417,9 @@
                     font-size: 0.78rem;
                     font-weight: 800;
                     text-decoration: none;
-                    transition: border-color 160ms ease, background-color 160ms ease;
+                    transition:
+                        border-color 160ms ease,
+                        background-color 160ms ease;
 
                     svg {
                         width: 0.9rem;
@@ -1429,7 +1452,10 @@
                 background: #fff;
                 color: var(--column-ink);
                 text-decoration: none;
-                transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+                transition:
+                    border-color 160ms ease,
+                    background-color 160ms ease,
+                    transform 160ms ease;
 
                 span {
                     color: var(--column-muted);

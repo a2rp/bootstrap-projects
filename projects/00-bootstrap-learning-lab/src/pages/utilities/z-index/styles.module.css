@@ -47,7 +47,9 @@
         border: 1px solid #62331e;
         border-radius: 28px;
         color: #fff9f1;
-        background: radial-gradient(circle at 77% 24%, #7a3e22 0, transparent 34%), linear-gradient(125deg, #3b241b, #57311f 65%, #744027);
+        background:
+            radial-gradient(circle at 77% 24%, #7a3e22 0, transparent 34%),
+            linear-gradient(125deg, #3b241b, #57311f 65%, #744027);
         box-shadow: 0 20px 50px #4a291b20;
     }
 
@@ -170,7 +172,9 @@
         min-height: 245px;
         place-items: center;
         padding: 20px;
-        background-image: linear-gradient(#8a6045 1px, transparent 1px), linear-gradient(90deg, #8a6045 1px, transparent 1px);
+        background-image:
+            linear-gradient(#8a6045 1px, transparent 1px),
+            linear-gradient(90deg, #8a6045 1px, transparent 1px);
         background-size: 22px 22px;
     }
 
@@ -487,7 +491,13 @@
         margin-top: 12px;
         border: 1px dashed #d6ae89;
         border-radius: 10px;
-        background: repeating-linear-gradient(135deg, #fffaf4, #fffaf4 9px, #fbf1e6 9px, #fbf1e6 18px);
+        background: repeating-linear-gradient(
+            135deg,
+            #fffaf4,
+            #fffaf4 9px,
+            #fbf1e6 9px,
+            #fbf1e6 18px
+        );
     }
 
     .stackCardBack,
@@ -724,7 +734,13 @@
         place-items: center;
         padding: 14px;
         border-bottom: 1px solid var(--layer-line);
-        background: repeating-linear-gradient(135deg, #fffaf4, #fffaf4 9px, #fbf1e6 9px, #fbf1e6 18px);
+        background: repeating-linear-gradient(
+            135deg,
+            #fffaf4,
+            #fffaf4 9px,
+            #fbf1e6 9px,
+            #fbf1e6 18px
+        );
 
         > span {
             position: absolute;
@@ -781,7 +797,13 @@
         padding: 24px;
         border: 1px solid #e6d2bf;
         border-radius: 13px;
-        background: repeating-linear-gradient(135deg, #fffaf4, #fffaf4 9px, #fbf1e6 9px, #fbf1e6 18px);
+        background: repeating-linear-gradient(
+            135deg,
+            #fffaf4,
+            #fffaf4 9px,
+            #fbf1e6 9px,
+            #fbf1e6 18px
+        );
     }
 
     .contextParent {
@@ -1897,7 +1919,6 @@
             }
         }
     }
-
 
     .hero {
         .heroVisual {

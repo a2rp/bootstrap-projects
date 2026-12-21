@@ -23,7 +23,8 @@ function readTasks() {
                 priority: taskPriorities.includes(task.priority) ? task.priority : "Medium",
                 dueDate: typeof task.dueDate === "string" ? task.dueDate : "",
                 completed: Boolean(task.completed),
-                createdAt: typeof task.createdAt === "string" ? task.createdAt : new Date().toISOString(),
+                createdAt:
+                    typeof task.createdAt === "string" ? task.createdAt : new Date().toISOString(),
             }));
     } catch {
         return copyStarterTasks();

@@ -25,7 +25,8 @@ export const demoTasks = [
     {
         id: "task-101",
         title: "Map the first-run experience",
-        description: "Outline the key steps from workspace invite to a team's first completed task.",
+        description:
+            "Outline the key steps from workspace invite to a team's first completed task.",
         status: "backlog",
         priority: "high",
         assigneeId: "maya",

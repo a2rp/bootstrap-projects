@@ -21,7 +21,9 @@ const CodeBlock = ({ label, children }) => (
             <span>{label}</span>
             <FiCode aria-hidden="true" />
         </div>
-        <pre><code>{children}</code></pre>
+        <pre>
+            <code>{children}</code>
+        </pre>
     </div>
 );
 
@@ -101,7 +103,9 @@ const CodeContents = () => (
 
             <header className={styles.hero}>
                 <div className={styles.heroCopy}>
-                    <p className={styles.eyebrow}><FiArchive aria-hidden="true" /> GETTING STARTED / 03</p>
+                    <p className={styles.eyebrow}>
+                        <FiArchive aria-hidden="true" /> GETTING STARTED / 03
+                    </p>
                     <h1>Know what is inside Bootstrap.</h1>
                     <p className={styles.heroText}>
                         Bootstrap ships ready-to-use CSS and JavaScript builds, smaller focused CSS
@@ -123,20 +127,50 @@ const CodeContents = () => (
                     </div>
                 </div>
                 <div aria-label="Bootstrap files overview" className={styles.heroVisual}>
-                    <div className={styles.visualHeader}><span>BOOTSTRAP PACKAGE</span><FiPackage aria-hidden="true" /></div>
+                    <div className={styles.visualHeader}>
+                        <span>BOOTSTRAP PACKAGE</span>
+                        <FiPackage aria-hidden="true" />
+                    </div>
                     <div className={styles.fileStack}>
-                        <div><FiLayers aria-hidden="true" /><span>CSS</span><small>styles and utilities</small></div>
-                        <div><FiZap aria-hidden="true" /><span>JS</span><small>interactive plugins</small></div>
-                        <div><FiCode aria-hidden="true" /><span>SOURCE</span><small>Sass and JavaScript</small></div>
+                        <div>
+                            <FiLayers aria-hidden="true" />
+                            <span>CSS</span>
+                            <small>styles and utilities</small>
+                        </div>
+                        <div>
+                            <FiZap aria-hidden="true" />
+                            <span>JS</span>
+                            <small>interactive plugins</small>
+                        </div>
+                        <div>
+                            <FiCode aria-hidden="true" />
+                            <span>SOURCE</span>
+                            <small>Sass and JavaScript</small>
+                        </div>
                     </div>
                     <p>Pick the smallest build that covers your actual needs.</p>
                 </div>
             </header>
 
             <div className={styles.quickFacts}>
-                <div><FiLayers aria-hidden="true" /><span><strong>Compiled files</strong> Ready to include</span></div>
-                <div><FiCode aria-hidden="true" /><span><strong>Source files</strong> For customization</span></div>
-                <div><FiShield aria-hidden="true" /><span><strong>Source maps</strong> Helpful while debugging</span></div>
+                <div>
+                    <FiLayers aria-hidden="true" />
+                    <span>
+                        <strong>Compiled files</strong> Ready to include
+                    </span>
+                </div>
+                <div>
+                    <FiCode aria-hidden="true" />
+                    <span>
+                        <strong>Source files</strong> For customization
+                    </span>
+                </div>
+                <div>
+                    <FiShield aria-hidden="true" />
+                    <span>
+                        <strong>Source maps</strong> Helpful while debugging
+                    </span>
+                </div>
             </div>
 
             <section aria-labelledby="compiled-files" className={styles.section}>
@@ -151,14 +185,21 @@ const CodeContents = () => (
                     </p>
                 </div>
                 <div className={styles.treePanel}>
-                    <div className={styles.treeHeader}><span>COMPILED DISTRIBUTION</span><FiArchive aria-hidden="true" /></div>
-                    <pre><code>{compiledTree}</code></pre>
+                    <div className={styles.treeHeader}>
+                        <span>COMPILED DISTRIBUTION</span>
+                        <FiArchive aria-hidden="true" />
+                    </div>
+                    <pre>
+                        <code>{compiledTree}</code>
+                    </pre>
                 </div>
                 <div className={styles.assetGrid}>
                     {assetCards.map(({ icon: Icon, title, file, text, tag }) => (
                         <article className={styles.assetCard} key={file}>
                             <div className={styles.assetTopline}>
-                                <span className={styles.assetIcon}><Icon aria-hidden="true" /></span>
+                                <span className={styles.assetIcon}>
+                                    <Icon aria-hidden="true" />
+                                </span>
                                 <span className={styles.assetTag}>{tag}</span>
                             </div>
                             <h3>{title}</h3>
@@ -184,27 +225,43 @@ const CodeContents = () => (
                     <article className={styles.compareCard}>
                         <span className={styles.compareNumber}>01</span>
                         <h3>Full build</h3>
-                        <p><code>bootstrap.min.css</code></p>
+                        <p>
+                            <code>bootstrap.min.css</code>
+                        </p>
                         <ul>
-                            <li><FiCheck aria-hidden="true" /> Layout and grid</li>
-                            <li><FiCheck aria-hidden="true" /> Content and components</li>
-                            <li><FiCheck aria-hidden="true" /> Utility classes</li>
+                            <li>
+                                <FiCheck aria-hidden="true" /> Layout and grid
+                            </li>
+                            <li>
+                                <FiCheck aria-hidden="true" /> Content and components
+                            </li>
+                            <li>
+                                <FiCheck aria-hidden="true" /> Utility classes
+                            </li>
                         </ul>
                         <strong>Best default for learning and regular app pages.</strong>
                     </article>
                     <article className={styles.compareCard}>
                         <span className={styles.compareNumber}>02</span>
                         <h3>Focused build</h3>
-                        <p><code>bootstrap-grid.min.css</code></p>
+                        <p>
+                            <code>bootstrap-grid.min.css</code>
+                        </p>
                         <ul>
-                            <li><FiCheck aria-hidden="true" /> Grid layout classes</li>
-                            <li><FiCheck aria-hidden="true" /> Flex utilities</li>
+                            <li>
+                                <FiCheck aria-hidden="true" /> Grid layout classes
+                            </li>
+                            <li>
+                                <FiCheck aria-hidden="true" /> Flex utilities
+                            </li>
                             <li className={styles.mutedItem}>No complete component styles</li>
                         </ul>
                         <strong>Use when you deliberately need only that subset.</strong>
                     </article>
                 </div>
-                <CodeBlock label="Import the full build or a focused CSS file">{partialUse}</CodeBlock>
+                <CodeBlock label="Import the full build or a focused CSS file">
+                    {partialUse}
+                </CodeBlock>
             </section>
 
             <section aria-labelledby="javascript-builds" className={styles.section}>
@@ -212,32 +269,65 @@ const CodeContents = () => (
                     <p className={styles.sectionIndex}>03 / JAVASCRIPT BUILDS</p>
                     <h2 id="javascript-builds">Bundle or no bundle?</h2>
                     <p>
-                        The bundle includes Popper, a positioning library used by some plugins.
-                        The non-bundled build does not include Popper, so you must provide Popper
+                        The bundle includes Popper, a positioning library used by some plugins. The
+                        non-bundled build does not include Popper, so you must provide Popper
                         separately if a plugin you use depends on it. If you do not use any
                         JavaScript-powered Bootstrap plugins, you can omit Bootstrap JavaScript.
                     </p>
                 </div>
                 <div className={styles.jsOptions}>
                     <article>
-                        <span className={styles.jsIcon}><FiZap aria-hidden="true" /></span>
-                        <div><h3>Bundle</h3><code>bootstrap.bundle.min.js</code><p>Includes Bootstrap plugins and Popper. Convenient for a CDN script or a simple static page.</p></div>
+                        <span className={styles.jsIcon}>
+                            <FiZap aria-hidden="true" />
+                        </span>
+                        <div>
+                            <h3>Bundle</h3>
+                            <code>bootstrap.bundle.min.js</code>
+                            <p>
+                                Includes Bootstrap plugins and Popper. Convenient for a CDN script
+                                or a simple static page.
+                            </p>
+                        </div>
                         <span className={styles.included}>POPPER INCLUDED</span>
                     </article>
                     <article>
-                        <span className={styles.jsIcon}><FiCode aria-hidden="true" /></span>
-                        <div><h3>Separate build</h3><code>bootstrap.min.js</code><p>Includes plugins without Popper. Add Popper yourself when a plugin needs it.</p></div>
+                        <span className={styles.jsIcon}>
+                            <FiCode aria-hidden="true" />
+                        </span>
+                        <div>
+                            <h3>Separate build</h3>
+                            <code>bootstrap.min.js</code>
+                            <p>
+                                Includes plugins without Popper. Add Popper yourself when a plugin
+                                needs it.
+                            </p>
+                        </div>
                         <span className={styles.notIncluded}>POPPER SEPARATE</span>
                     </article>
                     <article>
-                        <span className={styles.jsIcon}><FiPackage aria-hidden="true" /></span>
-                        <div><h3>ES module build</h3><code>bootstrap.esm.min.js</code><p>Provided as an ES module. Follow Bootstrap’s JavaScript guide for module usage and dependencies.</p></div>
+                        <span className={styles.jsIcon}>
+                            <FiPackage aria-hidden="true" />
+                        </span>
+                        <div>
+                            <h3>ES module build</h3>
+                            <code>bootstrap.esm.min.js</code>
+                            <p>
+                                Provided as an ES module. Follow Bootstrap’s JavaScript guide for
+                                module usage and dependencies.
+                            </p>
+                        </div>
                         <span className={styles.included}>MODULE FORMAT</span>
                     </article>
                 </div>
                 <aside className={styles.cautionCard}>
                     <FiShield aria-hidden="true" />
-                    <p><strong>Using React?</strong> Bootstrap CSS works well with React. Bootstrap’s JavaScript plugins directly manipulate the DOM and can conflict with React’s DOM rendering. Prefer React state or a React-compatible component library for interactive UI unless you have a specific reason to integrate the plugins.</p>
+                    <p>
+                        <strong>Using React?</strong> Bootstrap CSS works well with React.
+                        Bootstrap’s JavaScript plugins directly manipulate the DOM and can conflict
+                        with React’s DOM rendering. Prefer React state or a React-compatible
+                        component library for interactive UI unless you have a specific reason to
+                        integrate the plugins.
+                    </p>
                 </aside>
             </section>
 
@@ -276,7 +366,10 @@ const CodeContents = () => (
                 <CodeBlock label="src/main.jsx">{packageUse}</CodeBlock>
                 <div className={styles.tipCard}>
                     <FiPackage aria-hidden="true" />
-                    <p><strong>Keep imports centralized.</strong> Import global Bootstrap CSS once near your app entry point. Avoid importing it in every page or component.</p>
+                    <p>
+                        <strong>Keep imports centralized.</strong> Import global Bootstrap CSS once
+                        near your app entry point. Avoid importing it in every page or component.
+                    </p>
                 </div>
             </section>
 
@@ -284,23 +377,54 @@ const CodeContents = () => (
                 <div className={styles.sectionHeading}>
                     <p className={styles.sectionIndex}>06 / PRACTICE WITH ANSWERS</p>
                     <h2 id="practice-contents">Pick the file that fits</h2>
-                    <p>Answer each question, then expand the explanation to check what you learned.</p>
+                    <p>
+                        Answer each question, then expand the explanation to check what you learned.
+                    </p>
                 </div>
                 <div className={styles.exerciseGrid}>
                     <article className={styles.exerciseCard}>
                         <span>CHALLENGE 01</span>
-                        <h3>You need the complete Bootstrap component and utility set. Which stylesheet should you choose?</h3>
-                        <details><summary>Show answer</summary><p>Choose the full build, such as <code>bootstrap.min.css</code>. The grid-only file does not include all Bootstrap components and utilities.</p></details>
+                        <h3>
+                            You need the complete Bootstrap component and utility set. Which
+                            stylesheet should you choose?
+                        </h3>
+                        <details>
+                            <summary>Show answer</summary>
+                            <p>
+                                Choose the full build, such as <code>bootstrap.min.css</code>. The
+                                grid-only file does not include all Bootstrap components and
+                                utilities.
+                            </p>
+                        </details>
                     </article>
                     <article className={styles.exerciseCard}>
                         <span>CHALLENGE 02</span>
-                        <h3>Your dropdown needs Popper for positioning. Which JavaScript file already includes it?</h3>
-                        <details><summary>Show answer</summary><p>Use <code>bootstrap.bundle.min.js</code>. The bundle contains Bootstrap’s plugins and Popper.</p></details>
+                        <h3>
+                            Your dropdown needs Popper for positioning. Which JavaScript file
+                            already includes it?
+                        </h3>
+                        <details>
+                            <summary>Show answer</summary>
+                            <p>
+                                Use <code>bootstrap.bundle.min.js</code>. The bundle contains
+                                Bootstrap’s plugins and Popper.
+                            </p>
+                        </details>
                     </article>
                     <article className={styles.exerciseCard}>
                         <span>CHALLENGE 03</span>
-                        <h3>You only need Bootstrap’s grid and flex utilities. Which focused build could you investigate?</h3>
-                        <details><summary>Show answer</summary><p><code>bootstrap-grid.min.css</code> provides the grid and flex utilities. Check its documented scope because it is not the full framework.</p></details>
+                        <h3>
+                            You only need Bootstrap’s grid and flex utilities. Which focused build
+                            could you investigate?
+                        </h3>
+                        <details>
+                            <summary>Show answer</summary>
+                            <p>
+                                <code>bootstrap-grid.min.css</code> provides the grid and flex
+                                utilities. Check its documented scope because it is not the full
+                                framework.
+                            </p>
+                        </details>
                     </article>
                 </div>
             </section>
@@ -308,10 +432,14 @@ const CodeContents = () => (
             <nav aria-label="Getting started lessons" className={styles.lessonFooter}>
                 <NavLink className={styles.previousLink} to="/getting-started/download">
                     <FiArrowLeft aria-hidden="true" />
-                    <span><small>PREVIOUS LESSON</small>Download</span>
+                    <span>
+                        <small>PREVIOUS LESSON</small>Download
+                    </span>
                 </NavLink>
                 <NavLink className={styles.nextLink} to="/getting-started/browsers-and-devices">
-                    <span><small>NEXT LESSON</small>Browsers &amp; devices</span>
+                    <span>
+                        <small>NEXT LESSON</small>Browsers &amp; devices
+                    </span>
                     <FiArrowRight aria-hidden="true" />
                 </NavLink>
             </nav>

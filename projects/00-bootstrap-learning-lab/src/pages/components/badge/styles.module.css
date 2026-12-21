@@ -11,8 +11,7 @@
     padding: 34px 24px 76px;
     color: var(--badge-ink);
     background:
-        radial-gradient(ellipse at 88% 2%, rgb(112 96 206 / 10%), transparent 27rem),
-        #f8f8fc;
+        radial-gradient(ellipse at 88% 2%, rgb(112 96 206 / 10%), transparent 27rem), #f8f8fc;
 
     .content {
         display: grid;

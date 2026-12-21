@@ -11,8 +11,7 @@
     padding: 34px 24px 72px;
     color: var(--layout-ink);
     background:
-        radial-gradient(ellipse at 10% 2%, rgb(89 156 110 / 10%), transparent 28rem),
-        #f6f9f6;
+        radial-gradient(ellipse at 10% 2%, rgb(89 156 110 / 10%), transparent 28rem), #f6f9f6;
 
     .content {
         display: grid;
@@ -702,8 +701,7 @@
         border-radius: 23px;
         color: #f1faf1;
         background:
-            radial-gradient(ellipse at 90% 0%, rgb(111 175 122 / 28%), transparent 22rem),
-            #263c2f;
+            radial-gradient(ellipse at 90% 0%, rgb(111 175 122 / 28%), transparent 22rem), #263c2f;
 
         .challengeHeader {
             display: flex;
@@ -824,7 +822,10 @@
             font-size: 0.67rem;
             font-weight: 700;
             text-decoration: none;
-            transition: color 160ms ease, border-color 160ms ease, background 160ms ease;
+            transition:
+                color 160ms ease,
+                border-color 160ms ease,
+                background 160ms ease;
         }
 
         a:hover {
@@ -849,7 +850,9 @@
             color: var(--layout-ink);
             background: #fff;
             text-decoration: none;
-            transition: border-color 160ms ease, transform 160ms ease;
+            transition:
+                border-color 160ms ease,
+                transform 160ms ease;
         }
 
         a:hover {

@@ -14,7 +14,8 @@ const Pagination = ({ currentPage, totalPages, onPageChange }) => {
                         disabled={currentPage === 1}
                         onClick={() => onPageChange(currentPage - 1)}
                     >
-                        <i className="bi bi-arrow-left me-2" aria-hidden="true" />Previous
+                        <i className="bi bi-arrow-left me-2" aria-hidden="true" />
+                        Previous
                     </button>
                 </li>
                 {pages.map((page) => (
@@ -38,7 +39,8 @@ const Pagination = ({ currentPage, totalPages, onPageChange }) => {
                         disabled={currentPage === totalPages}
                         onClick={() => onPageChange(currentPage + 1)}
                     >
-                        Next<i className="bi bi-arrow-right ms-2" aria-hidden="true" />
+                        Next
+                        <i className="bi bi-arrow-right ms-2" aria-hidden="true" />
                     </button>
                 </li>
             </ul>

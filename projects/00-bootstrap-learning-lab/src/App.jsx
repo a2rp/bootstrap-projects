@@ -23,7 +23,8 @@ const App = () => {
 
     const handleScroll = useCallback((instance) => {
         const viewport = instance.elements().viewport;
-        const distanceFromBottom = viewport.scrollHeight - viewport.scrollTop - viewport.clientHeight;
+        const distanceFromBottom =
+            viewport.scrollHeight - viewport.scrollTop - viewport.clientHeight;
 
         setShowGoToTop(viewport.scrollTop > 240);
         setIsFooterNear(distanceFromBottom <= 120);

@@ -4,7 +4,11 @@ function ProductGallery({ images, selectedImageId, onSelect }) {
     return (
         <div aria-label="Product images">
             <div className="ratio ratio-1x1 bg-body-tertiary rounded-4 overflow-hidden mb-3">
-                <img className="w-100 h-100 object-fit-contain" src={selectedImage.src} alt={selectedImage.alt} />
+                <img
+                    className="w-100 h-100 object-fit-contain"
+                    src={selectedImage.src}
+                    alt={selectedImage.alt}
+                />
             </div>
             <div className="row row-cols-4 g-2" aria-label="Choose a product view">
                 {images.map((image) => {
@@ -20,7 +24,11 @@ function ProductGallery({ images, selectedImageId, onSelect }) {
                                 aria-pressed={isSelected}
                             >
                                 <span className="ratio ratio-1x1 bg-body-tertiary d-block">
-                                    <img className="w-100 h-100 object-fit-cover" src={image.src} alt="" />
+                                    <img
+                                        className="w-100 h-100 object-fit-cover"
+                                        src={image.src}
+                                        alt=""
+                                    />
                                 </span>
                             </button>
                         </div>

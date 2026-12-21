@@ -11,8 +11,7 @@
     padding: 34px 24px 72px;
     color: var(--valid-ink);
     background:
-        radial-gradient(ellipse at 92% 4%, rgb(205 115 74 / 10%), transparent 27rem),
-        #faf7f5;
+        radial-gradient(ellipse at 92% 4%, rgb(205 115 74 / 10%), transparent 27rem), #faf7f5;
 
     .content {
         display: grid;
@@ -459,8 +458,7 @@
 
     .customSection {
         background:
-            radial-gradient(ellipse at 100% 0%, rgb(203 129 82 / 8%), transparent 24rem),
-            #fff;
+            radial-gradient(ellipse at 100% 0%, rgb(203 129 82 / 8%), transparent 24rem), #fff;
     }
 
     .customGrid {
@@ -716,8 +714,7 @@
         border-radius: 23px;
         color: #fff7f1;
         background:
-            radial-gradient(ellipse at 90% 0%, rgb(207 126 78 / 28%), transparent 22rem),
-            #3b2c25;
+            radial-gradient(ellipse at 90% 0%, rgb(207 126 78 / 28%), transparent 22rem), #3b2c25;
 
         .challengeHeader {
             display: flex;
@@ -838,7 +835,10 @@
             font-size: 0.67rem;
             font-weight: 700;
             text-decoration: none;
-            transition: color 160ms ease, border-color 160ms ease, background 160ms ease;
+            transition:
+                color 160ms ease,
+                border-color 160ms ease,
+                background 160ms ease;
         }
 
         a:hover {
@@ -863,7 +863,9 @@
             color: var(--valid-ink);
             background: #fff;
             text-decoration: none;
-            transition: border-color 160ms ease, transform 160ms ease;
+            transition:
+                border-color 160ms ease,
+                transform 160ms ease;
         }
 
         a:hover {

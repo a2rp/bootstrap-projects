@@ -15,7 +15,10 @@ function App() {
 
     return (
         <div className="min-vh-100 bg-body text-body">
-            <a className="visually-hidden-focusable position-absolute top-0 start-0 p-3 bg-body" href="#main-content">
+            <a
+                className="visually-hidden-focusable position-absolute top-0 start-0 p-3 bg-body"
+                href="#main-content"
+            >
                 Skip to content
             </a>
             <AnnouncementBar />

@@ -71,7 +71,8 @@ const Home = () => {
                             className="mb-0"
                         />
                         <p className="small text-secondary mb-1" aria-live="polite">
-                            {filteredArticles.length} {filteredArticles.length === 1 ? "story" : "stories"}
+                            {filteredArticles.length}{" "}
+                            {filteredArticles.length === 1 ? "story" : "stories"}
                         </p>
                     </div>
                     <div className="mb-4">

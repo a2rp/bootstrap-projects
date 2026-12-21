@@ -3,7 +3,10 @@ import MediaCard from "../mediaCard/index.jsx";
 function MediaGrid({ items, onSelect }) {
     if (items.length === 0) {
         return (
-            <div className="alert alert-light border text-body-secondary text-center py-5" role="status">
+            <div
+                className="alert alert-light border text-body-secondary text-center py-5"
+                role="status"
+            >
                 <i className="bi bi-images fs-2 d-block mb-2" aria-hidden="true" />
                 No media in this collection yet. Choose another filter to keep exploring.
             </div>

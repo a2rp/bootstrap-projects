@@ -6,16 +6,20 @@ export function useOrders() {
     const orders = Array.isArray(storedOrders) ? storedOrders : initialOrders;
 
     const updateOrderStatus = (id, status) => {
-        setOrders((current) => (Array.isArray(current) ? current : initialOrders).map((order) =>
-            order.id === id ? { ...order, status } : order,
-        ));
+        setOrders((current) =>
+            (Array.isArray(current) ? current : initialOrders).map((order) =>
+                order.id === id ? { ...order, status } : order,
+            ),
+        );
     };
 
     const updateManyOrderStatuses = (ids, status) => {
         const selected = new Set(ids);
-        setOrders((current) => (Array.isArray(current) ? current : initialOrders).map((order) =>
-            selected.has(order.id) ? { ...order, status } : order,
-        ));
+        setOrders((current) =>
+            (Array.isArray(current) ? current : initialOrders).map((order) =>
+                selected.has(order.id) ? { ...order, status } : order,
+            ),
+        );
     };
 
     const resetOrders = () => setOrders(initialOrders);

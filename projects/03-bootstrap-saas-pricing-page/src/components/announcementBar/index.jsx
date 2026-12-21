@@ -4,10 +4,7 @@ const AnnouncementBar = () => {
     const { announcement } = siteData;
 
     return (
-        <aside
-            className="bg-dark text-white py-2"
-            aria-label="Pricing announcement"
-        >
+        <aside className="bg-dark text-white py-2" aria-label="Pricing announcement">
             <div className="container d-flex flex-wrap justify-content-center align-items-center gap-2 small text-center">
                 <span className="badge text-bg-primary">{announcement.label}</span>
                 <span>{announcement.message}</span>

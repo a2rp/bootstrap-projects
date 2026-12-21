@@ -12,9 +12,16 @@ function Navigation({ theme, onThemeToggle }) {
     }
 
     return (
-        <nav className="navbar navbar-expand-lg bg-body sticky-top border-bottom" aria-label="Main navigation">
+        <nav
+            className="navbar navbar-expand-lg bg-body sticky-top border-bottom"
+            aria-label="Main navigation"
+        >
             <div className="container py-2">
-                <a className="navbar-brand d-flex align-items-center gap-2 fw-bold" href="#top" onClick={closeMenu}>
+                <a
+                    className="navbar-brand d-flex align-items-center gap-2 fw-bold"
+                    href="#top"
+                    onClick={closeMenu}
+                >
                     <span className="badge text-bg-primary rounded-3 px-2 py-2" aria-hidden="true">
                         D
                     </span>
@@ -35,7 +42,11 @@ function Navigation({ theme, onThemeToggle }) {
                     <ul className="navbar-nav ms-auto align-items-lg-center gap-lg-2 pt-3 pt-lg-0">
                         {siteData.navigation.map((item) => (
                             <li className="nav-item" key={item.href}>
-                                <a className="nav-link px-lg-3" href={item.href} onClick={closeMenu}>
+                                <a
+                                    className="nav-link px-lg-3"
+                                    href={item.href}
+                                    onClick={closeMenu}
+                                >
                                     {item.label}
                                 </a>
                             </li>
@@ -44,7 +55,11 @@ function Navigation({ theme, onThemeToggle }) {
                             <ThemeToggle theme={theme} onToggle={onThemeToggle} />
                         </li>
                         <li className="nav-item ms-lg-2">
-                            <a className="btn btn-primary rounded-pill px-4" href={siteData.actions.primary.href} onClick={closeMenu}>
+                            <a
+                                className="btn btn-primary rounded-pill px-4"
+                                href={siteData.actions.primary.href}
+                                onClick={closeMenu}
+                            >
                                 {siteData.actions.primary.label}
                             </a>
                         </li>

@@ -15,7 +15,8 @@ import { useBoardDragDrop } from "./hooks/useBoardDragDrop.js";
 import { useTasks } from "./hooks/useTasks.js";
 
 export default function App() {
-    const { tasks, storageStatus, addTask, updateTask, deleteTask, setTaskStatus, moveTask } = useTasks();
+    const { tasks, storageStatus, addTask, updateTask, deleteTask, setTaskStatus, moveTask } =
+        useTasks();
     const { handleDragEnd } = useBoardDragDrop(moveTask);
     const [search, setSearch] = useState("");
     const [priorityFilter, setPriorityFilter] = useState("");
@@ -29,8 +30,11 @@ export default function App() {
         const normalizedSearch = search.trim().toLowerCase();
 
         return tasks.filter((task) => {
-            const matchesSearch = !normalizedSearch || [task.title, task.description, ...(task.labels || [])]
-                .some((value) => value?.toLowerCase().includes(normalizedSearch));
+            const matchesSearch =
+                !normalizedSearch ||
+                [task.title, task.description, ...(task.labels || [])].some((value) =>
+                    value?.toLowerCase().includes(normalizedSearch),
+                );
             const matchesPriority = !priorityFilter || task.priority === priorityFilter;
             const matchesAssignee = !assigneeFilter || task.assigneeId === assigneeFilter;
             return matchesSearch && matchesPriority && matchesAssignee;
@@ -72,7 +76,12 @@ export default function App() {
 
     return (
         <div className="min-vh-100 bg-body-tertiary text-body">
-            <a className="visually-hidden-focusable position-absolute top-0 start-0 z-3 bg-white p-3" href="#main-content">Skip to board</a>
+            <a
+                className="visually-hidden-focusable position-absolute top-0 start-0 z-3 bg-white p-3"
+                href="#main-content"
+            >
+                Skip to board
+            </a>
             <Navigation />
             <AnnouncementBar storageStatus={storageStatus} />
             <main className="container-fluid px-3 px-lg-4 px-xxl-5 py-4 py-lg-5" id="main-content">
@@ -90,12 +99,19 @@ export default function App() {
                 <section id="board" aria-label="Project Kanban board">
                     <div className="d-flex align-items-center justify-content-between gap-3 mb-3">
                         <div className="small text-body-secondary">
-                            <i className="bi bi-grip-vertical me-1" aria-hidden="true" />Drag a task handle to move work between stages.
+                            <i className="bi bi-grip-vertical me-1" aria-hidden="true" />
+                            Drag a task handle to move work between stages.
                         </div>
-                        <span className="badge bg-white text-body-secondary border">{filteredTasks.length} visible</span>
+                        <span className="badge bg-white text-body-secondary border">
+                            {filteredTasks.length} visible
+                        </span>
                     </div>
                     {filteredTasks.length === 0 ? (
-                        <EmptyState hasFilters={Boolean(search || priorityFilter || assigneeFilter)} onAddTask={openCreateModal} onClear={clearFilters} />
+                        <EmptyState
+                            hasFilters={Boolean(search || priorityFilter || assigneeFilter)}
+                            onAddTask={openCreateModal}
+                            onClear={clearFilters}
+                        />
                     ) : (
                         <DragDropProvider onDragEnd={handleDragEnd}>
                             <div className="d-flex align-items-stretch gap-3 overflow-x-auto pb-3">
@@ -103,7 +119,9 @@ export default function App() {
                                     <BoardColumn
                                         key={column.id}
                                         column={column}
-                                        tasks={filteredTasks.filter((task) => task.status === column.id)}
+                                        tasks={filteredTasks.filter(
+                                            (task) => task.status === column.id,
+                                        )}
                                         onAddTask={openCreateModal}
                                         onEditTask={openEditModal}
                                         onDeleteTask={setTaskToDelete}

@@ -138,7 +138,9 @@
         border-radius: 999px;
         color: #fff;
         background: var(--extend-green);
-        transition: background 160ms ease, transform 160ms ease;
+        transition:
+            background 160ms ease,
+            transform 160ms ease;
     }
 
     .primaryAction:hover {
@@ -390,7 +392,9 @@
         border: 1px solid var(--extend-line);
         border-radius: 14px;
         background: rgb(252 253 249 / 88%);
-        transition: transform 170ms ease, box-shadow 170ms ease;
+        transition:
+            transform 170ms ease,
+            box-shadow 170ms ease;
     }
 
     .pathGrid article:hover {
@@ -491,7 +495,9 @@
         background: transparent;
         text-align: left;
         cursor: pointer;
-        transition: border-color 150ms ease, background 150ms ease;
+        transition:
+            border-color 150ms ease,
+            background 150ms ease;
     }
 
     .toneChoices button:hover,
@@ -542,8 +548,7 @@
         padding: 21px;
         color: #edf3ee;
         background:
-            radial-gradient(circle at 100% 100%, rgb(177 214 119 / 13%), transparent 39%),
-            #263c30;
+            radial-gradient(circle at 100% 100%, rgb(177 214 119 / 13%), transparent 39%), #263c30;
     }
 
     .previewHeader,
@@ -1223,7 +1228,9 @@
         border: 1px solid var(--extend-line);
         border-radius: 11px;
         background: #fcfdf9;
-        transition: border-color 150ms ease, transform 150ms ease;
+        transition:
+            border-color 150ms ease,
+            transform 150ms ease;
     }
 
     .topicNavigation a:last-child {

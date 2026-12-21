@@ -9,7 +9,9 @@
     min-height: 100vh;
     padding: 34px 24px 82px;
     color: var(--vr-ink);
-    background: radial-gradient(ellipse at 92% 0%, rgb(46 147 135 / 12%), transparent 34rem), var(--vr-paper);
+    background:
+        radial-gradient(ellipse at 92% 0%, rgb(46 147 135 / 12%), transparent 34rem),
+        var(--vr-paper);
 
     .content {
         display: grid;

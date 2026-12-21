@@ -19,7 +19,9 @@ const CodeBlock = ({ label, children }) => (
             <span>{label}</span>
             <FiCode aria-hidden="true" />
         </div>
-        <pre><code>{children}</code></pre>
+        <pre>
+            <code>{children}</code>
+        </pre>
     </div>
 );
 
@@ -131,7 +133,9 @@ const Webpack = () => (
 
             <header className={styles.hero}>
                 <div className={styles.heroCopy}>
-                    <p className={styles.eyebrow}><FiPackage aria-hidden="true" /> GETTING STARTED / 07</p>
+                    <p className={styles.eyebrow}>
+                        <FiPackage aria-hidden="true" /> GETTING STARTED / 07
+                    </p>
                     <h1>Bundle Bootstrap with Webpack.</h1>
                     <p className={styles.heroText}>
                         Webpack follows your JavaScript imports and combines your application files
@@ -152,21 +156,61 @@ const Webpack = () => (
                         </a>
                     </div>
                 </div>
-                <div aria-label="Webpack processing Sass and JavaScript into a bundle" className={styles.heroVisual}>
-                    <div className={styles.visualTopline}><span>YOUR SOURCE</span><span>WEBPACK OUTPUT</span></div>
-                    <div className={styles.bundleFlow}>
-                        <div className={styles.sourceFiles}><span><FiFileText aria-hidden="true" /> main.js</span><span><FiCode aria-hidden="true" /> styles.scss</span><span><FiSettings aria-hidden="true" /> loaders</span></div>
-                        <div className={styles.flowArrow}><i /><FiArrowRight aria-hidden="true" /></div>
-                        <div className={styles.bundleFile}><FiPackage aria-hidden="true" /><strong>bundle</strong><small>browser-ready</small></div>
+                <div
+                    aria-label="Webpack processing Sass and JavaScript into a bundle"
+                    className={styles.heroVisual}
+                >
+                    <div className={styles.visualTopline}>
+                        <span>YOUR SOURCE</span>
+                        <span>WEBPACK OUTPUT</span>
                     </div>
-                    <div className={styles.visualFooter}><FiZap aria-hidden="true" /> import, process, bundle</div>
+                    <div className={styles.bundleFlow}>
+                        <div className={styles.sourceFiles}>
+                            <span>
+                                <FiFileText aria-hidden="true" /> main.js
+                            </span>
+                            <span>
+                                <FiCode aria-hidden="true" /> styles.scss
+                            </span>
+                            <span>
+                                <FiSettings aria-hidden="true" /> loaders
+                            </span>
+                        </div>
+                        <div className={styles.flowArrow}>
+                            <i />
+                            <FiArrowRight aria-hidden="true" />
+                        </div>
+                        <div className={styles.bundleFile}>
+                            <FiPackage aria-hidden="true" />
+                            <strong>bundle</strong>
+                            <small>browser-ready</small>
+                        </div>
+                    </div>
+                    <div className={styles.visualFooter}>
+                        <FiZap aria-hidden="true" /> import, process, bundle
+                    </div>
                 </div>
             </header>
 
             <div className={styles.quickFacts}>
-                <div><FiCode aria-hidden="true" /><span><strong>Module bundler</strong> Follows imports and dependencies</span></div>
-                <div><FiSettings aria-hidden="true" /><span><strong>Loader pipeline</strong> Processes Sass and CSS</span></div>
-                <div><FiZap aria-hidden="true" /><span><strong>Two modes</strong> Develop locally and build for production</span></div>
+                <div>
+                    <FiCode aria-hidden="true" />
+                    <span>
+                        <strong>Module bundler</strong> Follows imports and dependencies
+                    </span>
+                </div>
+                <div>
+                    <FiSettings aria-hidden="true" />
+                    <span>
+                        <strong>Loader pipeline</strong> Processes Sass and CSS
+                    </span>
+                </div>
+                <div>
+                    <FiZap aria-hidden="true" />
+                    <span>
+                        <strong>Two modes</strong> Develop locally and build for production
+                    </span>
+                </div>
             </div>
 
             <section aria-labelledby="webpack-role" className={styles.section}>
@@ -177,14 +221,32 @@ const Webpack = () => (
                         Your entry file imports application code, styles, and packages. Webpack
                         follows those imports, asks loaders to process file types it does not
                         understand directly, and writes output files into a build folder. A plugin
-                        can handle tasks that operate on the overall build, such as creating an
-                        HTML page that includes the generated JavaScript.
+                        can handle tasks that operate on the overall build, such as creating an HTML
+                        page that includes the generated JavaScript.
                     </p>
                 </div>
                 <div className={styles.conceptGrid}>
-                    <article><span><FiCode aria-hidden="true" /></span><h3>Entry</h3><p>The JavaScript file where Webpack begins tracing dependencies.</p></article>
-                    <article><span><FiSettings aria-hidden="true" /></span><h3>Loaders</h3><p>Transform Sass, CSS, images, and other imported file types.</p></article>
-                    <article><span><FiPackage aria-hidden="true" /></span><h3>Plugins</h3><p>Extend the build, for example by generating the output HTML file.</p></article>
+                    <article>
+                        <span>
+                            <FiCode aria-hidden="true" />
+                        </span>
+                        <h3>Entry</h3>
+                        <p>The JavaScript file where Webpack begins tracing dependencies.</p>
+                    </article>
+                    <article>
+                        <span>
+                            <FiSettings aria-hidden="true" />
+                        </span>
+                        <h3>Loaders</h3>
+                        <p>Transform Sass, CSS, images, and other imported file types.</p>
+                    </article>
+                    <article>
+                        <span>
+                            <FiPackage aria-hidden="true" />
+                        </span>
+                        <h3>Plugins</h3>
+                        <p>Extend the build, for example by generating the output HTML file.</p>
+                    </article>
                 </div>
             </section>
 
@@ -201,11 +263,28 @@ const Webpack = () => (
                 </div>
                 <div className={styles.installLayout}>
                     <div className={styles.installNotes}>
-                        <div><span>APP</span><p>Bootstrap and Popper are required by the app’s code.</p></div>
-                        <div><span>DEV</span><p>Webpack, loaders, Sass, and plugins create the development and production builds.</p></div>
-                        <div><span>LOCKFILE</span><p>Commit package-lock.json so teammates install the same dependency tree.</p></div>
+                        <div>
+                            <span>APP</span>
+                            <p>Bootstrap and Popper are required by the app’s code.</p>
+                        </div>
+                        <div>
+                            <span>DEV</span>
+                            <p>
+                                Webpack, loaders, Sass, and plugins create the development and
+                                production builds.
+                            </p>
+                        </div>
+                        <div>
+                            <span>LOCKFILE</span>
+                            <p>
+                                Commit package-lock.json so teammates install the same dependency
+                                tree.
+                            </p>
+                        </div>
                     </div>
-                    <CodeBlock label="Terminal / run from the project folder">{installCommands}</CodeBlock>
+                    <CodeBlock label="Terminal / run from the project folder">
+                        {installCommands}
+                    </CodeBlock>
                 </div>
             </section>
 
@@ -220,8 +299,12 @@ const Webpack = () => (
                     </p>
                 </div>
                 <div className={styles.treePanel}>
-                    <div className={styles.treeHeader}><span>PROJECT STRUCTURE</span><FiFileText aria-hidden="true" /></div>
-                    <pre><code>{`my-bootstrap-app/
+                    <div className={styles.treeHeader}>
+                        <span>PROJECT STRUCTURE</span>
+                        <FiFileText aria-hidden="true" />
+                    </div>
+                    <pre>
+                        <code>{`my-bootstrap-app/
 ├── public/                 static files served during development
 ├── src/
 │   ├── index.html          HTML template
@@ -231,7 +314,8 @@ const Webpack = () => (
 │       └── styles.scss    Bootstrap and app styles
 ├── dist/                   generated production output
 ├── package.json
-└── webpack.config.js`}</code></pre>
+└── webpack.config.js`}</code>
+                    </pre>
                 </div>
             </section>
 
@@ -241,17 +325,24 @@ const Webpack = () => (
                     <h2 id="config-webpack">Connect the entry, loaders, and HTML template</h2>
                     <p>
                         This configuration uses CommonJS because a fresh <code>npm init -y</code>
-                        project defaults to that module style. Loaders are listed from the first
-                        one Webpack applies to the last; loader functions process the file from
-                        right to left.
+                        project defaults to that module style. Loaders are listed from the first one
+                        Webpack applies to the last; loader functions process the file from right to
+                        left.
                     </p>
                 </div>
                 <CodeBlock label="webpack.config.js">{webpackConfig}</CodeBlock>
                 <div className={styles.loaderGrid}>
-                    <div className={styles.loaderDirection}><FiArrowRight aria-hidden="true" /><span>Webpack reads the loader list</span></div>
+                    <div className={styles.loaderDirection}>
+                        <FiArrowRight aria-hidden="true" />
+                        <span>Webpack reads the loader list</span>
+                    </div>
                     <div className={styles.loaderCards}>
                         {loaderStages.map(([name, description], index) => (
-                            <article key={name}><span>{String(index + 1).padStart(2, "0")}</span><code>{name}</code><p>{description}</p></article>
+                            <article key={name}>
+                                <span>{String(index + 1).padStart(2, "0")}</span>
+                                <code>{name}</code>
+                                <p>{description}</p>
+                            </article>
                         ))}
                     </div>
                 </div>
@@ -272,8 +363,12 @@ const Webpack = () => (
                     <CodeBlock label="package.json / scripts">{scripts}</CodeBlock>
                 </div>
                 <div className={styles.commandRow}>
-                    <span><code>npm start</code> Open the local development server on port 8080.</span>
-                    <span><code>npm run build</code> Create optimized production files in dist/.</span>
+                    <span>
+                        <code>npm start</code> Open the local development server on port 8080.
+                    </span>
+                    <span>
+                        <code>npm run build</code> Create optimized production files in dist/.
+                    </span>
                 </div>
             </section>
 
@@ -294,7 +389,12 @@ const Webpack = () => (
                 </div>
                 <aside className={styles.noteCard}>
                     <FiCheck aria-hidden="true" />
-                    <p><strong>Loader order matters.</strong> Webpack runs the Sass compiler first, then PostCSS, then CSS processing, and finally injects styles into the page. If one loader is missing, Sass imports may fail or the browser may receive unprocessed source.</p>
+                    <p>
+                        <strong>Loader order matters.</strong> Webpack runs the Sass compiler first,
+                        then PostCSS, then CSS processing, and finally injects styles into the page.
+                        If one loader is missing, Sass imports may fail or the browser may receive
+                        unprocessed source.
+                    </p>
                 </aside>
             </section>
 
@@ -310,10 +410,30 @@ const Webpack = () => (
                     </p>
                 </div>
                 <div className={styles.productionGrid}>
-                    <article><span className={styles.devBadge}>DEVELOPMENT</span><h3>style-loader</h3><p>Quick feedback while developing; CSS is inserted into the document at runtime.</p></article>
-                    <article><span className={styles.prodBadge}>OPTIONAL PRODUCTION</span><h3>CSS extraction plugin</h3><p>Writes CSS to a standalone file so the generated HTML can load it as a stylesheet.</p></article>
+                    <article>
+                        <span className={styles.devBadge}>DEVELOPMENT</span>
+                        <h3>style-loader</h3>
+                        <p>
+                            Quick feedback while developing; CSS is inserted into the document at
+                            runtime.
+                        </p>
+                    </article>
+                    <article>
+                        <span className={styles.prodBadge}>OPTIONAL PRODUCTION</span>
+                        <h3>CSS extraction plugin</h3>
+                        <p>
+                            Writes CSS to a standalone file so the generated HTML can load it as a
+                            stylesheet.
+                        </p>
+                    </article>
                 </div>
-                <div className={styles.workflowBanner}><FiZap aria-hidden="true" /><p>Build command → inspect dist/ → deploy the generated files with a static host.</p></div>
+                <div className={styles.workflowBanner}>
+                    <FiZap aria-hidden="true" />
+                    <p>
+                        Build command → inspect dist/ → deploy the generated files with a static
+                        host.
+                    </p>
+                </div>
             </section>
 
             <section aria-labelledby="practice-webpack" className={styles.practiceSection}>
@@ -326,17 +446,36 @@ const Webpack = () => (
                     <article className={styles.exerciseCard}>
                         <span>CHALLENGE 01</span>
                         <h3>Which loader compiles a Sass file into CSS?</h3>
-                        <details><summary>Show answer</summary><p><code>sass-loader</code> sends Sass through a Sass compiler. In this setup, later loaders process the resulting CSS.</p></details>
+                        <details>
+                            <summary>Show answer</summary>
+                            <p>
+                                <code>sass-loader</code> sends Sass through a Sass compiler. In this
+                                setup, later loaders process the resulting CSS.
+                            </p>
+                        </details>
                     </article>
                     <article className={styles.exerciseCard}>
                         <span>CHALLENGE 02</span>
                         <h3>Why is style-loader placed before css-loader in the array?</h3>
-                        <details><summary>Show answer</summary><p>Webpack applies loaders right to left. The CSS is resolved by css-loader first, then style-loader injects the processed result into the page.</p></details>
+                        <details>
+                            <summary>Show answer</summary>
+                            <p>
+                                Webpack applies loaders right to left. The CSS is resolved by
+                                css-loader first, then style-loader injects the processed result
+                                into the page.
+                            </p>
+                        </details>
                     </article>
                     <article className={styles.exerciseCard}>
                         <span>CHALLENGE 03</span>
                         <h3>Where do generated production files go in this configuration?</h3>
-                        <details><summary>Show answer</summary><p>The output path points to <code>dist/</code>. Deploy that generated output, not the editable source folder.</p></details>
+                        <details>
+                            <summary>Show answer</summary>
+                            <p>
+                                The output path points to <code>dist/</code>. Deploy that generated
+                                output, not the editable source folder.
+                            </p>
+                        </details>
                     </article>
                 </div>
             </section>
@@ -344,10 +483,14 @@ const Webpack = () => (
             <nav aria-label="Getting started lessons" className={styles.lessonFooter}>
                 <NavLink className={styles.previousLink} to="/getting-started/build-tools">
                     <FiArrowLeft aria-hidden="true" />
-                    <span><small>PREVIOUS LESSON</small>Build tools</span>
+                    <span>
+                        <small>PREVIOUS LESSON</small>Build tools
+                    </span>
                 </NavLink>
                 <NavLink className={styles.nextLink} to="/getting-started/parcel">
-                    <span><small>NEXT LESSON</small>Parcel</span>
+                    <span>
+                        <small>NEXT LESSON</small>Parcel
+                    </span>
                     <FiArrowRight aria-hidden="true" />
                 </NavLink>
             </nav>

@@ -8,7 +8,9 @@ export function useBoardDragDrop(moveTask) {
 
             const sourceId = event.operation.source?.id;
             const targetId = event.operation.target?.id;
-            const targetStatus = boardColumns.find((column) => `column:${column.id}` === targetId)?.id;
+            const targetStatus = boardColumns.find(
+                (column) => `column:${column.id}` === targetId,
+            )?.id;
 
             if (typeof sourceId !== "string" || !targetStatus) return;
 

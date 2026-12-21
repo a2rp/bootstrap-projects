@@ -17,7 +17,9 @@ const FeatureComparison = () => {
                     </caption>
                     <thead className="table-light">
                         <tr>
-                            <th className="p-3" scope="col">Feature</th>
+                            <th className="p-3" scope="col">
+                                Feature
+                            </th>
                             {pricingData.plans.map((plan) => (
                                 <th className="p-3" scope="col" key={plan.id}>
                                     {plan.name}
@@ -35,9 +37,14 @@ const FeatureComparison = () => {
                                     {feature.name}
                                 </th>
                                 {feature.values.map((value, index) => (
-                                    <td className="p-3" key={`${feature.name}-${pricingData.plans[index].id}`}>
+                                    <td
+                                        className="p-3"
+                                        key={`${feature.name}-${pricingData.plans[index].id}`}
+                                    >
                                         {value === "Not included" ? (
-                                            <span className="text-body-secondary">Not included</span>
+                                            <span className="text-body-secondary">
+                                                Not included
+                                            </span>
                                         ) : (
                                             value
                                         )}
@@ -49,7 +56,8 @@ const FeatureComparison = () => {
                 </table>
             </div>
             <p className="small text-body-secondary mt-3 mb-0">
-                All plan names, prices, and features are illustrative content for this frontend demo.
+                All plan names, prices, and features are illustrative content for this frontend
+                demo.
             </p>
         </section>
     );

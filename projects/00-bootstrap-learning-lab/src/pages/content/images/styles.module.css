@@ -103,7 +103,10 @@
                 font-size: 0.88rem;
                 font-weight: 700;
                 text-decoration: none;
-                transition: color 160ms ease, background 160ms ease, transform 160ms ease;
+                transition:
+                    color 160ms ease,
+                    background 160ms ease,
+                    transform 160ms ease;
             }
 
             a:hover {
@@ -946,7 +949,9 @@
             border: 5px solid #fff;
             border-radius: 8px;
             background: linear-gradient(160deg, #f2bf8c, #cb7752 65%, #574239 66%);
-            box-shadow: 0 0 0 1px #d8c8bb, 0 5px 13px rgb(62 45 34 / 12%);
+            box-shadow:
+                0 0 0 1px #d8c8bb,
+                0 5px 13px rgb(62 45 34 / 12%);
 
             div {
                 position: absolute;
@@ -998,7 +1003,9 @@
             height: 72px;
             border: 4px solid #fff;
             border-radius: 50%;
-            background: radial-gradient(circle at 50% 34%, #f0c096 0 15%, transparent 16%), linear-gradient(145deg, #5a776b 0 50%, #d9a47a 51%);
+            background:
+                radial-gradient(circle at 50% 34%, #f0c096 0 15%, transparent 16%),
+                linear-gradient(145deg, #5a776b 0 50%, #d9a47a 51%);
             box-shadow: 0 0 0 1px #d8c8bb;
         }
 
@@ -1374,7 +1381,10 @@
                 font-size: 0.75rem;
                 font-weight: 750;
                 text-decoration: none;
-                transition: border-color 150ms ease, color 150ms ease, transform 150ms ease;
+                transition:
+                    border-color 150ms ease,
+                    color 150ms ease,
+                    transform 150ms ease;
             }
 
             a:hover {
@@ -1507,7 +1517,6 @@
             }
         }
     }
-
 
     .hero {
         .heroVisual {

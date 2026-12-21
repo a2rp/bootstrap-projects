@@ -138,7 +138,9 @@
         border-radius: 999px;
         color: #fff;
         background: var(--layout-teal);
-        transition: background 160ms ease, transform 160ms ease;
+        transition:
+            background 160ms ease,
+            transform 160ms ease;
     }
 
     .primaryButton:hover {
@@ -190,8 +192,7 @@
         border-radius: 19px;
         color: #eff8f7;
         background:
-            radial-gradient(circle at 100% 0%, rgb(86 187 179 / 19%), transparent 42%),
-            #21434b;
+            radial-gradient(circle at 100% 0%, rgb(86 187 179 / 19%), transparent 42%), #21434b;
         box-shadow: 0 27px 58px rgb(24 55 62 / 22%);
         transform: rotate(1deg);
     }
@@ -438,7 +439,10 @@
             font-size: 9px;
             font-weight: 700;
             text-align: left;
-            transition: color 150ms ease, background 150ms ease, border-color 150ms ease;
+            transition:
+                color 150ms ease,
+                background 150ms ease,
+                border-color 150ms ease;
         }
 
         button:hover {
@@ -475,8 +479,7 @@
         border: 1px solid #dce7e4;
         border-radius: 13px;
         background:
-            radial-gradient(ellipse at 0% 100%, rgb(216 236 235 / 54%), transparent 50%),
-            #f5f9f8;
+            radial-gradient(ellipse at 0% 100%, rgb(216 236 235 / 54%), transparent 50%), #f5f9f8;
     }
 
     .previewCopy {
@@ -813,8 +816,7 @@
         border: 1px solid #c9dcdd;
         border-radius: 20px;
         background:
-            radial-gradient(ellipse at 0% 100%, rgb(216 236 235 / 76%), transparent 44%),
-            #eaf3f2;
+            radial-gradient(ellipse at 0% 100%, rgb(216 236 235 / 76%), transparent 44%), #eaf3f2;
     }
 
     .rulesIntro {
@@ -986,7 +988,9 @@
             border: 1px solid var(--layout-line);
             border-radius: 13px;
             background: rgb(255 255 255 / 77%);
-            transition: border-color 160ms ease, transform 160ms ease;
+            transition:
+                border-color 160ms ease,
+                transform 160ms ease;
         }
 
         a:hover {

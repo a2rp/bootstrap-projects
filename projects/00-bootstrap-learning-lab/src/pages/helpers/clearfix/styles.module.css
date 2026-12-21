@@ -383,8 +383,7 @@
         padding: 24px;
         background:
             linear-gradient(90deg, rgb(151 124 69 / 4%) 1px, transparent 1px),
-            linear-gradient(rgb(151 124 69 / 4%) 1px, transparent 1px),
-            #fffefa;
+            linear-gradient(rgb(151 124 69 / 4%) 1px, transparent 1px), #fffefa;
         background-size: 24px 24px;
     }
 
@@ -839,7 +838,7 @@
         padding: clamp(25px, 4vw, 43px);
         border: 1px solid #e9dfca;
         border-radius: 23px;
-        background: linear-gradient(132deg, #f7efdF, #fff 72%);
+        background: linear-gradient(132deg, #f7efdf, #fff 72%);
     }
 
     .challengeIntro {

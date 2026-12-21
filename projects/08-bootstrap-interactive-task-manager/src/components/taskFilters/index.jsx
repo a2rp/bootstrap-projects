@@ -13,7 +13,9 @@ function TaskFilters({
             <div className="card-body p-3 p-lg-4">
                 <div className="row align-items-center g-3">
                     <div className="col-lg-5">
-                        <label className="visually-hidden" htmlFor="task-search">Search tasks</label>
+                        <label className="visually-hidden" htmlFor="task-search">
+                            Search tasks
+                        </label>
                         <div className="input-group">
                             <span className="input-group-text bg-body" aria-hidden="true">
                                 <i className="bi bi-search" />
@@ -29,7 +31,10 @@ function TaskFilters({
                         </div>
                     </div>
                     <div className="col-lg-7">
-                        <div className="d-flex flex-wrap gap-2 justify-content-lg-end" aria-label="Filter by task status">
+                        <div
+                            className="d-flex flex-wrap gap-2 justify-content-lg-end"
+                            aria-label="Filter by task status"
+                        >
                             {taskStatusFilters.map((filter) => (
                                 <button
                                     className={`btn btn-sm ${statusFilter === filter.id ? "btn-primary" : "btn-outline-secondary"}`}
@@ -44,7 +49,10 @@ function TaskFilters({
                         </div>
                     </div>
                 </div>
-                <div className="d-flex flex-wrap align-items-center gap-2 mt-3" aria-label="Filter by category">
+                <div
+                    className="d-flex flex-wrap align-items-center gap-2 mt-3"
+                    aria-label="Filter by category"
+                >
                     <span className="small text-body-secondary me-1">Category</span>
                     <button
                         className={`btn btn-sm ${categoryFilter === "all" ? "btn-dark" : "btn-outline-secondary"}`}

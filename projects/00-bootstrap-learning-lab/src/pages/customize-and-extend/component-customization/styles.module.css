@@ -140,7 +140,9 @@
         border-radius: 999px;
         color: #fff;
         background: var(--custom-orange);
-        transition: background 160ms ease, transform 160ms ease;
+        transition:
+            background 160ms ease,
+            transform 160ms ease;
     }
 
     .primaryAction:hover {
@@ -164,8 +166,7 @@
         border-radius: 19px;
         color: #f9f0e7;
         background:
-            radial-gradient(circle at 100% 0%, rgb(237 152 95 / 18%), transparent 40%),
-            #302820;
+            radial-gradient(circle at 100% 0%, rgb(237 152 95 / 18%), transparent 40%), #302820;
         box-shadow: 0 25px 55px rgb(67 42 23 / 20%);
     }
 
@@ -378,7 +379,9 @@
         border: 1px solid var(--custom-line);
         border-radius: 15px;
         background: rgb(255 253 248 / 85%);
-        transition: transform 170ms ease, box-shadow 170ms ease;
+        transition:
+            transform 170ms ease,
+            box-shadow 170ms ease;
     }
 
     .layerGrid article:hover {
@@ -475,7 +478,9 @@
         background: transparent;
         text-align: left;
         cursor: pointer;
-        transition: border-color 150ms ease, background 150ms ease;
+        transition:
+            border-color 150ms ease,
+            background 150ms ease;
     }
 
     .variantChoices button:hover,
@@ -544,8 +549,7 @@
         padding: 21px;
         color: #eee7dd;
         background:
-            radial-gradient(circle at 100% 100%, rgb(188 106 53 / 13%), transparent 38%),
-            #29241f;
+            radial-gradient(circle at 100% 100%, rgb(188 106 53 / 13%), transparent 38%), #29241f;
     }
 
     .previewHeader,
@@ -1073,7 +1077,9 @@
         border: 1px solid var(--custom-line);
         border-radius: 11px;
         background: #fffdf8;
-        transition: border-color 150ms ease, transform 150ms ease;
+        transition:
+            border-color 150ms ease,
+            transform 150ms ease;
     }
 
     .topicNavigation a:last-child {

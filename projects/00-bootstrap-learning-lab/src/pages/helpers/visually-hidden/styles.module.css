@@ -9,7 +9,9 @@
     min-height: 100vh;
     padding: 34px 24px 82px;
     color: var(--vh-ink);
-    background: radial-gradient(ellipse at 92% 0%, rgb(134 98 179 / 12%), transparent 34rem), var(--vh-paper);
+    background:
+        radial-gradient(ellipse at 92% 0%, rgb(134 98 179 / 12%), transparent 34rem),
+        var(--vh-paper);
 
     .content {
         display: grid;
@@ -508,7 +510,6 @@
         background: var(--vh-accent);
         font-size: 1rem;
         cursor: pointer;
-
     }
 
     .searchButton:focus-visible {

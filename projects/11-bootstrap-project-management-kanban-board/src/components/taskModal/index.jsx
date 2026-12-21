@@ -35,15 +35,30 @@ export default function TaskModal({ isOpen, task, defaultStatus, onClose, onSubm
     }, [isOpen]);
 
     return (
-        <div className="modal fade" tabIndex="-1" aria-labelledby="taskModalTitle" aria-hidden="true" ref={modalRef}>
+        <div
+            className="modal fade"
+            tabIndex="-1"
+            aria-labelledby="taskModalTitle"
+            aria-hidden="true"
+            ref={modalRef}
+        >
             <div className="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
                 <div className="modal-content">
                     <div className="modal-header">
                         <div>
-                            <div className="text-uppercase small fw-semibold text-primary mb-1">Workspace task</div>
-                            <h2 className="modal-title fs-5" id="taskModalTitle">{isEditing ? "Edit task" : "Create a task"}</h2>
+                            <div className="text-uppercase small fw-semibold text-primary mb-1">
+                                Workspace task
+                            </div>
+                            <h2 className="modal-title fs-5" id="taskModalTitle">
+                                {isEditing ? "Edit task" : "Create a task"}
+                            </h2>
                         </div>
-                        <button type="button" className="btn-close" data-bs-dismiss="modal" aria-label="Close task form" />
+                        <button
+                            type="button"
+                            className="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Close task form"
+                        />
                     </div>
                     <div className="modal-body">
                         {isOpen && (
@@ -56,9 +71,18 @@ export default function TaskModal({ isOpen, task, defaultStatus, onClose, onSubm
                         )}
                     </div>
                     <div className="modal-footer">
-                        <button type="button" className="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button
+                            type="button"
+                            className="btn btn-outline-secondary"
+                            data-bs-dismiss="modal"
+                        >
+                            Cancel
+                        </button>
                         <button type="submit" className="btn btn-primary" form="task-form">
-                            <i className={`bi ${isEditing ? "bi-check2" : "bi-plus-lg"} me-2`} aria-hidden="true" />
+                            <i
+                                className={`bi ${isEditing ? "bi-check2" : "bi-plus-lg"} me-2`}
+                                aria-hidden="true"
+                            />
                             {isEditing ? "Save changes" : "Create task"}
                         </button>
                     </div>

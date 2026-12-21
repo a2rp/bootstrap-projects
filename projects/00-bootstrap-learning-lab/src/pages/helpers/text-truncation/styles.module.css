@@ -9,7 +9,9 @@
     min-height: 100vh;
     padding: 34px 24px 82px;
     color: var(--truncate-ink);
-    background: radial-gradient(ellipse at 90% 0%, rgb(202 134 79 / 12%), transparent 34rem), var(--truncate-paper);
+    background:
+        radial-gradient(ellipse at 90% 0%, rgb(202 134 79 / 12%), transparent 34rem),
+        var(--truncate-paper);
 
     .content {
         display: grid;

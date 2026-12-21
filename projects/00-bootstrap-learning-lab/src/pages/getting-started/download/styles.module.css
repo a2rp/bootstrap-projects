@@ -111,7 +111,10 @@
             gap: 0.65rem;
             font-weight: 700;
             text-decoration: none;
-            transition: color 160ms ease, background-color 160ms ease, transform 160ms ease;
+            transition:
+                color 160ms ease,
+                background-color 160ms ease,
+                transform 160ms ease;
 
             svg {
                 flex: 0 0 auto;
@@ -125,7 +128,6 @@
             border-radius: 999px;
             background: var(--color-primary);
             color: var(--color-on-primary);
-
         }
 
         .primaryButton:hover {
@@ -136,7 +138,6 @@
 
         .textLink {
             color: var(--color-text);
-
         }
 
         .textLink:hover {

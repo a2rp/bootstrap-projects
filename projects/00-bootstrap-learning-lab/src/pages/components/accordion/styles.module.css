@@ -11,8 +11,7 @@
     padding: 34px 24px 72px;
     color: var(--accordion-ink);
     background:
-        radial-gradient(ellipse at 11% 3%, rgb(199 139 69 / 10%), transparent 28rem),
-        #faf8f4;
+        radial-gradient(ellipse at 11% 3%, rgb(199 139 69 / 10%), transparent 28rem), #faf8f4;
 
     .content {
         display: grid;
@@ -379,7 +378,9 @@
             font: inherit;
             text-align: left;
             cursor: pointer;
-            transition: color 160ms ease, background 160ms ease;
+            transition:
+                color 160ms ease,
+                background 160ms ease;
         }
 
         button:hover,
@@ -576,7 +577,6 @@
             flex: 0 0 auto;
             color: var(--accordion-accent);
         }
-
     }
 
     .flushPanel {
@@ -806,8 +806,7 @@
         border-radius: 23px;
         color: #fff8ef;
         background:
-            radial-gradient(ellipse at 90% 0%, rgb(205 144 71 / 28%), transparent 22rem),
-            #3b3024;
+            radial-gradient(ellipse at 90% 0%, rgb(205 144 71 / 28%), transparent 22rem), #3b3024;
 
         .challengeHeader {
             display: flex;
@@ -928,7 +927,10 @@
             font-size: 0.67rem;
             font-weight: 700;
             text-decoration: none;
-            transition: color 160ms ease, border-color 160ms ease, background 160ms ease;
+            transition:
+                color 160ms ease,
+                border-color 160ms ease,
+                background 160ms ease;
         }
 
         a:hover {
@@ -953,7 +955,9 @@
             color: var(--accordion-ink);
             background: #fff;
             text-decoration: none;
-            transition: border-color 160ms ease, transform 160ms ease;
+            transition:
+                border-color 160ms ease,
+                transform 160ms ease;
         }
 
         a:hover {

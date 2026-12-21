@@ -33,10 +33,14 @@ function AccountStep({ values, errors, onChange }) {
                     />
                 </div>
             </div>
-            <div className="alert alert-light border d-flex gap-3 align-items-start mb-0" role="note">
+            <div
+                className="alert alert-light border d-flex gap-3 align-items-start mb-0"
+                role="note"
+            >
                 <i className="bi bi-shield-lock text-primary fs-5" aria-hidden="true" />
                 <p className="small text-body-secondary mb-0">
-                    This is a guided UI demo. No password is requested, and no account will be created.
+                    This is a guided UI demo. No password is requested, and no account will be
+                    created.
                 </p>
             </div>
         </div>

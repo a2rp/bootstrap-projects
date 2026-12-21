@@ -7,7 +7,10 @@ const Footer = () => {
                 <div className="row align-items-start g-4">
                     <div className="col-12 col-lg-7">
                         <a className="navbar-brand fw-bold" href="#home">
-                            <i className="bi bi-grid-1x2-fill text-primary me-2" aria-hidden="true" />
+                            <i
+                                className="bi bi-grid-1x2-fill text-primary me-2"
+                                aria-hidden="true"
+                            />
                             {siteData.brand}
                         </a>
                         <p className="small text-body-secondary mt-2 mb-0">
