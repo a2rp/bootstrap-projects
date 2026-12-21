@@ -4,6 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "capture:screenshots": "node scripts/capture-screenshots.mjs",
     "dev": "vite",
     "build": "vite build",
     "lint": "oxlint",
