@@ -124,6 +124,16 @@ A responsive, frontend-only project board built with React, Bootstrap, and dnd-k
 
 ![Northstar Board project management Kanban overview](projects/11-bootstrap-project-management-kanban-board/docs/screenshots/board.png)
 
+### 12 - Bootstrap Blog and Content Hub
+
+A responsive editorial publication demo built with React, React Router, and Bootstrap. Browse featured stories, filter and paginate articles through shareable URL parameters, and open dedicated article pages with related reading. Article covers are stored locally, and the newsletter form demonstrates browser validation without connecting to a subscription service.
+
+- **Source:** [Browse the Blog and Content Hub on GitHub](https://github.com/a2rp/bootstrap-projects/tree/main/projects/12-bootstrap-blog-content-hub)
+- **Live site:** [Open The Margins](https://12-bootstrap-blog-content-hub.vercel.app/)
+- **Project README:** [Read project details and screenshots](projects/12-bootstrap-blog-content-hub/README.md)
+
+![The Margins blog and content hub homepage](projects/12-bootstrap-blog-content-hub/docs/screenshots/home.png)
+
 ## Run a project locally
 
 Each app is maintained in its own project directory. Open the directory for the project you want to run, install dependencies, and start its development server. For example, to run the SaaS pricing page:
