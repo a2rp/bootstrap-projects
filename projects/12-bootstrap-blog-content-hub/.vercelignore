@@ -1,0 +1,5 @@
+.capture-edge-profile/
+docs/screenshots/
+node_modules/
+.git/
+.vercel/
