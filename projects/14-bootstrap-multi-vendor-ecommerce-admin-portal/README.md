@@ -76,3 +76,7 @@ npm run build
 - Bootstrap and Bootstrap Icons for responsive UI patterns
 - Chart.js and `react-chartjs-2` for dashboard charts
 - `localStorage` for browser-only demo state
+
+## Live demo
+
+[Open Marketlane Admin](https://14-bootstrap-multi-vendor-ecommerce.vercel.app/)
