@@ -45,7 +45,29 @@ npm run build
 
 ## Screenshots
 
-Screenshots will be saved under [`docs/screenshots/`](docs/screenshots/) after the CLI capture step.
+### Overview
+
+![Marketlane Admin overview with marketplace KPIs, charts, alerts, and recent orders](docs/screenshots/overview.png)
+
+### Orders
+
+![Filtered marketplace orders with status controls and pagination](docs/screenshots/orders.png)
+
+### Inventory
+
+![Marketplace inventory table with stock and catalog summaries](docs/screenshots/inventory.png)
+
+### Analytics
+
+![Marketplace analytics with revenue trend and seller comparison](docs/screenshots/analytics.png)
+
+### Product editor
+
+![Product add modal with catalog fields](docs/screenshots/product-modal.png)
+
+### Mobile navigation
+
+![Marketlane Admin mobile layout with the navigation drawer open](docs/screenshots/mobile-sidebar.png)
 
 ## Technology
 
