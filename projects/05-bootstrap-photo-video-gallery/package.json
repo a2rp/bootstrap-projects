@@ -1,5 +1,6 @@
 {
     "name": "05-bootstrap-photo-video-gallery",
+    "author": "Ashish Ranjan",
     "private": true,
     "version": "0.0.0",
     "type": "module",

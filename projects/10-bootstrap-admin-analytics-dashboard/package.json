@@ -1,5 +1,6 @@
 {
     "name": "10-bootstrap-admin-analytics-dashboard",
+    "author": "Ashish Ranjan",
     "private": true,
     "version": "0.0.0",
     "type": "module",
