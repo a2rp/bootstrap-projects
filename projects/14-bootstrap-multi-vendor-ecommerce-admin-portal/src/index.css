@@ -27,9 +27,9 @@ button, a, input, select, textarea { &:focus-visible { outline: 3px solid rgba(4
 
 .admin-shell { min-height: 100vh; display: flex; background: var(--market-canvas); }
 .app-sidebar { width: 258px; flex: 0 0 258px; min-height: 100vh; background: var(--market-surface); border-right: 1px solid var(--market-line); }
-.app-main { min-width: 0; min-height: 100vh; flex: 1 1 auto; display: flex; flex-direction: column; }
+.app-main { min-width: 0; height: 100vh; min-height: 0; flex: 1 1 auto; display: flex; flex-direction: column; overflow: hidden; }
 .app-topbar { min-height: 72px; background: var(--market-surface); border-bottom: 1px solid var(--market-line); }
-.app-content { min-width: 0; flex: 1 1 auto; }
+.app-content { min-width: 0; min-height: 0; flex: 1 1 auto; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; }
 .page-wrap { width: 100%; max-width: 1680px; margin-inline: auto; padding: 1.75rem clamp(1rem, 2.4vw, 2.25rem); }
 .dashboard-card { min-width: 0; border: 1px solid var(--market-line); border-radius: 1rem; background: var(--market-surface); box-shadow: var(--market-shadow); }
 .metric-card { min-height: 154px; }
@@ -46,7 +46,7 @@ button, a, input, select, textarea { &:focus-visible { outline: 3px solid rgba(4
 
 @media (max-width: 991.98px) {
   .app-sidebar { display: none; }
-  .app-main { min-height: 100dvh; }
+  .app-main { height: 100dvh; }
   .app-topbar { min-height: 64px; }
   .page-wrap { padding-block: 1.25rem; }
 }
