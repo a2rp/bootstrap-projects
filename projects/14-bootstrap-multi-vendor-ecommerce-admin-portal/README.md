@@ -6,14 +6,14 @@ This is a frontend-only demo. The dashboard uses illustrative sample data. Order
 
 ## Pages
 
-| Route | What it shows |
-| --- | --- |
-| `/overview` | Marketplace KPIs, revenue and sales channel charts, alerts, activity, and recent orders |
-| `/orders` | Searchable and filterable orders, status updates, bulk actions, and pagination |
+| Route        | What it shows                                                                                    |
+| ------------ | ------------------------------------------------------------------------------------------------ |
+| `/overview`  | Marketplace KPIs, revenue and sales channel charts, alerts, activity, and recent orders          |
+| `/orders`    | Searchable and filterable orders, status updates, bulk actions, and pagination                   |
 | `/inventory` | Catalog search and filters, stock summaries, inline stock editing, and an add/edit product modal |
-| `/vendors` | Vendor directory, seller metrics, status filters, and local approval updates |
-| `/analytics` | Selectable reporting period, revenue trends, channel share, and vendor comparisons |
-| `/settings` | Local workspace profile and notification preferences |
+| `/vendors`   | Vendor directory, seller metrics, status filters, and local approval updates                     |
+| `/analytics` | Selectable reporting period, revenue trends, channel share, and vendor comparisons               |
+| `/settings`  | Local workspace profile and notification preferences                                             |
 
 Unknown routes show a not-found page. Route pages are lazy-loaded, and the mobile sidebar closes after navigation.
 
